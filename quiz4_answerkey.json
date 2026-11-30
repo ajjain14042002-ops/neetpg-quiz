@@ -1,0 +1,562 @@
+[
+ {
+  "id": "Q4-01",
+  "subject": "Surgery",
+  "concept": "Gallstone pancreatitis – timing of cholecystectomy",
+  "stem": "A patient is 3½ weeks into recovery from severe necrotising gallstone pancreatitis. He is now afebrile and eating, but CT still shows large walled-off peripancreatic collections. The recommended timing of cholecystectomy is:",
+  "options": {
+   "A": "Cholecystectomy is no longer required once the acute attack has settled",
+   "B": "Immediate same-admission cholecystectomy, as for mild pancreatitis",
+   "C": "Delayed until the collections have substantially resolved, typically around 6 weeks",
+   "D": "Emergency cholecystectomy today, because 2 weeks have already passed"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "Q4-02",
+  "subject": "Pharmacology",
+  "concept": "Metformin in renal impairment",
+  "stem": "A 62-year-old with type 2 diabetes and an eGFR of 22 mL/min/1.73 m² is being reviewed. Which drug is CONTRAINDICATED at this level of renal function because of the risk of lactic acidosis?",
+  "options": {
+   "A": "Insulin",
+   "B": "Amlodipine",
+   "C": "Metformin",
+   "D": "Linagliptin"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "Q4-03",
+  "subject": "Medicine",
+  "concept": "WPW – pre-excited AF, drugs to avoid",
+  "stem": "A haemodynamically STABLE patient with known WPW has an irregular, wide-complex tachycardia at 210/min (pre-excited AF). Which of the following is an ACCEPTABLE next treatment?",
+  "options": {
+   "A": "Intravenous metoprolol",
+   "B": "Intravenous digoxin",
+   "C": "Intravenous verapamil to 'slow the ventricular rate'",
+   "D": "Intravenous procainamide"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "Q4-04",
+  "subject": "Surgery",
+  "concept": "Tension pneumothorax – immediate decompression",
+  "stem": "IMAGE-BASED: A trauma patient becomes suddenly breathless and hypotensive, with distended neck veins and absent breath sounds on one side. This chest radiograph is obtained. The MOST appropriate IMMEDIATE action is:",
+  "options": {
+   "A": "High-flow oxygen and observation, because a pneumothorax this size will resorb",
+   "B": "CT thorax before any procedure, to confirm the diagnosis",
+   "C": "Immediate needle or finger thoracostomy, followed by intercostal chest-drain insertion — do not wait for a CT scan",
+   "D": "Urgent pericardiocentesis for suspected cardiac tamponade"
+  },
+  "correct": "C",
+  "image": "ptx"
+ },
+ {
+  "id": "Q4-05",
+  "subject": "Orthopedics",
+  "concept": "Epiphyseal bone tumours – age of physis",
+  "stem": "A 47-year-old has hip pain. X-ray shows an epiphyseal lesion of the proximal femur with stippled chondroid calcification. The physis has been fused for many years. The MOST likely diagnosis is:",
+  "options": {
+   "A": "Giant cell tumour (osteoclastoma)",
+   "B": "Ewing sarcoma",
+   "C": "Clear cell chondrosarcoma",
+   "D": "Chondroblastoma"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "Q4-06",
+  "subject": "Pharmacology",
+  "concept": "Drugs contraindicated in G6PD deficiency",
+  "stem": "A 24-year-old man known to have G6PD deficiency needs an antimalarial. Which drug is CONTRAINDICATED because it is most likely to trigger acute intravascular haemolysis?",
+  "options": {
+   "A": "Primaquine",
+   "B": "Doxycycline",
+   "C": "Artemether–lumefantrine",
+   "D": "Paracetamol"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-07",
+  "subject": "Anatomy",
+  "concept": "Left recurrent laryngeal nerve and PDA / aortic arch",
+  "stem": "A 3-month-old undergoes ligation of a patent ductus arteriosus and is hoarse afterwards. The nerve MOST likely to have been injured, and the structure it hooks around, is:",
+  "options": {
+   "A": "Left phrenic nerve, which hooks around the aortic arch",
+   "B": "Left recurrent laryngeal nerve, which hooks around the right subclavian artery",
+   "C": "Left recurrent laryngeal nerve, which hooks around the ligamentum arteriosum / aortic arch",
+   "D": "Right recurrent laryngeal nerve, which hooks around the ligamentum arteriosum / aortic arch"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "Q4-08",
+  "subject": "Pharmacology",
+  "concept": "Drugs unsafe in acute intermittent porphyria",
+  "stem": "A 25-year-old woman with known acute intermittent porphyria needs a general anaesthetic. Which induction agent is CONTRAINDICATED because it may precipitate an acute attack?",
+  "options": {
+   "A": "Morphine",
+   "B": "Thiopentone (thiopental)",
+   "C": "Chlorpromazine",
+   "D": "Propofol"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "Q4-09",
+  "subject": "Orthopedics",
+  "concept": "Displaced intracapsular neck-of-femur fracture in the elderly",
+  "stem": "IMAGE-BASED: A 79-year-old previously independent woman trips and cannot bear weight. The hip radiograph is shown (the word marks the side). The MOST appropriate definitive treatment is:",
+  "options": {
+   "A": "Above-knee amputation",
+   "B": "In-situ fixation with a single cannulated screw, as for a slipped capital femoral epiphysis",
+   "C": "Closed observation and early mobilisation, because the head's blood supply is secure",
+   "D": "Hip arthroplasty (hemiarthroplasty or total hip replacement), because this is a displaced intracapsular fracture in an elderly patient"
+  },
+  "correct": "D",
+  "image": "nof"
+ },
+ {
+  "id": "Q4-10",
+  "subject": "Anatomy",
+  "concept": "Scaphoid blood supply and avascular necrosis",
+  "stem": "IMAGE-BASED: A 25-year-old fell on an outstretched hand and has tenderness in the anatomical snuffbox. The radiograph is shown. Which statement is CORRECT?",
+  "options": {
+   "A": "This bone has no risk of avascular necrosis because it has a rich intra-osseous anastomosis",
+   "B": "The blood supply enters from the proximal pole, so the distal fragment is at risk of avascular necrosis",
+   "C": "The blood supply enters mainly from the distal pole, so a waist or proximal-pole fracture risks avascular necrosis of the proximal fragment",
+   "D": "The nerve most commonly injured by this fracture is the ulnar nerve at Guyon's canal"
+  },
+  "correct": "C",
+  "image": "scaphoid"
+ },
+ {
+  "id": "Q4-11",
+  "subject": "Pediatrics",
+  "concept": "WHO Plan C – severe dehydration rate by age",
+  "stem": "A 15-month-old is on WHO Plan C for severe dehydration. After the first 30 mL/kg of Ringer lactate has been given, the remaining 70 mL/kg should be infused over:",
+  "options": {
+   "A": "5 hours",
+   "B": "15 minutes, as a further shock bolus",
+   "C": "2½ hours",
+   "D": "1 hour"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "Q4-12",
+  "subject": "Microbiology",
+  "concept": "Hepatitis B serology – window period",
+  "stem": "Pre-operative screening in an asymptomatic adult shows: HBsAg negative, anti-HBs 210 mIU/mL, IgG anti-HBc positive, IgM anti-HBc negative. This pattern indicates:",
+  "options": {
+   "A": "The window period of acute hepatitis B",
+   "B": "Immunity due to hepatitis B vaccination alone",
+   "C": "Chronic hepatitis B with an HBsAg-negative escape mutant",
+   "D": "Past hepatitis B infection that has resolved, with natural immunity"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "Q4-13",
+  "subject": "Pharmacology",
+  "concept": "Antihypertensives contraindicated in pregnancy",
+  "stem": "A 28-year-old with known hypertension is found to be 10 weeks pregnant. Which of the following drugs is CONTRAINDICATED and should be stopped?",
+  "options": {
+   "A": "Labetalol",
+   "B": "Methyldopa",
+   "C": "Nifedipine",
+   "D": "Enalapril"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "Q4-14",
+  "subject": "Physiology",
+  "concept": "Hormone receptor signalling – JAK-STAT",
+  "stem": "Which of the following does NOT act through the JAK–STAT pathway?",
+  "options": {
+   "A": "Insulin",
+   "B": "Leptin",
+   "C": "Growth hormone",
+   "D": "Erythropoietin"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-15",
+  "subject": "Pediatrics",
+  "concept": "WHO Plan C – severe dehydration rate by age",
+  "stem": "An 11-month-old weighing 9 kg has sunken eyes, a very slow skin pinch and is drinking poorly. IV access is obtained and WHO Plan C is started with Ringer lactate. Which regimen is CORRECT for this child?",
+  "options": {
+   "A": "675 mL of ORS over 4 hours",
+   "B": "270 mL over 30 minutes, then 630 mL over the next 2½ hours",
+   "C": "180 mL over 15 minutes, repeated as needed, without a planned 100 mL/kg infusion",
+   "D": "270 mL over 1 hour, then 630 mL over the next 5 hours"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "Q4-16",
+  "subject": "Physiology",
+  "concept": "Hormone receptor signalling – JAK-STAT",
+  "stem": "Insulin and IGF-1 transduce their signals by which of the following mechanisms?",
+  "options": {
+   "A": "A Gs-coupled receptor that raises cAMP",
+   "B": "An intrinsic receptor tyrosine kinase on the receptor itself",
+   "C": "An intracellular nuclear receptor",
+   "D": "A JAK–STAT-linked cytokine receptor"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "Q4-17",
+  "subject": "Anatomy",
+  "concept": "Radial nerve in the spiral groove",
+  "stem": "A 28-year-old has a midshaft (spiral-groove) fracture of the humerus. The nerve MOST likely to be injured, and the expected deficit, is:",
+  "options": {
+   "A": "Median nerve — loss of thumb opposition and sensory loss over the palmar lateral 3½ digits",
+   "B": "Ulnar nerve — clawing of the ring and little fingers and loss of palmar sensation on the ulnar side",
+   "C": "Radial nerve — wrist drop, with loss of extension at the wrist and of the fingers at the metacarpophalangeal joints, and sensory loss over the first dorsal web space",
+   "D": "Axillary nerve — loss of deltoid and a badge-area sensory patch"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "Q4-18",
+  "subject": "Medicine",
+  "concept": "Metabolic alkalosis – chloride-responsive vs resistant",
+  "stem": "A 2-year-old has failure to thrive, normal blood pressure, K⁺ 2.5 mEq/L, metabolic alkalosis, urine chloride 55 mEq/L, and high urinary calcium with early nephrocalcinosis. Serum magnesium is normal. He is not on diuretics. The MOST likely diagnosis is:",
+  "options": {
+   "A": "Bartter syndrome",
+   "B": "Liddle syndrome",
+   "C": "Primary hyperaldosteronism (Conn syndrome)",
+   "D": "Gitelman syndrome"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-19",
+  "subject": "Microbiology",
+  "concept": "Hepatitis B serology – window period",
+  "stem": "Eight weeks after a needlestick injury, a healthcare worker develops mild jaundice. Serology: HBsAg negative, anti-HBs negative, IgM anti-HBc positive. The BEST interpretation is:",
+  "options": {
+   "A": "Chronic HBsAg carrier state",
+   "B": "Resolved past infection with lasting immunity",
+   "C": "Successful hepatitis B vaccination",
+   "D": "Window period of acute hepatitis B (IgM anti-HBc is the only detectable marker of acute infection)"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "Q4-20",
+  "subject": "Pharmacology",
+  "concept": "Benzodiazepines in hepatic failure",
+  "stem": "A patient with decompensated cirrhosis and alcohol withdrawal needs a benzodiazepine. Which agent is PREFERRED because it is metabolised only by glucuronidation and has no active phase-I metabolite?",
+  "options": {
+   "A": "Lorazepam",
+   "B": "Diazepam",
+   "C": "Midazolam",
+   "D": "Chlordiazepoxide"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-21",
+  "subject": "Orthopedics",
+  "concept": "Avascular necrosis of the femoral head",
+  "stem": "IMAGE-BASED: A 42-year-old man who has been on high-dose corticosteroids has progressively worsening hip pain. The radiograph is shown. The MOST likely diagnosis is:",
+  "options": {
+   "A": "Fresh Garden I undisplaced fracture of the femoral neck",
+   "B": "Perthes disease",
+   "C": "Avascular necrosis of the femoral head",
+   "D": "Developmental dysplasia of the hip in an adult"
+  },
+  "correct": "C",
+  "image": "avn"
+ },
+ {
+  "id": "Q4-22",
+  "subject": "Medicine",
+  "concept": "Metabolic alkalosis – chloride-responsive vs resistant",
+  "stem": "A 22-year-old has BP 170/108 mmHg, K⁺ 2.7 mEq/L, metabolic alkalosis, urine chloride 52 mEq/L, and BOTH plasma renin and aldosterone are low. The MOST likely diagnosis is:",
+  "options": {
+   "A": "Surreptitious vomiting",
+   "B": "Liddle syndrome",
+   "C": "Bartter syndrome",
+   "D": "Primary hyperaldosteronism (Conn syndrome)"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "Q4-23",
+  "subject": "Pharmacology",
+  "concept": "Warfarin–drug interactions that raise INR",
+  "stem": "A patient stable on warfarin has an INR of 5.8 and minor gum bleeding 5 days after a new oral drug is started for dental infection. Which drug is MOST likely to have raised the INR?",
+  "options": {
+   "A": "Vitamin K",
+   "B": "Metronidazole",
+   "C": "Carbamazepine",
+   "D": "Rifampicin"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "Q4-24",
+  "subject": "Medicine",
+  "concept": "Metabolic alkalosis – chloride-responsive vs resistant",
+  "stem": "A 50-year-old has BP 168/102 mmHg, K⁺ 2.8 mEq/L, metabolic alkalosis, urine chloride 46 mEq/L, high plasma aldosterone and suppressed renin. The MOST likely diagnosis is:",
+  "options": {
+   "A": "Gitelman syndrome",
+   "B": "Primary hyperaldosteronism (Conn syndrome)",
+   "C": "Repeated self-induced vomiting",
+   "D": "Liddle syndrome"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "Q4-25",
+  "subject": "Surgery",
+  "concept": "Hypocalcaemia after thyroidectomy",
+  "stem": "Six hours after total thyroidectomy a patient develops perioral tingling and then carpopedal spasm. The MOST likely cause, and the immediate treatment, is:",
+  "options": {
+   "A": "Inadvertent parathyroid removal or injury — give intravenous calcium gluconate",
+   "B": "Unilateral recurrent laryngeal nerve injury — immediately re-explore the neck",
+   "C": "Thyroid storm — give iodine and a β-blocker",
+   "D": "Superior laryngeal nerve injury — start oral thyroxine"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-26",
+  "subject": "Medicine",
+  "concept": "WPW – pre-excited AF, drugs to avoid",
+  "stem": "A 31-year-old with known WPW is pale, clammy and barely responsive, with an irregular wide-complex tachycardia at 240/min and a blood pressure of 72/44 mmHg. A colleague has already drawn up intravenous amiodarone. The MOST appropriate action is:",
+  "options": {
+   "A": "Give a diagnostic trial of intravenous adenosine before shocking",
+   "B": "Withhold the amiodarone and perform immediate synchronised DC cardioversion",
+   "C": "Give intravenous verapamil first, to slow the ventricular rate",
+   "D": "Give the amiodarone as planned, because it is a class-III agent"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "Q4-27",
+  "subject": "Pharmacology",
+  "concept": "Statin–macrolide interaction (CYP3A4)",
+  "stem": "A patient who has been taking simvastatin 40 mg daily for years is given a 7-day course of an antibiotic for community-acquired pneumonia. On day 5 he develops severe muscle pain and dark urine, with a creatine kinase of 18,000 U/L. Which antibiotic is MOST likely responsible?",
+  "options": {
+   "A": "Clarithromycin",
+   "B": "Azithromycin",
+   "C": "Doxycycline",
+   "D": "Amoxicillin"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-28",
+  "subject": "Medicine",
+  "concept": "WPW – pre-excited AF, drugs to avoid",
+  "stem": "IMAGE-BASED: A 26-year-old with this resting ECG presents with palpitations. The monitor now shows an irregular, wide-complex tachycardia at about 220/min. He is alert and his blood pressure is 124/78 mmHg. Which of the following is CONTRAINDICATED?",
+  "options": {
+   "A": "Intravenous ibutilide",
+   "B": "Intravenous adenosine",
+   "C": "Synchronised DC cardioversion",
+   "D": "Intravenous procainamide"
+  },
+  "correct": "B",
+  "image": "wpw4"
+ },
+ {
+  "id": "Q4-29",
+  "subject": "Anatomy",
+  "concept": "Long thoracic nerve – winged scapula",
+  "stem": "IMAGE-BASED: After axillary surgery, this patient is asked to push against a wall. The MOST likely damaged nerve, and the muscle it supplies, is:",
+  "options": {
+   "A": "Thoracodorsal nerve — latissimus dorsi",
+   "B": "Long thoracic nerve — serratus anterior",
+   "C": "Dorsal scapular nerve — rhomboids",
+   "D": "Spinal accessory nerve — trapezius"
+  },
+  "correct": "B",
+  "image": "wing"
+ },
+ {
+  "id": "Q4-30",
+  "subject": "Anesthesia",
+  "concept": "Suxamethonium contraindicated after burns",
+  "stem": "Which of the following is a CONTRAINDICATION to suxamethonium (succinylcholine) because of the risk of acute hyperkalaemic arrest?",
+  "options": {
+   "A": "A major burn sustained 10 days ago",
+   "B": "Electroconvulsive therapy in an otherwise well patient",
+   "C": "A brief procedure in a healthy young adult",
+   "D": "Rapid-sequence induction in a fasted patient with a full-stomach risk from intestinal obstruction today"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-31",
+  "subject": "Surgery",
+  "concept": "Duodenal ulcer – posterior bleed vs anterior perforation",
+  "stem": "A 55-year-old with chronic duodenal ulceration has a massive upper GI bleed. Endoscopy shows a posterior wall ulcer in the first part of the duodenum. The vessel MOST likely to be responsible is:",
+  "options": {
+   "A": "Inferior mesenteric artery",
+   "B": "Splenic artery",
+   "C": "Gastroduodenal artery",
+   "D": "Left gastric artery"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "Q4-32",
+  "subject": "Anesthesia",
+  "concept": "Local anaesthetic systemic toxicity – lipid emulsion",
+  "stem": "A patient develops seizures and then a wide-complex arrhythmia shortly after an interscalene injection of bupivacaine. After airway support and benzodiazepines, the MOST specific next treatment is:",
+  "options": {
+   "A": "An intravenous lidocaine bolus to stabilise the membrane",
+   "B": "Intravenous flumazenil",
+   "C": "Intravenous naloxone",
+   "D": "Intravenous 20% lipid emulsion"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "Q4-33",
+  "subject": "Microbiology",
+  "concept": "Hepatitis B serology – window period",
+  "stem": "Which ONE of the following serological patterns is the window period of acute hepatitis B?",
+  "options": {
+   "A": "HBsAg negative, anti-HBs positive, anti-HBc negative",
+   "B": "HBsAg negative, anti-HBs negative, IgM anti-HBc positive",
+   "C": "HBsAg positive for 8 months, IgG anti-HBc positive, anti-HBs negative",
+   "D": "HBsAg negative, anti-HBs positive, IgG anti-HBc positive"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "Q4-34",
+  "subject": "Anesthesia",
+  "concept": "Muscle relaxant in hepatic and renal failure",
+  "stem": "The non-depolarising muscle relaxant of choice in a patient with both hepatic and renal failure is:",
+  "options": {
+   "A": "Cisatracurium (Hoffmann elimination)",
+   "B": "Rocuronium",
+   "C": "Vecuronium",
+   "D": "Pancuronium"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-35",
+  "subject": "Pediatrics",
+  "concept": "WHO Plan C – severe dehydration rate by age",
+  "stem": "A 3-year-old has severe dehydration and IV access is obtained. As per WHO Plan C, the FIRST 30 mL/kg of Ringer lactate should be infused over:",
+  "options": {
+   "A": "30 minutes",
+   "B": "1 hour",
+   "C": "5 hours",
+   "D": "4 hours as oral ORS"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-36",
+  "subject": "Surgery",
+  "concept": "Gallstone pancreatitis – timing of cholecystectomy",
+  "stem": "On day 5 of a mild attack of gallstone pancreatitis, a 44-year-old is pain-free, eating, and ready for discharge. Ultrasound shows gallbladder stones and no peripancreatic collections. What should be advised about cholecystectomy?",
+  "options": {
+   "A": "Perform laparoscopic cholecystectomy during this admission, rather than discharging her to a delayed elective list",
+   "B": "Cholecystectomy is unnecessary unless she has a second attack of pancreatitis",
+   "C": "Discharge now and book an elective cholecystectomy for about 6 weeks, as for all biliary pancreatitis",
+   "D": "Take her for emergency cholecystectomy tonight, while residual inflammation is still present"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "Q4-37",
+  "subject": "Orthopedics",
+  "concept": "Epiphyseal bone tumours – age of physis",
+  "stem": "A 16-year-old footballer has activity-related pain in the proximal tibia. MRI and X-ray show a well-defined lytic lesion confined to the tibial epiphysis, with stippled chondroid calcification, and the growth plate is still clearly open. The MOST likely diagnosis is:",
+  "options": {
+   "A": "Clear cell chondrosarcoma",
+   "B": "Chondroblastoma",
+   "C": "Conventional osteosarcoma",
+   "D": "Giant cell tumour (osteoclastoma)"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "Q4-38",
+  "subject": "Biochemistry",
+  "concept": "Acute intermittent porphyria – enzyme defect",
+  "stem": "A 24-year-old woman has recurrent severe abdominal pain, vomiting, dark urine that deepens on standing, and a motor neuropathy, but no cutaneous photosensitivity. The enzyme that is deficient is:",
+  "options": {
+   "A": "Uroporphyrinogen decarboxylase",
+   "B": "Ferrochelatase",
+   "C": "ALA dehydratase (porphobilinogen synthase)",
+   "D": "Porphobilinogen deaminase (hydroxymethylbilane synthase / uroporphyrinogen I synthase)"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "Q4-39",
+  "subject": "Orthopedics",
+  "concept": "Epiphyseal bone tumours – age of physis",
+  "stem": "A 36-year-old has knee pain. X-ray shows an eccentric, purely lytic, expansile lesion in the proximal tibial epiphysis reaching subchondral bone, with no matrix mineralisation. The physis is fused. The MOST likely diagnosis is:",
+  "options": {
+   "A": "Ewing sarcoma",
+   "B": "Clear cell chondrosarcoma",
+   "C": "Chondroblastoma",
+   "D": "Giant cell tumour (osteoclastoma)"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "Q4-40",
+  "subject": "Physiology",
+  "concept": "Hormone receptor signalling – JAK-STAT",
+  "stem": "Recombinant erythropoietin is given to a patient with anaemia of chronic kidney disease. At its receptor, erythropoietin acts by:",
+  "options": {
+   "A": "Activating an intrinsic tyrosine kinase that is part of the receptor itself, as insulin does",
+   "B": "Binding a Gs-coupled receptor that raises intracellular cAMP",
+   "C": "Diffusing into the nucleus and binding a cytosolic/nuclear receptor, as steroid hormones do",
+   "D": "Recruiting JAK2 to a cytokine-type receptor that itself has no intrinsic kinase activity"
+  },
+  "correct": "D",
+  "image": null
+ }
+]
