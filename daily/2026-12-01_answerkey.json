@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1201-01",
+  "subject": "Pathology",
+  "concept": "Hereditary spherocytosis vs warm autoimmune haemolytic anaemia",
+  "stem": "A 9-year-old boy has mild jaundice, splenomegaly and anaemia. The smear shows many spherocytes, and the osmotic fragility test shows increased fragility. His mother had a cholecystectomy at age 25. Which finding best supports hereditary spherocytosis rather than warm autoimmune haemolytic anaemia?",
+  "options": {
+   "A": "Negative direct antiglobulin (Coombs) test with reduced eosin-5-maleimide (EMA) binding on flow cytometry",
+   "B": "A raised reticulocyte count",
+   "C": "Increased osmotic fragility of red cells",
+   "D": "Spherocytes on the peripheral smear"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1201-02",
+  "subject": "Microbiology",
+  "concept": "Diphtheria – confirming toxigenicity",
+  "stem": "A 6-year-old unimmunised child has a greyish-white adherent pseudomembrane over the tonsils that bleeds when scraped, with a 'bull neck'. A throat swab grows club-shaped Gram-positive bacilli. Which test confirms that the isolate produces toxin?",
+  "options": {
+   "A": "Elek's gel precipitation (immunodiffusion) test",
+   "B": "Growth on Loeffler's serum slope within 6–8 hours",
+   "C": "Albert stain showing metachromatic (volutin) granules",
+   "D": "Black colonies on potassium tellurite agar"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1201-03",
+  "subject": "Biochemistry",
+  "concept": "Glycogen storage disease – von Gierke vs Cori",
+  "stem": "A 6-month-old girl with a doll-like face has massive hepatomegaly and enlarged kidneys. She has fasting hypoglycaemic seizures. Labs show lactic acidosis, hyperuricaemia and hypertriglyceridaemia. Glucagon given after a fast does NOT raise blood glucose. Which enzyme is deficient?",
+  "options": {
+   "A": "Debranching enzyme (amylo-1,6-glucosidase)",
+   "B": "Hepatic glycogen phosphorylase",
+   "C": "Lysosomal acid α-1,4-glucosidase (acid maltase)",
+   "D": "Glucose-6-phosphatase"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1201-04",
+  "subject": "Physiology",
+  "concept": "Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve",
+  "stem": "On a cold Delhi night, a 30-year-old man is found confused with a severe headache in a closed room where a coal angithi had been burning. Carboxyhaemoglobin is 30%. Which set of findings is expected?",
+  "options": {
+   "A": "Right-shifted dissociation curve that improves O2 unloading to tissues",
+   "B": "Low PaO2, which is the main cause of tissue hypoxia",
+   "C": "Standard pulse oximetry shows a falsely LOW SpO2",
+   "D": "Normal PaO2, reduced arterial O2 content, and a left-shifted O2–Hb dissociation curve"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1201-05",
+  "subject": "Pharmacology",
+  "concept": "CMS-style: Combined OCP – WHO MEC category 4",
+  "stem": "Four women ask to start a combined oral contraceptive pill. In which one is it CONTRAINDICATED (WHO Medical Eligibility Criteria category 4)?",
+  "options": {
+   "A": "A 26-year-old non-smoker who has migraine with aura",
+   "B": "A 27-year-old with type 1 diabetes for 5 years and no vascular complications",
+   "C": "A breastfeeding mother who is 8 months postpartum",
+   "D": "A 30-year-old who smokes 10 cigarettes a day"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1201-06",
+  "subject": "FMT",
+  "concept": "Cadaveric spasm vs rigor mortis",
+  "stem": "A man's body is recovered from a river, his hand tightly clenched around weeds and grass from the riverbed. Which feature distinguishes this phenomenon from rigor mortis?",
+  "options": {
+   "A": "It develops at the instant of death, without a preceding phase of primary relaxation, and cannot be produced artificially after death",
+   "B": "It appears first in the eyelids and spreads from head to foot",
+   "C": "It can be reproduced after death by placing an object in the hand and waiting for rigor to set in",
+   "D": "It is caused by ATP depletion and follows a phase of primary flaccidity"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1201-07",
+  "subject": "Dermatology",
+  "concept": "Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence",
+  "stem": "A 45-year-old woman had painful oral erosions for 2 months, then developed flaccid bullae on her trunk that rupture easily, leaving raw erosions. Gentle pressure on normal-looking skin shears off the epidermis. Which finding is expected?",
+  "options": {
+   "A": "Subepidermal blister with linear IgG and C3 along the basement membrane zone",
+   "B": "Granular IgA deposits at the tips of the dermal papillae",
+   "C": "Suprabasal intraepidermal acantholysis, with intercellular IgG in a 'fishnet' pattern on direct immunofluorescence",
+   "D": "Subcorneal split with neutrophils and a negative direct immunofluorescence"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1201-08",
+  "subject": "PSM",
+  "concept": "CMS-style: Screening – effect of prevalence on predictive values",
+  "stem": "A screening test has sensitivity 90% and specificity 90%. It is first used in a population with 1% disease prevalence and then in a high-risk group with 10% prevalence. Which change is correct when moving to the high-risk group?",
+  "options": {
+   "A": "Both PPV and NPV rise",
+   "B": "Sensitivity rises because there are more true cases to detect",
+   "C": "PPV rises from about 8% to 50%, while sensitivity and specificity stay the same",
+   "D": "Specificity falls because more false positives are generated"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1201-09",
+  "subject": "Medicine",
+  "concept": "Liddle syndrome – ENaC gain of function vs Conn/AME",
+  "stem": "A 19-year-old man has BP 168/104 mmHg. His father developed hypertension in his 20s. Serum K+ 2.9 mEq/L, HCO3- 32 mEq/L. Plasma renin and plasma aldosterone are BOTH low. A 4-week trial of spironolactone did not change his BP or potassium. Which drug is most likely to correct both?",
+  "options": {
+   "A": "Hydrochlorothiazide",
+   "B": "A higher dose of spironolactone",
+   "C": "Dexamethasone",
+   "D": "Amiloride"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1201-10",
+  "subject": "Anaesthesia",
+  "concept": "Acute intermittent porphyria – unsafe induction agent",
+  "stem": "A 24-year-old woman with recurrent attacks of severe abdominal pain, constipation and hyponatraemia, and urine that darkens on standing, needs emergency surgery. She has NO skin photosensitivity. Urinary porphobilinogen is high during attacks. Which of the following is CONTRAINDICATED in her anaesthetic plan?",
+  "options": {
+   "A": "Propofol for induction",
+   "B": "Succinylcholine for rapid-sequence intubation",
+   "C": "Thiopentone for induction",
+   "D": "Fentanyl for analgesia"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1201-11",
+  "subject": "Ophthalmology",
+  "concept": "Acute primary angle-closure glaucoma – contraindicated drug",
+  "stem": "A 62-year-old hypermetropic woman has a severely painful red right eye, haloes around lights, vomiting, a hazy cornea and a fixed, mid-dilated, vertically oval pupil. IOP is 56 mmHg. Which of the following is CONTRAINDICATED?",
+  "options": {
+   "A": "Topical timolol 0.5%",
+   "B": "Intravenous acetazolamide",
+   "C": "Topical atropine 1%",
+   "D": "Topical pilocarpine 2% once the IOP starts to fall"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1201-12",
+  "subject": "Surgery",
+  "concept": "Gallstone pancreatitis – timing of cholecystectomy (mild)",
+  "stem": "A 44-year-old woman has mild acute gallstone pancreatitis: lipase 6 times normal, ultrasound shows gallbladder stones, CBD 5 mm, no organ failure, no peripancreatic collections, no cholangitis. Her pain settled and she is eating by day 3, and her liver enzymes are falling. When should cholecystectomy be done?",
+  "options": {
+   "A": "Emergency cholecystectomy within 24 hours of arrival, before the pain settles",
+   "B": "Laparoscopic cholecystectomy during the same (index) admission",
+   "C": "Interval cholecystectomy after 6 weeks, once the inflammation has settled",
+   "D": "ERCP with sphincterotomy first, then elective cholecystectomy after 3 months"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1201-13",
+  "subject": "ENT",
+  "concept": "Otosclerosis – Carhart's notch",
+  "stem": "A 28-year-old woman has bilateral, slowly progressive hearing loss that worsened during her pregnancy. She hears speech better in noisy surroundings. Both tympanic membranes are normal, and Rinne's test is negative on both sides. Which audiological finding is most characteristic?",
+  "options": {
+   "A": "A notch at 4000 Hz in both air and bone conduction",
+   "B": "A dip in the bone-conduction curve, maximal at 2000 Hz",
+   "C": "A type Ad (hypercompliant) tympanogram",
+   "D": "A flat (type B) tympanogram"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1201-14",
+  "subject": "Medicine",
+  "concept": "Gitelman vs Bartter – urinary calcium and magnesium",
+  "stem": "A 23-year-old woman has recurrent muscle cramps and carpopedal spasm. BP 106/70 mmHg. Serum K+ 2.8 mEq/L, HCO3- 31 mEq/L, Mg2+ 1.1 mg/dL (low). 24-hour urinary calcium is LOW. Urine is not positive for diuretics. Which defect is most likely?",
+  "options": {
+   "A": "Gain of function of the epithelial Na+ channel (ENaC) in the collecting duct",
+   "B": "Loss of function of the ROMK K+ channel in the thick ascending limb",
+   "C": "Loss of function of the thiazide-sensitive Na+-Cl- cotransporter (NCC) in the distal convoluted tubule",
+   "D": "Loss of function of the Na+-K+-2Cl- cotransporter (NKCC2) in the thick ascending limb"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1201-15",
+  "subject": "Orthopedics",
+  "concept": "Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma",
+  "stem": "IMAGE-BASED: A 32-year-old man has had pain around the right knee for 4 months. His growth plates fused years ago. The AP X-ray is shown: an eccentric, purely lytic lesion in the lateral femoral condyle extends right up to the subchondral bone, with a non-sclerotic margin and no matrix calcification. What is the most likely diagnosis?",
+  "options": {
+   "A": "Aneurysmal bone cyst",
+   "B": "Chondroblastoma",
+   "C": "Giant cell tumour of bone",
+   "D": "Clear cell chondrosarcoma"
+  },
+  "correct": "C",
+  "image": "gct_d"
+ },
+ {
+  "id": "D1201-16",
+  "subject": "Pharmacology",
+  "concept": "Benzodiazepine choice in hepatic failure",
+  "stem": "A 50-year-old man with decompensated alcoholic cirrhosis (Child-Pugh C, jaundiced, INR 2.1) had his last drink 36 hours ago. He now has tremor, sweating, tachycardia and agitation, with a high CIWA-Ar score. Which drug is the most appropriate to control his withdrawal?",
+  "options": {
+   "A": "Diazepam",
+   "B": "Haloperidol alone, avoiding benzodiazepines",
+   "C": "Chlordiazepoxide",
+   "D": "Lorazepam"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1201-17",
+  "subject": "Surgery",
+  "concept": "CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice",
+  "stem": "A 52-year-old man with long-standing duodenal ulcer disease has had projectile, non-bilious vomiting of stale food for 2 weeks, with a succussion splash. Labs: Na+ 130, K+ 2.7, Cl- 82 mEq/L, HCO3- 38 mEq/L, pH 7.54. Urine chloride is under 10 mEq/L, and despite the alkalaemia his urine is acidic. Which is the most appropriate initial fluid?",
+  "options": {
+   "A": "0.9% sodium chloride with added potassium chloride",
+   "B": "5% dextrose",
+   "C": "Ringer's lactate",
+   "D": "Intravenous 0.1 N hydrochloric acid as first-line therapy"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1201-18",
+  "subject": "Pediatrics",
+  "concept": "WHO Plan C – severe dehydration, infant under 12 months",
+  "stem": "An 11-month-old, well-nourished boy weighing 8 kg has severe dehydration from acute watery diarrhoea: lethargic, sunken eyes, skin pinch goes back very slowly, unable to drink. IV access is obtained. Following WHO Plan C, which Ringer's lactate regimen is correct?",
+  "options": {
+   "A": "800 mL over 24 hours as maintenance fluid",
+   "B": "160 mL boluses over 15 minutes, repeated until 60 mL/kg has been given",
+   "C": "240 mL over the first 1 hour, then 560 mL over the next 5 hours",
+   "D": "240 mL over the first 30 minutes, then 560 mL over the next 2.5 hours"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1201-19",
+  "subject": "Anatomy",
+  "concept": "Winged scapula – long thoracic vs spinal accessory nerve",
+  "stem": "IMAGE-BASED: A 22-year-old porter has carried heavy loads on his shoulder for weeks. His back is shown: the medial border and inferior angle of the scapula stand away from the chest wall, more so when he pushes forward. Which nerve is injured, and which movement is most affected?",
+  "options": {
+   "A": "Thoracodorsal nerve; adduction and medial rotation of the arm",
+   "B": "Dorsal scapular nerve; retraction of the scapula",
+   "C": "Long thoracic nerve (C5–C7); raising the arm above the head (abduction beyond 90°)",
+   "D": "Spinal accessory nerve; shrugging the shoulder"
+  },
+  "correct": "C",
+  "image": "wing_d"
+ },
+ {
+  "id": "D1201-20",
+  "subject": "Surgery",
+  "concept": "CMS-style: Laparoscopic hernia repair – triangle of doom",
+  "stem": "During a laparoscopic totally extraperitoneal (TEP) inguinal hernia repair, the surgeon avoids placing tacks in the triangle bounded medially by the vas deferens and laterally by the gonadal (testicular) vessels. Which structures lie in this triangle?",
+  "options": {
+   "A": "Ilioinguinal and iliohypogastric nerves",
+   "B": "Lateral femoral cutaneous nerve and femoral branch of the genitofemoral nerve",
+   "C": "Inferior epigastric artery and vein",
+   "D": "External iliac artery and vein"
+  },
+  "correct": "D",
+  "image": null
+ }
+]

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NEET PG Daily 20 – 1 Dec 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2233;--muted:#667085;--border:#e3e7ef;--accent:#4f46e5;--accent2:#eef0ff;
+--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--chip:#f0f2f7;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--live-h:calc(44px + var(--sab));--hd-h:calc(88px + var(--sat));--qnav-h:62px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171d2b;--text:#e7eaf2;--muted:#98a2b3;--border:#2a3245;--accent:#818cf8;--accent2:#232a45;
+--ok:#22c55e;--okbg:#10291b;--bad:#f87171;--badbg:#341618;--chip:#202838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;scroll-padding-top:var(--hd-h);scroll-padding-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+html,body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+body{margin:0}
+form{max-width:720px;margin:0 auto;padding:0 max(14px,var(--sal)) calc(var(--live-h) + var(--qnav-h) + 12px) max(14px,var(--sar))}
+/* Visually hide radios/toggles WITHOUT position:fixed at the top of the screen.
+   Fixed 1px radios at top:0 made iOS Safari focus-scroll, leaving the header
+   visible but untappable, and Prev/Next jumped out of the visual viewport. */
+input.pg,input.ans,input.tg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + var(--sat)) 0 8px;border-bottom:1px solid var(--border)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-weight:700;font-size:15px}
+.score{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-align:center;user-select:none;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:13px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.dis{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.hy{background:var(--chip);color:var(--muted);font-weight:600}
+.qno{font-size:13px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;font-weight:600;margin:12px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:relative}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer;min-height:56px;touch-action:manipulation}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt .t{flex:1;padding-top:3px}
+.opt .m{font-weight:800;padding-top:3px}
+.opt:active{transform:scale(.99)}
+/* answer feedback (works with scripts OFF) */
+input.c:checked+.opt,.opts:has(input.ans:checked) input.c+.opt{border-color:var(--ok);background:var(--okbg)}
+input.c:checked+.opt .l,.opts:has(input.ans:checked) input.c+.opt .l{background:var(--ok);border-color:var(--ok);color:#fff}
+input.c:checked+.opt .m::after,.opts:has(input.ans:checked) input.c+.opt .m::after{content:"✓"}
+input.w:checked+.opt{border-color:var(--bad);background:var(--badbg)}
+input.w:checked+.opt .l{background:var(--bad);border-color:var(--bad);color:#fff}
+input.w:checked+.opt .m::after{content:"✗"}
+.opts:has(input.ans:checked) .opt{pointer-events:none;cursor:default}
+input.ans:checked~.opt{pointer-events:none}
+.res{display:none;scroll-margin-top:calc(var(--hd-h) + 8px);scroll-margin-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+input.ans:checked~.res{display:block}
+.verdict{margin-top:14px;font-weight:800;font-size:16px;display:none}
+.okv{color:var(--ok)}.badv{color:var(--bad)}
+input.c:checked~.res .okv,input.w:checked~.res .badv{display:block}
+.expl{margin-top:8px;border-top:1px dashed var(--border);padding-top:10px}
+.expl h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.expl p{margin:0 0 10px}
+.one{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}
+/* Sticky Prev/Next stay above the fixed score bar and never slide under it
+   when an explanation expands or iOS resizes the visual viewport. */
+.qnav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:var(--live-h);z-index:4;background:var(--bg);padding:8px 0;border-top:1px solid var(--border)}
+.qnav>*{flex:1}
+.doubt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.doubt-title{font-weight:700;font-size:14px;margin:0 0 8px}
+.doubt-ta{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;min-height:84px;resize:vertical;margin:0 0 8px}
+.doubt-ta:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.doubt .doubt-copy{width:100%}
+.doubt-fb{display:none;font-weight:700;font-size:13px;margin-top:8px}
+.doubt-fb.ok{color:var(--ok);display:block}
+.doubt-fb.err{color:var(--bad);display:block}
+/* paging: keep inactive pages in the DOM for CSS counters, but do NOT park
+   them far off-screen (iOS Safari expands the scrollable overflow). */
+main{position:relative}
+main>section{position:absolute;visibility:hidden;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);left:0;top:0;margin:0;pointer-events:none}
+/* palette */
+.palwrap{display:none}
+#tp:checked~.ph .palwrap{display:block}
+#tp:checked~.ph .palbtn-open{display:none}
+#tp:not(:checked)~.ph .palbtn-close{display:none}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.pal label{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;min-height:38px;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--border)}
+/* live score via CSS counters (no JS needed) — fixed at the bottom, above the home indicator */
+.live{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 14px calc(8px + var(--sab));font-size:14px;text-align:center;z-index:5}
+.live b.r::after{content:counter(r)}
+.live b.w::after{content:counter(w)}
+.sum-r::after{content:counter(r)}.sum-w::after{content:counter(w)}
+.big{font-size:36px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* review-wrong mode: show every wrongly answered question as a list */
+.rvbar{display:none;position:sticky;top:0;z-index:6;background:var(--card);padding:12px 16px;margin-top:10px;padding-top:calc(12px + var(--sat))}
+#rv:checked~.rvbar{display:block}
+#rv:checked~main>section{position:absolute!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;left:0!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#rv:checked~main>section.q:has(input.w:checked){position:static!important;visibility:visible!important;height:auto!important;width:auto!important;overflow:visible!important;left:auto!important;clip:auto!important;clip-path:none!important;pointer-events:auto!important}
+#rv:checked~main .qnav{display:none}
+#rv:checked~.ph{display:none}
+/* in-page reset confirm */
+.rcbox{display:none}
+#rc:checked~main .rcbox{display:block}
+#rc:checked~main .rcopen{display:none}
+.qimg{margin:10px 0 2px}.qimg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--border);background:#000}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.send{margin-top:14px}.send .btn{width:100%}
+.sent-ok{display:none;color:var(--ok);font-weight:700;margin-top:8px}
+.sent-err{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.copy-res-wrap{margin-top:10px}
+.copy-res-wrap.is-fallback #copyResBtn{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+form{counter-reset:r 0 w 0 s0r 0 s0w 0 s1r 0 s1w 0 s2r 0 s2w 0 s3r 0 s3w 0 s4r 0 s4w 0 s5r 0 s5w 0 s6r 0 s6w 0 s7r 0 s7w 0 s8r 0 s8w 0 s9r 0 s9w 0 s10r 0 s10w 0 s11r 0 s11w 0 s12r 0 s12w 0 s13r 0 s13w 0 s14r 0 s14w 0 s15r 0 s15w 0}
+.s0.c:checked{counter-increment:r s0r}
+.s0.w:checked{counter-increment:w s0w}
+.s1.c:checked{counter-increment:r s1r}
+.s1.w:checked{counter-increment:w s1w}
+.s2.c:checked{counter-increment:r s2r}
+.s2.w:checked{counter-increment:w s2w}
+.s3.c:checked{counter-increment:r s3r}
+.s3.w:checked{counter-increment:w s3w}
+.s4.c:checked{counter-increment:r s4r}
+.s4.w:checked{counter-increment:w s4w}
+.s5.c:checked{counter-increment:r s5r}
+.s5.w:checked{counter-increment:w s5w}
+.s6.c:checked{counter-increment:r s6r}
+.s6.w:checked{counter-increment:w s6w}
+.s7.c:checked{counter-increment:r s7r}
+.s7.w:checked{counter-increment:w s7w}
+.s8.c:checked{counter-increment:r s8r}
+.s8.w:checked{counter-increment:w s8w}
+.s9.c:checked{counter-increment:r s9r}
+.s9.w:checked{counter-increment:w s9w}
+.s10.c:checked{counter-increment:r s10r}
+.s10.w:checked{counter-increment:w s10w}
+.s11.c:checked{counter-increment:r s11r}
+.s11.w:checked{counter-increment:w s11w}
+.s12.c:checked{counter-increment:r s12r}
+.s12.w:checked{counter-increment:w s12w}
+.s13.c:checked{counter-increment:r s13r}
+.s13.w:checked{counter-increment:w s13w}
+.s14.c:checked{counter-increment:r s14r}
+.s14.w:checked{counter-increment:w s14w}
+.s15.c:checked{counter-increment:r s15r}
+.s15.w:checked{counter-increment:w s15w}
+#p1:checked~main #q1,#p2:checked~main #q2,#p3:checked~main #q3,#p4:checked~main #q4,#p5:checked~main #q5,#p6:checked~main #q6,#p7:checked~main #q7,#p8:checked~main #q8,#p9:checked~main #q9,#p10:checked~main #q10,#p11:checked~main #q11,#p12:checked~main #q12,#p13:checked~main #q13,#p14:checked~main #q14,#p15:checked~main #q15,#p16:checked~main #q16,#p17:checked~main #q17,#p18:checked~main #q18,#p19:checked~main #q19,#p20:checked~main #q20,#p21:checked~main #q21{position:static;visibility:visible;height:auto;overflow:visible;width:auto;left:auto;clip:auto;clip-path:none;pointer-events:auto}
+form:has(input[name="D1201-01"].c:checked) .pal label[for="p1"],form:has(input[name="D1201-02"].c:checked) .pal label[for="p2"],form:has(input[name="D1201-03"].c:checked) .pal label[for="p3"],form:has(input[name="D1201-04"].c:checked) .pal label[for="p4"],form:has(input[name="D1201-05"].c:checked) .pal label[for="p5"],form:has(input[name="D1201-06"].c:checked) .pal label[for="p6"],form:has(input[name="D1201-07"].c:checked) .pal label[for="p7"],form:has(input[name="D1201-08"].c:checked) .pal label[for="p8"],form:has(input[name="D1201-09"].c:checked) .pal label[for="p9"],form:has(input[name="D1201-10"].c:checked) .pal label[for="p10"],form:has(input[name="D1201-11"].c:checked) .pal label[for="p11"],form:has(input[name="D1201-12"].c:checked) .pal label[for="p12"],form:has(input[name="D1201-13"].c:checked) .pal label[for="p13"],form:has(input[name="D1201-14"].c:checked) .pal label[for="p14"],form:has(input[name="D1201-15"].c:checked) .pal label[for="p15"],form:has(input[name="D1201-16"].c:checked) .pal label[for="p16"],form:has(input[name="D1201-17"].c:checked) .pal label[for="p17"],form:has(input[name="D1201-18"].c:checked) .pal label[for="p18"],form:has(input[name="D1201-19"].c:checked) .pal label[for="p19"],form:has(input[name="D1201-20"].c:checked) .pal label[for="p20"]{background:var(--ok);border-color:var(--ok);color:#fff}
+form:has(input[name="D1201-01"].w:checked) .pal label[for="p1"],form:has(input[name="D1201-02"].w:checked) .pal label[for="p2"],form:has(input[name="D1201-03"].w:checked) .pal label[for="p3"],form:has(input[name="D1201-04"].w:checked) .pal label[for="p4"],form:has(input[name="D1201-05"].w:checked) .pal label[for="p5"],form:has(input[name="D1201-06"].w:checked) .pal label[for="p6"],form:has(input[name="D1201-07"].w:checked) .pal label[for="p7"],form:has(input[name="D1201-08"].w:checked) .pal label[for="p8"],form:has(input[name="D1201-09"].w:checked) .pal label[for="p9"],form:has(input[name="D1201-10"].w:checked) .pal label[for="p10"],form:has(input[name="D1201-11"].w:checked) .pal label[for="p11"],form:has(input[name="D1201-12"].w:checked) .pal label[for="p12"],form:has(input[name="D1201-13"].w:checked) .pal label[for="p13"],form:has(input[name="D1201-14"].w:checked) .pal label[for="p14"],form:has(input[name="D1201-15"].w:checked) .pal label[for="p15"],form:has(input[name="D1201-16"].w:checked) .pal label[for="p16"],form:has(input[name="D1201-17"].w:checked) .pal label[for="p17"],form:has(input[name="D1201-18"].w:checked) .pal label[for="p18"],form:has(input[name="D1201-19"].w:checked) .pal label[for="p19"],form:has(input[name="D1201-20"].w:checked) .pal label[for="p20"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#p1:checked~.ph .pal label[for="p1"],#p2:checked~.ph .pal label[for="p2"],#p3:checked~.ph .pal label[for="p3"],#p4:checked~.ph .pal label[for="p4"],#p5:checked~.ph .pal label[for="p5"],#p6:checked~.ph .pal label[for="p6"],#p7:checked~.ph .pal label[for="p7"],#p8:checked~.ph .pal label[for="p8"],#p9:checked~.ph .pal label[for="p9"],#p10:checked~.ph .pal label[for="p10"],#p11:checked~.ph .pal label[for="p11"],#p12:checked~.ph .pal label[for="p12"],#p13:checked~.ph .pal label[for="p13"],#p14:checked~.ph .pal label[for="p14"],#p15:checked~.ph .pal label[for="p15"],#p16:checked~.ph .pal label[for="p16"],#p17:checked~.ph .pal label[for="p17"],#p18:checked~.ph .pal label[for="p18"],#p19:checked~.ph .pal label[for="p19"],#p20:checked~.ph .pal label[for="p20"]{outline:3px solid var(--accent);outline-offset:1px}
+.c-s0r::after{content:counter(s0r)}.c-s0w::after{content:counter(s0w)}
+.c-s1r::after{content:counter(s1r)}.c-s1w::after{content:counter(s1w)}
+.c-s2r::after{content:counter(s2r)}.c-s2w::after{content:counter(s2w)}
+.c-s3r::after{content:counter(s3r)}.c-s3w::after{content:counter(s3w)}
+.c-s4r::after{content:counter(s4r)}.c-s4w::after{content:counter(s4w)}
+.c-s5r::after{content:counter(s5r)}.c-s5w::after{content:counter(s5w)}
+.c-s6r::after{content:counter(s6r)}.c-s6w::after{content:counter(s6w)}
+.c-s7r::after{content:counter(s7r)}.c-s7w::after{content:counter(s7w)}
+.c-s8r::after{content:counter(s8r)}.c-s8w::after{content:counter(s8w)}
+.c-s9r::after{content:counter(s9r)}.c-s9w::after{content:counter(s9w)}
+.c-s10r::after{content:counter(s10r)}.c-s10w::after{content:counter(s10w)}
+.c-s11r::after{content:counter(s11r)}.c-s11w::after{content:counter(s11w)}
+.c-s12r::after{content:counter(s12r)}.c-s12w::after{content:counter(s12w)}
+.c-s13r::after{content:counter(s13r)}.c-s13w::after{content:counter(s13w)}
+.c-s14r::after{content:counter(s14r)}.c-s14w::after{content:counter(s14w)}
+.c-s15r::after{content:counter(s15r)}.c-s15w::after{content:counter(s15w)}
+</style>
+</head>
+<body>
+<form id="quiz" autocomplete="off" action="https://formsubmit.co/ad00935d28258f1287be438f3a666fd7" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="NEET PG Daily 20 – 2026-12-01 – results">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://ajjain14042002-ops.github.io/neetpg-quiz/daily/2026-12-01.html?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
+<input type="hidden" name="quiz" value="Daily 20 – 2026-12-01">
+<input type="hidden" name="submitted_at" id="f_ts" value="(no-JS submit – see email timestamp)">
+<input type="hidden" name="score" id="f_score" value="see answers below">
+<input type="hidden" name="not_attempted" id="f_na" value="">
+<input type="hidden" name="wrong_concepts" id="f_wc" value="">
+<input type="hidden" name="doubts" id="f_doubts" value="">
+<input type="radio" name="pg" class="pg" id="p1" value="last viewed page 1" checked><input type="radio" name="pg" class="pg" id="p2" value="last viewed page 2"><input type="radio" name="pg" class="pg" id="p3" value="last viewed page 3"><input type="radio" name="pg" class="pg" id="p4" value="last viewed page 4"><input type="radio" name="pg" class="pg" id="p5" value="last viewed page 5"><input type="radio" name="pg" class="pg" id="p6" value="last viewed page 6"><input type="radio" name="pg" class="pg" id="p7" value="last viewed page 7"><input type="radio" name="pg" class="pg" id="p8" value="last viewed page 8"><input type="radio" name="pg" class="pg" id="p9" value="last viewed page 9"><input type="radio" name="pg" class="pg" id="p10" value="last viewed page 10"><input type="radio" name="pg" class="pg" id="p11" value="last viewed page 11"><input type="radio" name="pg" class="pg" id="p12" value="last viewed page 12"><input type="radio" name="pg" class="pg" id="p13" value="last viewed page 13"><input type="radio" name="pg" class="pg" id="p14" value="last viewed page 14"><input type="radio" name="pg" class="pg" id="p15" value="last viewed page 15"><input type="radio" name="pg" class="pg" id="p16" value="last viewed page 16"><input type="radio" name="pg" class="pg" id="p17" value="last viewed page 17"><input type="radio" name="pg" class="pg" id="p18" value="last viewed page 18"><input type="radio" name="pg" class="pg" id="p19" value="last viewed page 19"><input type="radio" name="pg" class="pg" id="p20" value="last viewed page 20"><input type="radio" name="pg" class="pg" id="p21" value="last viewed page 21">
+<input type="checkbox" class="tg" id="tp"><input type="checkbox" class="tg" id="rv"><input type="checkbox" class="tg" id="rc">
+<div class="hd ph">
+ <div class="top"><div class="title"><a href="./" style="color:inherit;text-decoration:none">‹ Menu</a> · NEET PG Daily 20 – 1 Dec 2026</div><div class="score">Not timed · 20 questions</div></div>
+ <div class="row">
+  <label class="btn small palbtn-open" for="tp">▦ Question palette</label>
+  <label class="btn small palbtn-close" for="tp">✕ Close palette</label>
+  <label class="btn small" for="p21">📊 Summary</label>
+ </div>
+ <div class="palwrap card">
+  <b>Jump to question</b>
+  <div class="pal"><label for="p1">1</label><label for="p2">2</label><label for="p3">3</label><label for="p4">4</label><label for="p5">5</label><label for="p6">6</label><label for="p7">7</label><label for="p8">8</label><label for="p9">9</label><label for="p10">10</label><label for="p11">11</label><label for="p12">12</label><label for="p13">13</label><label for="p14">14</label><label for="p15">15</label><label for="p16">16</label><label for="p17">17</label><label for="p18">18</label><label for="p19">19</label><label for="p20">20</label></div>
+  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Wrong</span><span><i></i>Not attempted</span></div>
+ </div>
+</div>
+<div class="rvbar card"><b>Reviewing your wrong answers</b> (scroll down)<div class="row"><label class="btn primary" for="rv">✕ Exit review</label></div></div>
+<main>
+<section class="q card" id="q1" data-s="Pathology">
+<div class="meta"><span class="qno">Question 1 of 20</span><span><span class="tag">Pathology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 9-year-old boy has mild jaundice, splenomegaly and anaemia. The smear shows many spherocytes, and the osmotic fragility test shows increased fragility. His mother had a cholecystectomy at age 25. Which finding best supports hereditary spherocytosis rather than warm autoimmune haemolytic anaemia?</div>
+<div class="opts"><input type="radio" class="ans c s11" name="D1201-01" id="a1_0" value="D1201-01 | Pathology | Hereditary spherocytosis vs warm autoimmune haemolytic anaemia | chose A: Negative direct antiglobulin (Coombs) test with reduced eosin-5-maleimide (EMA) binding on flow cytometry | correct A: Negative direct antiglobulin (Coombs) test with reduced eosin-5-maleimide (EMA) binding on flow cytometry | RIGHT" data-tag="D1201-01 Pathology: Hereditary spherocytosis vs warm autoimmune haemolytic anaemia"><label class="opt" for="a1_0"><span class="l">A</span><span class="t">Negative direct antiglobulin (Coombs) test with reduced eosin-5-maleimide (EMA) binding on flow cytometry</span><span class="m"></span></label>
+<input type="radio" class="ans w s11" name="D1201-01" id="a1_1" value="D1201-01 | Pathology | Hereditary spherocytosis vs warm autoimmune haemolytic anaemia | chose B: A raised reticulocyte count | correct A: Negative direct antiglobulin (Coombs) test with reduced eosin-5-maleimide (EMA) binding on flow cytometry | WRONG" data-tag="D1201-01 Pathology: Hereditary spherocytosis vs warm autoimmune haemolytic anaemia"><label class="opt" for="a1_1"><span class="l">B</span><span class="t">A raised reticulocyte count</span><span class="m"></span></label>
+<input type="radio" class="ans w s11" name="D1201-01" id="a1_2" value="D1201-01 | Pathology | Hereditary spherocytosis vs warm autoimmune haemolytic anaemia | chose C: Increased osmotic fragility of red cells | correct A: Negative direct antiglobulin (Coombs) test with reduced eosin-5-maleimide (EMA) binding on flow cytometry | WRONG" data-tag="D1201-01 Pathology: Hereditary spherocytosis vs warm autoimmune haemolytic anaemia"><label class="opt" for="a1_2"><span class="l">C</span><span class="t">Increased osmotic fragility of red cells</span><span class="m"></span></label>
+<input type="radio" class="ans w s11" name="D1201-01" id="a1_3" value="D1201-01 | Pathology | Hereditary spherocytosis vs warm autoimmune haemolytic anaemia | chose D: Spherocytes on the peripheral smear | correct A: Negative direct antiglobulin (Coombs) test with reduced eosin-5-maleimide (EMA) binding on flow cytometry | WRONG" data-tag="D1201-01 Pathology: Hereditary spherocytosis vs warm autoimmune haemolytic anaemia"><label class="opt" for="a1_3"><span class="l">D</span><span class="t">Spherocytes on the peripheral smear</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Negative direct antiglobulin (Coombs) test with reduced eosin-5-maleimide (EMA) binding on flow cytometry</div>
+<div class="expl"><h4>Explanation</h4><p>Spherocytes, increased osmotic fragility and reticulocytosis appear in BOTH hereditary spherocytosis and warm AIHA, because in AIHA the spleen nibbles antibody-coated membrane and turns cells into spherocytes. The discriminating test is the DAT: negative in HS, positive (IgG ± C3) in warm AIHA. Reduced EMA binding (a flow test for band 3–related membrane loss) supports HS. HS also tends to show a raised MCHC. It is usually autosomal dominant (ankyrin, spectrin or band 3 defects), and early gallstones in a parent fit.</p><div class="one"><b>One-liner to remember: Spherocytes + high osmotic fragility = HS OR warm AIHA. DAT negative + low EMA binding = HS; DAT positive = AIHA.</b></div><div class="credit">Concept: Hereditary spherocytosis vs warm autoimmune haemolytic anaemia</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q1" aria-label="Doubt about question 1"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><span class="btn dis">‹ Prev</span><label class="btn primary" for="p2">Next ›</label></div>
+</section>
+<section class="q card" id="q2" data-s="Microbiology">
+<div class="meta"><span class="qno">Question 2 of 20</span><span><span class="tag">Microbiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 6-year-old unimmunised child has a greyish-white adherent pseudomembrane over the tonsils that bleeds when scraped, with a &#x27;bull neck&#x27;. A throat swab grows club-shaped Gram-positive bacilli. Which test confirms that the isolate produces toxin?</div>
+<div class="opts"><input type="radio" class="ans c s7" name="D1201-02" id="a2_0" value="D1201-02 | Microbiology | Diphtheria – confirming toxigenicity | chose A: Elek&#x27;s gel precipitation (immunodiffusion) test | correct A: Elek&#x27;s gel precipitation (immunodiffusion) test | RIGHT" data-tag="D1201-02 Microbiology: Diphtheria – confirming toxigenicity"><label class="opt" for="a2_0"><span class="l">A</span><span class="t">Elek&#x27;s gel precipitation (immunodiffusion) test</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1201-02" id="a2_1" value="D1201-02 | Microbiology | Diphtheria – confirming toxigenicity | chose B: Growth on Loeffler&#x27;s serum slope within 6–8 hours | correct A: Elek&#x27;s gel precipitation (immunodiffusion) test | WRONG" data-tag="D1201-02 Microbiology: Diphtheria – confirming toxigenicity"><label class="opt" for="a2_1"><span class="l">B</span><span class="t">Growth on Loeffler&#x27;s serum slope within 6–8 hours</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1201-02" id="a2_2" value="D1201-02 | Microbiology | Diphtheria – confirming toxigenicity | chose C: Albert stain showing metachromatic (volutin) granules | correct A: Elek&#x27;s gel precipitation (immunodiffusion) test | WRONG" data-tag="D1201-02 Microbiology: Diphtheria – confirming toxigenicity"><label class="opt" for="a2_2"><span class="l">C</span><span class="t">Albert stain showing metachromatic (volutin) granules</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1201-02" id="a2_3" value="D1201-02 | Microbiology | Diphtheria – confirming toxigenicity | chose D: Black colonies on potassium tellurite agar | correct A: Elek&#x27;s gel precipitation (immunodiffusion) test | WRONG" data-tag="D1201-02 Microbiology: Diphtheria – confirming toxigenicity"><label class="opt" for="a2_3"><span class="l">D</span><span class="t">Black colonies on potassium tellurite agar</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Elek&#x27;s gel precipitation (immunodiffusion) test</div>
+<div class="expl"><h4>Explanation</h4><p>Only toxigenic strains (carrying the tox gene on a β-phage) cause diphtheria. Elek&#x27;s test places a strip soaked in antitoxin across the plate; precipitin lines form where toxin from the streaked isolate meets antitoxin. PCR for the tox gene is the molecular alternative. Why not the others: Albert stain (metachromatic granules), rapid growth on Loeffler&#x27;s serum slope and black/grey colonies on tellurite agar all identify Corynebacterium diphtheriae (or close relatives). None of them shows whether the isolate makes toxin. Non-toxigenic strains look identical. Treatment must not wait for the result: give antitoxin early on clinical suspicion.</p><div class="one"><b>One-liner to remember: Albert / Loeffler / tellurite = identification. Elek&#x27;s test (or tox-gene PCR) = toxigenicity.</b></div><div class="credit">Concept: Diphtheria – confirming toxigenicity</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q2" aria-label="Doubt about question 2"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p1">‹ Prev</label><label class="btn primary" for="p3">Next ›</label></div>
+</section>
+<section class="q card" id="q3" data-s="Biochemistry">
+<div class="meta"><span class="qno">Question 3 of 20</span><span><span class="tag">Biochemistry</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 6-month-old girl with a doll-like face has massive hepatomegaly and enlarged kidneys. She has fasting hypoglycaemic seizures. Labs show lactic acidosis, hyperuricaemia and hypertriglyceridaemia. Glucagon given after a fast does NOT raise blood glucose. Which enzyme is deficient?</div>
+<div class="opts"><input type="radio" class="ans w s2" name="D1201-03" id="a3_0" value="D1201-03 | Biochemistry | Glycogen storage disease – von Gierke vs Cori | chose A: Debranching enzyme (amylo-1,6-glucosidase) | correct D: Glucose-6-phosphatase | WRONG" data-tag="D1201-03 Biochemistry: Glycogen storage disease – von Gierke vs Cori"><label class="opt" for="a3_0"><span class="l">A</span><span class="t">Debranching enzyme (amylo-1,6-glucosidase)</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1201-03" id="a3_1" value="D1201-03 | Biochemistry | Glycogen storage disease – von Gierke vs Cori | chose B: Hepatic glycogen phosphorylase | correct D: Glucose-6-phosphatase | WRONG" data-tag="D1201-03 Biochemistry: Glycogen storage disease – von Gierke vs Cori"><label class="opt" for="a3_1"><span class="l">B</span><span class="t">Hepatic glycogen phosphorylase</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1201-03" id="a3_2" value="D1201-03 | Biochemistry | Glycogen storage disease – von Gierke vs Cori | chose C: Lysosomal acid α-1,4-glucosidase (acid maltase) | correct D: Glucose-6-phosphatase | WRONG" data-tag="D1201-03 Biochemistry: Glycogen storage disease – von Gierke vs Cori"><label class="opt" for="a3_2"><span class="l">C</span><span class="t">Lysosomal acid α-1,4-glucosidase (acid maltase)</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="D1201-03" id="a3_3" value="D1201-03 | Biochemistry | Glycogen storage disease – von Gierke vs Cori | chose D: Glucose-6-phosphatase | correct D: Glucose-6-phosphatase | RIGHT" data-tag="D1201-03 Biochemistry: Glycogen storage disease – von Gierke vs Cori"><label class="opt" for="a3_3"><span class="l">D</span><span class="t">Glucose-6-phosphatase</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Glucose-6-phosphatase</div>
+<div class="expl"><h4>Explanation</h4><p>Von Gierke disease (GSD type Ia). With no glucose-6-phosphatase, neither glycogenolysis nor gluconeogenesis can release free glucose, so glucagon fails. Glucose-6-phosphate is diverted to lactate, triglycerides and uric acid (via the pentose pathway and purine turnover), producing the classic triad. Liver and kidneys enlarge with glycogen. Why not the others: Cori disease (debranching enzyme) also causes hepatomegaly and hypoglycaemia, but gluconeogenesis is intact, so lactate and uric acid are usually NORMAL. Glucagon works after a meal, and muscle involvement raises CK. Hers disease (liver phosphorylase) is milder, with ketotic hypoglycaemia and normal lactate. Pompe disease (acid maltase) causes cardiomegaly and hypotonia, not hypoglycaemia.</p><div class="one"><b>One-liner to remember: Hypoglycaemia + lactic acidosis + high urate + high TG, no glucagon response = von Gierke (G6Pase). Cori = same picture but normal lactate.</b></div><div class="credit">Concept: Glycogen storage disease – von Gierke vs Cori</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q3" aria-label="Doubt about question 3"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p2">‹ Prev</label><label class="btn primary" for="p4">Next ›</label></div>
+</section>
+<section class="q card" id="q4" data-s="Physiology">
+<div class="meta"><span class="qno">Question 4 of 20</span><span><span class="tag">Physiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">On a cold Delhi night, a 30-year-old man is found confused with a severe headache in a closed room where a coal angithi had been burning. Carboxyhaemoglobin is 30%. Which set of findings is expected?</div>
+<div class="opts"><input type="radio" class="ans w s14" name="D1201-04" id="a4_0" value="D1201-04 | Physiology | Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve | chose A: Right-shifted dissociation curve that improves O2 unloading to tissues | correct D: Normal PaO2, reduced arterial O2 content, and a left-shifted O2–Hb dissociation curve | WRONG" data-tag="D1201-04 Physiology: Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve"><label class="opt" for="a4_0"><span class="l">A</span><span class="t">Right-shifted dissociation curve that improves O2 unloading to tissues</span><span class="m"></span></label>
+<input type="radio" class="ans w s14" name="D1201-04" id="a4_1" value="D1201-04 | Physiology | Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve | chose B: Low PaO2, which is the main cause of tissue hypoxia | correct D: Normal PaO2, reduced arterial O2 content, and a left-shifted O2–Hb dissociation curve | WRONG" data-tag="D1201-04 Physiology: Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve"><label class="opt" for="a4_1"><span class="l">B</span><span class="t">Low PaO2, which is the main cause of tissue hypoxia</span><span class="m"></span></label>
+<input type="radio" class="ans w s14" name="D1201-04" id="a4_2" value="D1201-04 | Physiology | Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve | chose C: Standard pulse oximetry shows a falsely LOW SpO2 | correct D: Normal PaO2, reduced arterial O2 content, and a left-shifted O2–Hb dissociation curve | WRONG" data-tag="D1201-04 Physiology: Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve"><label class="opt" for="a4_2"><span class="l">C</span><span class="t">Standard pulse oximetry shows a falsely LOW SpO2</span><span class="m"></span></label>
+<input type="radio" class="ans c s14" name="D1201-04" id="a4_3" value="D1201-04 | Physiology | Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve | chose D: Normal PaO2, reduced arterial O2 content, and a left-shifted O2–Hb dissociation curve | correct D: Normal PaO2, reduced arterial O2 content, and a left-shifted O2–Hb dissociation curve | RIGHT" data-tag="D1201-04 Physiology: Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve"><label class="opt" for="a4_3"><span class="l">D</span><span class="t">Normal PaO2, reduced arterial O2 content, and a left-shifted O2–Hb dissociation curve</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Normal PaO2, reduced arterial O2 content, and a left-shifted O2–Hb dissociation curve</div>
+<div class="expl"><h4>Explanation</h4><p>CO binds haemoglobin about 200–250 times more avidly than O2. This lowers O2-carrying capacity and content, while dissolved O2, and so PaO2, stays normal. CO also shifts the remaining oxyhaemoglobin curve to the LEFT (higher affinity), so less O2 is released to tissues. This double hit explains the hypoxia. Why not the others: PaO2 is normal, because it reflects dissolved O2, not Hb saturation. Standard two-wavelength pulse oximetry reads COHb as oxyHb, so SpO2 is falsely NORMAL or high. Co-oximetry is needed. The shift is to the left, not the right. Treat with 100% O2 (COHb half-life falls from about 4–5 h on room air to about 1 h), and hyperbaric O2 in severe cases.</p><div class="one"><b>One-liner to remember: CO: PaO2 normal, SpO2 falsely normal, O2 content low, curve shifted LEFT. Diagnose by co-oximetry; treat with 100% O2.</b></div><div class="credit">Concept: Carbon monoxide poisoning – PaO2, O2 content and the dissociation curve</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q4" aria-label="Doubt about question 4"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p3">‹ Prev</label><label class="btn primary" for="p5">Next ›</label></div>
+</section>
+<section class="q card" id="q5" data-s="Pharmacology">
+<div class="meta"><span class="qno">Question 5 of 20</span><span><span class="tag">Pharmacology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Four women ask to start a combined oral contraceptive pill. In which one is it CONTRAINDICATED (WHO Medical Eligibility Criteria category 4)?</div>
+<div class="opts"><input type="radio" class="ans c s13" name="D1201-05" id="a5_0" value="D1201-05 | Pharmacology | CMS-style: Combined OCP – WHO MEC category 4 | chose A: A 26-year-old non-smoker who has migraine with aura | correct A: A 26-year-old non-smoker who has migraine with aura | RIGHT" data-tag="D1201-05 Pharmacology: CMS-style: Combined OCP – WHO MEC category 4"><label class="opt" for="a5_0"><span class="l">A</span><span class="t">A 26-year-old non-smoker who has migraine with aura</span><span class="m"></span></label>
+<input type="radio" class="ans w s13" name="D1201-05" id="a5_1" value="D1201-05 | Pharmacology | CMS-style: Combined OCP – WHO MEC category 4 | chose B: A 27-year-old with type 1 diabetes for 5 years and no vascular complications | correct A: A 26-year-old non-smoker who has migraine with aura | WRONG" data-tag="D1201-05 Pharmacology: CMS-style: Combined OCP – WHO MEC category 4"><label class="opt" for="a5_1"><span class="l">B</span><span class="t">A 27-year-old with type 1 diabetes for 5 years and no vascular complications</span><span class="m"></span></label>
+<input type="radio" class="ans w s13" name="D1201-05" id="a5_2" value="D1201-05 | Pharmacology | CMS-style: Combined OCP – WHO MEC category 4 | chose C: A breastfeeding mother who is 8 months postpartum | correct A: A 26-year-old non-smoker who has migraine with aura | WRONG" data-tag="D1201-05 Pharmacology: CMS-style: Combined OCP – WHO MEC category 4"><label class="opt" for="a5_2"><span class="l">C</span><span class="t">A breastfeeding mother who is 8 months postpartum</span><span class="m"></span></label>
+<input type="radio" class="ans w s13" name="D1201-05" id="a5_3" value="D1201-05 | Pharmacology | CMS-style: Combined OCP – WHO MEC category 4 | chose D: A 30-year-old who smokes 10 cigarettes a day | correct A: A 26-year-old non-smoker who has migraine with aura | WRONG" data-tag="D1201-05 Pharmacology: CMS-style: Combined OCP – WHO MEC category 4"><label class="opt" for="a5_3"><span class="l">D</span><span class="t">A 30-year-old who smokes 10 cigarettes a day</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. A 26-year-old non-smoker who has migraine with aura</div>
+<div class="expl"><h4>Explanation</h4><p>Migraine WITH aura carries a significant risk of ischaemic stroke with oestrogen and is MEC category 4 (unacceptable risk) at ANY age. Why the others are category 2 (benefits generally outweigh risks): smoking under age 35 is category 2. It becomes category 3 at age 35 or over with fewer than 15 cigarettes a day, and category 4 at age 35 or over with 15 or more a day. Breastfeeding is category 4 under 6 weeks postpartum, category 3 from 6 weeks to 6 months, and category 2 after 6 months. Diabetes without vascular disease is category 2; nephropathy, retinopathy, neuropathy, other vascular disease, or diabetes for more than 20 years raises it to 3/4. Other category 4 conditions include current or past VTE, known thrombogenic mutations, BP ≥160/100, current breast cancer, and ischaemic heart disease or stroke.</p><div class="one"><b>One-liner to remember: COC category 4: migraine with aura (any age), VTE, smoker 35 or over with 15+/day, breastfeeding under 6 weeks, BP ≥160/100, breast cancer, IHD/stroke.</b></div><div class="credit">Concept: CMS-style: Combined OCP – WHO MEC category 4</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q5" aria-label="Doubt about question 5"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p4">‹ Prev</label><label class="btn primary" for="p6">Next ›</label></div>
+</section>
+<section class="q card" id="q6" data-s="FMT">
+<div class="meta"><span class="qno">Question 6 of 20</span><span><span class="tag">FMT</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A man&#x27;s body is recovered from a river, his hand tightly clenched around weeds and grass from the riverbed. Which feature distinguishes this phenomenon from rigor mortis?</div>
+<div class="opts"><input type="radio" class="ans c s5" name="D1201-06" id="a6_0" value="D1201-06 | FMT | Cadaveric spasm vs rigor mortis | chose A: It develops at the instant of death, without a preceding phase of primary relaxation, and cannot be produced artificially after death | correct A: It develops at the instant of death, without a preceding phase of primary relaxation, and cannot be produced artificially after death | RIGHT" data-tag="D1201-06 FMT: Cadaveric spasm vs rigor mortis"><label class="opt" for="a6_0"><span class="l">A</span><span class="t">It develops at the instant of death, without a preceding phase of primary relaxation, and cannot be produced artificially after death</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1201-06" id="a6_1" value="D1201-06 | FMT | Cadaveric spasm vs rigor mortis | chose B: It appears first in the eyelids and spreads from head to foot | correct A: It develops at the instant of death, without a preceding phase of primary relaxation, and cannot be produced artificially after death | WRONG" data-tag="D1201-06 FMT: Cadaveric spasm vs rigor mortis"><label class="opt" for="a6_1"><span class="l">B</span><span class="t">It appears first in the eyelids and spreads from head to foot</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1201-06" id="a6_2" value="D1201-06 | FMT | Cadaveric spasm vs rigor mortis | chose C: It can be reproduced after death by placing an object in the hand and waiting for rigor to set in | correct A: It develops at the instant of death, without a preceding phase of primary relaxation, and cannot be produced artificially after death | WRONG" data-tag="D1201-06 FMT: Cadaveric spasm vs rigor mortis"><label class="opt" for="a6_2"><span class="l">C</span><span class="t">It can be reproduced after death by placing an object in the hand and waiting for rigor to set in</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1201-06" id="a6_3" value="D1201-06 | FMT | Cadaveric spasm vs rigor mortis | chose D: It is caused by ATP depletion and follows a phase of primary flaccidity | correct A: It develops at the instant of death, without a preceding phase of primary relaxation, and cannot be produced artificially after death | WRONG" data-tag="D1201-06 FMT: Cadaveric spasm vs rigor mortis"><label class="opt" for="a6_3"><span class="l">D</span><span class="t">It is caused by ATP depletion and follows a phase of primary flaccidity</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. It develops at the instant of death, without a preceding phase of primary relaxation, and cannot be produced artificially after death</div>
+<div class="expl"><h4>Explanation</h4><p>This is cadaveric spasm (instantaneous rigor). It affects a group of voluntary muscles at the moment of death, usually during intense emotion or a struggle (drowning, a suicide&#x27;s weapon). There is no primary relaxation, and it cannot be simulated after death. This makes it valuable evidence: weeds in a drowned person&#x27;s hand show he was alive on entering the water, and a firmly gripped weapon suggests suicide. Why not the others: ATP depletion after primary flaccidity is the mechanism of RIGOR mortis. Rigor appears first in the myocardium, then (in voluntary muscles) the eyelids, spreading head to foot (Nysten&#x27;s rule). A weapon placed in a dead hand is held loosely by ordinary rigor and is easily dislodged, which is exactly why cadaveric spasm cannot be faked.</p><div class="one"><b>One-liner to remember: Cadaveric spasm: instant, no primary relaxation, selected muscle groups, cannot be faked. Proves the act happened at the moment of death.</b></div><div class="credit">Concept: Cadaveric spasm vs rigor mortis</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q6" aria-label="Doubt about question 6"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p5">‹ Prev</label><label class="btn primary" for="p7">Next ›</label></div>
+</section>
+<section class="q card" id="q7" data-s="Dermatology">
+<div class="meta"><span class="qno">Question 7 of 20</span><span><span class="tag">Dermatology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 45-year-old woman had painful oral erosions for 2 months, then developed flaccid bullae on her trunk that rupture easily, leaving raw erosions. Gentle pressure on normal-looking skin shears off the epidermis. Which finding is expected?</div>
+<div class="opts"><input type="radio" class="ans w s3" name="D1201-07" id="a7_0" value="D1201-07 | Dermatology | Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence | chose A: Subepidermal blister with linear IgG and C3 along the basement membrane zone | correct C: Suprabasal intraepidermal acantholysis, with intercellular IgG in a &#x27;fishnet&#x27; pattern on direct immunofluorescence | WRONG" data-tag="D1201-07 Dermatology: Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence"><label class="opt" for="a7_0"><span class="l">A</span><span class="t">Subepidermal blister with linear IgG and C3 along the basement membrane zone</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1201-07" id="a7_1" value="D1201-07 | Dermatology | Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence | chose B: Granular IgA deposits at the tips of the dermal papillae | correct C: Suprabasal intraepidermal acantholysis, with intercellular IgG in a &#x27;fishnet&#x27; pattern on direct immunofluorescence | WRONG" data-tag="D1201-07 Dermatology: Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence"><label class="opt" for="a7_1"><span class="l">B</span><span class="t">Granular IgA deposits at the tips of the dermal papillae</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="D1201-07" id="a7_2" value="D1201-07 | Dermatology | Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence | chose C: Suprabasal intraepidermal acantholysis, with intercellular IgG in a &#x27;fishnet&#x27; pattern on direct immunofluorescence | correct C: Suprabasal intraepidermal acantholysis, with intercellular IgG in a &#x27;fishnet&#x27; pattern on direct immunofluorescence | RIGHT" data-tag="D1201-07 Dermatology: Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence"><label class="opt" for="a7_2"><span class="l">C</span><span class="t">Suprabasal intraepidermal acantholysis, with intercellular IgG in a &#x27;fishnet&#x27; pattern on direct immunofluorescence</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1201-07" id="a7_3" value="D1201-07 | Dermatology | Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence | chose D: Subcorneal split with neutrophils and a negative direct immunofluorescence | correct C: Suprabasal intraepidermal acantholysis, with intercellular IgG in a &#x27;fishnet&#x27; pattern on direct immunofluorescence | WRONG" data-tag="D1201-07 Dermatology: Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence"><label class="opt" for="a7_3"><span class="l">D</span><span class="t">Subcorneal split with neutrophils and a negative direct immunofluorescence</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Suprabasal intraepidermal acantholysis, with intercellular IgG in a &#x27;fishnet&#x27; pattern on direct immunofluorescence</div>
+<div class="expl"><h4>Explanation</h4><p>Oral erosions first, flaccid bullae and a positive Nikolsky sign = pemphigus vulgaris. IgG autoantibodies against desmoglein 3 (± desmoglein 1) break the desmosomes, so keratinocytes separate (acantholysis) just above the basal layer, leaving a &#x27;row of tombstones&#x27; basal layer. DIF shows intercellular IgG/C3 in a fishnet pattern. Why not the others: a subepidermal blister with LINEAR IgG/C3 at the BMZ is bullous pemphigoid (BP180/BP230), which occurs in the elderly with TENSE bullae, is Nikolsky-negative and seldom involves the mouth. Granular IgA at the dermal papillary tips is dermatitis herpetiformis (itchy vesicles, gluten-sensitive). A subcorneal pustular split is subcorneal pustular dermatosis or impetigo, not PV.</p><div class="one"><b>One-liner to remember: PV: mouth first, flaccid bullae, Nikolsky positive, suprabasal acantholysis, fishnet IgG (Dsg3). BP: elderly, tense bullae, subepidermal, linear IgG.</b></div><div class="credit">Concept: Pemphigus vulgaris vs bullous pemphigoid – level of split and immunofluorescence</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q7" aria-label="Doubt about question 7"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p6">‹ Prev</label><label class="btn primary" for="p8">Next ›</label></div>
+</section>
+<section class="q card" id="q8" data-s="PSM">
+<div class="meta"><span class="qno">Question 8 of 20</span><span><span class="tag">PSM</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A screening test has sensitivity 90% and specificity 90%. It is first used in a population with 1% disease prevalence and then in a high-risk group with 10% prevalence. Which change is correct when moving to the high-risk group?</div>
+<div class="opts"><input type="radio" class="ans w s10" name="D1201-08" id="a8_0" value="D1201-08 | PSM | CMS-style: Screening – effect of prevalence on predictive values | chose A: Both PPV and NPV rise | correct C: PPV rises from about 8% to 50%, while sensitivity and specificity stay the same | WRONG" data-tag="D1201-08 PSM: CMS-style: Screening – effect of prevalence on predictive values"><label class="opt" for="a8_0"><span class="l">A</span><span class="t">Both PPV and NPV rise</span><span class="m"></span></label>
+<input type="radio" class="ans w s10" name="D1201-08" id="a8_1" value="D1201-08 | PSM | CMS-style: Screening – effect of prevalence on predictive values | chose B: Sensitivity rises because there are more true cases to detect | correct C: PPV rises from about 8% to 50%, while sensitivity and specificity stay the same | WRONG" data-tag="D1201-08 PSM: CMS-style: Screening – effect of prevalence on predictive values"><label class="opt" for="a8_1"><span class="l">B</span><span class="t">Sensitivity rises because there are more true cases to detect</span><span class="m"></span></label>
+<input type="radio" class="ans c s10" name="D1201-08" id="a8_2" value="D1201-08 | PSM | CMS-style: Screening – effect of prevalence on predictive values | chose C: PPV rises from about 8% to 50%, while sensitivity and specificity stay the same | correct C: PPV rises from about 8% to 50%, while sensitivity and specificity stay the same | RIGHT" data-tag="D1201-08 PSM: CMS-style: Screening – effect of prevalence on predictive values"><label class="opt" for="a8_2"><span class="l">C</span><span class="t">PPV rises from about 8% to 50%, while sensitivity and specificity stay the same</span><span class="m"></span></label>
+<input type="radio" class="ans w s10" name="D1201-08" id="a8_3" value="D1201-08 | PSM | CMS-style: Screening – effect of prevalence on predictive values | chose D: Specificity falls because more false positives are generated | correct C: PPV rises from about 8% to 50%, while sensitivity and specificity stay the same | WRONG" data-tag="D1201-08 PSM: CMS-style: Screening – effect of prevalence on predictive values"><label class="opt" for="a8_3"><span class="l">D</span><span class="t">Specificity falls because more false positives are generated</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. PPV rises from about 8% to 50%, while sensitivity and specificity stay the same</div>
+<div class="expl"><h4>Explanation</h4><p>Sensitivity and specificity are properties of the test and do not change with prevalence. Predictive values do. Per 1000 people at 1% prevalence: 10 diseased → 9 TP; 990 healthy → 99 FP; PPV = 9/108 ≈ 8.3%. At 10%: 100 diseased → 90 TP; 900 healthy → 90 FP; PPV = 90/180 = 50%. NPV moves the other way: 891/892 ≈ 99.9% at 1% versus 810/820 ≈ 98.8% at 10%, so it FALLS slightly. Why not the others: sensitivity does not change with the number of cases; PPV and NPV move in opposite directions; specificity stays at 90% even though the absolute number of false positives changes.</p><div class="one"><b>One-liner to remember: Higher prevalence → PPV rises, NPV falls; sensitivity and specificity do not change.</b></div><div class="credit">Concept: CMS-style: Screening – effect of prevalence on predictive values</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q8" aria-label="Doubt about question 8"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p7">‹ Prev</label><label class="btn primary" for="p9">Next ›</label></div>
+</section>
+<section class="q card" id="q9" data-s="Medicine">
+<div class="meta"><span class="qno">Question 9 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 19-year-old man has BP 168/104 mmHg. His father developed hypertension in his 20s. Serum K+ 2.9 mEq/L, HCO3- 32 mEq/L. Plasma renin and plasma aldosterone are BOTH low. A 4-week trial of spironolactone did not change his BP or potassium. Which drug is most likely to correct both?</div>
+<div class="opts"><input type="radio" class="ans w s6" name="D1201-09" id="a9_0" value="D1201-09 | Medicine | Liddle syndrome – ENaC gain of function vs Conn/AME | chose A: Hydrochlorothiazide | correct D: Amiloride | WRONG" data-tag="D1201-09 Medicine: Liddle syndrome – ENaC gain of function vs Conn/AME"><label class="opt" for="a9_0"><span class="l">A</span><span class="t">Hydrochlorothiazide</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1201-09" id="a9_1" value="D1201-09 | Medicine | Liddle syndrome – ENaC gain of function vs Conn/AME | chose B: A higher dose of spironolactone | correct D: Amiloride | WRONG" data-tag="D1201-09 Medicine: Liddle syndrome – ENaC gain of function vs Conn/AME"><label class="opt" for="a9_1"><span class="l">B</span><span class="t">A higher dose of spironolactone</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1201-09" id="a9_2" value="D1201-09 | Medicine | Liddle syndrome – ENaC gain of function vs Conn/AME | chose C: Dexamethasone | correct D: Amiloride | WRONG" data-tag="D1201-09 Medicine: Liddle syndrome – ENaC gain of function vs Conn/AME"><label class="opt" for="a9_2"><span class="l">C</span><span class="t">Dexamethasone</span><span class="m"></span></label>
+<input type="radio" class="ans c s6" name="D1201-09" id="a9_3" value="D1201-09 | Medicine | Liddle syndrome – ENaC gain of function vs Conn/AME | chose D: Amiloride | correct D: Amiloride | RIGHT" data-tag="D1201-09 Medicine: Liddle syndrome – ENaC gain of function vs Conn/AME"><label class="opt" for="a9_3"><span class="l">D</span><span class="t">Amiloride</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Amiloride</div>
+<div class="expl"><h4>Explanation</h4><p>Hypertension + hypokalaemic metabolic alkalosis with LOW renin AND LOW aldosterone means something other than aldosterone is driving Na+ reabsorption. Spironolactone failure points to Liddle syndrome: autosomal dominant gain-of-function of the collecting-duct epithelial Na+ channel (ENaC). The channel works without aldosterone, so blocking the aldosterone receptor does nothing; you must block ENaC directly with amiloride or triamterene. Why not the others: more spironolactone still acts on the mineralocorticoid receptor, which is not the problem. Dexamethasone treats glucocorticoid-remediable aldosteronism (aldosterone is HIGH there, not low). Hydrochlorothiazide lowers BP but worsens the hypokalaemia. Compare: Conn = high aldosterone, low renin; AME (apparent mineralocorticoid excess) = low/low but RESPONDS to spironolactone because cortisol is acting on the MR.</p><div class="one"><b>One-liner to remember: Low renin + low aldosterone + no response to spironolactone = Liddle → amiloride/triamterene (block ENaC).</b></div><div class="credit">Concept: Liddle syndrome – ENaC gain of function vs Conn/AME</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q9" aria-label="Doubt about question 9"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p8">‹ Prev</label><label class="btn primary" for="p10">Next ›</label></div>
+</section>
+<section class="q card" id="q10" data-s="Anaesthesia">
+<div class="meta"><span class="qno">Question 10 of 20</span><span><span class="tag">Anaesthesia</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 24-year-old woman with recurrent attacks of severe abdominal pain, constipation and hyponatraemia, and urine that darkens on standing, needs emergency surgery. She has NO skin photosensitivity. Urinary porphobilinogen is high during attacks. Which of the following is CONTRAINDICATED in her anaesthetic plan?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1201-10" id="a10_0" value="D1201-10 | Anaesthesia | Acute intermittent porphyria – unsafe induction agent | chose A: Propofol for induction | correct C: Thiopentone for induction | WRONG" data-tag="D1201-10 Anaesthesia: Acute intermittent porphyria – unsafe induction agent"><label class="opt" for="a10_0"><span class="l">A</span><span class="t">Propofol for induction</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1201-10" id="a10_1" value="D1201-10 | Anaesthesia | Acute intermittent porphyria – unsafe induction agent | chose B: Succinylcholine for rapid-sequence intubation | correct C: Thiopentone for induction | WRONG" data-tag="D1201-10 Anaesthesia: Acute intermittent porphyria – unsafe induction agent"><label class="opt" for="a10_1"><span class="l">B</span><span class="t">Succinylcholine for rapid-sequence intubation</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1201-10" id="a10_2" value="D1201-10 | Anaesthesia | Acute intermittent porphyria – unsafe induction agent | chose C: Thiopentone for induction | correct C: Thiopentone for induction | RIGHT" data-tag="D1201-10 Anaesthesia: Acute intermittent porphyria – unsafe induction agent"><label class="opt" for="a10_2"><span class="l">C</span><span class="t">Thiopentone for induction</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1201-10" id="a10_3" value="D1201-10 | Anaesthesia | Acute intermittent porphyria – unsafe induction agent | chose D: Fentanyl for analgesia | correct C: Thiopentone for induction | WRONG" data-tag="D1201-10 Anaesthesia: Acute intermittent porphyria – unsafe induction agent"><label class="opt" for="a10_3"><span class="l">D</span><span class="t">Fentanyl for analgesia</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Thiopentone for induction</div>
+<div class="expl"><h4>Explanation</h4><p>This is acute intermittent porphyria (AIP): autosomal dominant deficiency of porphobilinogen (PBG) deaminase (hydroxymethylbilane synthase), with neurovisceral attacks, high urinary ALA/PBG and NO photosensitivity (no porphyrin build-up in skin). Barbiturates such as thiopentone induce hepatic ALA synthase and can trigger a life-threatening attack, so they are CONTRAINDICATED. Etomidate is also best avoided. Why the others are not contraindicated: propofol is the induction agent of choice in porphyria. Fentanyl/morphine and succinylcholine are considered safe. Do not confuse with porphyria cutanea tarda: uroporphyrinogen decarboxylase deficiency, blistering photosensitivity, no acute attacks. Attack treatment: IV haem (hemin) plus IV glucose. Read the last line: the question asks what to AVOID, so do not choose the familiar &#x27;safe&#x27; drug.</p><div class="one"><b>One-liner to remember: AIP = PBG deaminase, no photosensitivity. Avoid thiopentone/barbiturates; propofol is the safe choice. PCT = UROD, skin blisters.</b></div><div class="credit">Concept: Acute intermittent porphyria – unsafe induction agent</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q10" aria-label="Doubt about question 10"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p9">‹ Prev</label><label class="btn primary" for="p11">Next ›</label></div>
+</section>
+<section class="q card" id="q11" data-s="Ophthalmology">
+<div class="meta"><span class="qno">Question 11 of 20</span><span><span class="tag">Ophthalmology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 62-year-old hypermetropic woman has a severely painful red right eye, haloes around lights, vomiting, a hazy cornea and a fixed, mid-dilated, vertically oval pupil. IOP is 56 mmHg. Which of the following is CONTRAINDICATED?</div>
+<div class="opts"><input type="radio" class="ans w s8" name="D1201-11" id="a11_0" value="D1201-11 | Ophthalmology | Acute primary angle-closure glaucoma – contraindicated drug | chose A: Topical timolol 0.5% | correct C: Topical atropine 1% | WRONG" data-tag="D1201-11 Ophthalmology: Acute primary angle-closure glaucoma – contraindicated drug"><label class="opt" for="a11_0"><span class="l">A</span><span class="t">Topical timolol 0.5%</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1201-11" id="a11_1" value="D1201-11 | Ophthalmology | Acute primary angle-closure glaucoma – contraindicated drug | chose B: Intravenous acetazolamide | correct C: Topical atropine 1% | WRONG" data-tag="D1201-11 Ophthalmology: Acute primary angle-closure glaucoma – contraindicated drug"><label class="opt" for="a11_1"><span class="l">B</span><span class="t">Intravenous acetazolamide</span><span class="m"></span></label>
+<input type="radio" class="ans c s8" name="D1201-11" id="a11_2" value="D1201-11 | Ophthalmology | Acute primary angle-closure glaucoma – contraindicated drug | chose C: Topical atropine 1% | correct C: Topical atropine 1% | RIGHT" data-tag="D1201-11 Ophthalmology: Acute primary angle-closure glaucoma – contraindicated drug"><label class="opt" for="a11_2"><span class="l">C</span><span class="t">Topical atropine 1%</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1201-11" id="a11_3" value="D1201-11 | Ophthalmology | Acute primary angle-closure glaucoma – contraindicated drug | chose D: Topical pilocarpine 2% once the IOP starts to fall | correct C: Topical atropine 1% | WRONG" data-tag="D1201-11 Ophthalmology: Acute primary angle-closure glaucoma – contraindicated drug"><label class="opt" for="a11_3"><span class="l">D</span><span class="t">Topical pilocarpine 2% once the IOP starts to fall</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Topical atropine 1%</div>
+<div class="expl"><h4>Explanation</h4><p>In acute angle closure the peripheral iris blocks the trabecular meshwork. Any mydriatic, especially atropine, thickens and crowds the peripheral iris and deepens the block, so it is CONTRAINDICATED. Why the others are used: IV acetazolamide and topical timolol reduce aqueous production (with IV mannitol or oral glycerol if needed). Pilocarpine constricts the pupil and pulls the iris away from the angle. It is started once IOP begins to fall, because an ischaemic sphincter does not respond at very high pressure. Definitive treatment is laser peripheral iridotomy, and also prophylactic iridotomy in the fellow eye. Read the last line: the question asks for the drug to AVOID.</p><div class="one"><b>One-liner to remember: Angle closure: NEVER atropine or other mydriatics. Give acetazolamide, timolol, mannitol, then pilocarpine → laser PI in both eyes.</b></div><div class="credit">Concept: Acute primary angle-closure glaucoma – contraindicated drug</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q11" aria-label="Doubt about question 11"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p10">‹ Prev</label><label class="btn primary" for="p12">Next ›</label></div>
+</section>
+<section class="q card" id="q12" data-s="Surgery">
+<div class="meta"><span class="qno">Question 12 of 20</span><span><span class="tag">Surgery</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 44-year-old woman has mild acute gallstone pancreatitis: lipase 6 times normal, ultrasound shows gallbladder stones, CBD 5 mm, no organ failure, no peripancreatic collections, no cholangitis. Her pain settled and she is eating by day 3, and her liver enzymes are falling. When should cholecystectomy be done?</div>
+<div class="opts"><input type="radio" class="ans w s15" name="D1201-12" id="a12_0" value="D1201-12 | Surgery | Gallstone pancreatitis – timing of cholecystectomy (mild) | chose A: Emergency cholecystectomy within 24 hours of arrival, before the pain settles | correct B: Laparoscopic cholecystectomy during the same (index) admission | WRONG" data-tag="D1201-12 Surgery: Gallstone pancreatitis – timing of cholecystectomy (mild)"><label class="opt" for="a12_0"><span class="l">A</span><span class="t">Emergency cholecystectomy within 24 hours of arrival, before the pain settles</span><span class="m"></span></label>
+<input type="radio" class="ans c s15" name="D1201-12" id="a12_1" value="D1201-12 | Surgery | Gallstone pancreatitis – timing of cholecystectomy (mild) | chose B: Laparoscopic cholecystectomy during the same (index) admission | correct B: Laparoscopic cholecystectomy during the same (index) admission | RIGHT" data-tag="D1201-12 Surgery: Gallstone pancreatitis – timing of cholecystectomy (mild)"><label class="opt" for="a12_1"><span class="l">B</span><span class="t">Laparoscopic cholecystectomy during the same (index) admission</span><span class="m"></span></label>
+<input type="radio" class="ans w s15" name="D1201-12" id="a12_2" value="D1201-12 | Surgery | Gallstone pancreatitis – timing of cholecystectomy (mild) | chose C: Interval cholecystectomy after 6 weeks, once the inflammation has settled | correct B: Laparoscopic cholecystectomy during the same (index) admission | WRONG" data-tag="D1201-12 Surgery: Gallstone pancreatitis – timing of cholecystectomy (mild)"><label class="opt" for="a12_2"><span class="l">C</span><span class="t">Interval cholecystectomy after 6 weeks, once the inflammation has settled</span><span class="m"></span></label>
+<input type="radio" class="ans w s15" name="D1201-12" id="a12_3" value="D1201-12 | Surgery | Gallstone pancreatitis – timing of cholecystectomy (mild) | chose D: ERCP with sphincterotomy first, then elective cholecystectomy after 3 months | correct B: Laparoscopic cholecystectomy during the same (index) admission | WRONG" data-tag="D1201-12 Surgery: Gallstone pancreatitis – timing of cholecystectomy (mild)"><label class="opt" for="a12_3"><span class="l">D</span><span class="t">ERCP with sphincterotomy first, then elective cholecystectomy after 3 months</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. Laparoscopic cholecystectomy during the same (index) admission</div>
+<div class="expl"><h4>Explanation</h4><p>In MILD gallstone pancreatitis, cholecystectomy is done in the SAME admission once the patient has clinically settled. Waiting weeks exposes her to recurrent pancreatitis, cholecystitis or cholangitis (up to about a third readmit). Why not the others: the 6-week delay is for SEVERE or necrotising pancreatitis with collections, where you wait for the collections to resolve or mature. Routine ERCP is indicated only for cholangitis or persistent CBD obstruction; neither is present here. Emergency surgery within 24 hours of arrival, while she is still inflamed and in pain, is not the standard. Apply the qualifier in the stem: &#x27;mild, no collections&#x27; = index admission.</p><div class="one"><b>One-liner to remember: Mild gallstone pancreatitis → cholecystectomy in the same admission. Severe/necrotising with collections → delay (about 6 weeks or until collections resolve).</b></div><div class="credit">Concept: Gallstone pancreatitis – timing of cholecystectomy (mild)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q12" aria-label="Doubt about question 12"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p11">‹ Prev</label><label class="btn primary" for="p13">Next ›</label></div>
+</section>
+<section class="q card" id="q13" data-s="ENT">
+<div class="meta"><span class="qno">Question 13 of 20</span><span><span class="tag">ENT</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 28-year-old woman has bilateral, slowly progressive hearing loss that worsened during her pregnancy. She hears speech better in noisy surroundings. Both tympanic membranes are normal, and Rinne&#x27;s test is negative on both sides. Which audiological finding is most characteristic?</div>
+<div class="opts"><input type="radio" class="ans w s4" name="D1201-13" id="a13_0" value="D1201-13 | ENT | Otosclerosis – Carhart&#x27;s notch | chose A: A notch at 4000 Hz in both air and bone conduction | correct B: A dip in the bone-conduction curve, maximal at 2000 Hz | WRONG" data-tag="D1201-13 ENT: Otosclerosis – Carhart&#x27;s notch"><label class="opt" for="a13_0"><span class="l">A</span><span class="t">A notch at 4000 Hz in both air and bone conduction</span><span class="m"></span></label>
+<input type="radio" class="ans c s4" name="D1201-13" id="a13_1" value="D1201-13 | ENT | Otosclerosis – Carhart&#x27;s notch | chose B: A dip in the bone-conduction curve, maximal at 2000 Hz | correct B: A dip in the bone-conduction curve, maximal at 2000 Hz | RIGHT" data-tag="D1201-13 ENT: Otosclerosis – Carhart&#x27;s notch"><label class="opt" for="a13_1"><span class="l">B</span><span class="t">A dip in the bone-conduction curve, maximal at 2000 Hz</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1201-13" id="a13_2" value="D1201-13 | ENT | Otosclerosis – Carhart&#x27;s notch | chose C: A type Ad (hypercompliant) tympanogram | correct B: A dip in the bone-conduction curve, maximal at 2000 Hz | WRONG" data-tag="D1201-13 ENT: Otosclerosis – Carhart&#x27;s notch"><label class="opt" for="a13_2"><span class="l">C</span><span class="t">A type Ad (hypercompliant) tympanogram</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1201-13" id="a13_3" value="D1201-13 | ENT | Otosclerosis – Carhart&#x27;s notch | chose D: A flat (type B) tympanogram | correct B: A dip in the bone-conduction curve, maximal at 2000 Hz | WRONG" data-tag="D1201-13 ENT: Otosclerosis – Carhart&#x27;s notch"><label class="opt" for="a13_3"><span class="l">D</span><span class="t">A flat (type B) tympanogram</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. A dip in the bone-conduction curve, maximal at 2000 Hz</div>
+<div class="expl"><h4>Explanation</h4><p>Otosclerosis: fixation of the stapes footplate causes conductive deafness in a young woman, often worsened by pregnancy, with paracusis Willisii (hearing better in noise) and a normal drum (sometimes a Schwartze sign). Carhart&#x27;s notch is an apparent dip in BONE conduction maximal at 2000 Hz (about 15 dB). It is a mechanical artefact of stapes fixation and disappears after stapedotomy. Tympanometry shows type As (stiff, low compliance). Why not the others: a 4000 Hz dip affecting both air and bone conduction is noise-induced (sensorineural) hearing loss. A flat type B tympanogram means middle-ear fluid (OME), and the drum would look abnormal. Type Ad (very high compliance) means ossicular discontinuity, the opposite of fixation.</p><div class="one"><b>One-liner to remember: Otosclerosis: Carhart&#x27;s notch = bone-conduction dip at 2 kHz; tympanogram As. NIHL = 4 kHz notch. Ad = ossicular discontinuity.</b></div><div class="credit">Concept: Otosclerosis – Carhart&#x27;s notch</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q13" aria-label="Doubt about question 13"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p12">‹ Prev</label><label class="btn primary" for="p14">Next ›</label></div>
+</section>
+<section class="q card" id="q14" data-s="Medicine">
+<div class="meta"><span class="qno">Question 14 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 23-year-old woman has recurrent muscle cramps and carpopedal spasm. BP 106/70 mmHg. Serum K+ 2.8 mEq/L, HCO3- 31 mEq/L, Mg2+ 1.1 mg/dL (low). 24-hour urinary calcium is LOW. Urine is not positive for diuretics. Which defect is most likely?</div>
+<div class="opts"><input type="radio" class="ans w s6" name="D1201-14" id="a14_0" value="D1201-14 | Medicine | Gitelman vs Bartter – urinary calcium and magnesium | chose A: Gain of function of the epithelial Na+ channel (ENaC) in the collecting duct | correct C: Loss of function of the thiazide-sensitive Na+-Cl- cotransporter (NCC) in the distal convoluted tubule | WRONG" data-tag="D1201-14 Medicine: Gitelman vs Bartter – urinary calcium and magnesium"><label class="opt" for="a14_0"><span class="l">A</span><span class="t">Gain of function of the epithelial Na+ channel (ENaC) in the collecting duct</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1201-14" id="a14_1" value="D1201-14 | Medicine | Gitelman vs Bartter – urinary calcium and magnesium | chose B: Loss of function of the ROMK K+ channel in the thick ascending limb | correct C: Loss of function of the thiazide-sensitive Na+-Cl- cotransporter (NCC) in the distal convoluted tubule | WRONG" data-tag="D1201-14 Medicine: Gitelman vs Bartter – urinary calcium and magnesium"><label class="opt" for="a14_1"><span class="l">B</span><span class="t">Loss of function of the ROMK K+ channel in the thick ascending limb</span><span class="m"></span></label>
+<input type="radio" class="ans c s6" name="D1201-14" id="a14_2" value="D1201-14 | Medicine | Gitelman vs Bartter – urinary calcium and magnesium | chose C: Loss of function of the thiazide-sensitive Na+-Cl- cotransporter (NCC) in the distal convoluted tubule | correct C: Loss of function of the thiazide-sensitive Na+-Cl- cotransporter (NCC) in the distal convoluted tubule | RIGHT" data-tag="D1201-14 Medicine: Gitelman vs Bartter – urinary calcium and magnesium"><label class="opt" for="a14_2"><span class="l">C</span><span class="t">Loss of function of the thiazide-sensitive Na+-Cl- cotransporter (NCC) in the distal convoluted tubule</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1201-14" id="a14_3" value="D1201-14 | Medicine | Gitelman vs Bartter – urinary calcium and magnesium | chose D: Loss of function of the Na+-K+-2Cl- cotransporter (NKCC2) in the thick ascending limb | correct C: Loss of function of the thiazide-sensitive Na+-Cl- cotransporter (NCC) in the distal convoluted tubule | WRONG" data-tag="D1201-14 Medicine: Gitelman vs Bartter – urinary calcium and magnesium"><label class="opt" for="a14_3"><span class="l">D</span><span class="t">Loss of function of the Na+-K+-2Cl- cotransporter (NKCC2) in the thick ascending limb</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Loss of function of the thiazide-sensitive Na+-Cl- cotransporter (NCC) in the distal convoluted tubule</div>
+<div class="expl"><h4>Explanation</h4><p>Normotensive hypokalaemic metabolic alkalosis + LOW urinary calcium + LOW magnesium in a young adult = Gitelman syndrome, which behaves like taking a thiazide: the NCC (SLC12A3) in the DCT is defective. Thiazides reduce urinary calcium, and Gitelman does the same. Why not the others: NKCC2 and ROMK defects are Bartter syndrome, which behaves like taking a loop diuretic. It causes HIGH urinary calcium (often nephrocalcinosis), usually presents in infancy or childhood (antenatal forms with polyhydramnios), and magnesium is usually normal. ENaC gain of function is Liddle syndrome, which causes HYPERtension with low renin and low aldosterone. Do not flip the pair: G = like thiazide = low urine Ca; B = like loop = high urine Ca.</p><div class="one"><b>One-liner to remember: Gitelman = thiazide-like (NCC, DCT): low urine Ca, low Mg, adolescent/adult. Bartter = loop-like (NKCC2/ROMK, TAL): high urine Ca, childhood.</b></div><div class="credit">Concept: Gitelman vs Bartter – urinary calcium and magnesium</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q14" aria-label="Doubt about question 14"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p13">‹ Prev</label><label class="btn primary" for="p15">Next ›</label></div>
+</section>
+<section class="q card" id="q15" data-s="Orthopedics">
+<div class="meta"><span class="qno">Question 15 of 20</span><span><span class="tag">Orthopedics</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">IMAGE-BASED: A 32-year-old man has had pain around the right knee for 4 months. His growth plates fused years ago. The AP X-ray is shown: an eccentric, purely lytic lesion in the lateral femoral condyle extends right up to the subchondral bone, with a non-sclerotic margin and no matrix calcification. What is the most likely diagnosis?</div><div class="qimg"><img src="../img/q3_gct.jpg" alt="Image for question 15" loading="lazy"></div>
+<div class="opts"><input type="radio" class="ans w s9" name="D1201-15" id="a15_0" value="D1201-15 | Orthopedics | Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma | chose A: Aneurysmal bone cyst | correct C: Giant cell tumour of bone | WRONG" data-tag="D1201-15 Orthopedics: Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma"><label class="opt" for="a15_0"><span class="l">A</span><span class="t">Aneurysmal bone cyst</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1201-15" id="a15_1" value="D1201-15 | Orthopedics | Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma | chose B: Chondroblastoma | correct C: Giant cell tumour of bone | WRONG" data-tag="D1201-15 Orthopedics: Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma"><label class="opt" for="a15_1"><span class="l">B</span><span class="t">Chondroblastoma</span><span class="m"></span></label>
+<input type="radio" class="ans c s9" name="D1201-15" id="a15_2" value="D1201-15 | Orthopedics | Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma | chose C: Giant cell tumour of bone | correct C: Giant cell tumour of bone | RIGHT" data-tag="D1201-15 Orthopedics: Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma"><label class="opt" for="a15_2"><span class="l">C</span><span class="t">Giant cell tumour of bone</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1201-15" id="a15_3" value="D1201-15 | Orthopedics | Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma | chose D: Clear cell chondrosarcoma | correct C: Giant cell tumour of bone | WRONG" data-tag="D1201-15 Orthopedics: Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma"><label class="opt" for="a15_3"><span class="l">D</span><span class="t">Clear cell chondrosarcoma</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Giant cell tumour of bone</div>
+<div class="expl"><h4>Explanation</h4><p>Skeletally MATURE adult (20–40 y) + eccentric, PURELY LYTIC lesion in the epiphysis/metaphysis reaching the subchondral bone, with no sclerotic rim and no matrix = giant cell tumour (osteoclastoma). The distal femur is the commonest site. Why not the others: clear cell chondrosarcoma is the other adult epiphyseal tumour, but it most often affects the proximal femur or humerus, often has a sclerotic margin, and can show chondroid (ring-and-arc) calcification. Chondroblastoma is epiphyseal but occurs in the skeletally IMMATURE (10–20 y, open physis), usually with a thin sclerotic rim and sometimes calcification. ABC is a metaphyseal, expansile lesion of patients under 20, with fluid-fluid levels on MRI.</p><div class="one"><b>One-liner to remember: Epiphysis + open physis = chondroblastoma. Epiphysis + adult, purely lytic = GCT. Epiphysis + adult + chondroid calcification/sclerotic rim = clear cell chondrosarcoma.</b></div><div class="credit">Concept: Adult epiphyseal tumours – GCT vs clear cell chondrosarcoma vs chondroblastoma</div><div class="credit">Image: Giant cell tumour of the distal femur – Martin Schwarz / Wikimedia Commons, CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Riesenzelltumor_R%C3%96_ap.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q15" aria-label="Doubt about question 15"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p14">‹ Prev</label><label class="btn primary" for="p16">Next ›</label></div>
+</section>
+<section class="q card" id="q16" data-s="Pharmacology">
+<div class="meta"><span class="qno">Question 16 of 20</span><span><span class="tag">Pharmacology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 50-year-old man with decompensated alcoholic cirrhosis (Child-Pugh C, jaundiced, INR 2.1) had his last drink 36 hours ago. He now has tremor, sweating, tachycardia and agitation, with a high CIWA-Ar score. Which drug is the most appropriate to control his withdrawal?</div>
+<div class="opts"><input type="radio" class="ans w s13" name="D1201-16" id="a16_0" value="D1201-16 | Pharmacology | Benzodiazepine choice in hepatic failure | chose A: Diazepam | correct D: Lorazepam | WRONG" data-tag="D1201-16 Pharmacology: Benzodiazepine choice in hepatic failure"><label class="opt" for="a16_0"><span class="l">A</span><span class="t">Diazepam</span><span class="m"></span></label>
+<input type="radio" class="ans w s13" name="D1201-16" id="a16_1" value="D1201-16 | Pharmacology | Benzodiazepine choice in hepatic failure | chose B: Haloperidol alone, avoiding benzodiazepines | correct D: Lorazepam | WRONG" data-tag="D1201-16 Pharmacology: Benzodiazepine choice in hepatic failure"><label class="opt" for="a16_1"><span class="l">B</span><span class="t">Haloperidol alone, avoiding benzodiazepines</span><span class="m"></span></label>
+<input type="radio" class="ans w s13" name="D1201-16" id="a16_2" value="D1201-16 | Pharmacology | Benzodiazepine choice in hepatic failure | chose C: Chlordiazepoxide | correct D: Lorazepam | WRONG" data-tag="D1201-16 Pharmacology: Benzodiazepine choice in hepatic failure"><label class="opt" for="a16_2"><span class="l">C</span><span class="t">Chlordiazepoxide</span><span class="m"></span></label>
+<input type="radio" class="ans c s13" name="D1201-16" id="a16_3" value="D1201-16 | Pharmacology | Benzodiazepine choice in hepatic failure | chose D: Lorazepam | correct D: Lorazepam | RIGHT" data-tag="D1201-16 Pharmacology: Benzodiazepine choice in hepatic failure"><label class="opt" for="a16_3"><span class="l">D</span><span class="t">Lorazepam</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Lorazepam</div>
+<div class="expl"><h4>Explanation</h4><p>Benzodiazepines are the treatment of alcohol withdrawal. When the liver is failing, choose one cleared only by glucuronidation (phase II conjugation, which is relatively spared in cirrhosis) with no active metabolites: the &#x27;LOT&#x27; drugs, lorazepam, oxazepam and temazepam. Why not the others: chlordiazepoxide and diazepam are the usual choices when the liver is normal, but they need hepatic oxidation (CYP, phase I) and have long-acting active metabolites (desmethyldiazepam). In cirrhosis they accumulate and can tip him into hepatic encephalopathy. Haloperidol alone does not treat withdrawal, lowers the seizure threshold and is only an add-on for hallucinations.</p><div class="one"><b>One-liner to remember: Liver failure + alcohol withdrawal → LOT: lorazepam, oxazepam, temazepam (glucuronidation only, no active metabolites).</b></div><div class="credit">Concept: Benzodiazepine choice in hepatic failure</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q16" aria-label="Doubt about question 16"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p15">‹ Prev</label><label class="btn primary" for="p17">Next ›</label></div>
+</section>
+<section class="q card" id="q17" data-s="Surgery">
+<div class="meta"><span class="qno">Question 17 of 20</span><span><span class="tag">Surgery</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 52-year-old man with long-standing duodenal ulcer disease has had projectile, non-bilious vomiting of stale food for 2 weeks, with a succussion splash. Labs: Na+ 130, K+ 2.7, Cl- 82 mEq/L, HCO3- 38 mEq/L, pH 7.54. Urine chloride is under 10 mEq/L, and despite the alkalaemia his urine is acidic. Which is the most appropriate initial fluid?</div>
+<div class="opts"><input type="radio" class="ans c s15" name="D1201-17" id="a17_0" value="D1201-17 | Surgery | CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice | chose A: 0.9% sodium chloride with added potassium chloride | correct A: 0.9% sodium chloride with added potassium chloride | RIGHT" data-tag="D1201-17 Surgery: CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice"><label class="opt" for="a17_0"><span class="l">A</span><span class="t">0.9% sodium chloride with added potassium chloride</span><span class="m"></span></label>
+<input type="radio" class="ans w s15" name="D1201-17" id="a17_1" value="D1201-17 | Surgery | CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice | chose B: 5% dextrose | correct A: 0.9% sodium chloride with added potassium chloride | WRONG" data-tag="D1201-17 Surgery: CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice"><label class="opt" for="a17_1"><span class="l">B</span><span class="t">5% dextrose</span><span class="m"></span></label>
+<input type="radio" class="ans w s15" name="D1201-17" id="a17_2" value="D1201-17 | Surgery | CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice | chose C: Ringer&#x27;s lactate | correct A: 0.9% sodium chloride with added potassium chloride | WRONG" data-tag="D1201-17 Surgery: CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice"><label class="opt" for="a17_2"><span class="l">C</span><span class="t">Ringer&#x27;s lactate</span><span class="m"></span></label>
+<input type="radio" class="ans w s15" name="D1201-17" id="a17_3" value="D1201-17 | Surgery | CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice | chose D: Intravenous 0.1 N hydrochloric acid as first-line therapy | correct A: 0.9% sodium chloride with added potassium chloride | WRONG" data-tag="D1201-17 Surgery: CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice"><label class="opt" for="a17_3"><span class="l">D</span><span class="t">Intravenous 0.1 N hydrochloric acid as first-line therapy</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. 0.9% sodium chloride with added potassium chloride</div>
+<div class="expl"><h4>Explanation</h4><p>Pyloric stenosis from ulcer scarring causes loss of HCl in vomit, leading to hypochloraemic, hypokalaemic metabolic alkalosis. Low urine chloride (under 20 mEq/L) marks it as chloride-RESPONSIVE (saline-responsive). Paradoxical aciduria: volume depletion makes the kidney hold on to Na+ at all costs. With little Cl- available, Na+ is reabsorbed with HCO3- proximally, and distally (under aldosterone) in exchange for K+ and, once K+ runs out, H+. So the urine turns acidic despite the alkalaemia. Fix volume, chloride and potassium: 0.9% NaCl with KCl. Why not the others: Ringer&#x27;s lactate supplies lactate, which is metabolised to bicarbonate, and contains less chloride, so it worsens the alkalosis. 5% dextrose has no Na+ or Cl- and does not correct the deficit. Dilute HCl is reserved for severe, refractory alkalosis, not first-line.</p><div class="one"><b>One-liner to remember: GOO = hypochloraemic hypokalaemic metabolic alkalosis with paradoxical aciduria (urine Cl under 20) → 0.9% NaCl + KCl; avoid RL.</b></div><div class="credit">Concept: CMS-style: Gastric outlet obstruction – metabolic alkalosis and fluid choice</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q17" aria-label="Doubt about question 17"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p16">‹ Prev</label><label class="btn primary" for="p18">Next ›</label></div>
+</section>
+<section class="q card" id="q18" data-s="Pediatrics">
+<div class="meta"><span class="qno">Question 18 of 20</span><span><span class="tag">Pediatrics</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">An 11-month-old, well-nourished boy weighing 8 kg has severe dehydration from acute watery diarrhoea: lethargic, sunken eyes, skin pinch goes back very slowly, unable to drink. IV access is obtained. Following WHO Plan C, which Ringer&#x27;s lactate regimen is correct?</div>
+<div class="opts"><input type="radio" class="ans w s12" name="D1201-18" id="a18_0" value="D1201-18 | Pediatrics | WHO Plan C – severe dehydration, infant under 12 months | chose A: 800 mL over 24 hours as maintenance fluid | correct C: 240 mL over the first 1 hour, then 560 mL over the next 5 hours | WRONG" data-tag="D1201-18 Pediatrics: WHO Plan C – severe dehydration, infant under 12 months"><label class="opt" for="a18_0"><span class="l">A</span><span class="t">800 mL over 24 hours as maintenance fluid</span><span class="m"></span></label>
+<input type="radio" class="ans w s12" name="D1201-18" id="a18_1" value="D1201-18 | Pediatrics | WHO Plan C – severe dehydration, infant under 12 months | chose B: 160 mL boluses over 15 minutes, repeated until 60 mL/kg has been given | correct C: 240 mL over the first 1 hour, then 560 mL over the next 5 hours | WRONG" data-tag="D1201-18 Pediatrics: WHO Plan C – severe dehydration, infant under 12 months"><label class="opt" for="a18_1"><span class="l">B</span><span class="t">160 mL boluses over 15 minutes, repeated until 60 mL/kg has been given</span><span class="m"></span></label>
+<input type="radio" class="ans c s12" name="D1201-18" id="a18_2" value="D1201-18 | Pediatrics | WHO Plan C – severe dehydration, infant under 12 months | chose C: 240 mL over the first 1 hour, then 560 mL over the next 5 hours | correct C: 240 mL over the first 1 hour, then 560 mL over the next 5 hours | RIGHT" data-tag="D1201-18 Pediatrics: WHO Plan C – severe dehydration, infant under 12 months"><label class="opt" for="a18_2"><span class="l">C</span><span class="t">240 mL over the first 1 hour, then 560 mL over the next 5 hours</span><span class="m"></span></label>
+<input type="radio" class="ans w s12" name="D1201-18" id="a18_3" value="D1201-18 | Pediatrics | WHO Plan C – severe dehydration, infant under 12 months | chose D: 240 mL over the first 30 minutes, then 560 mL over the next 2.5 hours | correct C: 240 mL over the first 1 hour, then 560 mL over the next 5 hours | WRONG" data-tag="D1201-18 Pediatrics: WHO Plan C – severe dehydration, infant under 12 months"><label class="opt" for="a18_3"><span class="l">D</span><span class="t">240 mL over the first 30 minutes, then 560 mL over the next 2.5 hours</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. 240 mL over the first 1 hour, then 560 mL over the next 5 hours</div>
+<div class="expl"><h4>Explanation</h4><p>WHO Plan C gives 100 mL/kg of Ringer&#x27;s lactate, split by AGE. Under 12 months: 30 mL/kg in 1 hour, then 70 mL/kg in 5 hours. 12 months to 5 years: 30 mL/kg in 30 minutes, then 70 mL/kg in 2.5 hours. For 8 kg: 30 × 8 = 240 mL in 1 h, then 70 × 8 = 560 mL in 5 h. The first 30 mL/kg may be repeated once if the radial pulse is still very weak. Why not the others: the 30-minute/2.5-hour clock is for children aged 12 months or more, and he is 11 months old (the classic trap). 20 mL/kg boluses up to 60 mL/kg is a septic-shock protocol, not WHO Plan C for diarrhoeal dehydration. 100 mL/kg over 24 h is a maintenance volume, not rehydration. (Severe acute malnutrition has its own slower regimen, but this child is well-nourished.)</p><div class="one"><b>One-liner to remember: Plan C, 100 mL/kg RL: under 1 year = 30 in 1 h + 70 in 5 h. 1 year and over = 30 in 30 min + 70 in 2.5 h.</b></div><div class="credit">Concept: WHO Plan C – severe dehydration, infant under 12 months</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q18" aria-label="Doubt about question 18"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p17">‹ Prev</label><label class="btn primary" for="p19">Next ›</label></div>
+</section>
+<section class="q card" id="q19" data-s="Anatomy">
+<div class="meta"><span class="qno">Question 19 of 20</span><span><span class="tag">Anatomy</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">IMAGE-BASED: A 22-year-old porter has carried heavy loads on his shoulder for weeks. His back is shown: the medial border and inferior angle of the scapula stand away from the chest wall, more so when he pushes forward. Which nerve is injured, and which movement is most affected?</div><div class="qimg"><img src="../img/q4_wing.jpg" alt="Image for question 19" loading="lazy"></div>
+<div class="opts"><input type="radio" class="ans w s1" name="D1201-19" id="a19_0" value="D1201-19 | Anatomy | Winged scapula – long thoracic vs spinal accessory nerve | chose A: Thoracodorsal nerve; adduction and medial rotation of the arm | correct C: Long thoracic nerve (C5–C7); raising the arm above the head (abduction beyond 90°) | WRONG" data-tag="D1201-19 Anatomy: Winged scapula – long thoracic vs spinal accessory nerve"><label class="opt" for="a19_0"><span class="l">A</span><span class="t">Thoracodorsal nerve; adduction and medial rotation of the arm</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1201-19" id="a19_1" value="D1201-19 | Anatomy | Winged scapula – long thoracic vs spinal accessory nerve | chose B: Dorsal scapular nerve; retraction of the scapula | correct C: Long thoracic nerve (C5–C7); raising the arm above the head (abduction beyond 90°) | WRONG" data-tag="D1201-19 Anatomy: Winged scapula – long thoracic vs spinal accessory nerve"><label class="opt" for="a19_1"><span class="l">B</span><span class="t">Dorsal scapular nerve; retraction of the scapula</span><span class="m"></span></label>
+<input type="radio" class="ans c s1" name="D1201-19" id="a19_2" value="D1201-19 | Anatomy | Winged scapula – long thoracic vs spinal accessory nerve | chose C: Long thoracic nerve (C5–C7); raising the arm above the head (abduction beyond 90°) | correct C: Long thoracic nerve (C5–C7); raising the arm above the head (abduction beyond 90°) | RIGHT" data-tag="D1201-19 Anatomy: Winged scapula – long thoracic vs spinal accessory nerve"><label class="opt" for="a19_2"><span class="l">C</span><span class="t">Long thoracic nerve (C5–C7); raising the arm above the head (abduction beyond 90°)</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1201-19" id="a19_3" value="D1201-19 | Anatomy | Winged scapula – long thoracic vs spinal accessory nerve | chose D: Spinal accessory nerve; shrugging the shoulder | correct C: Long thoracic nerve (C5–C7); raising the arm above the head (abduction beyond 90°) | WRONG" data-tag="D1201-19 Anatomy: Winged scapula – long thoracic vs spinal accessory nerve"><label class="opt" for="a19_3"><span class="l">D</span><span class="t">Spinal accessory nerve; shrugging the shoulder</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Long thoracic nerve (C5–C7); raising the arm above the head (abduction beyond 90°)</div>
+<div class="expl"><h4>Explanation</h4><p>The long thoracic nerve (C5, C6, C7) runs on the superficial surface of serratus anterior and can be stretched by heavy loads on the shoulder (rucksack palsy) or cut in axillary surgery. Serratus anterior protracts the scapula and, with trapezius, rotates it upwards. When it fails, the medial border and inferior angle wing (worse when pushing against a wall), and the arm cannot be raised above the head. Why not the others: spinal accessory (trapezius) palsy, typically after posterior triangle surgery or lymph node biopsy, gives a drooping shoulder, weak shrug and milder winging that is more lateral and worse on abduction. Thoracodorsal nerve (latissimus dorsi) injury weakens adduction, extension and medial rotation but causes no winging. Dorsal scapular nerve (rhomboids) injury weakens retraction and causes at most minimal winging. Do not flip the pair: serratus/long thoracic = medial winging, pushing; trapezius/accessory = lateral winging, shrug.</p><div class="one"><b>One-liner to remember: Medial winging, worse when pushing against a wall = long thoracic (serratus anterior). Drooping shoulder + weak shrug = spinal accessory (trapezius).</b></div><div class="credit">Concept: Winged scapula – long thoracic vs spinal accessory nerve</div><div class="credit">Image: Winged scapula, long thoracic nerve palsy – Dwaipayanc / Wikimedia Commons, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Scapula_Winging_in_Long_Thoracic_Nerve_Palsy.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q19" aria-label="Doubt about question 19"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p18">‹ Prev</label><label class="btn primary" for="p20">Next ›</label></div>
+</section>
+<section class="q card" id="q20" data-s="Surgery">
+<div class="meta"><span class="qno">Question 20 of 20</span><span><span class="tag">Surgery</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">During a laparoscopic totally extraperitoneal (TEP) inguinal hernia repair, the surgeon avoids placing tacks in the triangle bounded medially by the vas deferens and laterally by the gonadal (testicular) vessels. Which structures lie in this triangle?</div>
+<div class="opts"><input type="radio" class="ans w s15" name="D1201-20" id="a20_0" value="D1201-20 | Surgery | CMS-style: Laparoscopic hernia repair – triangle of doom | chose A: Ilioinguinal and iliohypogastric nerves | correct D: External iliac artery and vein | WRONG" data-tag="D1201-20 Surgery: CMS-style: Laparoscopic hernia repair – triangle of doom"><label class="opt" for="a20_0"><span class="l">A</span><span class="t">Ilioinguinal and iliohypogastric nerves</span><span class="m"></span></label>
+<input type="radio" class="ans w s15" name="D1201-20" id="a20_1" value="D1201-20 | Surgery | CMS-style: Laparoscopic hernia repair – triangle of doom | chose B: Lateral femoral cutaneous nerve and femoral branch of the genitofemoral nerve | correct D: External iliac artery and vein | WRONG" data-tag="D1201-20 Surgery: CMS-style: Laparoscopic hernia repair – triangle of doom"><label class="opt" for="a20_1"><span class="l">B</span><span class="t">Lateral femoral cutaneous nerve and femoral branch of the genitofemoral nerve</span><span class="m"></span></label>
+<input type="radio" class="ans w s15" name="D1201-20" id="a20_2" value="D1201-20 | Surgery | CMS-style: Laparoscopic hernia repair – triangle of doom | chose C: Inferior epigastric artery and vein | correct D: External iliac artery and vein | WRONG" data-tag="D1201-20 Surgery: CMS-style: Laparoscopic hernia repair – triangle of doom"><label class="opt" for="a20_2"><span class="l">C</span><span class="t">Inferior epigastric artery and vein</span><span class="m"></span></label>
+<input type="radio" class="ans c s15" name="D1201-20" id="a20_3" value="D1201-20 | Surgery | CMS-style: Laparoscopic hernia repair – triangle of doom | chose D: External iliac artery and vein | correct D: External iliac artery and vein | RIGHT" data-tag="D1201-20 Surgery: CMS-style: Laparoscopic hernia repair – triangle of doom"><label class="opt" for="a20_3"><span class="l">D</span><span class="t">External iliac artery and vein</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. External iliac artery and vein</div>
+<div class="expl"><h4>Explanation</h4><p>The &#x27;triangle of doom&#x27; (vas medially, gonadal vessels laterally, peritoneal fold inferiorly) contains the external iliac artery and vein (and the deep circumflex iliac vein). A tack here can cause catastrophic bleeding. Why not the others: the lateral femoral cutaneous nerve and the femoral branch of the genitofemoral nerve lie in the &#x27;triangle of pain&#x27;, LATERAL to the gonadal vessels and below the iliopubic tract. Tacks there cause chronic neuralgia (meralgia paraesthetica). The inferior epigastric vessels run medial to the deep ring and form the lateral border of Hesselbach&#x27;s triangle, not the triangle of doom. The ilioinguinal and iliohypogastric nerves are in the anterior abdominal wall and inguinal canal, the main nerve risk in open Lichtenstein repair, and are not seen in the preperitoneal space.</p><div class="one"><b>One-liner to remember: Triangle of doom (vas medial, gonadal vessels lateral) = external iliac vessels. Triangle of pain (lateral to gonadal vessels, below iliopubic tract) = LFCN + femoral branch of genitofemoral.</b></div><div class="credit">Concept: CMS-style: Laparoscopic hernia repair – triangle of doom</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q20" aria-label="Doubt about question 20"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p19">‹ Prev</label><label class="btn primary" for="p21">Finish › Summary</label></div>
+</section>
+<section class="card" id="q21">
+ <div class="qno">Your result</div>
+ <div class="big"><span class="sum-r"></span> / 20 correct</div>
+ <div style="color:var(--muted)">Wrong: <b class="sum-w"></b> · Questions you haven't answered are not counted.</div>
+ <div class="row">
+  <label class="btn primary" for="rv">Review wrong answers</label>
+  <label class="btn" for="p1">Back to Q1</label>
+  <label class="btn rcopen" for="rc">Reset quiz</label>
+ </div>
+ <div class="rcbox card"><b>Reset all answers and start again?</b>
+  <div class="row"><button type="reset" class="btn danger" id="resetYes">Yes, reset</button><label class="btn" for="rc">Cancel</label></div></div>
+ <div class="send card"><b>Send my results to Grok Bot</b><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">Sends every answer (subject, concept, your option, correct option) and any doubts you typed, so your weak concepts can be analysed. You can send again any time; your progress here is kept.</div>
+  <button type="submit" class="btn primary" id="sendBtn">📤 Send my results</button>
+  <div class="sent-ok" id="sentOk">Sent! Tell Grok Bot to check your results.</div>
+  <div class="sent-err" id="sentErr">Couldn't send – check your internet and tap again, or copy your results below.</div>
+  <div id="copyResWrap" class="copy-res-wrap">
+    <button type="button" class="btn" id="copyResBtn">Copy results to paste in Grok Bot</button>
+    <div class="doubt-fb" id="copyResFb" aria-live="polite"></div>
+  </div></div>
+ <table><thead><tr><th>Subject</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Total</th></tr></thead><tbody><tr><td>Anaesthesia</td><td class="n ok"><span class="c-s0r"></span></td><td class="n bad"><span class="c-s0w"></span></td><td class="n">1</td></tr><tr><td>Anatomy</td><td class="n ok"><span class="c-s1r"></span></td><td class="n bad"><span class="c-s1w"></span></td><td class="n">1</td></tr><tr><td>Biochemistry</td><td class="n ok"><span class="c-s2r"></span></td><td class="n bad"><span class="c-s2w"></span></td><td class="n">1</td></tr><tr><td>Dermatology</td><td class="n ok"><span class="c-s3r"></span></td><td class="n bad"><span class="c-s3w"></span></td><td class="n">1</td></tr><tr><td>ENT</td><td class="n ok"><span class="c-s4r"></span></td><td class="n bad"><span class="c-s4w"></span></td><td class="n">1</td></tr><tr><td>FMT</td><td class="n ok"><span class="c-s5r"></span></td><td class="n bad"><span class="c-s5w"></span></td><td class="n">1</td></tr><tr><td>Medicine</td><td class="n ok"><span class="c-s6r"></span></td><td class="n bad"><span class="c-s6w"></span></td><td class="n">2</td></tr><tr><td>Microbiology</td><td class="n ok"><span class="c-s7r"></span></td><td class="n bad"><span class="c-s7w"></span></td><td class="n">1</td></tr><tr><td>Ophthalmology</td><td class="n ok"><span class="c-s8r"></span></td><td class="n bad"><span class="c-s8w"></span></td><td class="n">1</td></tr><tr><td>Orthopedics</td><td class="n ok"><span class="c-s9r"></span></td><td class="n bad"><span class="c-s9w"></span></td><td class="n">1</td></tr><tr><td>PSM</td><td class="n ok"><span class="c-s10r"></span></td><td class="n bad"><span class="c-s10w"></span></td><td class="n">1</td></tr><tr><td>Pathology</td><td class="n ok"><span class="c-s11r"></span></td><td class="n bad"><span class="c-s11w"></span></td><td class="n">1</td></tr><tr><td>Pediatrics</td><td class="n ok"><span class="c-s12r"></span></td><td class="n bad"><span class="c-s12w"></span></td><td class="n">1</td></tr><tr><td>Pharmacology</td><td class="n ok"><span class="c-s13r"></span></td><td class="n bad"><span class="c-s13w"></span></td><td class="n">2</td></tr><tr><td>Physiology</td><td class="n ok"><span class="c-s14r"></span></td><td class="n bad"><span class="c-s14w"></span></td><td class="n">1</td></tr><tr><td>Surgery</td><td class="n ok"><span class="c-s15r"></span></td><td class="n bad"><span class="c-s15w"></span></td><td class="n">3</td></tr></tbody></table>
+ <p class="note">If "Review wrong answers" shows nothing, you have no wrong answers yet. Questions are on high-yield, frequently tested NEET PG topics (2020–2026 trends), not verbatim previous-year questions. Facts follow standard textbooks (Harrison, Robbins, KDT, Park, Bailey &amp; Love, Williams/DC Dutta, Nelson/Ghai, Khurana, Dhingra).</p><p class="note">Image credits: Q15: Giant cell tumour of the distal femur – Martin Schwarz / Wikimedia Commons, CC BY 4.0; Q19: Winged scapula, long thoracic nerve palsy – Dwaipayanc / Wikimedia Commons, CC BY-SA 3.0. Images are used under their stated licences.</p>
+</section>
+</main>
+<div class="live">Score <b class="r"></b> correct · <b class="w"></b> wrong · out of 20</div>
+</form>
+<script>
+/* Optional enhancement. The quiz works without this script (pure HTML/CSS).
+   Saves answers + current question + review/palette state on every action and restores them on load.
+   Doubts are stored in a sibling localStorage key (resume key is never wiped). */
+(function(){try{
+ var f=document.getElementById("quiz"),K="neetpg_daily_20261201_v1",DK=K+"_doubts",S=null;
+ try{S=window.localStorage;S.setItem(K+"_t","1");S.removeItem(K+"_t")}catch(e){S=null}
+ function quizName(){var el=f.querySelector('input[name="quiz"]');return el&&el.value?el.value:document.title}
+ function measureChrome(){
+  var live=document.querySelector(".live"),hd=document.querySelector(".hd");
+  if(live) document.documentElement.style.setProperty("--live-h",live.offsetHeight+"px");
+  if(hd) document.documentElement.style.setProperty("--hd-h",hd.offsetHeight+"px");
+ }
+ measureChrome();
+ window.addEventListener("resize",measureChrome);
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",measureChrome);window.visualViewport.addEventListener("scroll",measureChrome)}
+ /* iOS Safari scrolls a focused hidden radio into view and desyncs the visual
+    viewport, so the header/nav can be seen but not tapped. Blur those controls. */
+ document.addEventListener("focusin",function(e){
+  var t=e.target;
+  if(t&&(t.classList.contains("pg")||t.classList.contains("tg")||t.classList.contains("ans"))){try{t.blur()}catch(x){}}
+ },true);
+ function state(){var a={};f.querySelectorAll("input.ans:checked").forEach(function(i){var s=i.id.split("_");a[s[0]]=s[1]});
+  var p=f.querySelector("input.pg:checked");return {a:a,p:p?p.id:"p1",rv:document.getElementById("rv").checked,y:window.scrollY||0,ts:Date.now()}}
+ function save(){if(!S)return;try{S.setItem(K,JSON.stringify(state()))}catch(e){}}
+ function loadDoubts(){if(!S)return {};try{return JSON.parse(S.getItem(DK)||"{}")||{}}catch(e){return {}}}
+ function saveDoubts(d){if(!S)return;try{S.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function collectDoubts(){var d=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(!id)return;var v=(ta.value||"").trim();if(v)d[id]=v;else delete d[id]});return d}
+ function persistDoubts(){saveDoubts(collectDoubts())}
+ var d=null;if(S){try{d=JSON.parse(S.getItem(K)||"null")}catch(e){d=null}}
+ if(d&&d.a){for(var n in d.a){var el=document.getElementById(n+"_"+d.a[n]);if(el)el.checked=true}
+  var pg=document.getElementById(d.p);if(pg)pg.checked=true;
+  var rvEl=document.getElementById("rv");if(rvEl)rvEl.checked=!!d.rv;
+  var y=d.y||0;requestAnimationFrame(function(){window.scrollTo(0,y);measureChrome()})}
+ window.__resume={key:K,storage:!!S,restored:!!(d&&d.a)};
+ (function(){var db=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(id&&db[id])ta.value=db[id]})})();
+ function scrollTopSafe(){
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(x){}
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);measureChrome()});
+ }
+ function scrollResIntoView(r){
+  if(!r)return;
+  var hd=document.querySelector(".hd");
+  var topPad=(hd?hd.getBoundingClientRect().bottom:0)+8;
+  var sec=r.closest("section");
+  var qnav=sec?sec.querySelector(".qnav"):null;
+  var live=document.querySelector(".live");
+  var botPad=(live?live.getBoundingClientRect().height:50)+(qnav?qnav.getBoundingClientRect().height:60)+8;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var rect=r.getBoundingClientRect();
+  if(rect.top<topPad||rect.bottom>vh-botPad){
+   var y=window.scrollY+rect.top-topPad;
+   try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}
+  }
+ }
+ f.addEventListener("change",function(e){var t=e.target;
+  if(t.classList.contains("pg")){var tp=document.getElementById("tp");if(tp)tp.checked=false;scrollTopSafe()}
+  if(t.id==="tp"){requestAnimationFrame(function(){measureChrome();if(t.checked){var hd=document.querySelector(".hd");if(hd)hd.scrollIntoView({block:"start"})}})}
+  save();
+  if(t.classList.contains("ans")){var r=t.parentNode.querySelector(".res");setTimeout(function(){scrollResIntoView(r)},60)}});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){ta.value=""});if(S)try{S.removeItem(DK)}catch(e){}scrollTopSafe();save()},0)});
+ var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(save,300)},{passive:true});
+ var dtm=null;f.addEventListener("input",function(e){if(e.target&&e.target.classList.contains("doubt-ta")){clearTimeout(dtm);dtm=setTimeout(persistDoubts,200)}});
+ function textOf(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+ function qMeta(sec){
+  var chosen=sec.querySelector("input.ans:checked"),correct=sec.querySelector("input.ans.c");
+  function optLine(inp){if(!inp)return "(not answered)";var lab=inp.nextElementSibling;return (textOf(lab&&lab.querySelector(".l"))+". "+textOf(lab&&lab.querySelector(".t"))).replace(/^\. /,"")}
+  var cred=sec.querySelector(".expl .credit");
+  var concept=cred?textOf(cred).replace(/^Concept:\s*/,""):"";
+  return {id:sec.id,qno:textOf(sec.querySelector(".qno"))||sec.id,subject:sec.getAttribute("data-s")||textOf(sec.querySelector(".tag")),concept:concept,stem:textOf(sec.querySelector(".stem")),chose:optLine(chosen),correct:optLine(correct),right:!!(chosen&&chosen.classList.contains("c")),answered:!!chosen};
+ }
+ function doubtPrompt(sec,doubtText){
+  var m=qMeta(sec);
+  return ["I have a doubt from my NEET PG quiz. Please explain it clearly.","","Quiz: "+quizName(),"Question: "+m.qno,"Subject / concept: "+m.subject+(m.concept?" — "+m.concept:""),"","Question:",m.stem,"","I chose: "+m.chose,"Correct answer: "+m.correct,"","My doubt:",(doubtText||"").trim()||"(no text typed)","","Please answer this doubt in the context of this question."].join("\n");
+ }
+ function resultsText(){
+  var r=0,w=0,na=0,body=[];
+  f.querySelectorAll("section.q").forEach(function(sec){
+   var m=qMeta(sec),dv=((sec.querySelector(".doubt-ta")||{}).value||"").trim();
+   if(!m.answered){na++;body.push("","— "+m.qno+" ["+m.subject+"] NOT ATTEMPTED")}
+   else{if(m.right)r++;else w++;body.push("","— "+m.qno+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(m.right?"RIGHT":"WRONG"));body.push("  Stem: "+m.stem);body.push("  I chose: "+m.chose);body.push("  Correct: "+m.correct)}
+   if(dv)body.push("  Doubt: "+dv);
+  });
+  return ["NEET PG quiz results to analyse","","Quiz: "+quizName(),"Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n");
+ }
+ function copyText(text){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+ }
+ function flash(el,msg,ok){if(!el)return;el.textContent=msg;el.className="doubt-fb "+(ok?"ok":"err");el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none"},2500)}
+ f.addEventListener("click",function(e){
+  var btn=e.target.closest(".doubt-copy");if(!btn)return;e.preventDefault();
+  var box=btn.closest(".doubt"),sec=btn.closest("section"),ta=box&&box.querySelector(".doubt-ta"),fb=box&&box.querySelector(".doubt-fb");
+  persistDoubts();
+  copyText(doubtPrompt(sec,ta?ta.value:"")).then(function(ok){if(ok!==false)flash(fb,"Copied! Paste it in Grok Bot chat",true);else flash(fb,"Couldn't copy — long-press and copy the text",false)});
+ });
+ function fill(){
+  var all=f.querySelectorAll("section.q"),r=0,w=0,na=[],wc=[],ds=[];
+  persistDoubts();
+  all.forEach(function(s){var c=s.querySelector("input.ans:checked"),ta=s.querySelector(".doubt-ta"),dv=ta&&ta.value.trim();if(dv)ds.push(s.id+": "+dv);if(!c){na.push(s.id.replace("q","Q"));return}if(c.classList.contains("c"))r++;else{w++;wc.push(c.getAttribute("data-tag"))}});
+  var dt=new Date(),ist="";try{ist=dt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST | "}catch(x){}
+  var ts=document.getElementById("f_ts"),sc=document.getElementById("f_score"),fn=document.getElementById("f_na"),fw=document.getElementById("f_wc"),fd=document.getElementById("f_doubts");
+  if(ts)ts.value=ist+dt.toISOString();
+  if(sc)sc.value=r+" correct, "+w+" wrong, "+na.length+" not attempted (of "+all.length+")";
+  if(fn)fn.value=na.join(", ")||"none";
+  if(fw)fw.value=wc.join(" || ")||"none";
+  if(fd)fd.value=ds.length?ds.join(" || "):"none";
+ }
+ function showCopyFallback(on){var c=document.getElementById("copyResWrap");if(!c)return;if(on)c.classList.add("is-fallback");else c.classList.remove("is-fallback")}
+ f.addEventListener("submit",function(e){
+  try{fill()}catch(x){}
+  if(!window.fetch||!window.FormData)return;
+  e.preventDefault();
+  var b=document.getElementById("sendBtn"),ok=document.getElementById("sentOk"),er=document.getElementById("sentErr");
+  function done(success,msg){
+   if(b){b.disabled=false;b.textContent=success?"📤 Send again":"📤 Send my results"}
+   if(ok){ok.style.display=success?"block":"none";if(success&&msg)ok.textContent=msg}
+   if(er){er.style.display=success?"none":"block";if(!success&&msg)er.textContent=msg}
+   if(!success)showCopyFallback(true);
+  }
+  if(b){b.disabled=true;b.textContent="Sending…"}
+  if(ok)ok.style.display="none";if(er)er.style.display="none";
+  var ac=typeof AbortController!=="undefined"?new AbortController():null;
+  var finished=false;
+  var to=setTimeout(function(){if(finished)return;try{if(ac)ac.abort()}catch(x){}if(!ac&&!finished){finished=true;done(false,"Couldn't send (timed out or network). Copy your results below and paste them in Grok Bot.")}},15000);
+  try{
+   var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
+   var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
+   var opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)};
+   if(ac)opts.signal=ac.signal;
+   fetch(url,opts).then(function(r){
+    var ct=(r.headers&&r.headers.get("content-type"))||"";
+    if(ct.indexOf("json")!==-1)return r.json();
+    return r.text().then(function(t){try{return JSON.parse(t)}catch(x){if(!r.ok)throw new Error("bad status");return {success:r.ok}}});
+   }).then(function(j){
+    var good=j&&(j.success===true||String(j.success).toLowerCase()==="true");
+    if(good){finished=true;done(true,"Sent! Tell Grok Bot to check your results.")}
+    else throw new Error("not success");
+   }).catch(function(){
+    if(finished)return;finished=true;
+    done(false,"Couldn't send (timed out or network). Copy your results below and paste them in Grok Bot.");
+   }).then(function(){clearTimeout(to)});
+  }catch(err){finished=true;clearTimeout(to);done(false,"Couldn't send. Copy your results below and paste them in Grok Bot.")}
+ });
+ var copyBtn=document.getElementById("copyResBtn");
+ if(copyBtn)copyBtn.addEventListener("click",function(){
+  try{fill()}catch(x){}
+  var fb=document.getElementById("copyResFb");
+  copyText(resultsText()).then(function(ok){if(fb){fb.style.display="block";fb.className="doubt-fb "+(ok!==false?"ok":"err");fb.textContent=ok!==false?"Copied! Paste it in Grok Bot chat":"Couldn't copy automatically — long-press and copy."}});
+ });
+ window.addEventListener("pagehide",function(){save();persistDoubts()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();persistDoubts()}});
+}catch(e){}})();
+</script>
+</body>
+</html>
