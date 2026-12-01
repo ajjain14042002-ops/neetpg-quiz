@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1202x-01",
+  "subject": "Psychiatry",
+  "concept": "CMS-style: Schneider's first-rank symptoms of schizophrenia",
+  "stem": "Which of the following are Schneider's first-rank symptoms of schizophrenia?\n1. Thought broadcasting\n2. Third-person auditory hallucinations that comment on the patient's actions\n3. Incongruous (inappropriate) affect\n4. Delusional perception\nSelect the CORRECT combination.",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "All four",
+   "C": "1, 2 and 4 only",
+   "D": "1, 2 and 3 only"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202x-02",
+  "subject": "Surgery",
+  "concept": "Posterior D1 ulcer – gastroduodenal artery bleed vs anterior perforation",
+  "stem": "Two patients with chronic duodenal ulcers present on the same night. Patient A has massive haematemesis; endoscopy shows a visible vessel in a posterior-wall ulcer of the first part of the duodenum. Patient B has sudden severe epigastric pain and a board-like abdomen, with free subdiaphragmatic air. The bleeding vessel in A, and the wall that typically perforates in B, are:",
+  "options": {
+   "A": "Left gastric artery; anterior wall of D1",
+   "B": "Splenic artery; posterior wall of D1",
+   "C": "Gastroduodenal artery; anterior wall of D1",
+   "D": "Gastroduodenal artery; posterior wall of D1"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202x-03",
+  "subject": "Microbiology",
+  "concept": "Elek's test – precipitin line means toxin, not species identification",
+  "stem": "A Corynebacterium isolate from a child with a tonsillar pseudomembrane is streaked on Elek's serum agar at right angles to a filter-paper strip soaked in diphtheria antitoxin. At 24–48 hours a white precipitin line of identity forms, continuous with the line of the positive-control streak. What does this result establish?",
+  "options": {
+   "A": "The isolate is confirmed as C. diphtheriae on biochemical grounds alone; toxin production is still untested",
+   "B": "The isolate produces diphtheria toxin (toxigenicity is confirmed)",
+   "C": "The organism contains volutin (metachromatic) granules, which is equivalent to toxin production",
+   "D": "The patient already has protective levels of circulating antitoxin"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1202x-04",
+  "subject": "Pharmacology",
+  "concept": "LOT benzodiazepines – glucuronidation-only metabolism in cirrhosis",
+  "stem": "A 55-year-old man with decompensated cirrhosis (Child-Pugh C, bilirubin 4.8 mg/dL, INR 2.0, previous hepatic encephalopathy) needs a benzodiazepine for severe insomnia while awaiting transplant. Which statement is CORRECT?",
+  "options": {
+   "A": "Midazolam is safest because it has no active metabolites and is independent of hepatic function",
+   "B": "Chlordiazepoxide remains first-line in cirrhosis because it is the standard alcohol-withdrawal benzodiazepine",
+   "C": "Oxazepam is preferred because it is cleared only by glucuronidation and has no active phase-I oxidative metabolite",
+   "D": "Diazepam is preferred because its long half-life gives smoother, more predictable control in liver failure"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202x-05",
+  "subject": "Anaesthesia",
+  "concept": "CMS-style: Malignant hyperthermia – earliest sign and specific treatment",
+  "stem": "Ten minutes after induction with halothane and succinylcholine, a young adult's end-tidal CO2 rises steeply despite increased minute ventilation. He then becomes tachycardic and the muscles feel rigid; core temperature is still only 37.8°C. Which statement is CORRECT?",
+  "options": {
+   "A": "The earliest sign is usually a sudden fall in end-tidal CO2; treat with intravenous calcium gluconate",
+   "B": "A high fever is required before the diagnosis can be made, so dantrolene should be withheld until core temperature exceeds 40°C",
+   "C": "The unexplained rise in end-tidal CO2 is the earliest reliable intra-operative sign of malignant hyperthermia; the specific treatment is intravenous dantrolene, and the trigger agents must be stopped",
+   "D": "This is almost certainly a porphyric crisis; switch the volatile agent to isoflurane and continue"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202x-06",
+  "subject": "Surgery",
+  "concept": "Triangle of pain vs triangle of doom – nerves lateral to the gonadal vessels",
+  "stem": "During a laparoscopic totally extraperitoneal (TEP) inguinal hernia repair, the surgeon avoids firing tacks in the area inferior to the iliopubic tract and lateral to the gonadal (testicular) vessels — the so-called triangle of pain. Which structures are at risk in this triangle?",
+  "options": {
+   "A": "Lateral femoral cutaneous nerve and the femoral branch of the genitofemoral nerve",
+   "B": "Inferior epigastric artery and vein",
+   "C": "Vas deferens and testicular vessels",
+   "D": "External iliac artery and vein"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202x-07",
+  "subject": "Biochemistry",
+  "concept": "Acute intermittent porphyria – PBG deaminase vs PCT (photosensitivity splitter)",
+  "stem": "A 27-year-old woman has recurrent attacks of severe abdominal pain, a proximal motor neuropathy and urine that darkens on standing. During attacks, urinary ALA and porphobilinogen are both markedly raised. She has never had blisters or photosensitivity. Which pairing is CORRECT?",
+  "options": {
+   "A": "The deficient enzyme is porphobilinogen deaminase (hydroxymethylbilane synthase); the lack of photosensitivity distinguishes this from porphyria cutanea tarda (uroporphyrinogen decarboxylase)",
+   "B": "The deficient enzyme is ferrochelatase; raised urinary PBG is the biochemical hallmark of erythropoietic protoporphyria",
+   "C": "The deficient enzyme is uroporphyrinogen decarboxylase; photosensitivity is typically absent in that disorder",
+   "D": "The deficient enzyme is ALA dehydratase; a strongly positive urinary PBG test is expected in that disorder"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202x-08",
+  "subject": "Pediatrics",
+  "concept": "WHO Plan C – 12-month cutoff: volumes right, clock wrong",
+  "stem": "An 11-month-old, well-nourished boy weighing 8.5 kg has severe dehydration from acute watery diarrhoea: lethargic, sunken eyes, skin pinch returns very slowly, unable to drink. A resident starts IV Ringer's lactate as 255 mL over 30 minutes, planning 595 mL over the next 2½ hours. Which statement best describes this plan?",
+  "options": {
+   "A": "The plan is entirely correct, because an 11-month-old is managed on the ≥12-month clock",
+   "B": "The first aliquot should have been 70 mL/kg over 30 minutes",
+   "C": "The volumes (30 mL/kg then 70 mL/kg) are correct, but because the infant is under 12 months the timings should be 1 hour then 5 hours, not 30 minutes then 2½ hours",
+   "D": "IV fluids are not indicated; WHO Plan B (ORS 75 mL/kg over 4 hours) should have been used"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202x-09",
+  "subject": "Pharmacology",
+  "concept": "CMS-style: Antithyroid drugs in pregnancy – PTU in the first trimester",
+  "stem": "A 28-year-old woman with Graves disease is found to be 7 weeks pregnant. Her free T4 is still high and she needs an antithyroid drug. Which choice is most appropriate in the first trimester, and why?",
+  "options": {
+   "A": "Carbimazole, because propylthiouracil is absolutely contraindicated throughout pregnancy",
+   "B": "Propylthiouracil, because carbimazole/methimazole is associated with aplasia cutis and choanal or oesophageal atresia (methimazole embryopathy) when used in early pregnancy",
+   "C": "Radioactive iodine now, because organogenesis is already complete at 7 weeks",
+   "D": "Continue carbimazole and switch to propylthiouracil only in the third trimester, to protect the fetal liver"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1202x-10",
+  "subject": "Anatomy",
+  "concept": "Scaphoid waist fracture – proximal pole AVN from retrograde flow",
+  "stem": "IMAGE-BASED: A 23-year-old fell on an outstretched hand and has anatomical-snuffbox tenderness. The radiograph shows a fracture through the waist of the scaphoid (arrow). Which fragment is at greatest risk of avascular necrosis, and why?",
+  "options": {
+   "A": "The distal fragment, because the blood supply enters at the proximal pole and runs antegrade",
+   "B": "The proximal fragment, because the palmar cutaneous branch of the median nerve enters the proximal pole and is disrupted",
+   "C": "Neither fragment, because a rich intra-osseous anastomosis makes avascular necrosis rare after a waist fracture",
+   "D": "The proximal fragment, because the main blood supply (dorsal scaphoid branch of the radial artery) enters at the distal pole and runs retrograde"
+  },
+  "correct": "D",
+  "image": "scaph_d"
+ },
+ {
+  "id": "D1202x-11",
+  "subject": "Biochemistry",
+  "concept": "Glycogen storage disease – Pompe vs von Gierke (hypoglycaemia splitter)",
+  "stem": "A 4-month-old boy has progressive floppiness, a large tongue and cardiomegaly. The ECG shows a very short PR interval and huge QRS voltages. Blood glucose, lactate and uric acid are normal, and he has never had a hypoglycaemic seizure. Which enzyme is deficient?",
+  "options": {
+   "A": "Lysosomal acid α-1,4-glucosidase (acid maltase)",
+   "B": "Muscle glycogen phosphorylase (McArdle disease)",
+   "C": "Debranching enzyme (amylo-1,6-glucosidase)",
+   "D": "Glucose-6-phosphatase"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202x-12",
+  "subject": "Pharmacology",
+  "concept": "CMS-style: Warfarin–rifampicin interaction – enzyme induction lowers INR",
+  "stem": "A 58-year-old man is stable on warfarin with an INR of 2.5. He is started on daily rifampicin as part of a four-drug regimen for sputum-positive pulmonary tuberculosis. Two weeks later, which change and mechanism are expected?",
+  "options": {
+   "A": "The INR falls, because rifampicin is a potent CYP enzyme inducer and accelerates warfarin metabolism",
+   "B": "The INR rises, because rifampicin inhibits warfarin metabolism",
+   "C": "The INR is unchanged, because rifampicin has no effect on CYP enzymes",
+   "D": "The INR rises because rifampicin displaces warfarin from albumin, and this is the dominant sustained effect"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202x-13",
+  "subject": "Medicine",
+  "concept": "Normotensive hypokalaemic alkalosis – BP excludes Liddle and Conn",
+  "stem": "A 24-year-old woman is investigated for recurrent muscle cramps and carpopedal spasm. Serum K+ 2.7 mEq/L, HCO3- 32 mEq/L, urine chloride 48 mEq/L. Her BP is 108/70 mmHg on repeated measurements, and she is not on diuretics. Which diagnosis is excluded by the blood-pressure finding alone?",
+  "options": {
+   "A": "Gitelman syndrome",
+   "B": "Bartter syndrome",
+   "C": "Surreptitious thiazide use",
+   "D": "Liddle syndrome"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1202x-14",
+  "subject": "Radiology",
+  "concept": "CMS-style: Sigmoid volvulus – coffee-bean sign and initial management",
+  "stem": "IMAGE-BASED: A 78-year-old man from a nursing home has abdominal distension, absolute constipation and colicky pain. He is haemodynamically stable, the abdomen is tympanic but soft, and there is no peritonitis. The supine abdominal radiograph is shown. Which statement is CORRECT?",
+  "options": {
+   "A": "This is caecal volvulus; immediate right hemicolectomy is required in every stable patient, and endoscopic decompression has no role",
+   "B": "This is sigmoid volvulus (a dilated, inverted-U or 'coffee-bean' loop arising from the pelvis, usually pointing toward the right upper quadrant); in the absence of peritonitis, the first step is flexible sigmoidoscopic decompression, with later elective sigmoidectomy",
+   "C": "This is gastric volvulus (Borchardt's triad); the immediate treatment is a barium swallow",
+   "D": "This is a large-bowel obstruction from an obstructing rectosigmoid carcinoma; urgent colonoscopic stenting is the first step in a soft abdomen"
+  },
+  "correct": "B",
+  "image": "volv_d"
+ },
+ {
+  "id": "D1202x-15",
+  "subject": "OBG",
+  "concept": "CMS-style: Magnesium sulphate in eclampsia – monitoring, antidote and neuroprotection",
+  "stem": "Regarding magnesium sulphate used in eclampsia, which statements are correct?\n1. It is the anticonvulsant of choice in eclampsia\n2. The earliest clinical warning of toxicity is loss of the patellar (deep tendon) reflex\n3. The specific antidote is intravenous calcium gluconate\n4. It has no role in foetal neuroprotection when early preterm birth is anticipated\nSelect the CORRECT combination.",
+  "options": {
+   "A": "All four",
+   "B": "2 and 3 only",
+   "C": "1, 2 and 3 only",
+   "D": "1 and 2 only"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202x-16",
+  "subject": "Pharmacology",
+  "concept": "Metformin – stop when eGFR falls below 30",
+  "stem": "A 64-year-old with type 2 diabetes has been stable on metformin 1 g twice daily. His eGFR has declined from 46 to 26 mL/min/1.73 m². He is currently well, with a normal bicarbonate and no acute illness. The most appropriate action is:",
+  "options": {
+   "A": "Stop metformin now; it is contraindicated once eGFR is below 30 mL/min/1.73 m² because of the risk of lactic acidosis",
+   "B": "Reduce the dose by half and continue it indefinitely at this eGFR",
+   "C": "Continue the same dose until eGFR falls below 15 mL/min/1.73 m²",
+   "D": "Stop only if iodinated contrast is planned; a stable eGFR of 26 is not itself a reason to discontinue"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202x-17",
+  "subject": "Microbiology",
+  "concept": "HBV serology – isolated IgM anti-HBc is the window, not recovery",
+  "stem": "A 29-year-old first-time blood donor had a short jaundice-like illness 7 weeks ago and now feels well. Screening shows: HBsAg negative, anti-HBs negative, IgM anti-HBc positive, IgG anti-HBc negative. The BEST interpretation is:",
+  "options": {
+   "A": "Window period of acute hepatitis B: HBsAg has cleared but anti-HBs has not yet appeared, so IgM anti-HBc is the only marker",
+   "B": "Resolved past infection with lasting natural immunity",
+   "C": "Chronic hepatitis B with an HBsAg-negative escape mutant",
+   "D": "Successful hepatitis B vaccination"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202x-18",
+  "subject": "Dermatology",
+  "concept": "Bullous pemphigoid vs pemphigus – tense bullae, subepidermal linear IgG",
+  "stem": "IMAGE-BASED: A 78-year-old man had intense itching, then developed the tense, intact blisters shown, mainly on the thighs and flexures. The oral mucosa is spared, and firm pressure on normal-looking skin does not shear off the epidermis (Nikolsky negative). Which finding is expected?",
+  "options": {
+   "A": "Subcorneal split with neutrophils and a negative direct immunofluorescence",
+   "B": "Granular IgA at the tips of the dermal papillae",
+   "C": "Suprabasal acantholysis with intercellular 'fishnet' IgG (desmoglein 3)",
+   "D": "Subepidermal blister with linear IgG and C3 along the basement membrane zone (antibodies to BP180/BPAG2 and BP230)"
+  },
+  "correct": "D",
+  "image": "bp_d"
+ },
+ {
+  "id": "D1202x-19",
+  "subject": "PSM",
+  "concept": "Screening predictive values – NPV falls as prevalence rises",
+  "stem": "A screening test has sensitivity 90% and specificity 90%, which do not change with the population tested. In a community with 1% prevalence, the negative predictive value is about 99.9%. The same test is then used in a clinic where prevalence is 30%. Which change occurs?",
+  "options": {
+   "A": "NPV rises because more true positives improve the post-test probability of being disease-free",
+   "B": "Sensitivity falls because more false negatives appear at higher prevalence",
+   "C": "Both PPV and NPV rise because the test is being used in a richer case-mix",
+   "D": "NPV falls (to about 95%), while PPV rises and sensitivity and specificity stay the same"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1202x-20",
+  "subject": "Orthopedics",
+  "concept": "Clear cell chondrosarcoma – adult epiphysis with chondroid matrix",
+  "stem": "A 44-year-old man has had aching pain in the right hip for 8 months. The physis of the proximal femur fused decades ago. The X-ray shows a well-defined epiphyseal lesion in the femoral head with stippled chondroid calcification. Which diagnosis is most likely, and which feature most reliably separates it from giant cell tumour?",
+  "options": {
+   "A": "Giant cell tumour; the patient's age alone",
+   "B": "Conventional central osteosarcoma; the epiphyseal location",
+   "C": "Chondroblastoma; extension of the lesion to subchondral bone",
+   "D": "Clear cell chondrosarcoma; the mineralised chondroid matrix"
+  },
+  "correct": "D",
+  "image": null
+ }
+]
