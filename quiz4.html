@@ -1088,6 +1088,7 @@ form:has(input[name="Q4-01"].w:checked) .pal label[for="p1"],form:has(input[name
   e.preventDefault();
   var b=document.getElementById("sendBtn"),ok=document.getElementById("sentOk"),er=document.getElementById("sentErr");
   function done(success,msg){
+   try{clearTimeout(slow1)}catch(x){}
    if(b){b.disabled=false;b.textContent=success?"📤 Send again":"📤 Send my results"}
    if(ok){ok.style.display=success?"block":"none";if(success&&msg)ok.textContent=msg}
    if(er){er.style.display=success?"none":"block";if(!success&&msg)er.textContent=msg}
@@ -1097,7 +1098,8 @@ form:has(input[name="Q4-01"].w:checked) .pal label[for="p1"],form:has(input[name
   if(ok)ok.style.display="none";if(er)er.style.display="none";
   var ac=typeof AbortController!=="undefined"?new AbortController():null;
   var finished=false;
-  var to=setTimeout(function(){if(finished)return;try{if(ac)ac.abort()}catch(x){}if(!ac&&!finished){finished=true;done(false,"Couldn't send (timed out or network). Copy your results below and paste them in Grok Bot.")}},15000);
+  /*SLOW_SEND_PATCH*/var slow1=setTimeout(function(){if(!finished&&b)b.textContent="Sending… slow server, keep this page open (up to 1 min)"},6000);
+  var to=setTimeout(function(){if(finished)return;try{if(ac)ac.abort()}catch(x){}if(!ac&&!finished){finished=true;done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.")}},120000);
   try{
    var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
    var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
@@ -1113,7 +1115,7 @@ form:has(input[name="Q4-01"].w:checked) .pal label[for="p1"],form:has(input[name
     else throw new Error("not success");
    }).catch(function(){
     if(finished)return;finished=true;
-    done(false,"Couldn't send (timed out or network). Copy your results below and paste them in Grok Bot.");
+    done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.");
    }).then(function(){clearTimeout(to)});
   }catch(err){finished=true;clearTimeout(to);done(false,"Couldn't send. Copy your results below and paste them in Grok Bot.")}
  });

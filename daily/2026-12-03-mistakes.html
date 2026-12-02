@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NEET PG Mistakes 20 – 3 Dec 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2233;--muted:#667085;--border:#e3e7ef;--accent:#4f46e5;--accent2:#eef0ff;
+--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--chip:#f0f2f7;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--live-h:calc(44px + var(--sab));--hd-h:calc(88px + var(--sat));--qnav-h:62px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171d2b;--text:#e7eaf2;--muted:#98a2b3;--border:#2a3245;--accent:#818cf8;--accent2:#232a45;
+--ok:#22c55e;--okbg:#10291b;--bad:#f87171;--badbg:#341618;--chip:#202838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;scroll-padding-top:var(--hd-h);scroll-padding-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+html,body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+body{margin:0}
+form{max-width:720px;margin:0 auto;padding:0 max(14px,var(--sal)) calc(var(--live-h) + var(--qnav-h) + 12px) max(14px,var(--sar))}
+/* Visually hide radios/toggles WITHOUT position:fixed at the top of the screen.
+   Fixed 1px radios at top:0 made iOS Safari focus-scroll, leaving the header
+   visible but untappable, and Prev/Next jumped out of the visual viewport. */
+input.pg,input.ans,input.tg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + var(--sat)) 0 8px;border-bottom:1px solid var(--border)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-weight:700;font-size:15px}
+.score{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-align:center;user-select:none;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:13px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.dis{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.hy{background:var(--chip);color:var(--muted);font-weight:600}
+.qno{font-size:13px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;font-weight:600;margin:12px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:relative}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer;min-height:56px;touch-action:manipulation}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt .t{flex:1;padding-top:3px}
+.opt .m{font-weight:800;padding-top:3px}
+.opt:active{transform:scale(.99)}
+/* answer feedback (works with scripts OFF) */
+input.c:checked+.opt,.opts:has(input.ans:checked) input.c+.opt{border-color:var(--ok);background:var(--okbg)}
+input.c:checked+.opt .l,.opts:has(input.ans:checked) input.c+.opt .l{background:var(--ok);border-color:var(--ok);color:#fff}
+input.c:checked+.opt .m::after,.opts:has(input.ans:checked) input.c+.opt .m::after{content:"✓"}
+input.w:checked+.opt{border-color:var(--bad);background:var(--badbg)}
+input.w:checked+.opt .l{background:var(--bad);border-color:var(--bad);color:#fff}
+input.w:checked+.opt .m::after{content:"✗"}
+.opts:has(input.ans:checked) .opt{pointer-events:none;cursor:default}
+input.ans:checked~.opt{pointer-events:none}
+.res{display:none;scroll-margin-top:calc(var(--hd-h) + 8px);scroll-margin-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+input.ans:checked~.res{display:block}
+.verdict{margin-top:14px;font-weight:800;font-size:16px;display:none}
+.okv{color:var(--ok)}.badv{color:var(--bad)}
+input.c:checked~.res .okv,input.w:checked~.res .badv{display:block}
+.expl{margin-top:8px;border-top:1px dashed var(--border);padding-top:10px}
+.expl h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.expl p{margin:0 0 10px}
+.one{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}
+/* Sticky Prev/Next stay above the fixed score bar and never slide under it
+   when an explanation expands or iOS resizes the visual viewport. */
+.qnav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:var(--live-h);z-index:4;background:var(--bg);padding:8px 0;border-top:1px solid var(--border)}
+.qnav>*{flex:1}
+.doubt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.doubt-title{font-weight:700;font-size:14px;margin:0 0 8px}
+.doubt-ta{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;min-height:84px;resize:vertical;margin:0 0 8px}
+.doubt-ta:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.doubt .doubt-copy{width:100%}
+.doubt-fb{display:none;font-weight:700;font-size:13px;margin-top:8px}
+.doubt-fb.ok{color:var(--ok);display:block}
+.doubt-fb.err{color:var(--bad);display:block}
+/* paging: keep inactive pages in the DOM for CSS counters, but do NOT park
+   them far off-screen (iOS Safari expands the scrollable overflow). */
+main{position:relative}
+main>section{position:absolute;visibility:hidden;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);left:0;top:0;margin:0;pointer-events:none}
+/* palette */
+.palwrap{display:none}
+#tp:checked~.ph .palwrap{display:block}
+#tp:checked~.ph .palbtn-open{display:none}
+#tp:not(:checked)~.ph .palbtn-close{display:none}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.pal label{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;min-height:38px;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--border)}
+/* live score via CSS counters (no JS needed) — fixed at the bottom, above the home indicator */
+.live{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 14px calc(8px + var(--sab));font-size:14px;text-align:center;z-index:5}
+.live b.r::after{content:counter(r)}
+.live b.w::after{content:counter(w)}
+.sum-r::after{content:counter(r)}.sum-w::after{content:counter(w)}
+.big{font-size:36px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* review-wrong mode: show every wrongly answered question as a list */
+.rvbar{display:none;position:sticky;top:0;z-index:6;background:var(--card);padding:12px 16px;margin-top:10px;padding-top:calc(12px + var(--sat))}
+#rv:checked~.rvbar{display:block}
+#rv:checked~main>section{position:absolute!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;left:0!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#rv:checked~main>section.q:has(input.w:checked){position:static!important;visibility:visible!important;height:auto!important;width:auto!important;overflow:visible!important;left:auto!important;clip:auto!important;clip-path:none!important;pointer-events:auto!important}
+#rv:checked~main .qnav{display:none}
+#rv:checked~.ph{display:none}
+/* in-page reset confirm */
+.rcbox{display:none}
+#rc:checked~main .rcbox{display:block}
+#rc:checked~main .rcopen{display:none}
+.qimg{margin:10px 0 2px}.qimg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--border);background:#000}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.send{margin-top:14px}.send .btn{width:100%}
+.sent-ok{display:none;color:var(--ok);font-weight:700;margin-top:8px}
+.sent-err{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.copy-res-wrap{margin-top:10px}
+.copy-res-wrap.is-fallback #copyResBtn{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+form{counter-reset:r 0 w 0 s0r 0 s0w 0 s1r 0 s1w 0 s2r 0 s2w 0 s3r 0 s3w 0 s4r 0 s4w 0 s5r 0 s5w 0 s6r 0 s6w 0 s7r 0 s7w 0 s8r 0 s8w 0}
+.s0.c:checked{counter-increment:r s0r}
+.s0.w:checked{counter-increment:w s0w}
+.s1.c:checked{counter-increment:r s1r}
+.s1.w:checked{counter-increment:w s1w}
+.s2.c:checked{counter-increment:r s2r}
+.s2.w:checked{counter-increment:w s2w}
+.s3.c:checked{counter-increment:r s3r}
+.s3.w:checked{counter-increment:w s3w}
+.s4.c:checked{counter-increment:r s4r}
+.s4.w:checked{counter-increment:w s4w}
+.s5.c:checked{counter-increment:r s5r}
+.s5.w:checked{counter-increment:w s5w}
+.s6.c:checked{counter-increment:r s6r}
+.s6.w:checked{counter-increment:w s6w}
+.s7.c:checked{counter-increment:r s7r}
+.s7.w:checked{counter-increment:w s7w}
+.s8.c:checked{counter-increment:r s8r}
+.s8.w:checked{counter-increment:w s8w}
+#p1:checked~main #q1,#p2:checked~main #q2,#p3:checked~main #q3,#p4:checked~main #q4,#p5:checked~main #q5,#p6:checked~main #q6,#p7:checked~main #q7,#p8:checked~main #q8,#p9:checked~main #q9,#p10:checked~main #q10,#p11:checked~main #q11,#p12:checked~main #q12,#p13:checked~main #q13,#p14:checked~main #q14,#p15:checked~main #q15,#p16:checked~main #q16,#p17:checked~main #q17,#p18:checked~main #q18,#p19:checked~main #q19,#p20:checked~main #q20,#p21:checked~main #q21{position:static;visibility:visible;height:auto;overflow:visible;width:auto;left:auto;clip:auto;clip-path:none;pointer-events:auto}
+form:has(input[name="M1203-01"].c:checked) .pal label[for="p1"],form:has(input[name="M1203-02"].c:checked) .pal label[for="p2"],form:has(input[name="M1203-03"].c:checked) .pal label[for="p3"],form:has(input[name="M1203-04"].c:checked) .pal label[for="p4"],form:has(input[name="M1203-05"].c:checked) .pal label[for="p5"],form:has(input[name="M1203-06"].c:checked) .pal label[for="p6"],form:has(input[name="M1203-07"].c:checked) .pal label[for="p7"],form:has(input[name="M1203-08"].c:checked) .pal label[for="p8"],form:has(input[name="M1203-09"].c:checked) .pal label[for="p9"],form:has(input[name="M1203-10"].c:checked) .pal label[for="p10"],form:has(input[name="M1203-11"].c:checked) .pal label[for="p11"],form:has(input[name="M1203-12"].c:checked) .pal label[for="p12"],form:has(input[name="M1203-13"].c:checked) .pal label[for="p13"],form:has(input[name="M1203-14"].c:checked) .pal label[for="p14"],form:has(input[name="M1203-15"].c:checked) .pal label[for="p15"],form:has(input[name="M1203-16"].c:checked) .pal label[for="p16"],form:has(input[name="M1203-17"].c:checked) .pal label[for="p17"],form:has(input[name="M1203-18"].c:checked) .pal label[for="p18"],form:has(input[name="M1203-19"].c:checked) .pal label[for="p19"],form:has(input[name="M1203-20"].c:checked) .pal label[for="p20"]{background:var(--ok);border-color:var(--ok);color:#fff}
+form:has(input[name="M1203-01"].w:checked) .pal label[for="p1"],form:has(input[name="M1203-02"].w:checked) .pal label[for="p2"],form:has(input[name="M1203-03"].w:checked) .pal label[for="p3"],form:has(input[name="M1203-04"].w:checked) .pal label[for="p4"],form:has(input[name="M1203-05"].w:checked) .pal label[for="p5"],form:has(input[name="M1203-06"].w:checked) .pal label[for="p6"],form:has(input[name="M1203-07"].w:checked) .pal label[for="p7"],form:has(input[name="M1203-08"].w:checked) .pal label[for="p8"],form:has(input[name="M1203-09"].w:checked) .pal label[for="p9"],form:has(input[name="M1203-10"].w:checked) .pal label[for="p10"],form:has(input[name="M1203-11"].w:checked) .pal label[for="p11"],form:has(input[name="M1203-12"].w:checked) .pal label[for="p12"],form:has(input[name="M1203-13"].w:checked) .pal label[for="p13"],form:has(input[name="M1203-14"].w:checked) .pal label[for="p14"],form:has(input[name="M1203-15"].w:checked) .pal label[for="p15"],form:has(input[name="M1203-16"].w:checked) .pal label[for="p16"],form:has(input[name="M1203-17"].w:checked) .pal label[for="p17"],form:has(input[name="M1203-18"].w:checked) .pal label[for="p18"],form:has(input[name="M1203-19"].w:checked) .pal label[for="p19"],form:has(input[name="M1203-20"].w:checked) .pal label[for="p20"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#p1:checked~.ph .pal label[for="p1"],#p2:checked~.ph .pal label[for="p2"],#p3:checked~.ph .pal label[for="p3"],#p4:checked~.ph .pal label[for="p4"],#p5:checked~.ph .pal label[for="p5"],#p6:checked~.ph .pal label[for="p6"],#p7:checked~.ph .pal label[for="p7"],#p8:checked~.ph .pal label[for="p8"],#p9:checked~.ph .pal label[for="p9"],#p10:checked~.ph .pal label[for="p10"],#p11:checked~.ph .pal label[for="p11"],#p12:checked~.ph .pal label[for="p12"],#p13:checked~.ph .pal label[for="p13"],#p14:checked~.ph .pal label[for="p14"],#p15:checked~.ph .pal label[for="p15"],#p16:checked~.ph .pal label[for="p16"],#p17:checked~.ph .pal label[for="p17"],#p18:checked~.ph .pal label[for="p18"],#p19:checked~.ph .pal label[for="p19"],#p20:checked~.ph .pal label[for="p20"]{outline:3px solid var(--accent);outline-offset:1px}
+.c-s0r::after{content:counter(s0r)}.c-s0w::after{content:counter(s0w)}
+.c-s1r::after{content:counter(s1r)}.c-s1w::after{content:counter(s1w)}
+.c-s2r::after{content:counter(s2r)}.c-s2w::after{content:counter(s2w)}
+.c-s3r::after{content:counter(s3r)}.c-s3w::after{content:counter(s3w)}
+.c-s4r::after{content:counter(s4r)}.c-s4w::after{content:counter(s4w)}
+.c-s5r::after{content:counter(s5r)}.c-s5w::after{content:counter(s5w)}
+.c-s6r::after{content:counter(s6r)}.c-s6w::after{content:counter(s6w)}
+.c-s7r::after{content:counter(s7r)}.c-s7w::after{content:counter(s7w)}
+.c-s8r::after{content:counter(s8r)}.c-s8w::after{content:counter(s8w)}
+.stem{white-space:pre-line}</style>
+</head>
+<body>
+<form id="quiz" autocomplete="off" action="https://formsubmit.co/ad00935d28258f1287be438f3a666fd7" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="NEET PG Mistakes 20 – 2026-12-03 – results">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://ajjain14042002-ops.github.io/neetpg-quiz/daily/2026-12-03-mistakes.html?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
+<input type="hidden" name="quiz" value="Mistakes 20 – 2026-12-03">
+<input type="hidden" name="submitted_at" id="f_ts" value="(no-JS submit – see email timestamp)">
+<input type="hidden" name="score" id="f_score" value="see answers below">
+<input type="hidden" name="not_attempted" id="f_na" value="">
+<input type="hidden" name="wrong_concepts" id="f_wc" value="">
+<input type="hidden" name="doubts" id="f_doubts" value="">
+<input type="radio" name="pg" class="pg" id="p1" value="last viewed page 1" checked><input type="radio" name="pg" class="pg" id="p2" value="last viewed page 2"><input type="radio" name="pg" class="pg" id="p3" value="last viewed page 3"><input type="radio" name="pg" class="pg" id="p4" value="last viewed page 4"><input type="radio" name="pg" class="pg" id="p5" value="last viewed page 5"><input type="radio" name="pg" class="pg" id="p6" value="last viewed page 6"><input type="radio" name="pg" class="pg" id="p7" value="last viewed page 7"><input type="radio" name="pg" class="pg" id="p8" value="last viewed page 8"><input type="radio" name="pg" class="pg" id="p9" value="last viewed page 9"><input type="radio" name="pg" class="pg" id="p10" value="last viewed page 10"><input type="radio" name="pg" class="pg" id="p11" value="last viewed page 11"><input type="radio" name="pg" class="pg" id="p12" value="last viewed page 12"><input type="radio" name="pg" class="pg" id="p13" value="last viewed page 13"><input type="radio" name="pg" class="pg" id="p14" value="last viewed page 14"><input type="radio" name="pg" class="pg" id="p15" value="last viewed page 15"><input type="radio" name="pg" class="pg" id="p16" value="last viewed page 16"><input type="radio" name="pg" class="pg" id="p17" value="last viewed page 17"><input type="radio" name="pg" class="pg" id="p18" value="last viewed page 18"><input type="radio" name="pg" class="pg" id="p19" value="last viewed page 19"><input type="radio" name="pg" class="pg" id="p20" value="last viewed page 20"><input type="radio" name="pg" class="pg" id="p21" value="last viewed page 21">
+<input type="checkbox" class="tg" id="tp"><input type="checkbox" class="tg" id="rv"><input type="checkbox" class="tg" id="rc">
+<div class="hd ph">
+ <div class="top"><div class="title"><a href="./" style="color:inherit;text-decoration:none">‹ Menu</a> · NEET PG Mistakes 20 – 3 Dec 2026</div><div class="score">Not timed · 20 questions</div></div>
+ <div class="row">
+  <label class="btn small palbtn-open" for="tp">▦ Question palette</label>
+  <label class="btn small palbtn-close" for="tp">✕ Close palette</label>
+  <label class="btn small" for="p21">📊 Summary</label>
+ </div>
+ <div class="palwrap card">
+  <b>Jump to question</b>
+  <div class="pal"><label for="p1">1</label><label for="p2">2</label><label for="p3">3</label><label for="p4">4</label><label for="p5">5</label><label for="p6">6</label><label for="p7">7</label><label for="p8">8</label><label for="p9">9</label><label for="p10">10</label><label for="p11">11</label><label for="p12">12</label><label for="p13">13</label><label for="p14">14</label><label for="p15">15</label><label for="p16">16</label><label for="p17">17</label><label for="p18">18</label><label for="p19">19</label><label for="p20">20</label></div>
+  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Wrong</span><span><i></i>Not attempted</span></div>
+ </div>
+</div>
+<div class="rvbar card"><b>Reviewing your wrong answers</b> (scroll down)<div class="row"><label class="btn primary" for="rv">✕ Exit review</label></div></div>
+<main>
+<section class="q card" id="q1" data-s="Microbiology">
+<div class="meta"><span class="qno">Question 1 of 20</span><span><span class="tag">Microbiology</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A saline wet mount of stool from a 50-year-old farmer from Assam shows the larva in the image (a short buccal cavity and a prominent genital primordium). He has 12% eosinophilia and abdominal discomfort, and is about to start high-dose prednisolone for pemphigus vulgaris. Which management is CORRECT?</div><div class="qimg"><img src="../img/d1202_strongyloides.jpg" alt="Image for question 1" loading="lazy"></div>
+<div class="opts"><input type="radio" class="ans w s3" name="M1203-01" id="a1_0" value="M1203-01 | Microbiology | Strongyloides – ivermectin before steroids; larvae, not eggs, in stool | chose A: Give a single dose of albendazole 400 mg, which is enough to clear this parasite | correct D: Treat with ivermectin before or along with starting steroids, even though he has few symptoms | WRONG" data-tag="M1203-01 Microbiology: Strongyloides – ivermectin before steroids; larvae, not eggs, in stool"><label class="opt" for="a1_0"><span class="l">A</span><span class="t">Give a single dose of albendazole 400 mg, which is enough to clear this parasite</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="M1203-01" id="a1_1" value="M1203-01 | Microbiology | Strongyloides – ivermectin before steroids; larvae, not eggs, in stool | chose B: Defer treatment unless he becomes symptomatic, because rhabditiform larvae in stool are not infective | correct D: Treat with ivermectin before or along with starting steroids, even though he has few symptoms | WRONG" data-tag="M1203-01 Microbiology: Strongyloides – ivermectin before steroids; larvae, not eggs, in stool"><label class="opt" for="a1_1"><span class="l">B</span><span class="t">Defer treatment unless he becomes symptomatic, because rhabditiform larvae in stool are not infective</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="M1203-01" id="a1_2" value="M1203-01 | Microbiology | Strongyloides – ivermectin before steroids; larvae, not eggs, in stool | chose C: Give praziquantel, the drug of choice for this nematode | correct D: Treat with ivermectin before or along with starting steroids, even though he has few symptoms | WRONG" data-tag="M1203-01 Microbiology: Strongyloides – ivermectin before steroids; larvae, not eggs, in stool"><label class="opt" for="a1_2"><span class="l">C</span><span class="t">Give praziquantel, the drug of choice for this nematode</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="M1203-01" id="a1_3" value="M1203-01 | Microbiology | Strongyloides – ivermectin before steroids; larvae, not eggs, in stool | chose D: Treat with ivermectin before or along with starting steroids, even though he has few symptoms | correct D: Treat with ivermectin before or along with starting steroids, even though he has few symptoms | RIGHT" data-tag="M1203-01 Microbiology: Strongyloides – ivermectin before steroids; larvae, not eggs, in stool"><label class="opt" for="a1_3"><span class="l">D</span><span class="t">Treat with ivermectin before or along with starting steroids, even though he has few symptoms</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Treat with ivermectin before or along with starting steroids, even though he has few symptoms</div>
+<div class="expl"><h4>Explanation</h4><p>The image shows a rhabditiform larva of Strongyloides stercoralis: a short buccal cavity and a prominent genital primordium. Eggs hatch in the gut mucosa, so stool shows larvae, not eggs. These rhabditiform larvae are the diagnostic stage. Some change into infective filariform larvae inside the gut and re-penetrate the bowel wall or perianal skin (autoinfection). Autoinfection lets the infection persist silently for decades, and corticosteroids (and HTLV-1) trigger hyperinfection or dissemination with sepsis and meningitis. So any patient from an endemic area with proven infection, and often even a suspected one, must receive ivermectin (200 µg/kg, usually for 2 days) before or with steroids. Single-dose albendazole is inadequate. Praziquantel is for flukes and tapeworms, not for nematodes.</p><div class="one"><b>One-liner to remember: Strongyloides + steroids coming = ivermectin first. Stool shows LARVAE (rhabditiform), not eggs.</b></div><div class="credit">Concept: Strongyloides – ivermectin before steroids; larvae, not eggs, in stool</div><div class="credit">Image: Strongyloides larva, saline wet mount of stool – Ajay Kumar Chaurasiya / Wikimedia Commons, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Larva_of_Strongyloides_in_Saline_wet_mount_of_stool_microscopy.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q1" aria-label="Doubt about question 1"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><span class="btn dis">‹ Prev</span><label class="btn primary" for="p2">Next ›</label></div>
+</section>
+<section class="q card" id="q2" data-s="Psychiatry">
+<div class="meta"><span class="qno">Question 2 of 20</span><span><span class="tag">Psychiatry</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 26-year-old man with 5 months of odd behaviour describes the experiences below. Which ONE is NOT a Schneiderian first-rank symptom?</div>
+<div class="opts"><input type="radio" class="ans w s7" name="M1203-02" id="a2_0" value="M1203-02 | Psychiatry | Schneider FRS – NOT-stem: second-person command voice is not first-rank | chose A: He hears two voices discussing him in the third person: &#x27;He is going to the kitchen now&#x27; | correct D: A voice speaks directly to him, saying &#x27;You must jump from the bridge&#x27; | WRONG" data-tag="M1203-02 Psychiatry: Schneider FRS – NOT-stem: second-person command voice is not first-rank"><label class="opt" for="a2_0"><span class="l">A</span><span class="t">He hears two voices discussing him in the third person: &#x27;He is going to the kitchen now&#x27;</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="M1203-02" id="a2_1" value="M1203-02 | Psychiatry | Schneider FRS – NOT-stem: second-person command voice is not first-rank | chose B: While he is not intending to move, he feels his left arm is lifted by an outside force | correct D: A voice speaks directly to him, saying &#x27;You must jump from the bridge&#x27; | WRONG" data-tag="M1203-02 Psychiatry: Schneider FRS – NOT-stem: second-person command voice is not first-rank"><label class="opt" for="a2_1"><span class="l">B</span><span class="t">While he is not intending to move, he feels his left arm is lifted by an outside force</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="M1203-02" id="a2_2" value="M1203-02 | Psychiatry | Schneider FRS – NOT-stem: second-person command voice is not first-rank | chose C: He is certain that a machine is removing his thoughts from his head | correct D: A voice speaks directly to him, saying &#x27;You must jump from the bridge&#x27; | WRONG" data-tag="M1203-02 Psychiatry: Schneider FRS – NOT-stem: second-person command voice is not first-rank"><label class="opt" for="a2_2"><span class="l">C</span><span class="t">He is certain that a machine is removing his thoughts from his head</span><span class="m"></span></label>
+<input type="radio" class="ans c s7" name="M1203-02" id="a2_3" value="M1203-02 | Psychiatry | Schneider FRS – NOT-stem: second-person command voice is not first-rank | chose D: A voice speaks directly to him, saying &#x27;You must jump from the bridge&#x27; | correct D: A voice speaks directly to him, saying &#x27;You must jump from the bridge&#x27; | RIGHT" data-tag="M1203-02 Psychiatry: Schneider FRS – NOT-stem: second-person command voice is not first-rank"><label class="opt" for="a2_3"><span class="l">D</span><span class="t">A voice speaks directly to him, saying &#x27;You must jump from the bridge&#x27;</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. A voice speaks directly to him, saying &#x27;You must jump from the bridge&#x27;</div>
+<div class="expl"><h4>Explanation</h4><p>Schneider&#x27;s first-rank symptoms are: audible thoughts (thought echo); voices arguing; voices commenting on his actions (third-person); somatic passivity; thought withdrawal, insertion and broadcasting; delusional perception; and made feelings, impulses and acts (passivity). Here the arm being lifted is somatic passivity, the two voices talking about him in the third person are &#x27;voices arguing/commenting&#x27;, and the machine removing thoughts is thought withdrawal. A voice that addresses him directly in the second person (&#x27;you must...&#x27;) is a command hallucination. It is common in schizophrenia and in psychotic depression but is NOT first-rank. The stem asks for the one that is NOT first-rank, so the second-person command is the answer.</p><div class="one"><b>One-liner to remember: FRS voices talk ABOUT him (third person). A voice that talks TO him (&#x27;you&#x27;) is not first-rank.</b></div><div class="credit">Concept: Schneider FRS – NOT-stem: second-person command voice is not first-rank</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q2" aria-label="Doubt about question 2"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p1">‹ Prev</label><label class="btn primary" for="p3">Next ›</label></div>
+</section>
+<section class="q card" id="q3" data-s="Orthopedics">
+<div class="meta"><span class="qno">Question 3 of 20</span><span><span class="tag">Orthopedics</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">After closed reduction of a displaced supracondylar fracture of the humerus in a 6-year-old, which statement is CORRECT?</div>
+<div class="opts"><input type="radio" class="ans w s4" name="M1203-03" id="a3_0" value="M1203-03 | Orthopedics | Supracondylar fracture – pink versus white pulseless hand after reduction | chose A: Arterial injury occurs mainly with flexion-type fractures | correct D: If the hand stays white and cold, the brachial artery should be explored urgently, whereas a warm, pink hand without a palpable radial pulse can be observed with serial checks | WRONG" data-tag="M1203-03 Orthopedics: Supracondylar fracture – pink versus white pulseless hand after reduction"><label class="opt" for="a3_0"><span class="l">A</span><span class="t">Arterial injury occurs mainly with flexion-type fractures</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="M1203-03" id="a3_1" value="M1203-03 | Orthopedics | Supracondylar fracture – pink versus white pulseless hand after reduction | chose B: A cast in more than 120° of flexion is the safest way to maintain the reduction | correct D: If the hand stays white and cold, the brachial artery should be explored urgently, whereas a warm, pink hand without a palpable radial pulse can be observed with serial checks | WRONG" data-tag="M1203-03 Orthopedics: Supracondylar fracture – pink versus white pulseless hand after reduction"><label class="opt" for="a3_1"><span class="l">B</span><span class="t">A cast in more than 120° of flexion is the safest way to maintain the reduction</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="M1203-03" id="a3_2" value="M1203-03 | Orthopedics | Supracondylar fracture – pink versus white pulseless hand after reduction | chose C: A pulseless hand always needs angiography before any further manipulation | correct D: If the hand stays white and cold, the brachial artery should be explored urgently, whereas a warm, pink hand without a palpable radial pulse can be observed with serial checks | WRONG" data-tag="M1203-03 Orthopedics: Supracondylar fracture – pink versus white pulseless hand after reduction"><label class="opt" for="a3_2"><span class="l">C</span><span class="t">A pulseless hand always needs angiography before any further manipulation</span><span class="m"></span></label>
+<input type="radio" class="ans c s4" name="M1203-03" id="a3_3" value="M1203-03 | Orthopedics | Supracondylar fracture – pink versus white pulseless hand after reduction | chose D: If the hand stays white and cold, the brachial artery should be explored urgently, whereas a warm, pink hand without a palpable radial pulse can be observed with serial checks | correct D: If the hand stays white and cold, the brachial artery should be explored urgently, whereas a warm, pink hand without a palpable radial pulse can be observed with serial checks | RIGHT" data-tag="M1203-03 Orthopedics: Supracondylar fracture – pink versus white pulseless hand after reduction"><label class="opt" for="a3_3"><span class="l">D</span><span class="t">If the hand stays white and cold, the brachial artery should be explored urgently, whereas a warm, pink hand without a palpable radial pulse can be observed with serial checks</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. If the hand stays white and cold, the brachial artery should be explored urgently, whereas a warm, pink hand without a palpable radial pulse can be observed with serial checks</div>
+<div class="expl"><h4>Explanation</h4><p>The brachial artery can be kinked, tethered or entrapped by the fracture, which is why the pulse is checked before and after reduction. A hand that is pink and warm with good capillary refill after reduction is adequately perfused through collaterals, and observation is acceptable. A white, cold hand after reduction shows persistent ischaemia, and urgent exploration (and release of the artery) is needed. Angiography should not delay this. Arterial injury is mostly with the extension type. Holding the elbow in hyperflexion above about 120° keeps the fracture stable but compresses the vessels and swelling then raises the risk of compartment syndrome and Volkmann&#x27;s ischaemic contracture.</p><div class="one"><b>One-liner to remember: Pink pulseless: watch. White pulseless: explore. Never immobilise in hyperflexion.</b></div><div class="credit">Concept: Supracondylar fracture – pink versus white pulseless hand after reduction</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q3" aria-label="Doubt about question 3"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p2">‹ Prev</label><label class="btn primary" for="p4">Next ›</label></div>
+</section>
+<section class="q card" id="q4" data-s="Surgery">
+<div class="meta"><span class="qno">Question 4 of 20</span><span><span class="tag">Surgery</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">During a laparoscopic total extraperitoneal (TEP) inguinal hernia repair, a resident reviews the preperitoneal landmarks. Consider the following statements:
+1. The triangle of doom is bounded medially by the vas deferens and laterally by the gonadal vessels.
+2. The external iliac artery and vein lie within the triangle of doom.
+3. The lateral femoral cutaneous nerve and the femoral branch of the genitofemoral nerve lie in the triangle of pain, below the iliopubic tract and lateral to the gonadal vessels.
+4. Tacks can be fired freely into the triangle of doom because the iliopubic tract protects the vessels.
+Which of the statements given above are correct?</div>
+<div class="opts"><input type="radio" class="ans w s8" name="M1203-04" id="a4_0" value="M1203-04 | Surgery | Triangle of doom – combination with triangle of pain | chose A: 1 and 2 only | correct C: 1, 2 and 3 only | WRONG" data-tag="M1203-04 Surgery: Triangle of doom – combination with triangle of pain"><label class="opt" for="a4_0"><span class="l">A</span><span class="t">1 and 2 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="M1203-04" id="a4_1" value="M1203-04 | Surgery | Triangle of doom – combination with triangle of pain | chose B: 2, 3 and 4 only | correct C: 1, 2 and 3 only | WRONG" data-tag="M1203-04 Surgery: Triangle of doom – combination with triangle of pain"><label class="opt" for="a4_1"><span class="l">B</span><span class="t">2, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans c s8" name="M1203-04" id="a4_2" value="M1203-04 | Surgery | Triangle of doom – combination with triangle of pain | chose C: 1, 2 and 3 only | correct C: 1, 2 and 3 only | RIGHT" data-tag="M1203-04 Surgery: Triangle of doom – combination with triangle of pain"><label class="opt" for="a4_2"><span class="l">C</span><span class="t">1, 2 and 3 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="M1203-04" id="a4_3" value="M1203-04 | Surgery | Triangle of doom – combination with triangle of pain | chose D: 1, 3 and 4 only | correct C: 1, 2 and 3 only | WRONG" data-tag="M1203-04 Surgery: Triangle of doom – combination with triangle of pain"><label class="opt" for="a4_3"><span class="l">D</span><span class="t">1, 3 and 4 only</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. 1, 2 and 3 only</div>
+<div class="expl"><h4>Explanation</h4><p>Statements 1, 2 and 3 are correct. The triangle of doom is the space between the vas deferens (medial) and the gonadal vessels (lateral), with its apex at the deep ring. It contains the external iliac artery and vein, and the deep circumflex iliac vein. A tack or a careless dissection here can cause torrential, sometimes fatal, bleeding. The triangle of pain lies below the iliopubic tract, lateral to the gonadal vessels. It contains the lateral femoral cutaneous nerve, the femoral branch of the genitofemoral nerve, and the anterior femoral cutaneous nerve. Misplaced tacks there give chronic burning pain in the thigh. Statement 4 is wrong. Never tack in the triangle of doom or the triangle of pain.</p><div class="one"><b>One-liner to remember: DOOM = vessels (external iliac), between vas and gonadal vessels. PAIN = nerves (LFCN, genitofemoral), lateral to gonadal vessels.</b></div><div class="credit">Concept: Triangle of doom – combination with triangle of pain</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q4" aria-label="Doubt about question 4"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p3">‹ Prev</label><label class="btn primary" for="p5">Next ›</label></div>
+</section>
+<section class="q card" id="q5" data-s="Anaesthesia">
+<div class="meta"><span class="qno">Question 5 of 20</span><span><span class="tag">Anaesthesia</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Suxamethonium is CONTRAINDICATED for rapid-sequence induction in which of the following patients?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="M1203-05" id="a5_0" value="M1203-05 | Anaesthesia | Suxamethonium – contraindicated: subacute spinal cord injury | chose A: A woman with pre-eclampsia, needing an emergency caesarean section | correct D: A man with complete T6 paraplegia 3 weeks after a road accident, needing an emergency laparotomy | WRONG" data-tag="M1203-05 Anaesthesia: Suxamethonium – contraindicated: subacute spinal cord injury"><label class="opt" for="a5_0"><span class="l">A</span><span class="t">A woman with pre-eclampsia, needing an emergency caesarean section</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="M1203-05" id="a5_1" value="M1203-05 | Anaesthesia | Suxamethonium – contraindicated: subacute spinal cord injury | chose B: A man with a BMI of 38 and acute appendicitis | correct D: A man with complete T6 paraplegia 3 weeks after a road accident, needing an emergency laparotomy | WRONG" data-tag="M1203-05 Anaesthesia: Suxamethonium – contraindicated: subacute spinal cord injury"><label class="opt" for="a5_1"><span class="l">B</span><span class="t">A man with a BMI of 38 and acute appendicitis</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="M1203-05" id="a5_2" value="M1203-05 | Anaesthesia | Suxamethonium – contraindicated: subacute spinal cord injury | chose C: A man with 40% burns, 12 hours after injury, needing urgent escharotomy | correct D: A man with complete T6 paraplegia 3 weeks after a road accident, needing an emergency laparotomy | WRONG" data-tag="M1203-05 Anaesthesia: Suxamethonium – contraindicated: subacute spinal cord injury"><label class="opt" for="a5_2"><span class="l">C</span><span class="t">A man with 40% burns, 12 hours after injury, needing urgent escharotomy</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="M1203-05" id="a5_3" value="M1203-05 | Anaesthesia | Suxamethonium – contraindicated: subacute spinal cord injury | chose D: A man with complete T6 paraplegia 3 weeks after a road accident, needing an emergency laparotomy | correct D: A man with complete T6 paraplegia 3 weeks after a road accident, needing an emergency laparotomy | RIGHT" data-tag="M1203-05 Anaesthesia: Suxamethonium – contraindicated: subacute spinal cord injury"><label class="opt" for="a5_3"><span class="l">D</span><span class="t">A man with complete T6 paraplegia 3 weeks after a road accident, needing an emergency laparotomy</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. A man with complete T6 paraplegia 3 weeks after a road accident, needing an emergency laparotomy</div>
+<div class="expl"><h4>Explanation</h4><p>After a spinal cord injury (and also after major burns, prolonged immobilisation, denervation or severe crush injury), acetylcholine receptors proliferate over the whole muscle membrane. Suxamethonium depolarises these extrajunctional receptors, causing massive potassium efflux and risk of cardiac arrest. The risk begins about 3–5 days after the injury and lasts for months. So at 3 weeks post-injury suxamethonium is contraindicated. Within the first 24 hours of a burn, suxamethonium is considered safe. Pre-eclampsia and obesity are not contraindications (the dose is based on total body weight in obesity). Rocuronium (with sugammadex available) is the usual alternative.</p><div class="one"><b>One-liner to remember: Sux is dangerous from day ~3 after burns, SCI or denervation. Safe in the first 24 hours of a burn.</b></div><div class="credit">Concept: Suxamethonium – contraindicated: subacute spinal cord injury</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q5" aria-label="Doubt about question 5"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p4">‹ Prev</label><label class="btn primary" for="p6">Next ›</label></div>
+</section>
+<section class="q card" id="q6" data-s="Medicine">
+<div class="meta"><span class="qno">Question 6 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 55-year-old man on haemodialysis misses two sessions. Serum K+ is 7.6 mEq/L, and the ECG shows a widened QRS with a sine-wave pattern. IV calcium gluconate is given first. Which statement about this drug is CORRECT?</div>
+<div class="opts"><input type="radio" class="ans w s2" name="M1203-06" id="a6_0" value="M1203-06 | Medicine | Hyperkalaemia – calcium gluconate protects the heart but does not lower K+ | chose A: Its protective effect lasts 6–8 hours, so repeating the dose is never needed | correct B: It acts within minutes by restoring the gap between the resting and threshold membrane potentials, but serum K+ does not fall, so insulin–dextrose must follow | WRONG" data-tag="M1203-06 Medicine: Hyperkalaemia – calcium gluconate protects the heart but does not lower K+"><label class="opt" for="a6_0"><span class="l">A</span><span class="t">Its protective effect lasts 6–8 hours, so repeating the dose is never needed</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="M1203-06" id="a6_1" value="M1203-06 | Medicine | Hyperkalaemia – calcium gluconate protects the heart but does not lower K+ | chose B: It acts within minutes by restoring the gap between the resting and threshold membrane potentials, but serum K+ does not fall, so insulin–dextrose must follow | correct B: It acts within minutes by restoring the gap between the resting and threshold membrane potentials, but serum K+ does not fall, so insulin–dextrose must follow | RIGHT" data-tag="M1203-06 Medicine: Hyperkalaemia – calcium gluconate protects the heart but does not lower K+"><label class="opt" for="a6_1"><span class="l">B</span><span class="t">It acts within minutes by restoring the gap between the resting and threshold membrane potentials, but serum K+ does not fall, so insulin–dextrose must follow</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-06" id="a6_2" value="M1203-06 | Medicine | Hyperkalaemia – calcium gluconate protects the heart but does not lower K+ | chose C: It lowers serum K+ by driving potassium into cells through the Na+–K+ ATPase | correct B: It acts within minutes by restoring the gap between the resting and threshold membrane potentials, but serum K+ does not fall, so insulin–dextrose must follow | WRONG" data-tag="M1203-06 Medicine: Hyperkalaemia – calcium gluconate protects the heart but does not lower K+"><label class="opt" for="a6_2"><span class="l">C</span><span class="t">It lowers serum K+ by driving potassium into cells through the Na+–K+ ATPase</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-06" id="a6_3" value="M1203-06 | Medicine | Hyperkalaemia – calcium gluconate protects the heart but does not lower K+ | chose D: It must be withheld until K+ has fallen below 6.5 mEq/L, because it worsens arrhythmias | correct B: It acts within minutes by restoring the gap between the resting and threshold membrane potentials, but serum K+ does not fall, so insulin–dextrose must follow | WRONG" data-tag="M1203-06 Medicine: Hyperkalaemia – calcium gluconate protects the heart but does not lower K+"><label class="opt" for="a6_3"><span class="l">D</span><span class="t">It must be withheld until K+ has fallen below 6.5 mEq/L, because it worsens arrhythmias</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. It acts within minutes by restoring the gap between the resting and threshold membrane potentials, but serum K+ does not fall, so insulin–dextrose must follow</div>
+<div class="expl"><h4>Explanation</h4><p>Calcium raises the threshold potential, so the distance between resting and threshold potential is restored and the myocardium is protected within 1–3 minutes. It does not change the serum potassium at all, and its effect lasts only 30–60 minutes, so it can be repeated if the ECG does not improve. It is given FIRST when there are ECG changes, not delayed. Potassium must then be shifted (insulin with dextrose, salbutamol, bicarbonate in acidosis) and removed (dialysis, binders, loop diuretic if the patient makes urine). In this patient, dialysis is the definitive treatment.</p><div class="one"><b>One-liner to remember: Calcium = STABILISE the heart (minutes, K+ unchanged). Insulin/salbutamol = SHIFT. Dialysis/binders = REMOVE.</b></div><div class="credit">Concept: Hyperkalaemia – calcium gluconate protects the heart but does not lower K+</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q6" aria-label="Doubt about question 6"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p5">‹ Prev</label><label class="btn primary" for="p7">Next ›</label></div>
+</section>
+<section class="q card" id="q7" data-s="Microbiology">
+<div class="meta"><span class="qno">Question 7 of 20</span><span><span class="tag">Microbiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Consider the following statements about hepatitis B serology:
+1. Vaccination alone never produces anti-HBc.
+2. HBsAg negative, anti-HBs negative and IgM anti-HBc positive indicates the window period.
+3. Anti-HBs together with IgG anti-HBc indicates recovery from natural infection.
+4. Anti-HBs alone, with no anti-HBc, indicates a past natural infection.
+Which of the statements given above are correct? Select the correct answer using the code given below.</div>
+<div class="opts"><input type="radio" class="ans w s3" name="M1203-07" id="a7_0" value="M1203-07 | Microbiology | HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc | chose A: 1, 2, 3 and 4 | correct D: 1, 2 and 3 only | WRONG" data-tag="M1203-07 Microbiology: HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc"><label class="opt" for="a7_0"><span class="l">A</span><span class="t">1, 2, 3 and 4</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="M1203-07" id="a7_1" value="M1203-07 | Microbiology | HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc | chose B: 2, 3 and 4 only | correct D: 1, 2 and 3 only | WRONG" data-tag="M1203-07 Microbiology: HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc"><label class="opt" for="a7_1"><span class="l">B</span><span class="t">2, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="M1203-07" id="a7_2" value="M1203-07 | Microbiology | HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc | chose C: 1 and 3 only | correct D: 1, 2 and 3 only | WRONG" data-tag="M1203-07 Microbiology: HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc"><label class="opt" for="a7_2"><span class="l">C</span><span class="t">1 and 3 only</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="M1203-07" id="a7_3" value="M1203-07 | Microbiology | HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc | chose D: 1, 2 and 3 only | correct D: 1, 2 and 3 only | RIGHT" data-tag="M1203-07 Microbiology: HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc"><label class="opt" for="a7_3"><span class="l">D</span><span class="t">1, 2 and 3 only</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. 1, 2 and 3 only</div>
+<div class="expl"><h4>Explanation</h4><p>Statements 1, 2 and 3 are correct. The vaccine contains only HBsAg, so it can give anti-HBs only. In the window period HBsAg has already cleared, anti-HBs has not yet appeared, and IgM anti-HBc is the only marker. Anti-HBs plus IgG anti-HBc means recovery and natural immunity. Statement 4 is wrong. Isolated anti-HBs (anti-HBc negative) is the vaccinated pattern, not a past-infection pattern. Rule: check anti-HBc first. If it is negative, any anti-HBs means vaccination. If it is positive, the person has had the infection.</p><div class="one"><b>One-liner to remember: Check anti-HBc FIRST: negative + anti-HBs = vaccinated. Positive = real infection, even if it is the only marker.</b></div><div class="credit">Concept: HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q7" aria-label="Doubt about question 7"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p6">‹ Prev</label><label class="btn primary" for="p8">Next ›</label></div>
+</section>
+<section class="q card" id="q8" data-s="Medicine">
+<div class="meta"><span class="qno">Question 8 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 28-year-old woman with Gitelman syndrome has recurrent cramps and tetany and asks what to do in the long term. Which advice is CORRECT?</div>
+<div class="opts"><input type="radio" class="ans c s2" name="M1203-08" id="a8_0" value="M1203-08 | Medicine | Gitelman – long-term management: liberal salt, Mg and K, not salt restriction | chose A: Liberal salt intake, with oral magnesium and potassium supplements; add amiloride or spironolactone if hypokalaemia persists | correct A: Liberal salt intake, with oral magnesium and potassium supplements; add amiloride or spironolactone if hypokalaemia persists | RIGHT" data-tag="M1203-08 Medicine: Gitelman – long-term management: liberal salt, Mg and K, not salt restriction"><label class="opt" for="a8_0"><span class="l">A</span><span class="t">Liberal salt intake, with oral magnesium and potassium supplements; add amiloride or spironolactone if hypokalaemia persists</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-08" id="a8_1" value="M1203-08 | Medicine | Gitelman – long-term management: liberal salt, Mg and K, not salt restriction | chose B: Add a thiazide to correct the hypocalciuria | correct A: Liberal salt intake, with oral magnesium and potassium supplements; add amiloride or spironolactone if hypokalaemia persists | WRONG" data-tag="M1203-08 Medicine: Gitelman – long-term management: liberal salt, Mg and K, not salt restriction"><label class="opt" for="a8_1"><span class="l">B</span><span class="t">Add a thiazide to correct the hypocalciuria</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-08" id="a8_2" value="M1203-08 | Medicine | Gitelman – long-term management: liberal salt, Mg and K, not salt restriction | chose C: Strict sodium restriction, because less distal sodium delivery reduces potassium loss | correct A: Liberal salt intake, with oral magnesium and potassium supplements; add amiloride or spironolactone if hypokalaemia persists | WRONG" data-tag="M1203-08 Medicine: Gitelman – long-term management: liberal salt, Mg and K, not salt restriction"><label class="opt" for="a8_2"><span class="l">C</span><span class="t">Strict sodium restriction, because less distal sodium delivery reduces potassium loss</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-08" id="a8_3" value="M1203-08 | Medicine | Gitelman – long-term management: liberal salt, Mg and K, not salt restriction | chose D: Indomethacin as first-line therapy, as in Bartter syndrome | correct A: Liberal salt intake, with oral magnesium and potassium supplements; add amiloride or spironolactone if hypokalaemia persists | WRONG" data-tag="M1203-08 Medicine: Gitelman – long-term management: liberal salt, Mg and K, not salt restriction"><label class="opt" for="a8_3"><span class="l">D</span><span class="t">Indomethacin as first-line therapy, as in Bartter syndrome</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Liberal salt intake, with oral magnesium and potassium supplements; add amiloride or spironolactone if hypokalaemia persists</div>
+<div class="expl"><h4>Explanation</h4><p>Gitelman patients waste salt, so they need LIBERAL salt, not restriction. Salt restriction activates the renin–aldosterone axis further and worsens potassium loss. The cornerstone is magnesium (hypomagnesaemia makes the hypokalaemia resistant to potassium alone), plus potassium chloride. A potassium-sparing diuretic (amiloride, spironolactone) or an ACE inhibitor can be added. Indomethacin is used in Bartter, mainly in neonates, and thiazides would worsen the pathology because the defect already is the thiazide target. Hypocalciuria in Gitelman is a diagnostic feature, not something to treat.</p><div class="one"><b>One-liner to remember: Gitelman: salt + Mg + K, add amiloride/spironolactone. Never salt-restrict.</b></div><div class="credit">Concept: Gitelman – long-term management: liberal salt, Mg and K, not salt restriction</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q8" aria-label="Doubt about question 8"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p7">‹ Prev</label><label class="btn primary" for="p9">Next ›</label></div>
+</section>
+<section class="q card" id="q9" data-s="Physiology">
+<div class="meta"><span class="qno">Question 9 of 20</span><span><span class="tag">Physiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 52-year-old man with 20 years of diabetes undergoes a Valsalva manoeuvre as part of an autonomic function test. Which finding is expected?</div>
+<div class="opts"><input type="radio" class="ans c s6" name="M1203-09" id="a9_0" value="M1203-09 | Physiology | Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot | chose A: Blood pressure keeps falling during the strain, with little tachycardia, and there is no overshoot or bradycardia after release; the Valsalva ratio is below 1.1 | correct A: Blood pressure keeps falling during the strain, with little tachycardia, and there is no overshoot or bradycardia after release; the Valsalva ratio is below 1.1 | RIGHT" data-tag="M1203-09 Physiology: Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot"><label class="opt" for="a9_0"><span class="l">A</span><span class="t">Blood pressure keeps falling during the strain, with little tachycardia, and there is no overshoot or bradycardia after release; the Valsalva ratio is below 1.1</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="M1203-09" id="a9_1" value="M1203-09 | Physiology | Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot | chose B: A square-wave blood-pressure response with a normal overshoot after release | correct A: Blood pressure keeps falling during the strain, with little tachycardia, and there is no overshoot or bradycardia after release; the Valsalva ratio is below 1.1 | WRONG" data-tag="M1203-09 Physiology: Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot"><label class="opt" for="a9_1"><span class="l">B</span><span class="t">A square-wave blood-pressure response with a normal overshoot after release</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="M1203-09" id="a9_2" value="M1203-09 | Physiology | Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot | chose C: The heart rate rises by more than 20 beats per minute in phase II, but the phase IV bradycardia is lost | correct A: Blood pressure keeps falling during the strain, with little tachycardia, and there is no overshoot or bradycardia after release; the Valsalva ratio is below 1.1 | WRONG" data-tag="M1203-09 Physiology: Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot"><label class="opt" for="a9_2"><span class="l">C</span><span class="t">The heart rate rises by more than 20 beats per minute in phase II, but the phase IV bradycardia is lost</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="M1203-09" id="a9_3" value="M1203-09 | Physiology | Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot | chose D: The phase IV overshoot is exaggerated, with marked bradycardia because vagal tone is unopposed | correct A: Blood pressure keeps falling during the strain, with little tachycardia, and there is no overshoot or bradycardia after release; the Valsalva ratio is below 1.1 | WRONG" data-tag="M1203-09 Physiology: Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot"><label class="opt" for="a9_3"><span class="l">D</span><span class="t">The phase IV overshoot is exaggerated, with marked bradycardia because vagal tone is unopposed</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Blood pressure keeps falling during the strain, with little tachycardia, and there is no overshoot or bradycardia after release; the Valsalva ratio is below 1.1</div>
+<div class="expl"><h4>Explanation</h4><p>In a normal Valsalva, phase II shows a fall in BP with reflex tachycardia and vasoconstriction. In phase IV, BP overshoots above baseline because venous return is restored while the arterioles are still constricted, and baroreceptors then cause reflex bradycardia. The Valsalva ratio (longest R-R in phase IV divided by shortest R-R in phase II) is above 1.21 in healthy young people and 1.10 or lower in cardiovagal failure. In diabetic autonomic neuropathy the baroreflex arc is lost. BP keeps falling in phase II, heart rate barely changes, and there is no phase IV overshoot or bradycardia. A square-wave response (BP stays high during the strain and no overshoot) is seen in congestive heart failure, where the venous pressure is already high.</p><div class="one"><b>One-liner to remember: Valsalva: strain → BP falls, HR up. Release → BP overshoots, HR down. Autonomic failure loses both reflexes.</b></div><div class="credit">Concept: Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q9" aria-label="Doubt about question 9"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p8">‹ Prev</label><label class="btn primary" for="p10">Next ›</label></div>
+</section>
+<section class="q card" id="q10" data-s="Orthopedics">
+<div class="meta"><span class="qno">Question 10 of 20</span><span><span class="tag">Orthopedics</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 7-year-old boy fell on his outstretched hand, and the lateral elbow X-ray is shown (an extension-type supracondylar fracture of the humerus, distal fragment displaced backwards). Which nerve is MOST commonly injured, and what is the deficit?</div><div class="qimg"><img src="../img/d1203m_supracondylar.jpg" alt="Image for question 10" loading="lazy"></div>
+<div class="opts"><input type="radio" class="ans c s4" name="M1203-10" id="a10_0" value="M1203-10 | Orthopedics | Supracondylar humerus fracture – extension type: anterior interosseous nerve most common | chose A: Anterior interosseous nerve: weak flexion of the thumb interphalangeal joint and the index distal interphalangeal joint, with normal sensation | correct A: Anterior interosseous nerve: weak flexion of the thumb interphalangeal joint and the index distal interphalangeal joint, with normal sensation | RIGHT" data-tag="M1203-10 Orthopedics: Supracondylar humerus fracture – extension type: anterior interosseous nerve most common"><label class="opt" for="a10_0"><span class="l">A</span><span class="t">Anterior interosseous nerve: weak flexion of the thumb interphalangeal joint and the index distal interphalangeal joint, with normal sensation</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="M1203-10" id="a10_1" value="M1203-10 | Orthopedics | Supracondylar humerus fracture – extension type: anterior interosseous nerve most common | chose B: Median nerve proper: complete loss of sensation over the thumb, index and middle fingers, with thenar wasting | correct A: Anterior interosseous nerve: weak flexion of the thumb interphalangeal joint and the index distal interphalangeal joint, with normal sensation | WRONG" data-tag="M1203-10 Orthopedics: Supracondylar humerus fracture – extension type: anterior interosseous nerve most common"><label class="opt" for="a10_1"><span class="l">B</span><span class="t">Median nerve proper: complete loss of sensation over the thumb, index and middle fingers, with thenar wasting</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="M1203-10" id="a10_2" value="M1203-10 | Orthopedics | Supracondylar humerus fracture – extension type: anterior interosseous nerve most common | chose C: Radial nerve: wrist drop with sensory loss over the first dorsal web space | correct A: Anterior interosseous nerve: weak flexion of the thumb interphalangeal joint and the index distal interphalangeal joint, with normal sensation | WRONG" data-tag="M1203-10 Orthopedics: Supracondylar humerus fracture – extension type: anterior interosseous nerve most common"><label class="opt" for="a10_2"><span class="l">C</span><span class="t">Radial nerve: wrist drop with sensory loss over the first dorsal web space</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="M1203-10" id="a10_3" value="M1203-10 | Orthopedics | Supracondylar humerus fracture – extension type: anterior interosseous nerve most common | chose D: Ulnar nerve: weak finger abduction with clawing of the ring and little fingers | correct A: Anterior interosseous nerve: weak flexion of the thumb interphalangeal joint and the index distal interphalangeal joint, with normal sensation | WRONG" data-tag="M1203-10 Orthopedics: Supracondylar humerus fracture – extension type: anterior interosseous nerve most common"><label class="opt" for="a10_3"><span class="l">D</span><span class="t">Ulnar nerve: weak finger abduction with clawing of the ring and little fingers</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Anterior interosseous nerve: weak flexion of the thumb interphalangeal joint and the index distal interphalangeal joint, with normal sensation</div>
+<div class="expl"><h4>Explanation</h4><p>In extension-type supracondylar fractures, the proximal fragment is driven forward and may tear the median nerve or its branch, the anterior interosseous nerve (AIN), as well as the brachial artery. The AIN is a purely motor branch. It supplies flexor pollicis longus, the lateral half of flexor digitorum profundus (index and middle) and pronator quadratus, so the patient cannot make the &#x27;OK&#x27; sign and instead makes a flat pinch, while sensation is normal. The radial nerve is classically injured when the distal fragment goes posteromedially. The ulnar nerve is injured mainly in flexion-type fractures or from a medial pin.</p><div class="one"><b>One-liner to remember: Extension-type supracondylar fracture → AIN (OK sign lost, sensation normal). Radial is with posteromedial displacement; ulnar with flexion type or a medial pin.</b></div><div class="credit">Concept: Supracondylar humerus fracture – extension type: anterior interosseous nerve most common</div><div class="credit">Image: Supracondylar fracture of the humerus, lateral view – James Heilman, MD / Wikimedia Commons, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Supracondylar09.JPG" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q10" aria-label="Doubt about question 10"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p9">‹ Prev</label><label class="btn primary" for="p11">Next ›</label></div>
+</section>
+<section class="q card" id="q11" data-s="Microbiology">
+<div class="meta"><span class="qno">Question 11 of 20</span><span><span class="tag">Microbiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 38-year-old blood donor tests HBsAg negative, anti-HBs negative and total anti-HBc positive. He has no jaundice and normal ALT. Which of the following explanations is NOT possible?</div>
+<div class="opts"><input type="radio" class="ans c s3" name="M1203-11" id="a11_0" value="M1203-11 | Microbiology | HBV – isolated total anti-HBc: vaccination is the one impossible explanation | chose A: He was successfully vaccinated against hepatitis B | correct A: He was successfully vaccinated against hepatitis B | RIGHT" data-tag="M1203-11 Microbiology: HBV – isolated total anti-HBc: vaccination is the one impossible explanation"><label class="opt" for="a11_0"><span class="l">A</span><span class="t">He was successfully vaccinated against hepatitis B</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="M1203-11" id="a11_1" value="M1203-11 | Microbiology | HBV – isolated total anti-HBc: vaccination is the one impossible explanation | chose B: He is in the window period of an acute infection | correct A: He was successfully vaccinated against hepatitis B | WRONG" data-tag="M1203-11 Microbiology: HBV – isolated total anti-HBc: vaccination is the one impossible explanation"><label class="opt" for="a11_1"><span class="l">B</span><span class="t">He is in the window period of an acute infection</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="M1203-11" id="a11_2" value="M1203-11 | Microbiology | HBV – isolated total anti-HBc: vaccination is the one impossible explanation | chose C: He has an occult, low-level chronic infection with HBsAg below the detection limit | correct A: He was successfully vaccinated against hepatitis B | WRONG" data-tag="M1203-11 Microbiology: HBV – isolated total anti-HBc: vaccination is the one impossible explanation"><label class="opt" for="a11_2"><span class="l">C</span><span class="t">He has an occult, low-level chronic infection with HBsAg below the detection limit</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="M1203-11" id="a11_3" value="M1203-11 | Microbiology | HBV – isolated total anti-HBc: vaccination is the one impossible explanation | chose D: He had a past infection that has resolved, and his anti-HBs has waned | correct A: He was successfully vaccinated against hepatitis B | WRONG" data-tag="M1203-11 Microbiology: HBV – isolated total anti-HBc: vaccination is the one impossible explanation"><label class="opt" for="a11_3"><span class="l">D</span><span class="t">He had a past infection that has resolved, and his anti-HBs has waned</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. He was successfully vaccinated against hepatitis B</div>
+<div class="expl"><h4>Explanation</h4><p>Anti-HBc is made only against the core antigen of the whole virus. The hepatitis B vaccine is recombinant HBsAg alone, so a vaccinated person makes anti-HBs only and never makes anti-HBc. So a positive anti-HBc excludes &#x27;vaccination alone&#x27;. This donor also has no anti-HBs, so he cannot be a successful vaccine responder at all. An isolated anti-HBc pattern has four real explanations: window period, past infection with waned anti-HBs, occult chronic infection, or a false positive. A donor like this is still discarded because he may carry virus.</p><div class="one"><b>One-liner to remember: Vaccine = HBsAg only → anti-HBs only. ANY anti-HBc = natural infection (current, past or window).</b></div><div class="credit">Concept: HBV – isolated total anti-HBc: vaccination is the one impossible explanation</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q11" aria-label="Doubt about question 11"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p10">‹ Prev</label><label class="btn primary" for="p12">Next ›</label></div>
+</section>
+<section class="q card" id="q12" data-s="Pharmacology">
+<div class="meta"><span class="qno">Question 12 of 20</span><span><span class="tag">Pharmacology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A renal transplant recipient on azathioprine develops tophaceous gout. Which of the following urate-lowering drugs would cause the same dangerous interaction with azathioprine as allopurinol, by the same mechanism?</div>
+<div class="opts"><input type="radio" class="ans w s5" name="M1203-12" id="a12_0" value="M1203-12 | Pharmacology | Azathioprine – febuxostat interacts by the same mechanism as allopurinol | chose A: Colchicine | correct D: Febuxostat | WRONG" data-tag="M1203-12 Pharmacology: Azathioprine – febuxostat interacts by the same mechanism as allopurinol"><label class="opt" for="a12_0"><span class="l">A</span><span class="t">Colchicine</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="M1203-12" id="a12_1" value="M1203-12 | Pharmacology | Azathioprine – febuxostat interacts by the same mechanism as allopurinol | chose B: Probenecid | correct D: Febuxostat | WRONG" data-tag="M1203-12 Pharmacology: Azathioprine – febuxostat interacts by the same mechanism as allopurinol"><label class="opt" for="a12_1"><span class="l">B</span><span class="t">Probenecid</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="M1203-12" id="a12_2" value="M1203-12 | Pharmacology | Azathioprine – febuxostat interacts by the same mechanism as allopurinol | chose C: Pegloticase | correct D: Febuxostat | WRONG" data-tag="M1203-12 Pharmacology: Azathioprine – febuxostat interacts by the same mechanism as allopurinol"><label class="opt" for="a12_2"><span class="l">C</span><span class="t">Pegloticase</span><span class="m"></span></label>
+<input type="radio" class="ans c s5" name="M1203-12" id="a12_3" value="M1203-12 | Pharmacology | Azathioprine – febuxostat interacts by the same mechanism as allopurinol | chose D: Febuxostat | correct D: Febuxostat | RIGHT" data-tag="M1203-12 Pharmacology: Azathioprine – febuxostat interacts by the same mechanism as allopurinol"><label class="opt" for="a12_3"><span class="l">D</span><span class="t">Febuxostat</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Febuxostat</div>
+<div class="expl"><h4>Explanation</h4><p>Azathioprine is converted to 6-mercaptopurine (6-MP). Xanthine oxidase (XO) inactivates 6-MP. Allopurinol and febuxostat are both XO inhibitors, so more 6-MP is converted to cytotoxic thioguanine nucleotides and the patient develops severe pancytopenia. Febuxostat is a non-purine XO inhibitor, so it causes the same problem. Probenecid acts on URAT1 in the proximal tubule (uricosuric), colchicine acts on microtubules, and pegloticase is a recombinant uricase. None of them blocks 6-MP metabolism. If allopurinol is unavoidable, cut the azathioprine dose to a quarter to a third.</p><div class="one"><b>One-liner to remember: Allopurinol and febuxostat both block xanthine oxidase and so both are unsafe with azathioprine or 6-MP.</b></div><div class="credit">Concept: Azathioprine – febuxostat interacts by the same mechanism as allopurinol</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q12" aria-label="Doubt about question 12"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p11">‹ Prev</label><label class="btn primary" for="p13">Next ›</label></div>
+</section>
+<section class="q card" id="q13" data-s="Orthopedics">
+<div class="meta"><span class="qno">Question 13 of 20</span><span><span class="tag">Orthopedics</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 20-year-old has a tibial fracture fixed with an intramedullary nail and develops severe leg pain 6 hours later. Consider the following statements about acute compartment syndrome of the leg:
+1. Earliest sensory loss in an anterior compartment syndrome is over the first web space.
+2. Absence of distal pulses is the earliest reliable sign.
+3. Pain on passive stretch of the toes is the most sensitive clinical sign.
+4. Fasciotomy is indicated when the difference between diastolic pressure and compartment pressure is less than 30 mmHg.
+Which of the statements given above are correct?</div>
+<div class="opts"><input type="radio" class="ans w s4" name="M1203-13" id="a13_0" value="M1203-13 | Orthopedics | Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses | chose A: 2, 3 and 4 only | correct B: 1, 3 and 4 only | WRONG" data-tag="M1203-13 Orthopedics: Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses"><label class="opt" for="a13_0"><span class="l">A</span><span class="t">2, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans c s4" name="M1203-13" id="a13_1" value="M1203-13 | Orthopedics | Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses | chose B: 1, 3 and 4 only | correct B: 1, 3 and 4 only | RIGHT" data-tag="M1203-13 Orthopedics: Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses"><label class="opt" for="a13_1"><span class="l">B</span><span class="t">1, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="M1203-13" id="a13_2" value="M1203-13 | Orthopedics | Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses | chose C: 1 and 4 only | correct B: 1, 3 and 4 only | WRONG" data-tag="M1203-13 Orthopedics: Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses"><label class="opt" for="a13_2"><span class="l">C</span><span class="t">1 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="M1203-13" id="a13_3" value="M1203-13 | Orthopedics | Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses | chose D: 1, 2 and 3 only | correct B: 1, 3 and 4 only | WRONG" data-tag="M1203-13 Orthopedics: Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses"><label class="opt" for="a13_3"><span class="l">D</span><span class="t">1, 2 and 3 only</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. 1, 3 and 4 only</div>
+<div class="expl"><h4>Explanation</h4><p>Statement 1 is correct. The deep peroneal nerve runs in the anterior compartment, and its sensory territory (first web space) is the first to go. Statement 3 is correct, because pain out of proportion and pain on passive stretch are the earliest and most sensitive signs. Statement 4 is correct. ΔP (diastolic BP minus compartment pressure) below 30 mmHg is the accepted fasciotomy threshold. Statement 2 is wrong. Tissue perfusion fails long before the major artery is occluded, so the pulses are usually still palpable in compartment syndrome. Pulselessness is a LATE sign, and waiting for it means the muscle is already dead.</p><div class="one"><b>One-liner to remember: Compartment syndrome: pain on passive stretch early, pulses late, ΔP &lt;30 → fasciotomy.</b></div><div class="credit">Concept: Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q13" aria-label="Doubt about question 13"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p12">‹ Prev</label><label class="btn primary" for="p14">Next ›</label></div>
+</section>
+<section class="q card" id="q14" data-s="Pharmacology">
+<div class="meta"><span class="qno">Question 14 of 20</span><span><span class="tag">Pharmacology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 6-year-old with acute lymphoblastic leukaemia develops severe pancytopenia 3 weeks after starting standard-dose 6-mercaptopurine. He takes no other drugs, including allopurinol. Which is the most likely explanation, and what is the correct action?</div>
+<div class="opts"><input type="radio" class="ans w s5" name="M1203-14" id="a14_0" value="M1203-14 | Pharmacology | 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD) | chose A: G6PD deficiency; avoid oxidant drugs and continue the dose | correct D: Thiopurine methyltransferase (TPMT) or NUDT15 deficiency; check the genotype and reduce the dose markedly | WRONG" data-tag="M1203-14 Pharmacology: 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD)"><label class="opt" for="a14_0"><span class="l">A</span><span class="t">G6PD deficiency; avoid oxidant drugs and continue the dose</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="M1203-14" id="a14_1" value="M1203-14 | Pharmacology | 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD) | chose B: Xanthine oxidase deficiency; double the dose to compensate | correct D: Thiopurine methyltransferase (TPMT) or NUDT15 deficiency; check the genotype and reduce the dose markedly | WRONG" data-tag="M1203-14 Pharmacology: 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD)"><label class="opt" for="a14_1"><span class="l">B</span><span class="t">Xanthine oxidase deficiency; double the dose to compensate</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="M1203-14" id="a14_2" value="M1203-14 | Pharmacology | 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD) | chose C: Dihydropyrimidine dehydrogenase deficiency; stop the drug and use uridine triacetate | correct D: Thiopurine methyltransferase (TPMT) or NUDT15 deficiency; check the genotype and reduce the dose markedly | WRONG" data-tag="M1203-14 Pharmacology: 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD)"><label class="opt" for="a14_2"><span class="l">C</span><span class="t">Dihydropyrimidine dehydrogenase deficiency; stop the drug and use uridine triacetate</span><span class="m"></span></label>
+<input type="radio" class="ans c s5" name="M1203-14" id="a14_3" value="M1203-14 | Pharmacology | 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD) | chose D: Thiopurine methyltransferase (TPMT) or NUDT15 deficiency; check the genotype and reduce the dose markedly | correct D: Thiopurine methyltransferase (TPMT) or NUDT15 deficiency; check the genotype and reduce the dose markedly | RIGHT" data-tag="M1203-14 Pharmacology: 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD)"><label class="opt" for="a14_3"><span class="l">D</span><span class="t">Thiopurine methyltransferase (TPMT) or NUDT15 deficiency; check the genotype and reduce the dose markedly</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Thiopurine methyltransferase (TPMT) or NUDT15 deficiency; check the genotype and reduce the dose markedly</div>
+<div class="expl"><h4>Explanation</h4><p>6-MP is inactivated by TPMT (methylation) and by xanthine oxidase. TPMT or NUDT15 deficiency lets 6-MP accumulate as thioguanine nucleotides, giving severe myelosuppression at standard doses. Genotype or phenotype testing should be done before starting. Homozygous-deficient patients need about 10% of the usual dose, and heterozygotes need a modest reduction. DPD deficiency is the matching problem for 5-fluorouracil and capecitabine. G6PD deficiency causes haemolysis with oxidants. Xanthine oxidase DEFICIENCY would increase 6-MP levels, but is rare and would not require a higher dose.</p><div class="one"><b>One-liner to remember: 6-MP/azathioprine toxicity: TPMT/NUDT15 (or xanthine oxidase blocked). 5-FU toxicity: DPD.</b></div><div class="credit">Concept: 6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q14" aria-label="Doubt about question 14"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p13">‹ Prev</label><label class="btn primary" for="p15">Next ›</label></div>
+</section>
+<section class="q card" id="q15" data-s="Medicine">
+<div class="meta"><span class="qno">Question 15 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">In a patient with hyperkalaemia, which of the following REMOVES potassium from the body rather than only shifting it or protecting the heart?</div>
+<div class="opts"><input type="radio" class="ans w s2" name="M1203-15" id="a15_0" value="M1203-15 | Medicine | Hyperkalaemia – which drugs REMOVE potassium from the body | chose A: IV calcium gluconate | correct C: Sodium zirconium cyclosilicate | WRONG" data-tag="M1203-15 Medicine: Hyperkalaemia – which drugs REMOVE potassium from the body"><label class="opt" for="a15_0"><span class="l">A</span><span class="t">IV calcium gluconate</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-15" id="a15_1" value="M1203-15 | Medicine | Hyperkalaemia – which drugs REMOVE potassium from the body | chose B: Nebulised salbutamol | correct C: Sodium zirconium cyclosilicate | WRONG" data-tag="M1203-15 Medicine: Hyperkalaemia – which drugs REMOVE potassium from the body"><label class="opt" for="a15_1"><span class="l">B</span><span class="t">Nebulised salbutamol</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="M1203-15" id="a15_2" value="M1203-15 | Medicine | Hyperkalaemia – which drugs REMOVE potassium from the body | chose C: Sodium zirconium cyclosilicate | correct C: Sodium zirconium cyclosilicate | RIGHT" data-tag="M1203-15 Medicine: Hyperkalaemia – which drugs REMOVE potassium from the body"><label class="opt" for="a15_2"><span class="l">C</span><span class="t">Sodium zirconium cyclosilicate</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-15" id="a15_3" value="M1203-15 | Medicine | Hyperkalaemia – which drugs REMOVE potassium from the body | chose D: Insulin with dextrose | correct C: Sodium zirconium cyclosilicate | WRONG" data-tag="M1203-15 Medicine: Hyperkalaemia – which drugs REMOVE potassium from the body"><label class="opt" for="a15_3"><span class="l">D</span><span class="t">Insulin with dextrose</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Sodium zirconium cyclosilicate</div>
+<div class="expl"><h4>Explanation</h4><p>Hyperkalaemia management has three jobs: STABILISE the myocardium (calcium), SHIFT potassium into cells (insulin with dextrose, β2 agonists, bicarbonate in acidosis) and REMOVE potassium from the body (dialysis, gastrointestinal binders such as sodium zirconium cyclosilicate, patiromer, or sodium polystyrene sulfonate, and loop diuretics if the patient makes urine). Shifts are temporary, and potassium returns to the plasma within hours, so removal must always follow. Calcium does not change the potassium level at all.</p><div class="one"><b>One-liner to remember: STABILISE = calcium. SHIFT = insulin, salbutamol, bicarbonate. REMOVE = dialysis, binders, loop diuretic.</b></div><div class="credit">Concept: Hyperkalaemia – which drugs REMOVE potassium from the body</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q15" aria-label="Doubt about question 15"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p14">‹ Prev</label><label class="btn primary" for="p16">Next ›</label></div>
+</section>
+<section class="q card" id="q16" data-s="Surgery">
+<div class="meta"><span class="qno">Question 16 of 20</span><span><span class="tag">Surgery</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">After two laparoscopic TEP hernia repairs, patient X has heavy bleeding in the preperitoneal space within minutes, and patient Y has burning pain over the anterolateral thigh from the first week. Which pairing of the site of the misplaced tack and the structure injured is CORRECT?</div>
+<div class="opts"><input type="radio" class="ans w s8" name="M1203-16" id="a16_0" value="M1203-16 | Surgery | Triangle of doom vs pain – matching complication to the misplaced tack | chose A: X: in Hesselbach&#x27;s triangle, injuring the ilioinguinal nerve. Y: in the triangle of doom, injuring the inferior epigastric vessels | correct C: X: between the vas deferens and the gonadal vessels, injuring the external iliac vessels. Y: below the iliopubic tract and lateral to the gonadal vessels, injuring the lateral femoral cutaneous or femoral branch of the genitofemoral nerve | WRONG" data-tag="M1203-16 Surgery: Triangle of doom vs pain – matching complication to the misplaced tack"><label class="opt" for="a16_0"><span class="l">A</span><span class="t">X: in Hesselbach&#x27;s triangle, injuring the ilioinguinal nerve. Y: in the triangle of doom, injuring the inferior epigastric vessels</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="M1203-16" id="a16_1" value="M1203-16 | Surgery | Triangle of doom vs pain – matching complication to the misplaced tack | chose B: X: below the iliopubic tract lateral to the gonadal vessels, injuring the lateral femoral cutaneous nerve. Y: between the vas and gonadal vessels, injuring the external iliac vessels | correct C: X: between the vas deferens and the gonadal vessels, injuring the external iliac vessels. Y: below the iliopubic tract and lateral to the gonadal vessels, injuring the lateral femoral cutaneous or femoral branch of the genitofemoral nerve | WRONG" data-tag="M1203-16 Surgery: Triangle of doom vs pain – matching complication to the misplaced tack"><label class="opt" for="a16_1"><span class="l">B</span><span class="t">X: below the iliopubic tract lateral to the gonadal vessels, injuring the lateral femoral cutaneous nerve. Y: between the vas and gonadal vessels, injuring the external iliac vessels</span><span class="m"></span></label>
+<input type="radio" class="ans c s8" name="M1203-16" id="a16_2" value="M1203-16 | Surgery | Triangle of doom vs pain – matching complication to the misplaced tack | chose C: X: between the vas deferens and the gonadal vessels, injuring the external iliac vessels. Y: below the iliopubic tract and lateral to the gonadal vessels, injuring the lateral femoral cutaneous or femoral branch of the genitofemoral nerve | correct C: X: between the vas deferens and the gonadal vessels, injuring the external iliac vessels. Y: below the iliopubic tract and lateral to the gonadal vessels, injuring the lateral femoral cutaneous or femoral branch of the genitofemoral nerve | RIGHT" data-tag="M1203-16 Surgery: Triangle of doom vs pain – matching complication to the misplaced tack"><label class="opt" for="a16_2"><span class="l">C</span><span class="t">X: between the vas deferens and the gonadal vessels, injuring the external iliac vessels. Y: below the iliopubic tract and lateral to the gonadal vessels, injuring the lateral femoral cutaneous or femoral branch of the genitofemoral nerve</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="M1203-16" id="a16_3" value="M1203-16 | Surgery | Triangle of doom vs pain – matching complication to the misplaced tack | chose D: X: lateral to the deep ring, injuring the iliohypogastric nerve. Y: medial to the vas, injuring the external iliac vessels | correct C: X: between the vas deferens and the gonadal vessels, injuring the external iliac vessels. Y: below the iliopubic tract and lateral to the gonadal vessels, injuring the lateral femoral cutaneous or femoral branch of the genitofemoral nerve | WRONG" data-tag="M1203-16 Surgery: Triangle of doom vs pain – matching complication to the misplaced tack"><label class="opt" for="a16_3"><span class="l">D</span><span class="t">X: lateral to the deep ring, injuring the iliohypogastric nerve. Y: medial to the vas, injuring the external iliac vessels</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. X: between the vas deferens and the gonadal vessels, injuring the external iliac vessels. Y: below the iliopubic tract and lateral to the gonadal vessels, injuring the lateral femoral cutaneous or femoral branch of the genitofemoral nerve</div>
+<div class="expl"><h4>Explanation</h4><p>Immediate heavy bleeding means a major vessel. The triangle of doom (between vas and gonadal vessels) holds the external iliac artery and vein. Burning anterolateral thigh pain after surgery means a cutaneous nerve. The triangle of pain, below the iliopubic tract and lateral to the gonadal vessels, holds the lateral femoral cutaneous nerve and the femoral branch of the genitofemoral nerve. The ilioinguinal and iliohypogastric nerves lie more anteriorly and are mainly at risk in open repair (Lichtenstein), not in this plane of tack placement.</p><div class="one"><b>One-liner to remember: Bleeds = DOOM (vessels). Burning thigh = PAIN (LFCN, genitofemoral). Tack neither.</b></div><div class="credit">Concept: Triangle of doom vs pain – matching complication to the misplaced tack</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q16" aria-label="Doubt about question 16"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p15">‹ Prev</label><label class="btn primary" for="p17">Next ›</label></div>
+</section>
+<section class="q card" id="q17" data-s="Anatomy">
+<div class="meta"><span class="qno">Question 17 of 20</span><span><span class="tag">Anatomy</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 45-year-old man has 3 weeks of low back pain radiating down the lateral leg. His foot posture is shown in the photograph (he cannot dorsiflex one foot). On examination, ankle inversion is weak, he has a positive Trendelenburg sign, sensation is reduced over the dorsum of the foot and first web space, and his ankle jerk is normal. What is the most likely site of the lesion?</div><div class="qimg"><img src="../img/d1203m_footdrop.jpg" alt="Image for question 17" loading="lazy"></div>
+<div class="opts"><input type="radio" class="ans w s1" name="M1203-17" id="a17_0" value="M1203-17 | Anatomy | Foot drop – L5 root: inversion and hip abduction weak | chose A: S1 nerve root | correct C: L5 nerve root | WRONG" data-tag="M1203-17 Anatomy: Foot drop – L5 root: inversion and hip abduction weak"><label class="opt" for="a17_0"><span class="l">A</span><span class="t">S1 nerve root</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="M1203-17" id="a17_1" value="M1203-17 | Anatomy | Foot drop – L5 root: inversion and hip abduction weak | chose B: Common peroneal nerve at the fibular neck | correct C: L5 nerve root | WRONG" data-tag="M1203-17 Anatomy: Foot drop – L5 root: inversion and hip abduction weak"><label class="opt" for="a17_1"><span class="l">B</span><span class="t">Common peroneal nerve at the fibular neck</span><span class="m"></span></label>
+<input type="radio" class="ans c s1" name="M1203-17" id="a17_2" value="M1203-17 | Anatomy | Foot drop – L5 root: inversion and hip abduction weak | chose C: L5 nerve root | correct C: L5 nerve root | RIGHT" data-tag="M1203-17 Anatomy: Foot drop – L5 root: inversion and hip abduction weak"><label class="opt" for="a17_2"><span class="l">C</span><span class="t">L5 nerve root</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="M1203-17" id="a17_3" value="M1203-17 | Anatomy | Foot drop – L5 root: inversion and hip abduction weak | chose D: Deep peroneal nerve alone at the ankle | correct C: L5 nerve root | WRONG" data-tag="M1203-17 Anatomy: Foot drop – L5 root: inversion and hip abduction weak"><label class="opt" for="a17_3"><span class="l">D</span><span class="t">Deep peroneal nerve alone at the ankle</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. L5 nerve root</div>
+<div class="expl"><h4>Explanation</h4><p>Foot drop has several levels. Dorsiflexion and eversion are weak in both L5 root and common peroneal lesions. The splitters are muscles NOT supplied by the common peroneal nerve. Ankle inversion (tibialis posterior, tibial nerve) and hip abduction (gluteus medius, superior gluteal nerve, L5) are both spared in a peroneal palsy and affected in L5 radiculopathy. Sensation to the lateral leg, dorsum of foot and first web space can be involved in either, so sensory loss does not separate them. The ankle jerk is S1 and is normal here, which also excludes an S1 root lesion, where plantar flexion and the ankle jerk go. Deep peroneal alone would cause dorsiflexion weakness and first web-space numbness but would not weaken inversion or hip abduction.</p><div class="one"><b>One-liner to remember: Foot drop + weak INVERSION or HIP ABDUCTION = L5 root. Both spared = common peroneal nerve.</b></div><div class="credit">Concept: Foot drop – L5 root: inversion and hip abduction weak</div><div class="credit">Image: Foot drop – Pagemaker787 / Wikimedia Commons, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Foot_drop.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q17" aria-label="Doubt about question 17"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p16">‹ Prev</label><label class="btn primary" for="p18">Next ›</label></div>
+</section>
+<section class="q card" id="q18" data-s="Medicine">
+<div class="meta"><span class="qno">Question 18 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 30-year-old woman has cramps, K+ 2.8 mEq/L, HCO3- 30 mEq/L and low serum magnesium. BP is 100/60 mmHg and her urine diuretic screen is negative. In a diuretic challenge test, IV hydrochlorothiazide produces almost no extra urinary chloride excretion, whereas IV furosemide produces a brisk natriuresis. What is the defect?</div>
+<div class="opts"><input type="radio" class="ans w s2" name="M1203-18" id="a18_0" value="M1203-18 | Medicine | Gitelman – thiazide challenge fails: NCC already missing | chose A: Gain of function of the epithelial sodium channel (ENaC) | correct D: Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC) | WRONG" data-tag="M1203-18 Medicine: Gitelman – thiazide challenge fails: NCC already missing"><label class="opt" for="a18_0"><span class="l">A</span><span class="t">Gain of function of the epithelial sodium channel (ENaC)</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-18" id="a18_1" value="M1203-18 | Medicine | Gitelman – thiazide challenge fails: NCC already missing | chose B: Surreptitious vomiting | correct D: Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC) | WRONG" data-tag="M1203-18 Medicine: Gitelman – thiazide challenge fails: NCC already missing"><label class="opt" for="a18_1"><span class="l">B</span><span class="t">Surreptitious vomiting</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-18" id="a18_2" value="M1203-18 | Medicine | Gitelman – thiazide challenge fails: NCC already missing | chose C: Loss of function of the Na-K-2Cl cotransporter (NKCC2) | correct D: Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC) | WRONG" data-tag="M1203-18 Medicine: Gitelman – thiazide challenge fails: NCC already missing"><label class="opt" for="a18_2"><span class="l">C</span><span class="t">Loss of function of the Na-K-2Cl cotransporter (NKCC2)</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="M1203-18" id="a18_3" value="M1203-18 | Medicine | Gitelman – thiazide challenge fails: NCC already missing | chose D: Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC) | correct D: Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC) | RIGHT" data-tag="M1203-18 Medicine: Gitelman – thiazide challenge fails: NCC already missing"><label class="opt" for="a18_3"><span class="l">D</span><span class="t">Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC)</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC)</div>
+<div class="expl"><h4>Explanation</h4><p>A diuretic works only if its target exists. Thiazide does nothing here because the NCC is already non-functional, a built-in thiazide, and furosemide still works because NKCC2 is intact. That is Gitelman syndrome (SLC12A3). In classic Bartter the opposite happens: furosemide is blunted and thiazide works. ENaC gain of function (Liddle) causes hypertension, and the question gave a BP of 100/60. Surreptitious vomiting gives LOW urine chloride, but here the screen is negative and the urine chloride is not low.</p><div class="one"><b>One-liner to remember: Test the target: thiazide fails = NCC missing = Gitelman. Furosemide fails = NKCC2 missing = Bartter.</b></div><div class="credit">Concept: Gitelman – thiazide challenge fails: NCC already missing</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q18" aria-label="Doubt about question 18"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p17">‹ Prev</label><label class="btn primary" for="p19">Next ›</label></div>
+</section>
+<section class="q card" id="q19" data-s="Psychiatry">
+<div class="meta"><span class="qno">Question 19 of 20</span><span><span class="tag">Psychiatry</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Consider the following features in a patient with schizophrenia:
+1. He hears his own thoughts spoken aloud
+2. He laughs while describing the death of his mother
+3. A stranger coughs, and he becomes instantly sure that the government has chosen him for surveillance
+4. His speech has become very sparse, with little content
+Which of the above are Schneiderian first-rank symptoms? Select the correct answer using the code given below.</div>
+<div class="opts"><input type="radio" class="ans w s7" name="M1203-19" id="a19_0" value="M1203-19 | Psychiatry | Schneider FRS – CMS combination: delusional perception in, incongruous affect out | chose A: 2 and 3 only | correct C: 1 and 3 only | WRONG" data-tag="M1203-19 Psychiatry: Schneider FRS – CMS combination: delusional perception in, incongruous affect out"><label class="opt" for="a19_0"><span class="l">A</span><span class="t">2 and 3 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="M1203-19" id="a19_1" value="M1203-19 | Psychiatry | Schneider FRS – CMS combination: delusional perception in, incongruous affect out | chose B: 1, 3 and 4 only | correct C: 1 and 3 only | WRONG" data-tag="M1203-19 Psychiatry: Schneider FRS – CMS combination: delusional perception in, incongruous affect out"><label class="opt" for="a19_1"><span class="l">B</span><span class="t">1, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans c s7" name="M1203-19" id="a19_2" value="M1203-19 | Psychiatry | Schneider FRS – CMS combination: delusional perception in, incongruous affect out | chose C: 1 and 3 only | correct C: 1 and 3 only | RIGHT" data-tag="M1203-19 Psychiatry: Schneider FRS – CMS combination: delusional perception in, incongruous affect out"><label class="opt" for="a19_2"><span class="l">C</span><span class="t">1 and 3 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="M1203-19" id="a19_3" value="M1203-19 | Psychiatry | Schneider FRS – CMS combination: delusional perception in, incongruous affect out | chose D: 1, 2 and 3 only | correct C: 1 and 3 only | WRONG" data-tag="M1203-19 Psychiatry: Schneider FRS – CMS combination: delusional perception in, incongruous affect out"><label class="opt" for="a19_3"><span class="l">D</span><span class="t">1, 2 and 3 only</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. 1 and 3 only</div>
+<div class="expl"><h4>Explanation</h4><p>Statement 1 is audible thoughts (thought echo), a first-rank symptom. Statement 3 is delusional perception: a normal perception (a cough) is given an instant, unrelated delusional meaning. It is first-rank. Statement 2 is incongruous (inappropriate) affect. It is a classic feature of schizophrenia in the Bleulerian sense, but it is not first-rank. Statement 4 is alogia or poverty of speech, a negative symptom, and also not first-rank. So the correct set is 1 and 3 only. Blank &#x27;it looks schizophrenic&#x27; features are tempting extra ticks, but Schneider&#x27;s list is a fixed list of positive symptoms.</p><div class="one"><b>One-liner to remember: FRS = positive symptoms in a fixed list. Incongruous affect and negative symptoms are schizophrenia, but not first-rank.</b></div><div class="credit">Concept: Schneider FRS – CMS combination: delusional perception in, incongruous affect out</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q19" aria-label="Doubt about question 19"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p18">‹ Prev</label><label class="btn primary" for="p20">Next ›</label></div>
+</section>
+<section class="q card" id="q20" data-s="Medicine">
+<div class="meta"><span class="qno">Question 20 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 2-month-old, born at 32 weeks after polyhydramnios, has polyuria, poor feeding and failure to thrive. BP is low-normal. Serum K+ is 2.8 mEq/L, HCO3- 32 mEq/L and urine chloride is high. Urine calcium is high, and ultrasound shows medullary nephrocalcinosis. Which defect and which drug fit?</div>
+<div class="opts"><input type="radio" class="ans w s2" name="M1203-20" id="a20_0" value="M1203-20 | Medicine | Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin | chose A: Gain of function of the collecting-duct sodium channel (ENaC); amiloride | correct C: Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb; indomethacin often reduces her salt and water loss | WRONG" data-tag="M1203-20 Medicine: Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin"><label class="opt" for="a20_0"><span class="l">A</span><span class="t">Gain of function of the collecting-duct sodium channel (ENaC); amiloride</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-20" id="a20_1" value="M1203-20 | Medicine | Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin | chose B: Na-Cl cotransporter (NCC) in the distal tubule; oral magnesium and a high-salt diet are the key treatments | correct C: Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb; indomethacin often reduces her salt and water loss | WRONG" data-tag="M1203-20 Medicine: Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin"><label class="opt" for="a20_1"><span class="l">B</span><span class="t">Na-Cl cotransporter (NCC) in the distal tubule; oral magnesium and a high-salt diet are the key treatments</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="M1203-20" id="a20_2" value="M1203-20 | Medicine | Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin | chose C: Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb; indomethacin often reduces her salt and water loss | correct C: Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb; indomethacin often reduces her salt and water loss | RIGHT" data-tag="M1203-20 Medicine: Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin"><label class="opt" for="a20_2"><span class="l">C</span><span class="t">Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb; indomethacin often reduces her salt and water loss</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="M1203-20" id="a20_3" value="M1203-20 | Medicine | Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin | chose D: 11β-HSD2 deficiency; dexamethasone suppresses the mineralocorticoid effect | correct C: Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb; indomethacin often reduces her salt and water loss | WRONG" data-tag="M1203-20 Medicine: Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin"><label class="opt" for="a20_3"><span class="l">D</span><span class="t">11β-HSD2 deficiency; dexamethasone suppresses the mineralocorticoid effect</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb; indomethacin often reduces her salt and water loss</div>
+<div class="expl"><h4>Explanation</h4><p>Step 1: BP is not raised, so Liddle and apparent mineralocorticoid excess are out. Step 2: she is a preterm infant with polyhydramnios and high urinary calcium with nephrocalcinosis. That picture is neonatal (antenatal) Bartter syndrome, from NKCC2 (SLC12A1) or ROMK loss. The thick ascending limb behaves as if the infant were on a loop diuretic, so calcium reabsorption is lost and urine calcium is high. Excess prostaglandin E2 aggravates the polyuria and renin stimulation, so indomethacin (an NSAID) is classically used. Gitelman (NCC) is the opposite: an adolescent or adult with LOW urine calcium and low magnesium.</p><div class="one"><b>One-liner to remember: Bartter = loop-like: infant, polyhydramnios, HIGH urine Ca, nephrocalcinosis, indomethacin works.</b></div><div class="credit">Concept: Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q20" aria-label="Doubt about question 20"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p19">‹ Prev</label><label class="btn primary" for="p21">Finish › Summary</label></div>
+</section>
+<section class="card" id="q21">
+ <div class="qno">Your result</div>
+ <div class="big"><span class="sum-r"></span> / 20 correct</div>
+ <div style="color:var(--muted)">Wrong: <b class="sum-w"></b> · Questions you haven't answered are not counted.</div>
+ <div class="row">
+  <label class="btn primary" for="rv">Review wrong answers</label>
+  <label class="btn" for="p1">Back to Q1</label>
+  <label class="btn rcopen" for="rc">Reset quiz</label>
+ </div>
+ <div class="rcbox card"><b>Reset all answers and start again?</b>
+  <div class="row"><button type="reset" class="btn danger" id="resetYes">Yes, reset</button><label class="btn" for="rc">Cancel</label></div></div>
+ <div class="send card"><b>Send my results to Grok Bot</b><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">Sends every answer (subject, concept, your option, correct option) and any doubts you typed, so your weak concepts can be analysed. You can send again any time; your progress here is kept.</div>
+  <button type="submit" class="btn primary" id="sendBtn">📤 Send my results</button>
+  <div class="sent-ok" id="sentOk">Sent! Tell Grok Bot to check your results.</div>
+  <div class="sent-err" id="sentErr">Couldn't send – check your internet and tap again, or copy your results below.</div>
+  <div id="copyResWrap" class="copy-res-wrap">
+    <button type="button" class="btn" id="copyResBtn">Copy results to paste in Grok Bot</button>
+    <div class="doubt-fb" id="copyResFb" aria-live="polite"></div>
+  </div></div>
+ <table><thead><tr><th>Subject</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Total</th></tr></thead><tbody><tr><td>Anaesthesia</td><td class="n ok"><span class="c-s0r"></span></td><td class="n bad"><span class="c-s0w"></span></td><td class="n">1</td></tr><tr><td>Anatomy</td><td class="n ok"><span class="c-s1r"></span></td><td class="n bad"><span class="c-s1w"></span></td><td class="n">1</td></tr><tr><td>Medicine</td><td class="n ok"><span class="c-s2r"></span></td><td class="n bad"><span class="c-s2w"></span></td><td class="n">5</td></tr><tr><td>Microbiology</td><td class="n ok"><span class="c-s3r"></span></td><td class="n bad"><span class="c-s3w"></span></td><td class="n">3</td></tr><tr><td>Orthopedics</td><td class="n ok"><span class="c-s4r"></span></td><td class="n bad"><span class="c-s4w"></span></td><td class="n">3</td></tr><tr><td>Pharmacology</td><td class="n ok"><span class="c-s5r"></span></td><td class="n bad"><span class="c-s5w"></span></td><td class="n">2</td></tr><tr><td>Physiology</td><td class="n ok"><span class="c-s6r"></span></td><td class="n bad"><span class="c-s6w"></span></td><td class="n">1</td></tr><tr><td>Psychiatry</td><td class="n ok"><span class="c-s7r"></span></td><td class="n bad"><span class="c-s7w"></span></td><td class="n">2</td></tr><tr><td>Surgery</td><td class="n ok"><span class="c-s8r"></span></td><td class="n bad"><span class="c-s8w"></span></td><td class="n">2</td></tr></tbody></table>
+ <p class="note">If "Review wrong answers" shows nothing, you have no wrong answers yet. Questions are on high-yield, frequently tested NEET PG topics (2020–2026 trends), not verbatim previous-year questions. Facts follow standard textbooks (Harrison, Robbins, KDT, Park, Bailey &amp; Love, Williams/DC Dutta, Nelson/Ghai, Khurana, Dhingra).</p><p class="note">Image credits: Q1: Strongyloides larva, saline wet mount of stool – Ajay Kumar Chaurasiya / Wikimedia Commons, CC BY-SA 4.0; Q10: Supracondylar fracture of the humerus, lateral view – James Heilman, MD / Wikimedia Commons, CC BY-SA 3.0; Q17: Foot drop – Pagemaker787 / Wikimedia Commons, CC BY-SA 4.0. Images are used under their stated licences.</p>
+</section>
+</main>
+<div class="live">Score <b class="r"></b> correct · <b class="w"></b> wrong · out of 20</div>
+</form>
+<script>
+/* Optional enhancement. The quiz works without this script (pure HTML/CSS).
+   Saves answers + current question + review/palette state on every action and restores them on load.
+   Doubts are stored in a sibling localStorage key (resume key is never wiped). */
+(function(){try{
+ var f=document.getElementById("quiz"),K="neetpg_daily_20261203m_v1",DK=K+"_doubts",S=null;
+ try{S=window.localStorage;S.setItem(K+"_t","1");S.removeItem(K+"_t")}catch(e){S=null}
+ function quizName(){var el=f.querySelector('input[name="quiz"]');return el&&el.value?el.value:document.title}
+ function measureChrome(){
+  var live=document.querySelector(".live"),hd=document.querySelector(".hd");
+  if(live) document.documentElement.style.setProperty("--live-h",live.offsetHeight+"px");
+  if(hd) document.documentElement.style.setProperty("--hd-h",hd.offsetHeight+"px");
+ }
+ measureChrome();
+ window.addEventListener("resize",measureChrome);
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",measureChrome);window.visualViewport.addEventListener("scroll",measureChrome)}
+ /* iOS Safari scrolls a focused hidden radio into view and desyncs the visual
+    viewport, so the header/nav can be seen but not tapped. Blur those controls. */
+ document.addEventListener("focusin",function(e){
+  var t=e.target;
+  if(t&&(t.classList.contains("pg")||t.classList.contains("tg")||t.classList.contains("ans"))){try{t.blur()}catch(x){}}
+ },true);
+ function state(){var a={};f.querySelectorAll("input.ans:checked").forEach(function(i){var s=i.id.split("_");a[s[0]]=s[1]});
+  var p=f.querySelector("input.pg:checked");return {a:a,p:p?p.id:"p1",rv:document.getElementById("rv").checked,y:window.scrollY||0,ts:Date.now()}}
+ function save(){if(!S)return;try{S.setItem(K,JSON.stringify(state()))}catch(e){}}
+ function loadDoubts(){if(!S)return {};try{return JSON.parse(S.getItem(DK)||"{}")||{}}catch(e){return {}}}
+ function saveDoubts(d){if(!S)return;try{S.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function collectDoubts(){var d=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(!id)return;var v=(ta.value||"").trim();if(v)d[id]=v;else delete d[id]});return d}
+ function persistDoubts(){saveDoubts(collectDoubts())}
+ var d=null;if(S){try{d=JSON.parse(S.getItem(K)||"null")}catch(e){d=null}}
+ if(d&&d.a){for(var n in d.a){var el=document.getElementById(n+"_"+d.a[n]);if(el)el.checked=true}
+  var pg=document.getElementById(d.p);if(pg)pg.checked=true;
+  var rvEl=document.getElementById("rv");if(rvEl)rvEl.checked=!!d.rv;
+  var y=d.y||0;requestAnimationFrame(function(){window.scrollTo(0,y);measureChrome()})}
+ window.__resume={key:K,storage:!!S,restored:!!(d&&d.a)};
+ (function(){var db=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(id&&db[id])ta.value=db[id]})})();
+ function scrollTopSafe(){
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(x){}
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);measureChrome()});
+ }
+ function scrollResIntoView(r){
+  if(!r)return;
+  var hd=document.querySelector(".hd");
+  var topPad=(hd?hd.getBoundingClientRect().bottom:0)+8;
+  var sec=r.closest("section");
+  var qnav=sec?sec.querySelector(".qnav"):null;
+  var live=document.querySelector(".live");
+  var botPad=(live?live.getBoundingClientRect().height:50)+(qnav?qnav.getBoundingClientRect().height:60)+8;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var rect=r.getBoundingClientRect();
+  if(rect.top<topPad||rect.bottom>vh-botPad){
+   var y=window.scrollY+rect.top-topPad;
+   try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}
+  }
+ }
+ f.addEventListener("change",function(e){var t=e.target;
+  if(t.classList.contains("pg")){var tp=document.getElementById("tp");if(tp)tp.checked=false;scrollTopSafe()}
+  if(t.id==="tp"){requestAnimationFrame(function(){measureChrome();if(t.checked){var hd=document.querySelector(".hd");if(hd)hd.scrollIntoView({block:"start"})}})}
+  save();
+  if(t.classList.contains("ans")){var r=t.parentNode.querySelector(".res");setTimeout(function(){scrollResIntoView(r)},60)}});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){ta.value=""});if(S)try{S.removeItem(DK)}catch(e){}scrollTopSafe();save()},0)});
+ var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(save,300)},{passive:true});
+ var dtm=null;f.addEventListener("input",function(e){if(e.target&&e.target.classList.contains("doubt-ta")){clearTimeout(dtm);dtm=setTimeout(persistDoubts,200)}});
+ function textOf(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+ function qMeta(sec){
+  var chosen=sec.querySelector("input.ans:checked"),correct=sec.querySelector("input.ans.c");
+  function optLine(inp){if(!inp)return "(not answered)";var lab=inp.nextElementSibling;return (textOf(lab&&lab.querySelector(".l"))+". "+textOf(lab&&lab.querySelector(".t"))).replace(/^\. /,"")}
+  var cred=sec.querySelector(".expl .credit");
+  var concept=cred?textOf(cred).replace(/^Concept:\s*/,""):"";
+  return {id:sec.id,qno:textOf(sec.querySelector(".qno"))||sec.id,subject:sec.getAttribute("data-s")||textOf(sec.querySelector(".tag")),concept:concept,stem:textOf(sec.querySelector(".stem")),chose:optLine(chosen),correct:optLine(correct),right:!!(chosen&&chosen.classList.contains("c")),answered:!!chosen};
+ }
+ function doubtPrompt(sec,doubtText){
+  var m=qMeta(sec);
+  return ["I have a doubt from my NEET PG quiz. Please explain it clearly.","","Quiz: "+quizName(),"Question: "+m.qno,"Subject / concept: "+m.subject+(m.concept?" — "+m.concept:""),"","Question:",m.stem,"","I chose: "+m.chose,"Correct answer: "+m.correct,"","My doubt:",(doubtText||"").trim()||"(no text typed)","","Please answer this doubt in the context of this question."].join("\n");
+ }
+ function resultsText(){
+  var r=0,w=0,na=0,body=[];
+  f.querySelectorAll("section.q").forEach(function(sec){
+   var m=qMeta(sec),dv=((sec.querySelector(".doubt-ta")||{}).value||"").trim();
+   if(!m.answered){na++;body.push("","— "+m.qno+" ["+m.subject+"] NOT ATTEMPTED")}
+   else{if(m.right)r++;else w++;body.push("","— "+m.qno+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(m.right?"RIGHT":"WRONG"));body.push("  Stem: "+m.stem);body.push("  I chose: "+m.chose);body.push("  Correct: "+m.correct)}
+   if(dv)body.push("  Doubt: "+dv);
+  });
+  return ["NEET PG quiz results to analyse","","Quiz: "+quizName(),"Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n");
+ }
+ function copyText(text){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+ }
+ function flash(el,msg,ok){if(!el)return;el.textContent=msg;el.className="doubt-fb "+(ok?"ok":"err");el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none"},2500)}
+ f.addEventListener("click",function(e){
+  var btn=e.target.closest(".doubt-copy");if(!btn)return;e.preventDefault();
+  var box=btn.closest(".doubt"),sec=btn.closest("section"),ta=box&&box.querySelector(".doubt-ta"),fb=box&&box.querySelector(".doubt-fb");
+  persistDoubts();
+  copyText(doubtPrompt(sec,ta?ta.value:"")).then(function(ok){if(ok!==false)flash(fb,"Copied! Paste it in Grok Bot chat",true);else flash(fb,"Couldn't copy — long-press and copy the text",false)});
+ });
+ function fill(){
+  var all=f.querySelectorAll("section.q"),r=0,w=0,na=[],wc=[],ds=[];
+  persistDoubts();
+  all.forEach(function(s){var c=s.querySelector("input.ans:checked"),ta=s.querySelector(".doubt-ta"),dv=ta&&ta.value.trim();if(dv)ds.push(s.id+": "+dv);if(!c){na.push(s.id.replace("q","Q"));return}if(c.classList.contains("c"))r++;else{w++;wc.push(c.getAttribute("data-tag"))}});
+  var dt=new Date(),ist="";try{ist=dt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST | "}catch(x){}
+  var ts=document.getElementById("f_ts"),sc=document.getElementById("f_score"),fn=document.getElementById("f_na"),fw=document.getElementById("f_wc"),fd=document.getElementById("f_doubts");
+  if(ts)ts.value=ist+dt.toISOString();
+  if(sc)sc.value=r+" correct, "+w+" wrong, "+na.length+" not attempted (of "+all.length+")";
+  if(fn)fn.value=na.join(", ")||"none";
+  if(fw)fw.value=wc.join(" || ")||"none";
+  if(fd)fd.value=ds.length?ds.join(" || "):"none";
+ }
+ function showCopyFallback(on){var c=document.getElementById("copyResWrap");if(!c)return;if(on)c.classList.add("is-fallback");else c.classList.remove("is-fallback")}
+ f.addEventListener("submit",function(e){
+  try{fill()}catch(x){}
+  if(!window.fetch||!window.FormData)return;
+  e.preventDefault();
+  var b=document.getElementById("sendBtn"),ok=document.getElementById("sentOk"),er=document.getElementById("sentErr");
+  function done(success,msg){
+   try{clearTimeout(slow1)}catch(x){}
+   if(b){b.disabled=false;b.textContent=success?"📤 Send again":"📤 Send my results"}
+   if(ok){ok.style.display=success?"block":"none";if(success&&msg)ok.textContent=msg}
+   if(er){er.style.display=success?"none":"block";if(!success&&msg)er.textContent=msg}
+   if(!success)showCopyFallback(true);
+  }
+  if(b){b.disabled=true;b.textContent="Sending…"}
+  if(ok)ok.style.display="none";if(er)er.style.display="none";
+  var ac=typeof AbortController!=="undefined"?new AbortController():null;
+  var finished=false;
+  /*SLOW_SEND_PATCH*/var slow1=setTimeout(function(){if(!finished&&b)b.textContent="Sending… slow server, keep this page open (up to 1 min)"},6000);
+  var to=setTimeout(function(){if(finished)return;try{if(ac)ac.abort()}catch(x){}if(!ac&&!finished){finished=true;done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.")}},120000);
+  try{
+   var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
+   var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
+   var opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)};
+   if(ac)opts.signal=ac.signal;
+   fetch(url,opts).then(function(r){
+    var ct=(r.headers&&r.headers.get("content-type"))||"";
+    if(ct.indexOf("json")!==-1)return r.json();
+    return r.text().then(function(t){try{return JSON.parse(t)}catch(x){if(!r.ok)throw new Error("bad status");return {success:r.ok}}});
+   }).then(function(j){
+    var good=j&&(j.success===true||String(j.success).toLowerCase()==="true");
+    if(good){finished=true;done(true,"Sent! Tell Grok Bot to check your results.")}
+    else throw new Error("not success");
+   }).catch(function(){
+    if(finished)return;finished=true;
+    done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.");
+   }).then(function(){clearTimeout(to)});
+  }catch(err){finished=true;clearTimeout(to);done(false,"Couldn't send. Copy your results below and paste them in Grok Bot.")}
+ });
+ var copyBtn=document.getElementById("copyResBtn");
+ if(copyBtn)copyBtn.addEventListener("click",function(){
+  try{fill()}catch(x){}
+  var fb=document.getElementById("copyResFb");
+  copyText(resultsText()).then(function(ok){if(fb){fb.style.display="block";fb.className="doubt-fb "+(ok!==false?"ok":"err");fb.textContent=ok!==false?"Copied! Paste it in Grok Bot chat":"Couldn't copy automatically — long-press and copy."}});
+ });
+ window.addEventListener("pagehide",function(){save();persistDoubts()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();persistDoubts()}});
+}catch(e){}})();
+</script>
+</body>
+</html>

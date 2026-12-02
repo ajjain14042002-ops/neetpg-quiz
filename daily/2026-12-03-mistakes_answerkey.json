@@ -1,0 +1,282 @@
+[
+ {
+  "id": "M1203-01",
+  "subject": "Microbiology",
+  "concept": "Strongyloides – ivermectin before steroids; larvae, not eggs, in stool",
+  "stem": "A saline wet mount of stool from a 50-year-old farmer from Assam shows the larva in the image (a short buccal cavity and a prominent genital primordium). He has 12% eosinophilia and abdominal discomfort, and is about to start high-dose prednisolone for pemphigus vulgaris. Which management is CORRECT?",
+  "options": {
+   "A": "Give a single dose of albendazole 400 mg, which is enough to clear this parasite",
+   "B": "Defer treatment unless he becomes symptomatic, because rhabditiform larvae in stool are not infective",
+   "C": "Give praziquantel, the drug of choice for this nematode",
+   "D": "Treat with ivermectin before or along with starting steroids, even though he has few symptoms"
+  },
+  "correct": "D",
+  "image": "strongy_m"
+ },
+ {
+  "id": "M1203-02",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – NOT-stem: second-person command voice is not first-rank",
+  "stem": "A 26-year-old man with 5 months of odd behaviour describes the experiences below. Which ONE is NOT a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "He hears two voices discussing him in the third person: 'He is going to the kitchen now'",
+   "B": "While he is not intending to move, he feels his left arm is lifted by an outside force",
+   "C": "He is certain that a machine is removing his thoughts from his head",
+   "D": "A voice speaks directly to him, saying 'You must jump from the bridge'"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "M1203-03",
+  "subject": "Orthopedics",
+  "concept": "Supracondylar fracture – pink versus white pulseless hand after reduction",
+  "stem": "After closed reduction of a displaced supracondylar fracture of the humerus in a 6-year-old, which statement is CORRECT?",
+  "options": {
+   "A": "Arterial injury occurs mainly with flexion-type fractures",
+   "B": "A cast in more than 120° of flexion is the safest way to maintain the reduction",
+   "C": "A pulseless hand always needs angiography before any further manipulation",
+   "D": "If the hand stays white and cold, the brachial artery should be explored urgently, whereas a warm, pink hand without a palpable radial pulse can be observed with serial checks"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "M1203-04",
+  "subject": "Surgery",
+  "concept": "Triangle of doom – combination with triangle of pain",
+  "stem": "During a laparoscopic total extraperitoneal (TEP) inguinal hernia repair, a resident reviews the preperitoneal landmarks. Consider the following statements:\n1. The triangle of doom is bounded medially by the vas deferens and laterally by the gonadal vessels.\n2. The external iliac artery and vein lie within the triangle of doom.\n3. The lateral femoral cutaneous nerve and the femoral branch of the genitofemoral nerve lie in the triangle of pain, below the iliopubic tract and lateral to the gonadal vessels.\n4. Tacks can be fired freely into the triangle of doom because the iliopubic tract protects the vessels.\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "2, 3 and 4 only",
+   "C": "1, 2 and 3 only",
+   "D": "1, 3 and 4 only"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "M1203-05",
+  "subject": "Anaesthesia",
+  "concept": "Suxamethonium – contraindicated: subacute spinal cord injury",
+  "stem": "Suxamethonium is CONTRAINDICATED for rapid-sequence induction in which of the following patients?",
+  "options": {
+   "A": "A woman with pre-eclampsia, needing an emergency caesarean section",
+   "B": "A man with a BMI of 38 and acute appendicitis",
+   "C": "A man with 40% burns, 12 hours after injury, needing urgent escharotomy",
+   "D": "A man with complete T6 paraplegia 3 weeks after a road accident, needing an emergency laparotomy"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "M1203-06",
+  "subject": "Medicine",
+  "concept": "Hyperkalaemia – calcium gluconate protects the heart but does not lower K+",
+  "stem": "A 55-year-old man on haemodialysis misses two sessions. Serum K+ is 7.6 mEq/L, and the ECG shows a widened QRS with a sine-wave pattern. IV calcium gluconate is given first. Which statement about this drug is CORRECT?",
+  "options": {
+   "A": "Its protective effect lasts 6–8 hours, so repeating the dose is never needed",
+   "B": "It acts within minutes by restoring the gap between the resting and threshold membrane potentials, but serum K+ does not fall, so insulin–dextrose must follow",
+   "C": "It lowers serum K+ by driving potassium into cells through the Na+–K+ ATPase",
+   "D": "It must be withheld until K+ has fallen below 6.5 mEq/L, because it worsens arrhythmias"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "M1203-07",
+  "subject": "Microbiology",
+  "concept": "HBV – combination: vaccine gives no anti-HBc; window = isolated IgM anti-HBc",
+  "stem": "Consider the following statements about hepatitis B serology:\n1. Vaccination alone never produces anti-HBc.\n2. HBsAg negative, anti-HBs negative and IgM anti-HBc positive indicates the window period.\n3. Anti-HBs together with IgG anti-HBc indicates recovery from natural infection.\n4. Anti-HBs alone, with no anti-HBc, indicates a past natural infection.\nWhich of the statements given above are correct? Select the correct answer using the code given below.",
+  "options": {
+   "A": "1, 2, 3 and 4",
+   "B": "2, 3 and 4 only",
+   "C": "1 and 3 only",
+   "D": "1, 2 and 3 only"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "M1203-08",
+  "subject": "Medicine",
+  "concept": "Gitelman – long-term management: liberal salt, Mg and K, not salt restriction",
+  "stem": "A 28-year-old woman with Gitelman syndrome has recurrent cramps and tetany and asks what to do in the long term. Which advice is CORRECT?",
+  "options": {
+   "A": "Liberal salt intake, with oral magnesium and potassium supplements; add amiloride or spironolactone if hypokalaemia persists",
+   "B": "Add a thiazide to correct the hypocalciuria",
+   "C": "Strict sodium restriction, because less distal sodium delivery reduces potassium loss",
+   "D": "Indomethacin as first-line therapy, as in Bartter syndrome"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "M1203-09",
+  "subject": "Physiology",
+  "concept": "Valsalva – autonomic neuropathy: no phase II tachycardia, no phase IV overshoot",
+  "stem": "A 52-year-old man with 20 years of diabetes undergoes a Valsalva manoeuvre as part of an autonomic function test. Which finding is expected?",
+  "options": {
+   "A": "Blood pressure keeps falling during the strain, with little tachycardia, and there is no overshoot or bradycardia after release; the Valsalva ratio is below 1.1",
+   "B": "A square-wave blood-pressure response with a normal overshoot after release",
+   "C": "The heart rate rises by more than 20 beats per minute in phase II, but the phase IV bradycardia is lost",
+   "D": "The phase IV overshoot is exaggerated, with marked bradycardia because vagal tone is unopposed"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "M1203-10",
+  "subject": "Orthopedics",
+  "concept": "Supracondylar humerus fracture – extension type: anterior interosseous nerve most common",
+  "stem": "A 7-year-old boy fell on his outstretched hand, and the lateral elbow X-ray is shown (an extension-type supracondylar fracture of the humerus, distal fragment displaced backwards). Which nerve is MOST commonly injured, and what is the deficit?",
+  "options": {
+   "A": "Anterior interosseous nerve: weak flexion of the thumb interphalangeal joint and the index distal interphalangeal joint, with normal sensation",
+   "B": "Median nerve proper: complete loss of sensation over the thumb, index and middle fingers, with thenar wasting",
+   "C": "Radial nerve: wrist drop with sensory loss over the first dorsal web space",
+   "D": "Ulnar nerve: weak finger abduction with clawing of the ring and little fingers"
+  },
+  "correct": "A",
+  "image": "sch_m"
+ },
+ {
+  "id": "M1203-11",
+  "subject": "Microbiology",
+  "concept": "HBV – isolated total anti-HBc: vaccination is the one impossible explanation",
+  "stem": "A 38-year-old blood donor tests HBsAg negative, anti-HBs negative and total anti-HBc positive. He has no jaundice and normal ALT. Which of the following explanations is NOT possible?",
+  "options": {
+   "A": "He was successfully vaccinated against hepatitis B",
+   "B": "He is in the window period of an acute infection",
+   "C": "He has an occult, low-level chronic infection with HBsAg below the detection limit",
+   "D": "He had a past infection that has resolved, and his anti-HBs has waned"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "M1203-12",
+  "subject": "Pharmacology",
+  "concept": "Azathioprine – febuxostat interacts by the same mechanism as allopurinol",
+  "stem": "A renal transplant recipient on azathioprine develops tophaceous gout. Which of the following urate-lowering drugs would cause the same dangerous interaction with azathioprine as allopurinol, by the same mechanism?",
+  "options": {
+   "A": "Colchicine",
+   "B": "Probenecid",
+   "C": "Pegloticase",
+   "D": "Febuxostat"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "M1203-13",
+  "subject": "Orthopedics",
+  "concept": "Acute compartment syndrome – combination: first web space, passive stretch, ΔP, pulses",
+  "stem": "A 20-year-old has a tibial fracture fixed with an intramedullary nail and develops severe leg pain 6 hours later. Consider the following statements about acute compartment syndrome of the leg:\n1. Earliest sensory loss in an anterior compartment syndrome is over the first web space.\n2. Absence of distal pulses is the earliest reliable sign.\n3. Pain on passive stretch of the toes is the most sensitive clinical sign.\n4. Fasciotomy is indicated when the difference between diastolic pressure and compartment pressure is less than 30 mmHg.\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "2, 3 and 4 only",
+   "B": "1, 3 and 4 only",
+   "C": "1 and 4 only",
+   "D": "1, 2 and 3 only"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "M1203-14",
+  "subject": "Pharmacology",
+  "concept": "6-MP myelosuppression – TPMT/NUDT15 deficiency (not DPD, not G6PD)",
+  "stem": "A 6-year-old with acute lymphoblastic leukaemia develops severe pancytopenia 3 weeks after starting standard-dose 6-mercaptopurine. He takes no other drugs, including allopurinol. Which is the most likely explanation, and what is the correct action?",
+  "options": {
+   "A": "G6PD deficiency; avoid oxidant drugs and continue the dose",
+   "B": "Xanthine oxidase deficiency; double the dose to compensate",
+   "C": "Dihydropyrimidine dehydrogenase deficiency; stop the drug and use uridine triacetate",
+   "D": "Thiopurine methyltransferase (TPMT) or NUDT15 deficiency; check the genotype and reduce the dose markedly"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "M1203-15",
+  "subject": "Medicine",
+  "concept": "Hyperkalaemia – which drugs REMOVE potassium from the body",
+  "stem": "In a patient with hyperkalaemia, which of the following REMOVES potassium from the body rather than only shifting it or protecting the heart?",
+  "options": {
+   "A": "IV calcium gluconate",
+   "B": "Nebulised salbutamol",
+   "C": "Sodium zirconium cyclosilicate",
+   "D": "Insulin with dextrose"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "M1203-16",
+  "subject": "Surgery",
+  "concept": "Triangle of doom vs pain – matching complication to the misplaced tack",
+  "stem": "After two laparoscopic TEP hernia repairs, patient X has heavy bleeding in the preperitoneal space within minutes, and patient Y has burning pain over the anterolateral thigh from the first week. Which pairing of the site of the misplaced tack and the structure injured is CORRECT?",
+  "options": {
+   "A": "X: in Hesselbach's triangle, injuring the ilioinguinal nerve. Y: in the triangle of doom, injuring the inferior epigastric vessels",
+   "B": "X: below the iliopubic tract lateral to the gonadal vessels, injuring the lateral femoral cutaneous nerve. Y: between the vas and gonadal vessels, injuring the external iliac vessels",
+   "C": "X: between the vas deferens and the gonadal vessels, injuring the external iliac vessels. Y: below the iliopubic tract and lateral to the gonadal vessels, injuring the lateral femoral cutaneous or femoral branch of the genitofemoral nerve",
+   "D": "X: lateral to the deep ring, injuring the iliohypogastric nerve. Y: medial to the vas, injuring the external iliac vessels"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "M1203-17",
+  "subject": "Anatomy",
+  "concept": "Foot drop – L5 root: inversion and hip abduction weak",
+  "stem": "A 45-year-old man has 3 weeks of low back pain radiating down the lateral leg. His foot posture is shown in the photograph (he cannot dorsiflex one foot). On examination, ankle inversion is weak, he has a positive Trendelenburg sign, sensation is reduced over the dorsum of the foot and first web space, and his ankle jerk is normal. What is the most likely site of the lesion?",
+  "options": {
+   "A": "S1 nerve root",
+   "B": "Common peroneal nerve at the fibular neck",
+   "C": "L5 nerve root",
+   "D": "Deep peroneal nerve alone at the ankle"
+  },
+  "correct": "C",
+  "image": "foot_m"
+ },
+ {
+  "id": "M1203-18",
+  "subject": "Medicine",
+  "concept": "Gitelman – thiazide challenge fails: NCC already missing",
+  "stem": "A 30-year-old woman has cramps, K+ 2.8 mEq/L, HCO3- 30 mEq/L and low serum magnesium. BP is 100/60 mmHg and her urine diuretic screen is negative. In a diuretic challenge test, IV hydrochlorothiazide produces almost no extra urinary chloride excretion, whereas IV furosemide produces a brisk natriuresis. What is the defect?",
+  "options": {
+   "A": "Gain of function of the epithelial sodium channel (ENaC)",
+   "B": "Surreptitious vomiting",
+   "C": "Loss of function of the Na-K-2Cl cotransporter (NKCC2)",
+   "D": "Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC)"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "M1203-19",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – CMS combination: delusional perception in, incongruous affect out",
+  "stem": "Consider the following features in a patient with schizophrenia:\n1. He hears his own thoughts spoken aloud\n2. He laughs while describing the death of his mother\n3. A stranger coughs, and he becomes instantly sure that the government has chosen him for surveillance\n4. His speech has become very sparse, with little content\nWhich of the above are Schneiderian first-rank symptoms? Select the correct answer using the code given below.",
+  "options": {
+   "A": "2 and 3 only",
+   "B": "1, 3 and 4 only",
+   "C": "1 and 3 only",
+   "D": "1, 2 and 3 only"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "M1203-20",
+  "subject": "Medicine",
+  "concept": "Bartter – antenatal/neonatal: NKCC2, high urine Ca, nephrocalcinosis, indomethacin",
+  "stem": "A 2-month-old, born at 32 weeks after polyhydramnios, has polyuria, poor feeding and failure to thrive. BP is low-normal. Serum K+ is 2.8 mEq/L, HCO3- 32 mEq/L and urine chloride is high. Urine calcium is high, and ultrasound shows medullary nephrocalcinosis. Which defect and which drug fit?",
+  "options": {
+   "A": "Gain of function of the collecting-duct sodium channel (ENaC); amiloride",
+   "B": "Na-Cl cotransporter (NCC) in the distal tubule; oral magnesium and a high-salt diet are the key treatments",
+   "C": "Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb; indomethacin often reduces her salt and water loss",
+   "D": "11β-HSD2 deficiency; dexamethasone suppresses the mineralocorticoid effect"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
