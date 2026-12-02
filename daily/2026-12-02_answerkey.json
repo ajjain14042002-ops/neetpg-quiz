@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1202-01",
+  "subject": "Anatomy",
+  "concept": "Lateral medullary syndrome – crossed pain–temperature loss (ipsilateral face, contralateral body)",
+  "stem": "A 62-year-old hypertensive man has sudden vertigo, vomiting, hoarseness and dysphagia. Examination shows left-sided Horner syndrome, left limb ataxia and a depressed left gag reflex. Which sensory pattern would confirm a lesion in the LEFT LATERAL medulla?",
+  "options": {
+   "A": "Loss of pain and temperature over the left side of the face and the right side of the body",
+   "B": "Loss of all sensory modalities over the left side of the face only",
+   "C": "Loss of pain and temperature over the right side of the face and the right side of the body",
+   "D": "Loss of joint-position and vibration sense in the right limbs, with the tongue deviating to the left"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202-02",
+  "subject": "Physiology",
+  "concept": "ACE inhibitor in bilateral renal artery stenosis – efferent dilatation lowers GFR and filtration fraction",
+  "stem": "A 68-year-old man with bilateral renal artery stenosis is started on ramipril. Within a week his serum creatinine rises by 40%. Which change in glomerular haemodynamics explains this?",
+  "options": {
+   "A": "Increased plasma oncotic pressure in the glomerular capillaries is the main cause of the fall in GFR",
+   "B": "Afferent arteriolar constriction lowers renal plasma flow, so GFR falls and filtration fraction rises",
+   "C": "Efferent arteriolar dilatation lowers glomerular capillary hydrostatic pressure, so GFR falls and filtration fraction falls",
+   "D": "Efferent arteriolar dilatation raises glomerular capillary pressure, so GFR rises but tubular creatinine secretion is blocked"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202-03",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – delusional perception vs incongruous affect and second-person commands",
+  "stem": "A 23-year-old engineering student is brought in after 4 months of social withdrawal. During the interview the following are noted. Which ONE of these is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "His speech jumps between unrelated topics so that the listener cannot follow him",
+   "B": "He smiles and laughs while describing his father's recent death",
+   "C": "A voice addresses him as 'you' and orders him to jump from the hostel roof",
+   "D": "On seeing a traffic signal turn green, he became instantly certain that he had been chosen to save the world"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1202-04",
+  "subject": "Pharmacology",
+  "concept": "Phenytoin – saturable (zero-order) kinetics cause disproportionate level rise",
+  "stem": "A 30-year-old woman with epilepsy has a phenytoin level of 10 mg/L on 300 mg/day. After a breakthrough seizure, the dose is increased to 400 mg/day. Two weeks later she has nystagmus and ataxia, and the level is 32 mg/L. She takes no other drugs, and her albumin and liver function are normal. Which explanation is CORRECT?",
+  "options": {
+   "A": "Phenytoin induces its own metabolism, and the higher dose produced paradoxical autoinhibition",
+   "B": "Phenytoin follows first-order kinetics, so a 33% dose increase should raise the level by about 33%; she must have taken extra tablets",
+   "C": "Phenytoin's hepatic metabolism saturates within the therapeutic range, so elimination becomes zero-order and a small dose increase causes a disproportionate rise in level",
+   "D": "The higher dose displaced phenytoin from albumin, raising the total plasma level"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202-05",
+  "subject": "Pathology",
+  "concept": "Knudson two-hit – familial bilateral retinoblastoma and later osteosarcoma",
+  "stem": "A 14-month-old girl has bilateral, multifocal retinoblastoma. Her father had an eye enucleated in infancy. Which statement about her tumour is CORRECT?",
+  "options": {
+   "A": "Sporadic (non-familial) retinoblastoma is usually bilateral and appears earlier than the familial form",
+   "B": "Bilateral disease means she inherited two mutant RB1 alleles, one from each parent (autosomal recessive inheritance)",
+   "C": "RB1 is a proto-oncogene, so one activated allele is enough to transform a retinal cell (dominant at the cellular level)",
+   "D": "She inherited one mutant RB1 allele in every cell; a single somatic 'second hit' in a retinal cell causes a tumour, and she has a high lifelong risk of osteosarcoma"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1202-06",
+  "subject": "Medicine",
+  "concept": "CMS-style: HBV serological profiles – which ones prove natural infection rather than vaccination",
+  "stem": "Consider the following hepatitis B serological profiles:\n1. HBsAg negative, anti-HBs positive, IgG anti-HBc positive\n2. HBsAg negative, anti-HBs positive, anti-HBc negative\n3. HBsAg negative, anti-HBs negative, IgM anti-HBc positive\n4. HBsAg positive for more than 6 months, IgG anti-HBc positive, IgM anti-HBc negative\nWhich of the above profiles indicate that the person has been infected with the hepatitis B virus (rather than only vaccinated)? Select the correct answer using the code given below.",
+  "options": {
+   "A": "2 and 3 only",
+   "B": "1, 3 and 4 only",
+   "C": "1 and 4 only",
+   "D": "1, 2, 3 and 4"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1202-07",
+  "subject": "PSM",
+  "concept": "Attributable risk per cent in the exposed – no population prevalence needed",
+  "stem": "In a cohort study, the incidence of a disease is 30 per 1000 among smokers and 6 per 1000 among non-smokers. What proportion of the disease among the smokers can be attributed to smoking (i.e., could be prevented if they had not smoked)?",
+  "options": {
+   "A": "24%",
+   "B": "80%",
+   "C": "Cannot be calculated without knowing the prevalence of smoking in the population",
+   "D": "20%"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1202-08",
+  "subject": "Surgery",
+  "concept": "Parkland formula – the 8-hour clock runs from the time of burn, not arrival",
+  "stem": "A 60-kg man with 40% TBSA partial- and full-thickness flame burns reaches hospital 2 hours after the injury, having received no fluids. Using the Parkland formula (4 mL/kg/%TBSA of Ringer's lactate in the first 24 hours), at what rate should fluid run for the next 6 hours?",
+  "options": {
+   "A": "800 mL/hour",
+   "B": "600 mL/hour",
+   "C": "400 mL/hour",
+   "D": "1200 mL/hour"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202-09",
+  "subject": "Anatomy",
+  "concept": "Foot drop – common peroneal palsy vs L5 radiculopathy (inversion splitter)",
+  "stem": "A 42-year-old man presents with a right foot drop of 3 weeks' duration. Which examination finding best distinguishes an L5 radiculopathy from a common peroneal (fibular) nerve palsy at the fibular neck?",
+  "options": {
+   "A": "Weakness of ankle inversion (tibialis posterior), which is present in L5 radiculopathy but spared in common peroneal palsy",
+   "B": "Sensory loss over the first web space, which occurs only in L5 radiculopathy",
+   "C": "Loss of the ankle jerk, which occurs only in common peroneal palsy",
+   "D": "Weakness of ankle eversion, which is present only in common peroneal palsy"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202-10",
+  "subject": "Medicine",
+  "concept": "Gitelman – hypomagnesaemia with chondrocalcinosis, NCC defect (built-in thiazide)",
+  "stem": "A 34-year-old woman has recurrent cramps and knee pain. BP 104/68 mmHg. Serum K+ 2.9 mEq/L, HCO3- 31 mEq/L, Mg2+ 1.1 mg/dL (low), urine chloride high, spot urine calcium/creatinine ratio very low. A urine diuretic screen is negative. A knee X-ray shows calcification of the menisci (chondrocalcinosis). Which defect best explains the whole picture?",
+  "options": {
+   "A": "Loss of function of the Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb",
+   "B": "Gain of function of the epithelial sodium channel (ENaC) in the collecting duct",
+   "C": "Loss of function of the thiazide-sensitive Na-Cl cotransporter (NCC) in the distal convoluted tubule",
+   "D": "Deficiency of 11β-hydroxysteroid dehydrogenase type 2 (apparent mineralocorticoid excess)"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202-11",
+  "subject": "Pharmacology",
+  "concept": "CMS-style: Antihypertensives in pregnancy – ACE inhibitors and ARBs are contraindicated",
+  "stem": "A 30-year-old woman with chronic hypertension is 26 weeks pregnant. BP is 158/104 mmHg. Consider the following drugs:\n1. Labetalol\n2. Nifedipine (extended-release)\n3. Enalapril\n4. Methyldopa\n5. Telmisartan\nWhich of the above should NOT be used to control her blood pressure? Select the correct answer using the code given below.",
+  "options": {
+   "A": "1, 3 and 5 only",
+   "B": "3 and 5 only",
+   "C": "3 only",
+   "D": "2, 3 and 5 only"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1202-12",
+  "subject": "Microbiology",
+  "concept": "Strongyloides hyperinfection – autoinfection unmasked by corticosteroids",
+  "stem": "A 58-year-old man from rural Assam is started on high-dose dexamethasone for a lymphoma. Three weeks later he develops diarrhoea, wheeze and then E. coli meningitis. A saline wet mount of his stool is shown. Which feature of this parasite's life cycle explains years of silent infection followed by this explosive illness?",
+  "options": {
+   "A": "Autoinfection: larvae mature into infective filariform larvae inside the host's gut and re-penetrate the bowel wall or perianal skin",
+   "B": "Adult worms in the lungs multiply asexually and seed the gut in large numbers",
+   "C": "Larvae encyst in skeletal muscle and reactivate when immunity falls",
+   "D": "Embryonated eggs passed in the stool are immediately infective and re-infect the host by the faeco-oral route"
+  },
+  "correct": "A",
+  "image": "strongy_d"
+ },
+ {
+  "id": "D1202-13",
+  "subject": "Medicine",
+  "concept": "Hyperkalaemia – calcium gluconate stabilises the myocardium but does not lower K+",
+  "stem": "A 60-year-old man on haemodialysis misses two sessions. Serum K+ is 7.4 mEq/L, and the ECG shows tall peaked T waves and a widening QRS. Each of the following lowers serum K+ by shifting it into cells EXCEPT:",
+  "options": {
+   "A": "IV sodium bicarbonate in the presence of metabolic acidosis",
+   "B": "10% calcium gluconate IV",
+   "C": "Regular insulin with dextrose IV",
+   "D": "Nebulised salbutamol"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1202-14",
+  "subject": "Physiology",
+  "concept": "Valsalva manoeuvre – phase IV overshoot and baroreflex bradycardia",
+  "stem": "A healthy 25-year-old performs a Valsalva manoeuvre (expiring against 40 mmHg for 15 seconds) during an autonomic function test. A few seconds after he releases the strain, his heart rate drops below baseline. What is the mechanism of this bradycardia?",
+  "options": {
+   "A": "Hypoxia from breath-holding stimulates the peripheral chemoreceptors",
+   "B": "Sudden atrial distension on release triggers the Bainbridge reflex",
+   "C": "Raised intrathoracic pressure during the strain directly stimulates the vagus nerve",
+   "D": "Arterial pressure overshoots above baseline as restored venous return is ejected into a still-constricted arterial bed, and baroreceptors trigger vagal slowing"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1202-15",
+  "subject": "Orthopedics",
+  "concept": "Supracondylar humerus fracture – anterior interosseous nerve palsy (lost OK sign, normal sensation)",
+  "stem": "A 6-year-old boy falls on his outstretched hand. X-rays show a displaced extension-type supracondylar fracture of the humerus, with the distal fragment displaced posterolaterally. He cannot flex the interphalangeal joint of the thumb or the distal interphalangeal joint of the index finger, so his 'OK' sign becomes a flat pinch. Sensation over the whole hand is normal. Which nerve is injured?",
+  "options": {
+   "A": "Ulnar nerve",
+   "B": "Radial nerve",
+   "C": "Anterior interosseous nerve",
+   "D": "Median nerve trunk above the elbow"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1202-16",
+  "subject": "Anaesthesia",
+  "concept": "CMS-style: Suxamethonium in burns – hyperkalaemia from extrajunctional receptors",
+  "stem": "A 30-year-old man with 35% TBSA flame burns sustained 10 days ago is posted for excision and grafting. A rapid-sequence induction is planned because he has a full stomach. Which drug is CONTRAINDICATED?",
+  "options": {
+   "A": "Ketamine",
+   "B": "Suxamethonium (succinylcholine)",
+   "C": "Fentanyl",
+   "D": "Rocuronium"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1202-17",
+  "subject": "Surgery",
+  "concept": "Triangle of doom – contents are the external iliac vessels, not nerves or epigastric vessels",
+  "stem": "During a laparoscopic TEP repair of a right inguinal hernia, the surgeon is about to fix the mesh with a tack in the inverted triangle bounded medially by the vas deferens and laterally by the testicular (gonadal) vessels. The assistant stops him. Which structures lie in this triangle and make tacking there dangerous?",
+  "options": {
+   "A": "External iliac artery and vein",
+   "B": "Inferior epigastric artery and veins",
+   "C": "Lateral femoral cutaneous nerve and femoral branch of the genitofemoral nerve",
+   "D": "Corona mortis (anastomosis between obturator and inferior epigastric vessels)"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1202-18",
+  "subject": "Microbiology",
+  "concept": "HBV window period – why an HBsAg-negative donation still transmitted infection",
+  "stem": "A 40-year-old woman develops acute hepatitis B 10 weeks after a blood transfusion. The single donor's unit had tested HBsAg-negative at donation. Look-back testing of the donor's stored sample shows: HBsAg negative, anti-HBs negative, IgM anti-HBc positive. The donor has never received hepatitis B vaccine. Which explanation is CORRECT?",
+  "options": {
+   "A": "The IgM anti-HBc result reflects previous vaccination, so the donor was not the source",
+   "B": "The donor was in the window period of acute HBV — HBsAg had cleared but anti-HBs had not yet appeared, so IgM anti-HBc was the only marker",
+   "C": "The donor had recovered from HBV infection long ago and was immune and non-infectious",
+   "D": "The donor was in the incubation (pre-HBsAg) phase, before any serological marker had appeared"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1202-19",
+  "subject": "Orthopedics",
+  "concept": "CMS-style: Acute compartment syndrome – early sign, pulses, ΔP threshold and first step",
+  "stem": "A 24-year-old man with a closed tibial shaft fracture in an above-knee plaster cast complains, 8 hours later, of pain out of proportion to the injury. Consider the following statements:\n1. Pain on passive stretching of the toes is an early and sensitive sign.\n2. A palpable dorsalis pedis pulse excludes compartment syndrome.\n3. Fasciotomy is indicated when diastolic BP minus compartment pressure (ΔP) is less than 30 mmHg.\n4. The first step is to split the cast and padding down to the skin and keep the limb at heart level rather than elevating it.\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1 and 3 only",
+   "B": "1, 2 and 3 only",
+   "C": "2, 3 and 4 only",
+   "D": "1, 3 and 4 only"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1202-20",
+  "subject": "Pharmacology",
+  "concept": "Azathioprine–allopurinol – xanthine oxidase blockade causes marrow toxicity",
+  "stem": "A 45-year-old renal transplant recipient on azathioprine 100 mg/day, tacrolimus and prednisolone develops acute gout and is started on allopurinol 300 mg/day. Four weeks later: WBC 1,200/µL, platelets 40,000/µL. Which statement is CORRECT?",
+  "options": {
+   "A": "Allopurinol blocks xanthine oxidase, which normally inactivates 6-mercaptopurine. If co-prescription is unavoidable, azathioprine must be cut to about one-quarter to one-third of the dose",
+   "B": "Allopurinol inhibits TPMT; switching allopurinol to febuxostat would have avoided the interaction",
+   "C": "Allopurinol inhibits CYP3A4, raising tacrolimus levels, and tacrolimus toxicity explains the pancytopenia",
+   "D": "This is allopurinol hypersensitivity syndrome; the azathioprine dose does not need to change"
+  },
+  "correct": "A",
+  "image": null
+ }
+]
