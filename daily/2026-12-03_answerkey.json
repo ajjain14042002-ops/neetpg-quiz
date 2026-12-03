@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1203-01",
+  "subject": "OBG",
+  "concept": "Secondary amenorrhoea after curettage – negative oestrogen–progestogen challenge points to Asherman syndrome",
+  "stem": "A 29-year-old had a vigorous dilatation and curettage for retained products 8 months ago. She has had no periods since, and breastfeeding went normally. Pregnancy test is negative. TSH, prolactin and FSH are normal. There is no withdrawal bleed after a progestogen, or after a cycle of oestrogen followed by progestogen. Which is the most likely diagnosis, and how is it confirmed?",
+  "options": {
+   "A": "Polycystic ovary syndrome, confirmed by ultrasound showing polycystic ovaries",
+   "B": "Premature ovarian insufficiency, confirmed by repeated high FSH levels",
+   "C": "Sheehan syndrome, confirmed by low pituitary hormone levels",
+   "D": "Asherman syndrome (intrauterine adhesions), confirmed by hysteroscopy"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1203-02",
+  "subject": "Microbiology",
+  "concept": "HBV – isolated anti-HBs at pre-employment screening: vaccine immunity, never past infection",
+  "stem": "A 23-year-old intern has pre-employment hepatitis B screening. She cannot find her vaccination records. She has never had a blood transfusion or immunoglobulin. Results: HBsAg negative, total anti-HBc negative, anti-HBs 160 mIU/mL. Which interpretation is CORRECT?",
+  "options": {
+   "A": "She had a natural infection long ago that resolved; anti-HBc fades after recovery and leaves only anti-HBs",
+   "B": "She is immune from vaccination; past natural infection is ruled out because natural infection always leaves anti-HBc",
+   "C": "She has occult chronic HBV with low-level replication and needs HBV DNA testing before starting work",
+   "D": "She is in the window period and should be treated as potentially infectious"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1203-03",
+  "subject": "FMT",
+  "concept": "Organophosphate poisoning – atropinise to a clear chest; pupils and tachycardia are not stop signals",
+  "stem": "A 25-year-old farmer drank an organophosphate insecticide. After 6 mg of IV atropine, his pupils are now 5 mm, heart rate is 118/min and BP is 100/70 mmHg. He still has bilateral crackles with copious bronchial secretions, and SpO2 is 88% on oxygen. What is the BEST next step?",
+  "options": {
+   "A": "Stop atropine, because a heart rate above 110/min means atropine toxicity",
+   "B": "Stop atropine and give pralidoxime alone to clear the secretions",
+   "C": "Stop atropine, because dilated pupils show that he is fully atropinised",
+   "D": "Keep giving atropine, doubling the dose every 5 minutes, until the chest is clear of secretions"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1203-04",
+  "subject": "Surgery",
+  "concept": "Thyroidectomy – external branch of superior laryngeal nerve (cricothyroid): loss of high pitch",
+  "stem": "A 34-year-old professional singer has a total thyroidectomy. Afterwards her speaking voice is near normal, but she tires quickly when singing and cannot reach high notes. She has no stridor, cough when drinking, or breathlessness. Injury to which nerve, at which step of the operation, is most likely?",
+  "options": {
+   "A": "Bilateral recurrent laryngeal nerves, during dissection near the ligament of Berry",
+   "B": "Unilateral recurrent laryngeal nerve, during ligation of the inferior thyroid artery",
+   "C": "Internal branch of the superior laryngeal nerve, during ligation of the superior thyroid vessels",
+   "D": "External branch of the superior laryngeal nerve, during ligation of the superior thyroid vessels"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1203-05",
+  "subject": "Anaesthesia",
+  "concept": "CMS-style: Local anaesthetics – bupivacaine cardiotoxicity, adrenaline, lipid emulsion, ester metabolism",
+  "stem": "Consider the following statements about local anaesthetics:\n1. Bupivacaine is more cardiotoxic than lignocaine.\n2. Adding adrenaline increases the maximum safe dose of lignocaine.\n3. Intravenous 20% lipid emulsion is used to treat local anaesthetic systemic toxicity.\n4. Ester local anaesthetics are metabolised mainly in the liver.\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1, 2, 3 and 4",
+   "B": "2, 3 and 4 only",
+   "C": "1, 2 and 3 only",
+   "D": "1 and 3 only"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1203-06",
+  "subject": "ENT",
+  "concept": "Unilateral otitis media with effusion in an adult – rule out nasopharyngeal carcinoma",
+  "stem": "A 45-year-old man from Nagaland has had a blocked right ear for 3 months. Otoscopy shows a dull, retracted right drum with an air–fluid level. Tympanometry is type B on the right and type A on the left. There is a firm, painless node high in the right posterior triangle of the neck. What is the MOST appropriate next step?",
+  "options": {
+   "A": "Give a 2-week course of antibiotics and nasal decongestants and review",
+   "B": "Insert a right grommet and review in 3 months",
+   "C": "Endoscopic examination of the nasopharynx, with biopsy of the fossa of Rosenmüller",
+   "D": "Perform adenoidectomy with myringotomy"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1203-07",
+  "subject": "Anaesthesia",
+  "concept": "Suxamethonium – CONTRAINDICATED in GBS; normal-K renal failure and early burns are safe",
+  "stem": "Suxamethonium is planned for rapid sequence intubation. In which ONE of these patients is it CONTRAINDICATED?",
+  "options": {
+   "A": "A 22-year-old with acute appendicitis and a full stomach",
+   "B": "A 55-year-old on haemodialysis, dialysed yesterday, with serum K+ 4.6 mmol/L",
+   "C": "A 30-year-old with 35% burns that happened 8 hours ago",
+   "D": "A 40-year-old with Guillain–Barré syndrome, day 10, with quadriparesis"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1203-08",
+  "subject": "Pharmacology",
+  "concept": "Lithium interactions – EXCEPT stem: theophylline lowers lithium while thiazide, ACE inhibitor and NSAID raise it",
+  "stem": "A 58-year-old man has been stable on lithium for bipolar disorder for 6 years. Each of the following drugs, if added, would be expected to RAISE his serum lithium level EXCEPT:",
+  "options": {
+   "A": "Theophylline",
+   "B": "Ibuprofen",
+   "C": "Hydrochlorothiazide",
+   "D": "Enalapril"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1203-09",
+  "subject": "Ophthalmology",
+  "concept": "Kayser–Fleischer ring – copper in Descemet's membrane, not pathognomonic, almost always present in neurological Wilson",
+  "stem": "A 19-year-old man has 6 months of hand tremor and slurred speech. Slit-lamp examination shows the finding in the image. Which statement about it is CORRECT?",
+  "options": {
+   "A": "It is copper deposited in Descemet's membrane, and it is present in almost all patients with neurological Wilson disease",
+   "B": "It is copper in Bowman's membrane and is pathognomonic of Wilson disease",
+   "C": "It is copper deposited in the lens capsule (sunflower cataract), which affects vision early",
+   "D": "It is a lipid deposit in the corneal stroma (arcus juvenilis), so a lipid profile is the next step"
+  },
+  "correct": "A",
+  "image": "kf_ring"
+ },
+ {
+  "id": "D1203-10",
+  "subject": "Biochemistry",
+  "concept": "Pellagra in carcinoid syndrome – tryptophan diverted to serotonin, not a transport defect",
+  "stem": "A 56-year-old with an ileal neuroendocrine tumour and liver metastases has flushing and diarrhoea, and very high urinary 5-HIAA. He now has a scaly, pigmented rash on his neck and the backs of his hands, and he is forgetful. He eats a normal wheat and rice diet. What is the mechanism of his rash?",
+  "options": {
+   "A": "Excess dietary leucine blocking the conversion of tryptophan to niacin",
+   "B": "An inherited defect of the intestinal and renal neutral amino-acid transporter (SLC6A19)",
+   "C": "Pyridoxine deficiency caused by the high serotonin levels",
+   "D": "Tryptophan is diverted to serotonin synthesis, leaving too little for niacin (NAD) synthesis"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1203-11",
+  "subject": "Medicine",
+  "concept": "Normotensive hypokalaemic alkalosis – urine chloride separates Gitelman from covert vomiting",
+  "stem": "A 26-year-old woman has fatigue and leg cramps. BP 104/66 mmHg. K+ 2.8 mmol/L, HCO3− 32 mmol/L, Mg2+ 1.3 mg/dL (low). Spot urine chloride 64 mmol/L. Urine calcium/creatinine ratio is low. Two urine diuretic screens are negative. She denies vomiting. Which diagnosis is most likely?",
+  "options": {
+   "A": "Gitelman syndrome",
+   "B": "Classic Bartter syndrome",
+   "C": "Liddle syndrome",
+   "D": "Self-induced vomiting (bulimia nervosa)"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1203-12",
+  "subject": "PSM",
+  "concept": "CMS-style: Rabies PEP – lick on a mucous membrane is Category III (wash + vaccine + RIG)",
+  "stem": "A stray dog licked the inside of a 9-year-old girl's lower lip while she was feeding it. There is no bite or scratch. She has never had rabies vaccine. The dog cannot be traced. According to national guidelines, what is the CORRECT management?",
+  "options": {
+   "A": "Category II exposure: wash the area and give anti-rabies vaccine only",
+   "B": "Watch the dog for 10 days and start the vaccine only if it falls ill",
+   "C": "Category III exposure: wash the area thoroughly, give the full anti-rabies vaccine course and rabies immunoglobulin",
+   "D": "Category I exposure: no prophylaxis is needed because the skin is not broken"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1203-13",
+  "subject": "Dermatology",
+  "concept": "Generalised pustular psoriasis – precipitated by abrupt withdrawal of systemic corticosteroids",
+  "stem": "A 38-year-old man with long-standing plaque psoriasis was given oral prednisolone 40 mg daily by a local practitioner, which was stopped abruptly after 3 weeks. Five days later he has fever and sheets of sterile pustules on red skin over his trunk and limbs. Which factor most likely triggered this?",
+  "options": {
+   "A": "Abrupt withdrawal of systemic corticosteroids",
+   "B": "Narrowband UVB phototherapy given last year",
+   "C": "Weekly oral methotrexate started 6 months ago",
+   "D": "Recent use of topical calcipotriol on his plaques"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1203-14",
+  "subject": "Pharmacology",
+  "concept": "CMS-style: Anti-TB drugs – MDR definition, streptomycin in pregnancy, pyridoxine, rifampicin–OCP",
+  "stem": "Consider the following statements about antitubercular drugs:\n1. Multidrug-resistant TB means resistance to at least isoniazid and rifampicin.\n2. Streptomycin is the preferred injectable for TB in pregnancy.\n3. Pyridoxine is given to prevent isoniazid-induced peripheral neuropathy.\n4. Rifampicin reduces the effectiveness of combined oral contraceptives.\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1 and 4 only",
+   "B": "1, 2 and 3 only",
+   "C": "1, 3 and 4 only",
+   "D": "1, 2, 3 and 4"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1203-15",
+  "subject": "Medicine",
+  "concept": "Hyperkalaemia rebound – insulin and salbutamol only shift K+; anuric AKI needs removal by dialysis",
+  "stem": "A 60-year-old with anuric acute kidney injury has K+ 7.2 mmol/L with peaked T waves. He receives IV calcium gluconate, insulin with dextrose, and nebulised salbutamol. At 2 hours K+ is 5.6 mmol/L. At 6 hours it is back to 6.8 mmol/L. He has passed no urine. Which is the BEST explanation and next step?",
+  "options": {
+   "A": "Repeat salbutamol every 2 hours, because beta-2 agonists increase renal potassium excretion",
+   "B": "The calcium gluconate has worn off; repeat calcium gluconate to bring the potassium down again",
+   "C": "Give IV sodium bicarbonate, which removes potassium from the body in the urine",
+   "D": "Insulin and salbutamol only moved potassium into cells and total body potassium is unchanged; arrange urgent haemodialysis"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1203-16",
+  "subject": "Pediatrics",
+  "concept": "Neonatal jaundice in the first 24 hours – always pathological, evaluate for haemolysis",
+  "stem": "A term, breastfed baby boy is noticed to be yellow at 18 hours of life. He is feeding well. Total serum bilirubin is 10 mg/dL. Mother's blood group is O positive. Which is the MOST appropriate approach?",
+  "options": {
+   "A": "Diagnose breast-milk jaundice and stop breastfeeding for 48 hours",
+   "B": "Diagnose breastfeeding (suboptimal intake) jaundice and only increase the number of feeds",
+   "C": "Reassure the mother: this is physiological jaundice and should be reviewed on day 3",
+   "D": "Treat it as pathological jaundice: check baby's blood group, direct Coombs test, haemoglobin and reticulocyte count, and plot the bilirubin on a phototherapy chart"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1203-17",
+  "subject": "Orthopedics",
+  "concept": "Posterior hip dislocation – flexion, adduction, internal rotation; check the sciatic (peroneal division)",
+  "stem": "A 30-year-old car driver's knee hit the dashboard in a head-on crash. His right lower limb lies shortened, flexed, adducted and internally rotated at the hip. Which nerve must you examine first, and why?",
+  "options": {
+   "A": "Sciatic nerve, especially its common peroneal division, because the femoral head dislocates posteriorly",
+   "B": "Obturator nerve, because this attitude is typical of a central fracture-dislocation",
+   "C": "Superior gluteal nerve, because this attitude is typical of an intertrochanteric fracture",
+   "D": "Femoral nerve, because the femoral head dislocates anteriorly"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1203-18",
+  "subject": "Pharmacology",
+  "concept": "CMS-style: Antidotes – INCORRECT pair: rivaroxaban is reversed by andexanet alfa, not idarucizumab",
+  "stem": "Which ONE of the following drug–antidote pairs is INCORRECTLY matched?",
+  "options": {
+   "A": "Beta-blocker overdose – glucagon",
+   "B": "Rivaroxaban – idarucizumab",
+   "C": "Dabigatran – idarucizumab",
+   "D": "Methotrexate toxicity – folinic acid (leucovorin)"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1203-19",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – thought withdrawal vs second-person command, negative symptoms and incongruous affect",
+  "stem": "A 24-year-old man is brought by his family with 8 months of social withdrawal. On examination you note four features. Which ONE of them is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "He says the neighbour's machine pulls his thoughts out of his head, leaving his mind empty",
+   "B": "He laughs while describing his father's funeral",
+   "C": "A voice speaks to him directly saying, 'You must jump from the roof'",
+   "D": "He speaks very little, with long pauses, and his face shows almost no emotion"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1203-20",
+  "subject": "Physiology",
+  "concept": "Valsalva ratio – calculating it and reading ≤1.10 as cardiac autonomic neuropathy",
+  "stem": "A 52-year-old with 15 years of type 2 diabetes has postural dizziness. During a Valsalva manoeuvre, the shortest R–R interval during the strain is 0.80 s. The longest R–R interval in the 20 beats after release is 0.84 s. Which statement is CORRECT?",
+  "options": {
+   "A": "The Valsalva ratio is 0.95, which is normal",
+   "B": "The Valsalva ratio is 1.05, which is abnormal because of an exaggerated phase IV blood pressure overshoot",
+   "C": "The Valsalva ratio is 1.05, which is abnormal and fits cardiac autonomic neuropathy",
+   "D": "The Valsalva ratio is 1.05, which is normal because any ratio above 1.0 shows baroreflex bradycardia"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
