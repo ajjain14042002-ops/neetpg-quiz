@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1204-01",
+  "subject": "Anaesthesia",
+  "concept": "CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1",
+  "stem": "Regarding spinal (subarachnoid) anaesthesia in adults, consider the statements:\n1. With hyperbaric bupivacaine, a head-down tilt raises the level of the block\n2. Post-dural puncture headache is typically worse on sitting or standing and relieved by lying flat\n3. The sympathetic block usually extends higher than the sensory block, which extends higher than the motor block\n4. The needle is best inserted at the T12–L1 interspace, because the spinal cord ends at T12\nWhich of the statements are correct?",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "2, 3 and 4 only",
+   "C": "1, 2, 3 and 4",
+   "D": "1, 2 and 3 only"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1204-02",
+  "subject": "Radiology",
+  "concept": "Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus",
+  "stem": "A 58-year-old man on long-term NSAIDs collapses with sudden severe abdominal pain. The supine resuscitation-room radiograph and the CT shown were obtained. Which statement about imaging for free intraperitoneal air is CORRECT?",
+  "options": {
+   "A": "CT is the most sensitive test and can detect small amounts of free air that plain films miss",
+   "B": "A lateral decubitus film should be taken with the patient lying right side down so air collects over the stomach",
+   "C": "Air under the left hemidiaphragm is more reliable than air under the right, because the liver can mimic free air",
+   "D": "A normal erect chest radiograph rules out a perforated viscus"
+  },
+  "correct": "A",
+  "image": "pneumo_d"
+ },
+ {
+  "id": "D1204-03",
+  "subject": "Pediatrics",
+  "concept": "Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23",
+  "stem": "A 3-year-old boy has progressive bowing of the legs that did not improve after a full course of vitamin D. His father is short with bowed legs. Serum calcium normal, phosphate low, ALP high, PTH normal, 25(OH)D normal, 1,25(OH)2D low-normal. Urinary phosphate loss is high. What is the underlying mechanism?",
+  "options": {
+   "A": "Mutation of the vitamin D receptor",
+   "B": "Deficiency of renal 1α-hydroxylase (CYP27B1)",
+   "C": "Loss-of-function PHEX mutation leading to raised FGF23",
+   "D": "Inadequate dietary vitamin D and sunlight"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1204-04",
+  "subject": "Surgery",
+  "concept": "CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants",
+  "stem": "Match List I (hernia repair) with List II (description):\nList I: A. Lichtenstein  B. Shouldice  C. Stoppa  D. Mayo\nList II:\n1. Overlapping 'vest-over-pants' repair of an umbilical or paraumbilical hernia\n2. Giant prosthetic reinforcement of the visceral sac through a preperitoneal approach\n3. Tension-free onlay mesh repair of the posterior inguinal wall\n4. Multilayer (four-layer) tissue repair with imbrication of the transversalis fascia",
+  "options": {
+   "A": "A-2, B-4, C-3, D-1",
+   "B": "A-4, B-3, C-2, D-1",
+   "C": "A-3, B-4, C-2, D-1",
+   "D": "A-3, B-4, C-1, D-2"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1204-05",
+  "subject": "Pharmacology",
+  "concept": "Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide",
+  "stem": "A 64-year-old man taking simvastatin 40 mg daily is treated for community-acquired pneumonia. Five days later he has severe muscle pain, dark urine and a CK of 18,000 U/L. Which change in prescribing would MOST likely have avoided this?",
+  "options": {
+   "A": "Using erythromycin instead of clarithromycin",
+   "B": "Switching simvastatin to atorvastatin and keeping clarithromycin at full dose",
+   "C": "Using azithromycin instead of clarithromycin",
+   "D": "Giving clarithromycin with food to reduce its peak level"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1204-06",
+  "subject": "Pathology",
+  "concept": "Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait",
+  "stem": "A 24-year-old woman is found to have Hb 10.8 g/dL, MCV 62 fL, RBC count 6.1 × 10^12/L, RDW normal and serum ferritin 85 ng/mL. HPLC shows HbA2 5.2% with normal HbF. What is the diagnosis?",
+  "options": {
+   "A": "Alpha-thalassaemia trait",
+   "B": "Beta-thalassaemia trait",
+   "C": "Anaemia of chronic disease",
+   "D": "Iron deficiency anaemia"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1204-07",
+  "subject": "Physiology",
+  "concept": "Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat",
+  "stem": "A 58-year-old man with long-standing type 2 diabetes has postural dizziness. During a 15-second Valsalva manoeuvre with beat-to-beat BP and ECG recording, which pattern is expected if he has cardiovascular autonomic neuropathy?",
+  "options": {
+   "A": "Heart rate slows during the strain and speeds up after release, giving a Valsalva ratio well above 1.5",
+   "B": "BP falls in early strain, then recovers with a marked tachycardia, followed by an exaggerated overshoot and profound bradycardia after release",
+   "C": "BP stays elevated throughout the strain (square-wave response) with a normal heart-rate response",
+   "D": "BP keeps falling through the strain without recovery or tachycardia, and after release there is no BP overshoot or reflex bradycardia"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1204-08",
+  "subject": "Anatomy",
+  "concept": "Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow",
+  "stem": "Four patients have nerve injuries in the upper limb. Which lesion produces the MOST pronounced clawing of the ring and little fingers?",
+  "options": {
+   "A": "Median nerve injury above the elbow",
+   "B": "Radial nerve injury in the spiral groove",
+   "C": "Ulnar nerve cut at the wrist",
+   "D": "Ulnar nerve injury behind the medial epicondyle"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1204-09",
+  "subject": "Orthopedics",
+  "concept": "Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration",
+  "stem": "A 6-year-old boy has a displaced extension-type supracondylar fracture of the humerus. After closed reduction and K-wire fixation the radial pulse is still absent. The hand is white and cold, with capillary refill of 5 seconds. What is the next step?",
+  "options": {
+   "A": "Remove the K-wires and immobilise the elbow in more than 120° of flexion to restore flow",
+   "B": "Observe for 48 hours with hourly Doppler checks, since most pulseless hands recover",
+   "C": "Obtain CT angiography first and explore only if it shows complete occlusion",
+   "D": "Urgent open exploration of the brachial artery"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1204-10",
+  "subject": "Anaesthesia",
+  "concept": "Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not",
+  "stem": "Rapid sequence intubation is needed in four different patients. In which ONE is suxamethonium SAFE to use with respect to hyperkalaemia?",
+  "options": {
+   "A": "A 25-year-old man paraplegic after a spinal cord injury 3 weeks ago",
+   "B": "A 30-year-old woman with 35% burns sustained 10 days ago, now septic",
+   "C": "A 7-year-old boy with Duchenne muscular dystrophy",
+   "D": "A 30-year-old man with 40% flame burns sustained 6 hours ago"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1204-11",
+  "subject": "Pharmacology",
+  "concept": "CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe",
+  "stem": "A 9-year-old boy with known G6PD deficiency needs treatment for several problems. Consider the drugs:\n1. Primaquine\n2. Dapsone\n3. Rasburicase\n4. Paracetamol in therapeutic doses\nWhich of these can precipitate acute haemolysis in him?",
+  "options": {
+   "A": "1, 2 and 3 only",
+   "B": "1 and 2 only",
+   "C": "2, 3 and 4 only",
+   "D": "1, 2, 3 and 4"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1204-12",
+  "subject": "Microbiology",
+  "concept": "HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing",
+  "stem": "A 25-year-old resident sustains a needlestick from a patient whose HBsAg is positive. She completed 3 doses of hepatitis B vaccine. Her blood drawn the same hour shows: HBsAg negative, total anti-HBc negative, anti-HBs 85 mIU/mL. She has had no immunoglobulin or blood products. What is the correct hepatitis B post-exposure management?",
+  "options": {
+   "A": "HBIG alone, because vaccine-induced anti-HBs does not protect against a needlestick inoculum",
+   "B": "HBIG plus a vaccine booster, because a negative anti-HBc means she has never been protected against HBV",
+   "C": "Repeat anti-HBc in 6 months and start tenofovir now, because isolated anti-HBs suggests past infection that may reactivate",
+   "D": "No HBIG and no further vaccine; she is a protected vaccine responder"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1204-13",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out",
+  "stem": "A 22-year-old man with a 7-month illness reports these features:\n1. He feels an outside force is moving electric currents through his stomach and making his bowels twist\n2. He hears his own thoughts spoken aloud a moment after he thinks them\n3. He has stopped bathing, has no drive to do anything and sits idle all day\n4. He is convinced his colleagues are plotting to poison him\nWhich of these are Schneiderian first-rank symptoms?",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "1, 2, 3 and 4",
+   "C": "2 and 4 only",
+   "D": "1, 2 and 4 only"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1204-14",
+  "subject": "PSM",
+  "concept": "CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded",
+  "stem": "Regarding the Open Vial Policy under India's Universal Immunisation Programme, consider the statements:\n1. It applies to opened vials of OPV, pentavalent and Td vaccines\n2. Such opened vials may be used in subsequent sessions for up to 4 weeks (28 days), if the other conditions are met\n3. A reconstituted MR vaccine vial can be reused at the next session if its VVM is still usable\n4. An opened vial must be discarded if its label is missing or it has been submerged in water\nWhich of the statements are correct?",
+  "options": {
+   "A": "1, 2, 3 and 4",
+   "B": "2, 3 and 4 only",
+   "C": "1, 2 and 4 only",
+   "D": "1 and 2 only"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1204-15",
+  "subject": "Physiology",
+  "concept": "PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG",
+  "stem": "A 52-year-old woman with primary hyperparathyroidism has subperiosteal bone resorption on hand radiographs. By which mechanism does PTH increase osteoclastic bone resorption?",
+  "options": {
+   "A": "It binds PTH1R receptors present directly on mature osteoclasts",
+   "B": "It acts only through 1,25-dihydroxyvitamin D, with no direct effect on bone cells",
+   "C": "It stimulates osteoblasts to secrete more osteoprotegerin, which activates osteoclasts",
+   "D": "It binds PTH1R receptors on osteoblasts, which increase RANKL and decrease osteoprotegerin (OPG) expression"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1204-16",
+  "subject": "Pharmacology",
+  "concept": "Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine",
+  "stem": "A 28-year-old man with steroid-dependent Crohn's disease is about to start azathioprine. Pre-treatment testing shows absent TPMT activity (homozygous poor metabolizer). Which plan is MOST appropriate?",
+  "options": {
+   "A": "Give a higher dose, because without TPMT the prodrug is poorly activated",
+   "B": "Avoid azathioprine and choose a non-thiopurine immunosuppressant (e.g. methotrexate or a biologic)",
+   "C": "Start the standard dose of 2–2.5 mg/kg/day and check a blood count monthly",
+   "D": "Combine low-dose azathioprine with allopurinol to reduce the toxic metabolites"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1204-17",
+  "subject": "Medicine",
+  "concept": "Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics",
+  "stem": "A 32-year-old woman has recurrent cramps. BP 106/68 mmHg. K+ 2.9 mmol/L, HCO3− 31 mmol/L, Mg2+ low, urine calcium/creatinine ratio low, urine chloride high. Diuretic screen is negative. Genetic testing confirms the diagnosis. The transporter that is defective in her disease is the target of which drug?",
+  "options": {
+   "A": "Furosemide",
+   "B": "Spironolactone",
+   "C": "Hydrochlorothiazide",
+   "D": "Amiloride"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1204-18",
+  "subject": "Microbiology",
+  "concept": "Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant)",
+  "stem": "A 50-year-old man with uncontrolled diabetes in ketoacidosis has a black eschar on the palate and nasal turbinate. Biopsy shows broad, ribbon-like, pauci-septate hyphae branching at right angles, invading vessels. Which of the following is NOT appropriate?",
+  "options": {
+   "A": "Urgent surgical debridement of the necrotic tissue",
+   "B": "Starting voriconazole as the primary antifungal",
+   "C": "Correcting the ketoacidosis and hyperglycaemia",
+   "D": "Starting high-dose liposomal amphotericin B"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1204-19",
+  "subject": "Medicine",
+  "concept": "HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it",
+  "stem": "A 19-year-old athlete has a harsh ejection systolic murmur at the left sternal border, without radiation to the carotids. Echo shows asymmetric septal hypertrophy with systolic anterior motion of the mitral valve. Which manoeuvre will make the murmur SOFTER?",
+  "options": {
+   "A": "The strain phase of the Valsalva manoeuvre",
+   "B": "Inhalation of amyl nitrite",
+   "C": "Standing up quickly from a squat",
+   "D": "Squatting from a standing position"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1204-20",
+  "subject": "OBG",
+  "concept": "Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive)",
+  "stem": "In Rh(D)-negative women, anti-D immunoglobulin prophylaxis is indicated in all of the following EXCEPT:",
+  "options": {
+   "A": "An unsensitised woman after external cephalic version at 37 weeks",
+   "B": "An unsensitised woman after surgical evacuation for a missed miscarriage at 9 weeks",
+   "C": "An unsensitised woman after laparoscopic salpingectomy for a tubal ectopic pregnancy",
+   "D": "A primigravida at 28 weeks whose indirect Coombs test shows anti-D antibody at a titre of 1:32, with no anti-D given in this pregnancy"
+  },
+  "correct": "D",
+  "image": null
+ }
+]

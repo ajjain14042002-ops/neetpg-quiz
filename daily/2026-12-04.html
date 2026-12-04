@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NEET PG Daily 20 – 4 Dec 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2233;--muted:#667085;--border:#e3e7ef;--accent:#4f46e5;--accent2:#eef0ff;
+--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--chip:#f0f2f7;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--live-h:calc(44px + var(--sab));--hd-h:calc(88px + var(--sat));--qnav-h:62px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171d2b;--text:#e7eaf2;--muted:#98a2b3;--border:#2a3245;--accent:#818cf8;--accent2:#232a45;
+--ok:#22c55e;--okbg:#10291b;--bad:#f87171;--badbg:#341618;--chip:#202838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;scroll-padding-top:var(--hd-h);scroll-padding-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+html,body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+body{margin:0}
+form{max-width:720px;margin:0 auto;padding:0 max(14px,var(--sal)) calc(var(--live-h) + var(--qnav-h) + 12px) max(14px,var(--sar))}
+/* Visually hide radios/toggles WITHOUT position:fixed at the top of the screen.
+   Fixed 1px radios at top:0 made iOS Safari focus-scroll, leaving the header
+   visible but untappable, and Prev/Next jumped out of the visual viewport. */
+input.pg,input.ans,input.tg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + var(--sat)) 0 8px;border-bottom:1px solid var(--border)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-weight:700;font-size:15px}
+.score{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-align:center;user-select:none;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:13px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.dis{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.hy{background:var(--chip);color:var(--muted);font-weight:600}
+.qno{font-size:13px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;font-weight:600;margin:12px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:relative}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer;min-height:56px;touch-action:manipulation}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt .t{flex:1;padding-top:3px}
+.opt .m{font-weight:800;padding-top:3px}
+.opt:active{transform:scale(.99)}
+/* answer feedback (works with scripts OFF) */
+input.c:checked+.opt,.opts:has(input.ans:checked) input.c+.opt{border-color:var(--ok);background:var(--okbg)}
+input.c:checked+.opt .l,.opts:has(input.ans:checked) input.c+.opt .l{background:var(--ok);border-color:var(--ok);color:#fff}
+input.c:checked+.opt .m::after,.opts:has(input.ans:checked) input.c+.opt .m::after{content:"✓"}
+input.w:checked+.opt{border-color:var(--bad);background:var(--badbg)}
+input.w:checked+.opt .l{background:var(--bad);border-color:var(--bad);color:#fff}
+input.w:checked+.opt .m::after{content:"✗"}
+.opts:has(input.ans:checked) .opt{pointer-events:none;cursor:default}
+input.ans:checked~.opt{pointer-events:none}
+.res{display:none;scroll-margin-top:calc(var(--hd-h) + 8px);scroll-margin-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+input.ans:checked~.res{display:block}
+.verdict{margin-top:14px;font-weight:800;font-size:16px;display:none}
+.okv{color:var(--ok)}.badv{color:var(--bad)}
+input.c:checked~.res .okv,input.w:checked~.res .badv{display:block}
+.expl{margin-top:8px;border-top:1px dashed var(--border);padding-top:10px}
+.expl h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.expl p{margin:0 0 10px}
+.one{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}
+/* Sticky Prev/Next stay above the fixed score bar and never slide under it
+   when an explanation expands or iOS resizes the visual viewport. */
+.qnav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:var(--live-h);z-index:4;background:var(--bg);padding:8px 0;border-top:1px solid var(--border)}
+.qnav>*{flex:1}
+.doubt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.doubt-title{font-weight:700;font-size:14px;margin:0 0 8px}
+.doubt-ta{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;min-height:84px;resize:vertical;margin:0 0 8px}
+.doubt-ta:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.doubt .doubt-copy{width:100%}
+.doubt-fb{display:none;font-weight:700;font-size:13px;margin-top:8px}
+.doubt-fb.ok{color:var(--ok);display:block}
+.doubt-fb.err{color:var(--bad);display:block}
+/* paging: keep inactive pages in the DOM for CSS counters, but do NOT park
+   them far off-screen (iOS Safari expands the scrollable overflow). */
+main{position:relative}
+main>section{position:absolute;visibility:hidden;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);left:0;top:0;margin:0;pointer-events:none}
+/* palette */
+.palwrap{display:none}
+#tp:checked~.ph .palwrap{display:block}
+#tp:checked~.ph .palbtn-open{display:none}
+#tp:not(:checked)~.ph .palbtn-close{display:none}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.pal label{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;min-height:38px;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--border)}
+/* live score via CSS counters (no JS needed) — fixed at the bottom, above the home indicator */
+.live{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 14px calc(8px + var(--sab));font-size:14px;text-align:center;z-index:5}
+.live b.r::after{content:counter(r)}
+.live b.w::after{content:counter(w)}
+.sum-r::after{content:counter(r)}.sum-w::after{content:counter(w)}
+.big{font-size:36px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* review-wrong mode: show every wrongly answered question as a list */
+.rvbar{display:none;position:sticky;top:0;z-index:6;background:var(--card);padding:12px 16px;margin-top:10px;padding-top:calc(12px + var(--sat))}
+#rv:checked~.rvbar{display:block}
+#rv:checked~main>section{position:absolute!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;left:0!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#rv:checked~main>section.q:has(input.w:checked){position:static!important;visibility:visible!important;height:auto!important;width:auto!important;overflow:visible!important;left:auto!important;clip:auto!important;clip-path:none!important;pointer-events:auto!important}
+#rv:checked~main .qnav{display:none}
+#rv:checked~.ph{display:none}
+/* in-page reset confirm */
+.rcbox{display:none}
+#rc:checked~main .rcbox{display:block}
+#rc:checked~main .rcopen{display:none}
+.qimg{margin:10px 0 2px}.qimg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--border);background:#000}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.send{margin-top:14px}.send .btn{width:100%}
+.sent-ok{display:none;color:var(--ok);font-weight:700;margin-top:8px}
+.sent-err{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.copy-res-wrap{margin-top:10px}
+.copy-res-wrap.is-fallback #copyResBtn{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+form{counter-reset:r 0 w 0 s0r 0 s0w 0 s1r 0 s1w 0 s2r 0 s2w 0 s3r 0 s3w 0 s4r 0 s4w 0 s5r 0 s5w 0 s6r 0 s6w 0 s7r 0 s7w 0 s8r 0 s8w 0 s9r 0 s9w 0 s10r 0 s10w 0 s11r 0 s11w 0 s12r 0 s12w 0 s13r 0 s13w 0}
+.s0.c:checked{counter-increment:r s0r}
+.s0.w:checked{counter-increment:w s0w}
+.s1.c:checked{counter-increment:r s1r}
+.s1.w:checked{counter-increment:w s1w}
+.s2.c:checked{counter-increment:r s2r}
+.s2.w:checked{counter-increment:w s2w}
+.s3.c:checked{counter-increment:r s3r}
+.s3.w:checked{counter-increment:w s3w}
+.s4.c:checked{counter-increment:r s4r}
+.s4.w:checked{counter-increment:w s4w}
+.s5.c:checked{counter-increment:r s5r}
+.s5.w:checked{counter-increment:w s5w}
+.s6.c:checked{counter-increment:r s6r}
+.s6.w:checked{counter-increment:w s6w}
+.s7.c:checked{counter-increment:r s7r}
+.s7.w:checked{counter-increment:w s7w}
+.s8.c:checked{counter-increment:r s8r}
+.s8.w:checked{counter-increment:w s8w}
+.s9.c:checked{counter-increment:r s9r}
+.s9.w:checked{counter-increment:w s9w}
+.s10.c:checked{counter-increment:r s10r}
+.s10.w:checked{counter-increment:w s10w}
+.s11.c:checked{counter-increment:r s11r}
+.s11.w:checked{counter-increment:w s11w}
+.s12.c:checked{counter-increment:r s12r}
+.s12.w:checked{counter-increment:w s12w}
+.s13.c:checked{counter-increment:r s13r}
+.s13.w:checked{counter-increment:w s13w}
+#p1:checked~main #q1,#p2:checked~main #q2,#p3:checked~main #q3,#p4:checked~main #q4,#p5:checked~main #q5,#p6:checked~main #q6,#p7:checked~main #q7,#p8:checked~main #q8,#p9:checked~main #q9,#p10:checked~main #q10,#p11:checked~main #q11,#p12:checked~main #q12,#p13:checked~main #q13,#p14:checked~main #q14,#p15:checked~main #q15,#p16:checked~main #q16,#p17:checked~main #q17,#p18:checked~main #q18,#p19:checked~main #q19,#p20:checked~main #q20,#p21:checked~main #q21{position:static;visibility:visible;height:auto;overflow:visible;width:auto;left:auto;clip:auto;clip-path:none;pointer-events:auto}
+form:has(input[name="D1204-01"].c:checked) .pal label[for="p1"],form:has(input[name="D1204-02"].c:checked) .pal label[for="p2"],form:has(input[name="D1204-03"].c:checked) .pal label[for="p3"],form:has(input[name="D1204-04"].c:checked) .pal label[for="p4"],form:has(input[name="D1204-05"].c:checked) .pal label[for="p5"],form:has(input[name="D1204-06"].c:checked) .pal label[for="p6"],form:has(input[name="D1204-07"].c:checked) .pal label[for="p7"],form:has(input[name="D1204-08"].c:checked) .pal label[for="p8"],form:has(input[name="D1204-09"].c:checked) .pal label[for="p9"],form:has(input[name="D1204-10"].c:checked) .pal label[for="p10"],form:has(input[name="D1204-11"].c:checked) .pal label[for="p11"],form:has(input[name="D1204-12"].c:checked) .pal label[for="p12"],form:has(input[name="D1204-13"].c:checked) .pal label[for="p13"],form:has(input[name="D1204-14"].c:checked) .pal label[for="p14"],form:has(input[name="D1204-15"].c:checked) .pal label[for="p15"],form:has(input[name="D1204-16"].c:checked) .pal label[for="p16"],form:has(input[name="D1204-17"].c:checked) .pal label[for="p17"],form:has(input[name="D1204-18"].c:checked) .pal label[for="p18"],form:has(input[name="D1204-19"].c:checked) .pal label[for="p19"],form:has(input[name="D1204-20"].c:checked) .pal label[for="p20"]{background:var(--ok);border-color:var(--ok);color:#fff}
+form:has(input[name="D1204-01"].w:checked) .pal label[for="p1"],form:has(input[name="D1204-02"].w:checked) .pal label[for="p2"],form:has(input[name="D1204-03"].w:checked) .pal label[for="p3"],form:has(input[name="D1204-04"].w:checked) .pal label[for="p4"],form:has(input[name="D1204-05"].w:checked) .pal label[for="p5"],form:has(input[name="D1204-06"].w:checked) .pal label[for="p6"],form:has(input[name="D1204-07"].w:checked) .pal label[for="p7"],form:has(input[name="D1204-08"].w:checked) .pal label[for="p8"],form:has(input[name="D1204-09"].w:checked) .pal label[for="p9"],form:has(input[name="D1204-10"].w:checked) .pal label[for="p10"],form:has(input[name="D1204-11"].w:checked) .pal label[for="p11"],form:has(input[name="D1204-12"].w:checked) .pal label[for="p12"],form:has(input[name="D1204-13"].w:checked) .pal label[for="p13"],form:has(input[name="D1204-14"].w:checked) .pal label[for="p14"],form:has(input[name="D1204-15"].w:checked) .pal label[for="p15"],form:has(input[name="D1204-16"].w:checked) .pal label[for="p16"],form:has(input[name="D1204-17"].w:checked) .pal label[for="p17"],form:has(input[name="D1204-18"].w:checked) .pal label[for="p18"],form:has(input[name="D1204-19"].w:checked) .pal label[for="p19"],form:has(input[name="D1204-20"].w:checked) .pal label[for="p20"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#p1:checked~.ph .pal label[for="p1"],#p2:checked~.ph .pal label[for="p2"],#p3:checked~.ph .pal label[for="p3"],#p4:checked~.ph .pal label[for="p4"],#p5:checked~.ph .pal label[for="p5"],#p6:checked~.ph .pal label[for="p6"],#p7:checked~.ph .pal label[for="p7"],#p8:checked~.ph .pal label[for="p8"],#p9:checked~.ph .pal label[for="p9"],#p10:checked~.ph .pal label[for="p10"],#p11:checked~.ph .pal label[for="p11"],#p12:checked~.ph .pal label[for="p12"],#p13:checked~.ph .pal label[for="p13"],#p14:checked~.ph .pal label[for="p14"],#p15:checked~.ph .pal label[for="p15"],#p16:checked~.ph .pal label[for="p16"],#p17:checked~.ph .pal label[for="p17"],#p18:checked~.ph .pal label[for="p18"],#p19:checked~.ph .pal label[for="p19"],#p20:checked~.ph .pal label[for="p20"]{outline:3px solid var(--accent);outline-offset:1px}
+.c-s0r::after{content:counter(s0r)}.c-s0w::after{content:counter(s0w)}
+.c-s1r::after{content:counter(s1r)}.c-s1w::after{content:counter(s1w)}
+.c-s2r::after{content:counter(s2r)}.c-s2w::after{content:counter(s2w)}
+.c-s3r::after{content:counter(s3r)}.c-s3w::after{content:counter(s3w)}
+.c-s4r::after{content:counter(s4r)}.c-s4w::after{content:counter(s4w)}
+.c-s5r::after{content:counter(s5r)}.c-s5w::after{content:counter(s5w)}
+.c-s6r::after{content:counter(s6r)}.c-s6w::after{content:counter(s6w)}
+.c-s7r::after{content:counter(s7r)}.c-s7w::after{content:counter(s7w)}
+.c-s8r::after{content:counter(s8r)}.c-s8w::after{content:counter(s8w)}
+.c-s9r::after{content:counter(s9r)}.c-s9w::after{content:counter(s9w)}
+.c-s10r::after{content:counter(s10r)}.c-s10w::after{content:counter(s10w)}
+.c-s11r::after{content:counter(s11r)}.c-s11w::after{content:counter(s11w)}
+.c-s12r::after{content:counter(s12r)}.c-s12w::after{content:counter(s12w)}
+.c-s13r::after{content:counter(s13r)}.c-s13w::after{content:counter(s13w)}
+.stem{white-space:pre-line}</style>
+</head>
+<body>
+<form id="quiz" autocomplete="off" action="https://formsubmit.co/ad00935d28258f1287be438f3a666fd7" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="NEET PG Daily 20 – 2026-12-04 – results">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://ajjain14042002-ops.github.io/neetpg-quiz/daily/2026-12-04.html?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
+<input type="hidden" name="quiz" value="Daily 20 – 2026-12-04">
+<input type="hidden" name="submitted_at" id="f_ts" value="(no-JS submit – see email timestamp)">
+<input type="hidden" name="score" id="f_score" value="see answers below">
+<input type="hidden" name="not_attempted" id="f_na" value="">
+<input type="hidden" name="wrong_concepts" id="f_wc" value="">
+<input type="hidden" name="doubts" id="f_doubts" value="">
+<input type="radio" name="pg" class="pg" id="p1" value="last viewed page 1" checked><input type="radio" name="pg" class="pg" id="p2" value="last viewed page 2"><input type="radio" name="pg" class="pg" id="p3" value="last viewed page 3"><input type="radio" name="pg" class="pg" id="p4" value="last viewed page 4"><input type="radio" name="pg" class="pg" id="p5" value="last viewed page 5"><input type="radio" name="pg" class="pg" id="p6" value="last viewed page 6"><input type="radio" name="pg" class="pg" id="p7" value="last viewed page 7"><input type="radio" name="pg" class="pg" id="p8" value="last viewed page 8"><input type="radio" name="pg" class="pg" id="p9" value="last viewed page 9"><input type="radio" name="pg" class="pg" id="p10" value="last viewed page 10"><input type="radio" name="pg" class="pg" id="p11" value="last viewed page 11"><input type="radio" name="pg" class="pg" id="p12" value="last viewed page 12"><input type="radio" name="pg" class="pg" id="p13" value="last viewed page 13"><input type="radio" name="pg" class="pg" id="p14" value="last viewed page 14"><input type="radio" name="pg" class="pg" id="p15" value="last viewed page 15"><input type="radio" name="pg" class="pg" id="p16" value="last viewed page 16"><input type="radio" name="pg" class="pg" id="p17" value="last viewed page 17"><input type="radio" name="pg" class="pg" id="p18" value="last viewed page 18"><input type="radio" name="pg" class="pg" id="p19" value="last viewed page 19"><input type="radio" name="pg" class="pg" id="p20" value="last viewed page 20"><input type="radio" name="pg" class="pg" id="p21" value="last viewed page 21">
+<input type="checkbox" class="tg" id="tp"><input type="checkbox" class="tg" id="rv"><input type="checkbox" class="tg" id="rc">
+<div class="hd ph">
+ <div class="top"><div class="title"><a href="./" style="color:inherit;text-decoration:none">‹ Menu</a> · NEET PG Daily 20 – 4 Dec 2026</div><div class="score">Not timed · 20 questions</div></div>
+ <div class="row">
+  <label class="btn small palbtn-open" for="tp">▦ Question palette</label>
+  <label class="btn small palbtn-close" for="tp">✕ Close palette</label>
+  <label class="btn small" for="p21">📊 Summary</label>
+ </div>
+ <div class="palwrap card">
+  <b>Jump to question</b>
+  <div class="pal"><label for="p1">1</label><label for="p2">2</label><label for="p3">3</label><label for="p4">4</label><label for="p5">5</label><label for="p6">6</label><label for="p7">7</label><label for="p8">8</label><label for="p9">9</label><label for="p10">10</label><label for="p11">11</label><label for="p12">12</label><label for="p13">13</label><label for="p14">14</label><label for="p15">15</label><label for="p16">16</label><label for="p17">17</label><label for="p18">18</label><label for="p19">19</label><label for="p20">20</label></div>
+  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Wrong</span><span><i></i>Not attempted</span></div>
+ </div>
+</div>
+<div class="rvbar card"><b>Reviewing your wrong answers</b> (scroll down)<div class="row"><label class="btn primary" for="rv">✕ Exit review</label></div></div>
+<main>
+<section class="q card" id="q1" data-s="Anaesthesia">
+<div class="meta"><span class="qno">Question 1 of 20</span><span><span class="tag">Anaesthesia</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Regarding spinal (subarachnoid) anaesthesia in adults, consider the statements:
+1. With hyperbaric bupivacaine, a head-down tilt raises the level of the block
+2. Post-dural puncture headache is typically worse on sitting or standing and relieved by lying flat
+3. The sympathetic block usually extends higher than the sensory block, which extends higher than the motor block
+4. The needle is best inserted at the T12–L1 interspace, because the spinal cord ends at T12
+Which of the statements are correct?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1204-01" id="a1_0" value="D1204-01 | Anaesthesia | CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1 | chose A: 1 and 2 only | correct D: 1, 2 and 3 only | WRONG" data-tag="D1204-01 Anaesthesia: CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1"><label class="opt" for="a1_0"><span class="l">A</span><span class="t">1 and 2 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1204-01" id="a1_1" value="D1204-01 | Anaesthesia | CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1 | chose B: 2, 3 and 4 only | correct D: 1, 2 and 3 only | WRONG" data-tag="D1204-01 Anaesthesia: CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1"><label class="opt" for="a1_1"><span class="l">B</span><span class="t">2, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1204-01" id="a1_2" value="D1204-01 | Anaesthesia | CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1 | chose C: 1, 2, 3 and 4 | correct D: 1, 2 and 3 only | WRONG" data-tag="D1204-01 Anaesthesia: CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1"><label class="opt" for="a1_2"><span class="l">C</span><span class="t">1, 2, 3 and 4</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1204-01" id="a1_3" value="D1204-01 | Anaesthesia | CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1 | chose D: 1, 2 and 3 only | correct D: 1, 2 and 3 only | RIGHT" data-tag="D1204-01 Anaesthesia: CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1"><label class="opt" for="a1_3"><span class="l">D</span><span class="t">1, 2 and 3 only</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. 1, 2 and 3 only</div>
+<div class="expl"><h4>Explanation</h4><p>Statement 1 is true: hyperbaric solutions are denser than CSF and spread to the dependent part of the subarachnoid space, so head-down tilt moves the block higher. Statement 2 is true: PDPH is postural, typically frontal-occipital, worse when upright and eased by lying flat, due to CSF leak and intracranial hypotension. Statement 3 is true: differential blockade means thin sympathetic fibres are blocked about 2 or more segments above the sensory level, and motor block is about 2 segments below the sensory level; this is why hypotension can be greater than the sensory level suggests. Statement 4 is false: in adults the spinal cord usually ends at the L1–L2 level, so spinal needles are placed below this, usually at L3–L4 or L4–L5 (the line joining the iliac crests, Tuffier&#x27;s line, crosses L4 or the L4–L5 interspace).</p><div class="one"><b>One-liner to remember: Spinal: hyperbaric + head-down = higher block; sympathetic &gt; sensory &gt; motor; needle at L3–4/L4–5, not T12–L1.</b></div><div class="credit">Concept: CMS-style: Spinal anaesthesia – hyperbaric spread, PDPH, differential block; not at T12–L1</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q1" aria-label="Doubt about question 1"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><span class="btn dis">‹ Prev</span><label class="btn primary" for="p2">Next ›</label></div>
+</section>
+<section class="q card" id="q2" data-s="Radiology">
+<div class="meta"><span class="qno">Question 2 of 20</span><span><span class="tag">Radiology</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 58-year-old man on long-term NSAIDs collapses with sudden severe abdominal pain. The supine resuscitation-room radiograph and the CT shown were obtained. Which statement about imaging for free intraperitoneal air is CORRECT?</div><div class="qimg"><img src="../img/d1204_pneumoperitoneum.png" alt="Image for question 2" loading="lazy"></div>
+<div class="opts"><input type="radio" class="ans c s12" name="D1204-02" id="a2_0" value="D1204-02 | Radiology | Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus | chose A: CT is the most sensitive test and can detect small amounts of free air that plain films miss | correct A: CT is the most sensitive test and can detect small amounts of free air that plain films miss | RIGHT" data-tag="D1204-02 Radiology: Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus"><label class="opt" for="a2_0"><span class="l">A</span><span class="t">CT is the most sensitive test and can detect small amounts of free air that plain films miss</span><span class="m"></span></label>
+<input type="radio" class="ans w s12" name="D1204-02" id="a2_1" value="D1204-02 | Radiology | Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus | chose B: A lateral decubitus film should be taken with the patient lying right side down so air collects over the stomach | correct A: CT is the most sensitive test and can detect small amounts of free air that plain films miss | WRONG" data-tag="D1204-02 Radiology: Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus"><label class="opt" for="a2_1"><span class="l">B</span><span class="t">A lateral decubitus film should be taken with the patient lying right side down so air collects over the stomach</span><span class="m"></span></label>
+<input type="radio" class="ans w s12" name="D1204-02" id="a2_2" value="D1204-02 | Radiology | Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus | chose C: Air under the left hemidiaphragm is more reliable than air under the right, because the liver can mimic free air | correct A: CT is the most sensitive test and can detect small amounts of free air that plain films miss | WRONG" data-tag="D1204-02 Radiology: Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus"><label class="opt" for="a2_2"><span class="l">C</span><span class="t">Air under the left hemidiaphragm is more reliable than air under the right, because the liver can mimic free air</span><span class="m"></span></label>
+<input type="radio" class="ans w s12" name="D1204-02" id="a2_3" value="D1204-02 | Radiology | Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus | chose D: A normal erect chest radiograph rules out a perforated viscus | correct A: CT is the most sensitive test and can detect small amounts of free air that plain films miss | WRONG" data-tag="D1204-02 Radiology: Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus"><label class="opt" for="a2_3"><span class="l">D</span><span class="t">A normal erect chest radiograph rules out a perforated viscus</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. CT is the most sensitive test and can detect small amounts of free air that plain films miss</div>
+<div class="expl"><h4>Explanation</h4><p>The images show free intraperitoneal air (pneumoperitoneum) on the radiograph and the CT. CT is the most sensitive imaging test for free air; it picks up small pockets anterior to the liver that plain films miss. A normal erect chest film does not exclude perforation: a sizeable minority of perforated ulcers show no free air, and when clinical suspicion is high CT is done. The decubitus option is wrong: the left lateral decubitus film is taken with the patient lying on the LEFT side (right side up), so air rises over the liver where it is easy to see against solid tissue. The left-sided option is inverted: under the LEFT hemidiaphragm, the gastric fundus bubble and colonic gas can mimic free air, so air under the RIGHT hemidiaphragm (above the liver) is the more reliable sign. On supine films, signs such as Rigler&#x27;s (both walls of bowel visible) and the football sign are used.</p><div class="one"><b>One-liner to remember: Free air: CT most sensitive; erect CXR can be normal; left-side-down decubitus; right subdiaphragmatic air most reliable.</b></div><div class="credit">Concept: Pneumoperitoneum imaging – CT most sensitive; normal erect CXR does not exclude; left-side-down decubitus</div><div class="credit">Image: Free air under the diaphragm and on CT – Cerevisae / Wikimedia Commons, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Chest_X-ray_showing_presence_of_free_air_under_left_diaphragm.png" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q2" aria-label="Doubt about question 2"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p1">‹ Prev</label><label class="btn primary" for="p3">Next ›</label></div>
+</section>
+<section class="q card" id="q3" data-s="Pediatrics">
+<div class="meta"><span class="qno">Question 3 of 20</span><span><span class="tag">Pediatrics</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 3-year-old boy has progressive bowing of the legs that did not improve after a full course of vitamin D. His father is short with bowed legs. Serum calcium normal, phosphate low, ALP high, PTH normal, 25(OH)D normal, 1,25(OH)2D low-normal. Urinary phosphate loss is high. What is the underlying mechanism?</div>
+<div class="opts"><input type="radio" class="ans w s8" name="D1204-03" id="a3_0" value="D1204-03 | Pediatrics | Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23 | chose A: Mutation of the vitamin D receptor | correct C: Loss-of-function PHEX mutation leading to raised FGF23 | WRONG" data-tag="D1204-03 Pediatrics: Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23"><label class="opt" for="a3_0"><span class="l">A</span><span class="t">Mutation of the vitamin D receptor</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1204-03" id="a3_1" value="D1204-03 | Pediatrics | Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23 | chose B: Deficiency of renal 1α-hydroxylase (CYP27B1) | correct C: Loss-of-function PHEX mutation leading to raised FGF23 | WRONG" data-tag="D1204-03 Pediatrics: Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23"><label class="opt" for="a3_1"><span class="l">B</span><span class="t">Deficiency of renal 1α-hydroxylase (CYP27B1)</span><span class="m"></span></label>
+<input type="radio" class="ans c s8" name="D1204-03" id="a3_2" value="D1204-03 | Pediatrics | Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23 | chose C: Loss-of-function PHEX mutation leading to raised FGF23 | correct C: Loss-of-function PHEX mutation leading to raised FGF23 | RIGHT" data-tag="D1204-03 Pediatrics: Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23"><label class="opt" for="a3_2"><span class="l">C</span><span class="t">Loss-of-function PHEX mutation leading to raised FGF23</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1204-03" id="a3_3" value="D1204-03 | Pediatrics | Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23 | chose D: Inadequate dietary vitamin D and sunlight | correct C: Loss-of-function PHEX mutation leading to raised FGF23 | WRONG" data-tag="D1204-03 Pediatrics: Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23"><label class="opt" for="a3_3"><span class="l">D</span><span class="t">Inadequate dietary vitamin D and sunlight</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Loss-of-function PHEX mutation leading to raised FGF23</div>
+<div class="expl"><h4>Explanation</h4><p>Low phosphate with phosphaturia, normal calcium, normal PTH and an inappropriately low-normal calcitriol in a child with an affected father is X-linked hypophosphataemic rickets. PHEX loss raises FGF23, which removes the NaPi-IIa/IIc cotransporters from the proximal tubule (phosphate wasting) and suppresses 1α-hydroxylase (so calcitriol is not raised as it should be by low phosphate). Treatment is oral phosphate plus calcitriol, or the anti-FGF23 antibody burosumab; plain vitamin D does not work. 1α-hydroxylase deficiency (vitamin D-dependent rickets type 1) is wrong: it gives low calcium, high PTH and low calcitriol, and responds to calcitriol. A vitamin D receptor mutation (type 2) is wrong: calcium is low, PTH high and calcitriol very HIGH, often with alopecia. Nutritional rickets is wrong: 25(OH)D is normal and the child did not respond to vitamin D.</p><div class="one"><b>One-liner to remember: Rickets + low PO4 + normal Ca + normal PTH + phosphaturia + family history = XLH (PHEX → ↑FGF23).</b></div><div class="credit">Concept: Vitamin D-resistant rickets with normal calcium and PTH – X-linked hypophosphataemia: PHEX loss, high FGF23</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q3" aria-label="Doubt about question 3"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p2">‹ Prev</label><label class="btn primary" for="p4">Next ›</label></div>
+</section>
+<section class="q card" id="q4" data-s="Surgery">
+<div class="meta"><span class="qno">Question 4 of 20</span><span><span class="tag">Surgery</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Match List I (hernia repair) with List II (description):
+List I: A. Lichtenstein  B. Shouldice  C. Stoppa  D. Mayo
+List II:
+1. Overlapping &#x27;vest-over-pants&#x27; repair of an umbilical or paraumbilical hernia
+2. Giant prosthetic reinforcement of the visceral sac through a preperitoneal approach
+3. Tension-free onlay mesh repair of the posterior inguinal wall
+4. Multilayer (four-layer) tissue repair with imbrication of the transversalis fascia</div>
+<div class="opts"><input type="radio" class="ans w s13" name="D1204-04" id="a4_0" value="D1204-04 | Surgery | CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants | chose A: A-2, B-4, C-3, D-1 | correct C: A-3, B-4, C-2, D-1 | WRONG" data-tag="D1204-04 Surgery: CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants"><label class="opt" for="a4_0"><span class="l">A</span><span class="t">A-2, B-4, C-3, D-1</span><span class="m"></span></label>
+<input type="radio" class="ans w s13" name="D1204-04" id="a4_1" value="D1204-04 | Surgery | CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants | chose B: A-4, B-3, C-2, D-1 | correct C: A-3, B-4, C-2, D-1 | WRONG" data-tag="D1204-04 Surgery: CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants"><label class="opt" for="a4_1"><span class="l">B</span><span class="t">A-4, B-3, C-2, D-1</span><span class="m"></span></label>
+<input type="radio" class="ans c s13" name="D1204-04" id="a4_2" value="D1204-04 | Surgery | CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants | chose C: A-3, B-4, C-2, D-1 | correct C: A-3, B-4, C-2, D-1 | RIGHT" data-tag="D1204-04 Surgery: CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants"><label class="opt" for="a4_2"><span class="l">C</span><span class="t">A-3, B-4, C-2, D-1</span><span class="m"></span></label>
+<input type="radio" class="ans w s13" name="D1204-04" id="a4_3" value="D1204-04 | Surgery | CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants | chose D: A-3, B-4, C-1, D-2 | correct C: A-3, B-4, C-2, D-1 | WRONG" data-tag="D1204-04 Surgery: CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants"><label class="opt" for="a4_3"><span class="l">D</span><span class="t">A-3, B-4, C-1, D-2</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. A-3, B-4, C-2, D-1</div>
+<div class="expl"><h4>Explanation</h4><p>Lichtenstein is the standard open tension-free repair: a flat mesh is placed on the posterior wall of the inguinal canal (A-3). Shouldice is a pure tissue repair that divides and overlaps the transversalis fascia in a multilayer (classically four-layer) continuous suture; it has the lowest recurrence of the tissue repairs (B-4). Stoppa is the giant prosthetic reinforcement of the visceral sac (GPRVS): a large mesh in the preperitoneal space, used for bilateral, recurrent or complex groin hernias (C-2). Mayo is the &#x27;vest-over-pants&#x27; (overlapping) repair of umbilical and paraumbilical hernias (D-1). The other codes swap Lichtenstein with Shouldice, or Stoppa with Mayo or Lichtenstein.</p><div class="one"><b>One-liner to remember: Lichtenstein = onlay mesh; Shouldice = 4-layer tissue; Stoppa = big preperitoneal mesh; Mayo = vest-over-pants umbilical.</b></div><div class="credit">Concept: CMS-style: Named hernia repairs – Lichtenstein onlay mesh, Shouldice multilayer, Stoppa GPRVS, Mayo vest-over-pants</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q4" aria-label="Doubt about question 4"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p3">‹ Prev</label><label class="btn primary" for="p5">Next ›</label></div>
+</section>
+<section class="q card" id="q5" data-s="Pharmacology">
+<div class="meta"><span class="qno">Question 5 of 20</span><span><span class="tag">Pharmacology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 64-year-old man taking simvastatin 40 mg daily is treated for community-acquired pneumonia. Five days later he has severe muscle pain, dark urine and a CK of 18,000 U/L. Which change in prescribing would MOST likely have avoided this?</div>
+<div class="opts"><input type="radio" class="ans w s9" name="D1204-05" id="a5_0" value="D1204-05 | Pharmacology | Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide | chose A: Using erythromycin instead of clarithromycin | correct C: Using azithromycin instead of clarithromycin | WRONG" data-tag="D1204-05 Pharmacology: Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide"><label class="opt" for="a5_0"><span class="l">A</span><span class="t">Using erythromycin instead of clarithromycin</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1204-05" id="a5_1" value="D1204-05 | Pharmacology | Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide | chose B: Switching simvastatin to atorvastatin and keeping clarithromycin at full dose | correct C: Using azithromycin instead of clarithromycin | WRONG" data-tag="D1204-05 Pharmacology: Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide"><label class="opt" for="a5_1"><span class="l">B</span><span class="t">Switching simvastatin to atorvastatin and keeping clarithromycin at full dose</span><span class="m"></span></label>
+<input type="radio" class="ans c s9" name="D1204-05" id="a5_2" value="D1204-05 | Pharmacology | Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide | chose C: Using azithromycin instead of clarithromycin | correct C: Using azithromycin instead of clarithromycin | RIGHT" data-tag="D1204-05 Pharmacology: Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide"><label class="opt" for="a5_2"><span class="l">C</span><span class="t">Using azithromycin instead of clarithromycin</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1204-05" id="a5_3" value="D1204-05 | Pharmacology | Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide | chose D: Giving clarithromycin with food to reduce its peak level | correct C: Using azithromycin instead of clarithromycin | WRONG" data-tag="D1204-05 Pharmacology: Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide"><label class="opt" for="a5_3"><span class="l">D</span><span class="t">Giving clarithromycin with food to reduce its peak level</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Using azithromycin instead of clarithromycin</div>
+<div class="expl"><h4>Explanation</h4><p>Simvastatin is heavily metabolised by CYP3A4. Clarithromycin is a strong CYP3A4 inhibitor, so simvastatin levels rise many-fold and cause myopathy and rhabdomyolysis; the usual advice is to pause simvastatin during a clarithromycin course. Azithromycin does not significantly inhibit CYP3A4, so it is the macrolide that avoids this interaction. Erythromycin is wrong: it is also a CYP3A4 inhibitor with the same interaction. Atorvastatin is wrong: it is also a CYP3A4 substrate, so the risk remains (pravastatin or rosuvastatin are the statins with little CYP3A4 dependence). Taking clarithromycin with food is wrong: food does not remove enzyme inhibition.</p><div class="one"><b>One-liner to remember: Simvastatin/atorvastatin = CYP3A4. Clarithro/erythro inhibit it; azithro does not.</b></div><div class="credit">Concept: Simvastatin + clarithromycin rhabdomyolysis – CYP3A4 inhibition; azithromycin is the safe macrolide</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q5" aria-label="Doubt about question 5"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p4">‹ Prev</label><label class="btn primary" for="p6">Next ›</label></div>
+</section>
+<section class="q card" id="q6" data-s="Pathology">
+<div class="meta"><span class="qno">Question 6 of 20</span><span><span class="tag">Pathology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 24-year-old woman is found to have Hb 10.8 g/dL, MCV 62 fL, RBC count 6.1 × 10^12/L, RDW normal and serum ferritin 85 ng/mL. HPLC shows HbA2 5.2% with normal HbF. What is the diagnosis?</div>
+<div class="opts"><input type="radio" class="ans w s7" name="D1204-06" id="a6_0" value="D1204-06 | Pathology | Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait | chose A: Alpha-thalassaemia trait | correct B: Beta-thalassaemia trait | WRONG" data-tag="D1204-06 Pathology: Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait"><label class="opt" for="a6_0"><span class="l">A</span><span class="t">Alpha-thalassaemia trait</span><span class="m"></span></label>
+<input type="radio" class="ans c s7" name="D1204-06" id="a6_1" value="D1204-06 | Pathology | Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait | chose B: Beta-thalassaemia trait | correct B: Beta-thalassaemia trait | RIGHT" data-tag="D1204-06 Pathology: Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait"><label class="opt" for="a6_1"><span class="l">B</span><span class="t">Beta-thalassaemia trait</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1204-06" id="a6_2" value="D1204-06 | Pathology | Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait | chose C: Anaemia of chronic disease | correct B: Beta-thalassaemia trait | WRONG" data-tag="D1204-06 Pathology: Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait"><label class="opt" for="a6_2"><span class="l">C</span><span class="t">Anaemia of chronic disease</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1204-06" id="a6_3" value="D1204-06 | Pathology | Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait | chose D: Iron deficiency anaemia | correct B: Beta-thalassaemia trait | WRONG" data-tag="D1204-06 Pathology: Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait"><label class="opt" for="a6_3"><span class="l">D</span><span class="t">Iron deficiency anaemia</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. Beta-thalassaemia trait</div>
+<div class="expl"><h4>Explanation</h4><p>A marked microcytosis with a HIGH red cell count, normal RDW and normal ferritin points to thalassaemia trait (Mentzer index = MCV/RBC = 62/6.1 ≈ 10, below 13). HbA2 above 3.5% is the diagnostic marker of beta-thalassaemia trait: with less beta chain, more delta chain pairs with alpha to form HbA2. Iron deficiency is wrong: ferritin is normal, the RBC count would be low and RDW high, and iron deficiency actually LOWERS HbA2 (which can mask beta trait when both coexist, so correct iron first). Alpha-thalassaemia trait is wrong: HbA2 is normal or low, and the diagnosis is made by DNA analysis. Anaemia of chronic disease is wrong: it is usually normocytic or mildly microcytic, with normal or high ferritin but a low RBC count and normal HbA2.</p><div class="one"><b>One-liner to remember: High RBC + MCV very low + normal ferritin + HbA2 &gt;3.5% = beta-thal trait. Iron deficiency lowers HbA2.</b></div><div class="credit">Concept: Microcytosis with high RBC count and normal ferritin – raised HbA2 proves beta-thalassaemia trait</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q6" aria-label="Doubt about question 6"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p5">‹ Prev</label><label class="btn primary" for="p7">Next ›</label></div>
+</section>
+<section class="q card" id="q7" data-s="Physiology">
+<div class="meta"><span class="qno">Question 7 of 20</span><span><span class="tag">Physiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 58-year-old man with long-standing type 2 diabetes has postural dizziness. During a 15-second Valsalva manoeuvre with beat-to-beat BP and ECG recording, which pattern is expected if he has cardiovascular autonomic neuropathy?</div>
+<div class="opts"><input type="radio" class="ans w s10" name="D1204-07" id="a7_0" value="D1204-07 | Physiology | Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat | chose A: Heart rate slows during the strain and speeds up after release, giving a Valsalva ratio well above 1.5 | correct D: BP keeps falling through the strain without recovery or tachycardia, and after release there is no BP overshoot or reflex bradycardia | WRONG" data-tag="D1204-07 Physiology: Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat"><label class="opt" for="a7_0"><span class="l">A</span><span class="t">Heart rate slows during the strain and speeds up after release, giving a Valsalva ratio well above 1.5</span><span class="m"></span></label>
+<input type="radio" class="ans w s10" name="D1204-07" id="a7_1" value="D1204-07 | Physiology | Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat | chose B: BP falls in early strain, then recovers with a marked tachycardia, followed by an exaggerated overshoot and profound bradycardia after release | correct D: BP keeps falling through the strain without recovery or tachycardia, and after release there is no BP overshoot or reflex bradycardia | WRONG" data-tag="D1204-07 Physiology: Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat"><label class="opt" for="a7_1"><span class="l">B</span><span class="t">BP falls in early strain, then recovers with a marked tachycardia, followed by an exaggerated overshoot and profound bradycardia after release</span><span class="m"></span></label>
+<input type="radio" class="ans w s10" name="D1204-07" id="a7_2" value="D1204-07 | Physiology | Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat | chose C: BP stays elevated throughout the strain (square-wave response) with a normal heart-rate response | correct D: BP keeps falling through the strain without recovery or tachycardia, and after release there is no BP overshoot or reflex bradycardia | WRONG" data-tag="D1204-07 Physiology: Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat"><label class="opt" for="a7_2"><span class="l">C</span><span class="t">BP stays elevated throughout the strain (square-wave response) with a normal heart-rate response</span><span class="m"></span></label>
+<input type="radio" class="ans c s10" name="D1204-07" id="a7_3" value="D1204-07 | Physiology | Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat | chose D: BP keeps falling through the strain without recovery or tachycardia, and after release there is no BP overshoot or reflex bradycardia | correct D: BP keeps falling through the strain without recovery or tachycardia, and after release there is no BP overshoot or reflex bradycardia | RIGHT" data-tag="D1204-07 Physiology: Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat"><label class="opt" for="a7_3"><span class="l">D</span><span class="t">BP keeps falling through the strain without recovery or tachycardia, and after release there is no BP overshoot or reflex bradycardia</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. BP keeps falling through the strain without recovery or tachycardia, and after release there is no BP overshoot or reflex bradycardia</div>
+<div class="expl"><h4>Explanation</h4><p>Normally, venous return falls during the strain (phase II), BP drops, and the baroreflex produces tachycardia and vasoconstriction so BP partly recovers (late phase II). After release, the restored cardiac output is pumped into a constricted circulation, so BP overshoots (phase IV) and the baroreflex causes bradycardia. In autonomic neuropathy the efferent reflex arc fails: no late phase II recovery, no tachycardia, no phase IV overshoot and no bradycardia. The Valsalva ratio (longest RR after release divided by shortest RR during strain) approaches 1 (about 1.10 or less is abnormal). The exaggerated-overshoot option describes a normal or even brisk reflex, the opposite of neuropathy. Bradycardia during the strain is the reverse of normal physiology. The square-wave response is the pattern of congestive heart failure, not autonomic neuropathy.</p><div class="one"><b>One-liner to remember: Autonomic neuropathy on Valsalva: no late-II recovery, no tachycardia, no IV overshoot, ratio ~1.</b></div><div class="credit">Concept: Valsalva – diabetic autonomic neuropathy BP tracing: phase II keeps falling, no phase IV overshoot, ratio flat</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q7" aria-label="Doubt about question 7"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p6">‹ Prev</label><label class="btn primary" for="p8">Next ›</label></div>
+</section>
+<section class="q card" id="q8" data-s="Anatomy">
+<div class="meta"><span class="qno">Question 8 of 20</span><span><span class="tag">Anatomy</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Four patients have nerve injuries in the upper limb. Which lesion produces the MOST pronounced clawing of the ring and little fingers?</div>
+<div class="opts"><input type="radio" class="ans w s1" name="D1204-08" id="a8_0" value="D1204-08 | Anatomy | Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow | chose A: Median nerve injury above the elbow | correct C: Ulnar nerve cut at the wrist | WRONG" data-tag="D1204-08 Anatomy: Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow"><label class="opt" for="a8_0"><span class="l">A</span><span class="t">Median nerve injury above the elbow</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1204-08" id="a8_1" value="D1204-08 | Anatomy | Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow | chose B: Radial nerve injury in the spiral groove | correct C: Ulnar nerve cut at the wrist | WRONG" data-tag="D1204-08 Anatomy: Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow"><label class="opt" for="a8_1"><span class="l">B</span><span class="t">Radial nerve injury in the spiral groove</span><span class="m"></span></label>
+<input type="radio" class="ans c s1" name="D1204-08" id="a8_2" value="D1204-08 | Anatomy | Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow | chose C: Ulnar nerve cut at the wrist | correct C: Ulnar nerve cut at the wrist | RIGHT" data-tag="D1204-08 Anatomy: Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow"><label class="opt" for="a8_2"><span class="l">C</span><span class="t">Ulnar nerve cut at the wrist</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1204-08" id="a8_3" value="D1204-08 | Anatomy | Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow | chose D: Ulnar nerve injury behind the medial epicondyle | correct C: Ulnar nerve cut at the wrist | WRONG" data-tag="D1204-08 Anatomy: Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow"><label class="opt" for="a8_3"><span class="l">D</span><span class="t">Ulnar nerve injury behind the medial epicondyle</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Ulnar nerve cut at the wrist</div>
+<div class="expl"><h4>Explanation</h4><p>Clawing (hyperextension at the MCP and flexion at the IP joints) of the ring and little fingers comes from paralysis of the 3rd and 4th lumbricals and the interossei, while FDP to those fingers still pulls the distal phalanges into flexion. In a wrist lesion FDP (ulnar half, supplied in the forearm) is intact, so clawing is marked. In a lesion at the elbow FDP to the ring and little fingers is also paralysed, so the fingers do not flex at the IP joints and clawing is LESS obvious: this is the ulnar paradox. A median nerve lesion above the elbow gives the &#x27;hand of benediction&#x27; (pointing index) when the patient tries to make a fist, not ring and little finger clawing. A radial nerve injury in the spiral groove gives wrist drop, not claw hand.</p><div class="one"><b>One-liner to remember: Ulnar paradox: the more distal the ulnar lesion, the worse the claw (FDP spared).</b></div><div class="credit">Concept: Ulnar paradox – a distal (wrist) lesion claws the ring and little fingers more than a lesion at the elbow</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q8" aria-label="Doubt about question 8"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p7">‹ Prev</label><label class="btn primary" for="p9">Next ›</label></div>
+</section>
+<section class="q card" id="q9" data-s="Orthopedics">
+<div class="meta"><span class="qno">Question 9 of 20</span><span><span class="tag">Orthopedics</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 6-year-old boy has a displaced extension-type supracondylar fracture of the humerus. After closed reduction and K-wire fixation the radial pulse is still absent. The hand is white and cold, with capillary refill of 5 seconds. What is the next step?</div>
+<div class="opts"><input type="radio" class="ans w s5" name="D1204-09" id="a9_0" value="D1204-09 | Orthopedics | Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration | chose A: Remove the K-wires and immobilise the elbow in more than 120° of flexion to restore flow | correct D: Urgent open exploration of the brachial artery | WRONG" data-tag="D1204-09 Orthopedics: Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration"><label class="opt" for="a9_0"><span class="l">A</span><span class="t">Remove the K-wires and immobilise the elbow in more than 120° of flexion to restore flow</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1204-09" id="a9_1" value="D1204-09 | Orthopedics | Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration | chose B: Observe for 48 hours with hourly Doppler checks, since most pulseless hands recover | correct D: Urgent open exploration of the brachial artery | WRONG" data-tag="D1204-09 Orthopedics: Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration"><label class="opt" for="a9_1"><span class="l">B</span><span class="t">Observe for 48 hours with hourly Doppler checks, since most pulseless hands recover</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1204-09" id="a9_2" value="D1204-09 | Orthopedics | Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration | chose C: Obtain CT angiography first and explore only if it shows complete occlusion | correct D: Urgent open exploration of the brachial artery | WRONG" data-tag="D1204-09 Orthopedics: Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration"><label class="opt" for="a9_2"><span class="l">C</span><span class="t">Obtain CT angiography first and explore only if it shows complete occlusion</span><span class="m"></span></label>
+<input type="radio" class="ans c s5" name="D1204-09" id="a9_3" value="D1204-09 | Orthopedics | Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration | chose D: Urgent open exploration of the brachial artery | correct D: Urgent open exploration of the brachial artery | RIGHT" data-tag="D1204-09 Orthopedics: Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration"><label class="opt" for="a9_3"><span class="l">D</span><span class="t">Urgent open exploration of the brachial artery</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Urgent open exploration of the brachial artery</div>
+<div class="expl"><h4>Explanation</h4><p>After reduction, the key question is whether the hand is perfused, not whether a pulse can be felt. A pink, warm, pulseless hand with good capillary refill has collateral flow and can be observed closely in hospital. A white, cold, pulseless hand is not perfused and needs urgent exploration of the brachial artery, which may be kinked, trapped in the fracture or torn. Observation is wrong because it applies only to the perfused (pink) hand; delay risks Volkmann ischaemic contracture. Angiography is wrong because the level of the lesion is already known (the fracture site) and imaging must not delay exploration. Flexing the elbow beyond 120° is wrong: deep flexion compresses the brachial artery and raises compartment pressure, making ischaemia worse.</p><div class="one"><b>One-liner to remember: After SCH reduction: pink pulseless = observe; white pulseless = explore now, no angiography delay.</b></div><div class="credit">Concept: Supracondylar fracture after reduction – white, cold, pulseless hand: urgent brachial artery exploration</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q9" aria-label="Doubt about question 9"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p8">‹ Prev</label><label class="btn primary" for="p10">Next ›</label></div>
+</section>
+<section class="q card" id="q10" data-s="Anaesthesia">
+<div class="meta"><span class="qno">Question 10 of 20</span><span><span class="tag">Anaesthesia</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Rapid sequence intubation is needed in four different patients. In which ONE is suxamethonium SAFE to use with respect to hyperkalaemia?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1204-10" id="a10_0" value="D1204-10 | Anaesthesia | Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not | chose A: A 25-year-old man paraplegic after a spinal cord injury 3 weeks ago | correct D: A 30-year-old man with 40% flame burns sustained 6 hours ago | WRONG" data-tag="D1204-10 Anaesthesia: Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not"><label class="opt" for="a10_0"><span class="l">A</span><span class="t">A 25-year-old man paraplegic after a spinal cord injury 3 weeks ago</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1204-10" id="a10_1" value="D1204-10 | Anaesthesia | Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not | chose B: A 30-year-old woman with 35% burns sustained 10 days ago, now septic | correct D: A 30-year-old man with 40% flame burns sustained 6 hours ago | WRONG" data-tag="D1204-10 Anaesthesia: Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not"><label class="opt" for="a10_1"><span class="l">B</span><span class="t">A 30-year-old woman with 35% burns sustained 10 days ago, now septic</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1204-10" id="a10_2" value="D1204-10 | Anaesthesia | Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not | chose C: A 7-year-old boy with Duchenne muscular dystrophy | correct D: A 30-year-old man with 40% flame burns sustained 6 hours ago | WRONG" data-tag="D1204-10 Anaesthesia: Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not"><label class="opt" for="a10_2"><span class="l">C</span><span class="t">A 7-year-old boy with Duchenne muscular dystrophy</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1204-10" id="a10_3" value="D1204-10 | Anaesthesia | Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not | chose D: A 30-year-old man with 40% flame burns sustained 6 hours ago | correct D: A 30-year-old man with 40% flame burns sustained 6 hours ago | RIGHT" data-tag="D1204-10 Anaesthesia: Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not"><label class="opt" for="a10_3"><span class="l">D</span><span class="t">A 30-year-old man with 40% flame burns sustained 6 hours ago</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. A 30-year-old man with 40% flame burns sustained 6 hours ago</div>
+<div class="expl"><h4>Explanation</h4><p>After burns, denervation or immobilisation, extrajunctional (immature) acetylcholine receptors spread over the muscle membrane. Suxamethonium opens all of them, and the K+ efflux can cause life-threatening hyperkalaemia. These receptors take time to appear, so suxamethonium is safe within the first 24 hours of a burn; risk begins after about 24–48 hours and lasts for many months. Six hours after the burn is therefore safe. A 10-day-old burn is wrong: it is well inside the danger period. Spinal cord injury 3 weeks ago is wrong: risk begins within days of denervation and lasts months. Duchenne muscular dystrophy is wrong: suxamethonium can cause rhabdomyolysis with hyperkalaemic cardiac arrest in myopathic children and is contraindicated.</p><div class="one"><b>One-liner to remember: Burns: sux OK for the first 24 h only. Denervation, SCI after a few days, late burns and myopathy = avoid.</b></div><div class="credit">Concept: Suxamethonium – SAFE only in the first 24 h after burns; late burns, SCI at 3 weeks and Duchenne are not</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q10" aria-label="Doubt about question 10"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p9">‹ Prev</label><label class="btn primary" for="p11">Next ›</label></div>
+</section>
+<section class="q card" id="q11" data-s="Pharmacology">
+<div class="meta"><span class="qno">Question 11 of 20</span><span><span class="tag">Pharmacology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 9-year-old boy with known G6PD deficiency needs treatment for several problems. Consider the drugs:
+1. Primaquine
+2. Dapsone
+3. Rasburicase
+4. Paracetamol in therapeutic doses
+Which of these can precipitate acute haemolysis in him?</div>
+<div class="opts"><input type="radio" class="ans c s9" name="D1204-11" id="a11_0" value="D1204-11 | Pharmacology | CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe | chose A: 1, 2 and 3 only | correct A: 1, 2 and 3 only | RIGHT" data-tag="D1204-11 Pharmacology: CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe"><label class="opt" for="a11_0"><span class="l">A</span><span class="t">1, 2 and 3 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1204-11" id="a11_1" value="D1204-11 | Pharmacology | CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe | chose B: 1 and 2 only | correct A: 1, 2 and 3 only | WRONG" data-tag="D1204-11 Pharmacology: CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe"><label class="opt" for="a11_1"><span class="l">B</span><span class="t">1 and 2 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1204-11" id="a11_2" value="D1204-11 | Pharmacology | CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe | chose C: 2, 3 and 4 only | correct A: 1, 2 and 3 only | WRONG" data-tag="D1204-11 Pharmacology: CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe"><label class="opt" for="a11_2"><span class="l">C</span><span class="t">2, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1204-11" id="a11_3" value="D1204-11 | Pharmacology | CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe | chose D: 1, 2, 3 and 4 | correct A: 1, 2 and 3 only | WRONG" data-tag="D1204-11 Pharmacology: CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe"><label class="opt" for="a11_3"><span class="l">D</span><span class="t">1, 2, 3 and 4</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. 1, 2 and 3 only</div>
+<div class="expl"><h4>Explanation</h4><p>G6PD-deficient red cells cannot regenerate enough NADPH to keep glutathione reduced, so oxidant drugs cause haemolysis with Heinz bodies and bite cells. Primaquine (and tafenoquine) and dapsone are classic precipitants; G6PD status should be checked before primaquine radical cure. Rasburicase generates hydrogen peroxide when it breaks down uric acid and is contraindicated in G6PD deficiency (it can cause severe haemolysis and methaemoglobinaemia). Methylene blue is also contraindicated for the same reason. Paracetamol in normal therapeutic doses is considered safe, so statement 4 is false and options including it are wrong.</p><div class="one"><b>One-liner to remember: G6PD: avoid primaquine, dapsone, rasburicase, methylene blue, nitrofurantoin, sulfonamides. Paracetamol at normal dose is fine.</b></div><div class="credit">Concept: CMS-style: G6PD deficiency – primaquine, dapsone and rasburicase haemolyse; therapeutic paracetamol is safe</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q11" aria-label="Doubt about question 11"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p10">‹ Prev</label><label class="btn primary" for="p12">Next ›</label></div>
+</section>
+<section class="q card" id="q12" data-s="Microbiology">
+<div class="meta"><span class="qno">Question 12 of 20</span><span><span class="tag">Microbiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 25-year-old resident sustains a needlestick from a patient whose HBsAg is positive. She completed 3 doses of hepatitis B vaccine. Her blood drawn the same hour shows: HBsAg negative, total anti-HBc negative, anti-HBs 85 mIU/mL. She has had no immunoglobulin or blood products. What is the correct hepatitis B post-exposure management?</div>
+<div class="opts"><input type="radio" class="ans w s3" name="D1204-12" id="a12_0" value="D1204-12 | Microbiology | HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing | chose A: HBIG alone, because vaccine-induced anti-HBs does not protect against a needlestick inoculum | correct D: No HBIG and no further vaccine; she is a protected vaccine responder | WRONG" data-tag="D1204-12 Microbiology: HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing"><label class="opt" for="a12_0"><span class="l">A</span><span class="t">HBIG alone, because vaccine-induced anti-HBs does not protect against a needlestick inoculum</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1204-12" id="a12_1" value="D1204-12 | Microbiology | HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing | chose B: HBIG plus a vaccine booster, because a negative anti-HBc means she has never been protected against HBV | correct D: No HBIG and no further vaccine; she is a protected vaccine responder | WRONG" data-tag="D1204-12 Microbiology: HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing"><label class="opt" for="a12_1"><span class="l">B</span><span class="t">HBIG plus a vaccine booster, because a negative anti-HBc means she has never been protected against HBV</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1204-12" id="a12_2" value="D1204-12 | Microbiology | HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing | chose C: Repeat anti-HBc in 6 months and start tenofovir now, because isolated anti-HBs suggests past infection that may reactivate | correct D: No HBIG and no further vaccine; she is a protected vaccine responder | WRONG" data-tag="D1204-12 Microbiology: HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing"><label class="opt" for="a12_2"><span class="l">C</span><span class="t">Repeat anti-HBc in 6 months and start tenofovir now, because isolated anti-HBs suggests past infection that may reactivate</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="D1204-12" id="a12_3" value="D1204-12 | Microbiology | HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing | chose D: No HBIG and no further vaccine; she is a protected vaccine responder | correct D: No HBIG and no further vaccine; she is a protected vaccine responder | RIGHT" data-tag="D1204-12 Microbiology: HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing"><label class="opt" for="a12_3"><span class="l">D</span><span class="t">No HBIG and no further vaccine; she is a protected vaccine responder</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. No HBIG and no further vaccine; she is a protected vaccine responder</div>
+<div class="expl"><h4>Explanation</h4><p>Read anti-HBc first: negative means she has never had natural HBV infection. The vaccine contains only HBsAg, so a vaccinated person makes anti-HBs alone. Isolated anti-HBs of 10 mIU/mL or more after a full course means she is a vaccine responder and is protected, so after exposure she needs no HBIG and no booster. HBIG plus booster is wrong because negative anti-HBc does not mean unprotected; it only means no natural infection, and protection comes from anti-HBs. HBIG alone is wrong because anti-HBs of 10 or more is protective against percutaneous exposure; HBIG is for non-responders or unvaccinated people. Tenofovir is wrong because isolated anti-HBs is never a sign of past natural infection, which would leave anti-HBc positive.</p><div class="one"><b>One-liner to remember: Vaccinated + anti-HBs ≥10 = protected; no PEP needed. Anti-HBc negative = never infected, not unprotected.</b></div><div class="credit">Concept: HBV needlestick PEP – documented vaccine responder (isolated anti-HBs ≥10) needs nothing</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q12" aria-label="Doubt about question 12"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p11">‹ Prev</label><label class="btn primary" for="p13">Next ›</label></div>
+</section>
+<section class="q card" id="q13" data-s="Psychiatry">
+<div class="meta"><span class="qno">Question 13 of 20</span><span><span class="tag">Psychiatry</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 22-year-old man with a 7-month illness reports these features:
+1. He feels an outside force is moving electric currents through his stomach and making his bowels twist
+2. He hears his own thoughts spoken aloud a moment after he thinks them
+3. He has stopped bathing, has no drive to do anything and sits idle all day
+4. He is convinced his colleagues are plotting to poison him
+Which of these are Schneiderian first-rank symptoms?</div>
+<div class="opts"><input type="radio" class="ans c s11" name="D1204-13" id="a13_0" value="D1204-13 | Psychiatry | Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out | chose A: 1 and 2 only | correct A: 1 and 2 only | RIGHT" data-tag="D1204-13 Psychiatry: Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out"><label class="opt" for="a13_0"><span class="l">A</span><span class="t">1 and 2 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s11" name="D1204-13" id="a13_1" value="D1204-13 | Psychiatry | Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out | chose B: 1, 2, 3 and 4 | correct A: 1 and 2 only | WRONG" data-tag="D1204-13 Psychiatry: Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out"><label class="opt" for="a13_1"><span class="l">B</span><span class="t">1, 2, 3 and 4</span><span class="m"></span></label>
+<input type="radio" class="ans w s11" name="D1204-13" id="a13_2" value="D1204-13 | Psychiatry | Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out | chose C: 2 and 4 only | correct A: 1 and 2 only | WRONG" data-tag="D1204-13 Psychiatry: Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out"><label class="opt" for="a13_2"><span class="l">C</span><span class="t">2 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s11" name="D1204-13" id="a13_3" value="D1204-13 | Psychiatry | Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out | chose D: 1, 2 and 4 only | correct A: 1 and 2 only | WRONG" data-tag="D1204-13 Psychiatry: Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out"><label class="opt" for="a13_3"><span class="l">D</span><span class="t">1, 2 and 4 only</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. 1 and 2 only</div>
+<div class="expl"><h4>Explanation</h4><p>Statement 1 is somatic passivity: a bodily sensation imposed by an outside agency. Statement 2 is thought echo (audible thoughts, Gedankenlautwerden). Both are first-rank. Statement 3 is avolition, a negative symptom; negative symptoms are never first-rank. Statement 4 is an ordinary persecutory delusion; it is common in schizophrenia but is not first-rank. The only delusion on Schneider&#x27;s list is delusional perception (a normal perception suddenly given a delusional meaning). So options including 3 or 4 are wrong.</p><div class="one"><b>One-liner to remember: FRS = audible thoughts, 3rd-person/commentary voices, thought insertion/withdrawal/broadcast, passivity, delusional perception. Not persecutory delusions, not negatives.</b></div><div class="credit">Concept: Schneider FRS – combination: somatic passivity and thought echo in; persecutory delusion and avolition out</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q13" aria-label="Doubt about question 13"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p12">‹ Prev</label><label class="btn primary" for="p14">Next ›</label></div>
+</section>
+<section class="q card" id="q14" data-s="PSM">
+<div class="meta"><span class="qno">Question 14 of 20</span><span><span class="tag">PSM</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Regarding the Open Vial Policy under India&#x27;s Universal Immunisation Programme, consider the statements:
+1. It applies to opened vials of OPV, pentavalent and Td vaccines
+2. Such opened vials may be used in subsequent sessions for up to 4 weeks (28 days), if the other conditions are met
+3. A reconstituted MR vaccine vial can be reused at the next session if its VVM is still usable
+4. An opened vial must be discarded if its label is missing or it has been submerged in water
+Which of the statements are correct?</div>
+<div class="opts"><input type="radio" class="ans w s6" name="D1204-14" id="a14_0" value="D1204-14 | PSM | CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded | chose A: 1, 2, 3 and 4 | correct C: 1, 2 and 4 only | WRONG" data-tag="D1204-14 PSM: CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded"><label class="opt" for="a14_0"><span class="l">A</span><span class="t">1, 2, 3 and 4</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1204-14" id="a14_1" value="D1204-14 | PSM | CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded | chose B: 2, 3 and 4 only | correct C: 1, 2 and 4 only | WRONG" data-tag="D1204-14 PSM: CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded"><label class="opt" for="a14_1"><span class="l">B</span><span class="t">2, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans c s6" name="D1204-14" id="a14_2" value="D1204-14 | PSM | CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded | chose C: 1, 2 and 4 only | correct C: 1, 2 and 4 only | RIGHT" data-tag="D1204-14 PSM: CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded"><label class="opt" for="a14_2"><span class="l">C</span><span class="t">1, 2 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1204-14" id="a14_3" value="D1204-14 | PSM | CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded | chose D: 1 and 2 only | correct C: 1, 2 and 4 only | WRONG" data-tag="D1204-14 PSM: CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded"><label class="opt" for="a14_3"><span class="l">D</span><span class="t">1 and 2 only</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. 1, 2 and 4 only</div>
+<div class="expl"><h4>Explanation</h4><p>The Open Vial Policy (MoHFW 2015) allows opened multi-dose vials of liquid vaccines such as OPV, DPT, Td/TT, hepatitis B and pentavalent to be used in later sessions for up to 4 weeks, provided the expiry date has not passed, the cold chain was maintained, the VVM has not reached the discard point, the vial is labelled with the opening date, and it has not been submerged in water or contaminated. So statements 1, 2 and 4 are correct. Statement 3 is false: reconstituted vaccines (BCG, measles/MR, JE) are not covered and must be discarded 4 hours after reconstitution or at the end of the session, whichever is earlier, because they have no preservative and carry a risk of contamination (toxic shock syndrome).</p><div class="one"><b>One-liner to remember: Open vial (28 days): liquid vaccines (OPV, DPT, Td, HepB, pentavalent). Reconstituted BCG/MR/JE: discard at 4 h or session end.</b></div><div class="credit">Concept: CMS-style: Open vial policy (India) – which vaccines, 28-day reuse, and why reconstituted MR is excluded</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q14" aria-label="Doubt about question 14"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p13">‹ Prev</label><label class="btn primary" for="p15">Next ›</label></div>
+</section>
+<section class="q card" id="q15" data-s="Physiology">
+<div class="meta"><span class="qno">Question 15 of 20</span><span><span class="tag">Physiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 52-year-old woman with primary hyperparathyroidism has subperiosteal bone resorption on hand radiographs. By which mechanism does PTH increase osteoclastic bone resorption?</div>
+<div class="opts"><input type="radio" class="ans w s10" name="D1204-15" id="a15_0" value="D1204-15 | Physiology | PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG | chose A: It binds PTH1R receptors present directly on mature osteoclasts | correct D: It binds PTH1R receptors on osteoblasts, which increase RANKL and decrease osteoprotegerin (OPG) expression | WRONG" data-tag="D1204-15 Physiology: PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG"><label class="opt" for="a15_0"><span class="l">A</span><span class="t">It binds PTH1R receptors present directly on mature osteoclasts</span><span class="m"></span></label>
+<input type="radio" class="ans w s10" name="D1204-15" id="a15_1" value="D1204-15 | Physiology | PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG | chose B: It acts only through 1,25-dihydroxyvitamin D, with no direct effect on bone cells | correct D: It binds PTH1R receptors on osteoblasts, which increase RANKL and decrease osteoprotegerin (OPG) expression | WRONG" data-tag="D1204-15 Physiology: PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG"><label class="opt" for="a15_1"><span class="l">B</span><span class="t">It acts only through 1,25-dihydroxyvitamin D, with no direct effect on bone cells</span><span class="m"></span></label>
+<input type="radio" class="ans w s10" name="D1204-15" id="a15_2" value="D1204-15 | Physiology | PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG | chose C: It stimulates osteoblasts to secrete more osteoprotegerin, which activates osteoclasts | correct D: It binds PTH1R receptors on osteoblasts, which increase RANKL and decrease osteoprotegerin (OPG) expression | WRONG" data-tag="D1204-15 Physiology: PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG"><label class="opt" for="a15_2"><span class="l">C</span><span class="t">It stimulates osteoblasts to secrete more osteoprotegerin, which activates osteoclasts</span><span class="m"></span></label>
+<input type="radio" class="ans c s10" name="D1204-15" id="a15_3" value="D1204-15 | Physiology | PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG | chose D: It binds PTH1R receptors on osteoblasts, which increase RANKL and decrease osteoprotegerin (OPG) expression | correct D: It binds PTH1R receptors on osteoblasts, which increase RANKL and decrease osteoprotegerin (OPG) expression | RIGHT" data-tag="D1204-15 Physiology: PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG"><label class="opt" for="a15_3"><span class="l">D</span><span class="t">It binds PTH1R receptors on osteoblasts, which increase RANKL and decrease osteoprotegerin (OPG) expression</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. It binds PTH1R receptors on osteoblasts, which increase RANKL and decrease osteoprotegerin (OPG) expression</div>
+<div class="expl"><h4>Explanation</h4><p>Osteoclasts do not have PTH receptors. PTH acts on PTH1R receptors on osteoblasts and osteocytes; these cells then express more RANKL and less osteoprotegerin. RANKL binds RANK on osteoclast precursors and drives their maturation and activity. The direct-osteoclast option is wrong because mature osteoclasts lack PTH1R (calcitonin, by contrast, does act directly on osteoclast receptors to inhibit them). The OPG option is wrong twice over: PTH lowers OPG, and OPG is a decoy receptor that BLOCKS RANKL and so inhibits osteoclasts (denosumab copies this action). The vitamin D-only option is wrong: PTH has direct effects on bone cells and kidney; its effect through calcitriol is mainly on gut calcium absorption. Note that intermittent PTH (teriparatide) is anabolic, while continuous high PTH is catabolic.</p><div class="one"><b>One-liner to remember: PTH → osteoblast PTH1R → ↑RANKL, ↓OPG → osteoclasts. Osteoclasts themselves have no PTH receptor.</b></div><div class="credit">Concept: PTH activates osteoclasts indirectly – via osteoblast PTH1R, more RANKL and less OPG</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q15" aria-label="Doubt about question 15"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p14">‹ Prev</label><label class="btn primary" for="p16">Next ›</label></div>
+</section>
+<section class="q card" id="q16" data-s="Pharmacology">
+<div class="meta"><span class="qno">Question 16 of 20</span><span><span class="tag">Pharmacology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 28-year-old man with steroid-dependent Crohn&#x27;s disease is about to start azathioprine. Pre-treatment testing shows absent TPMT activity (homozygous poor metabolizer). Which plan is MOST appropriate?</div>
+<div class="opts"><input type="radio" class="ans w s9" name="D1204-16" id="a16_0" value="D1204-16 | Pharmacology | Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine | chose A: Give a higher dose, because without TPMT the prodrug is poorly activated | correct B: Avoid azathioprine and choose a non-thiopurine immunosuppressant (e.g. methotrexate or a biologic) | WRONG" data-tag="D1204-16 Pharmacology: Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine"><label class="opt" for="a16_0"><span class="l">A</span><span class="t">Give a higher dose, because without TPMT the prodrug is poorly activated</span><span class="m"></span></label>
+<input type="radio" class="ans c s9" name="D1204-16" id="a16_1" value="D1204-16 | Pharmacology | Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine | chose B: Avoid azathioprine and choose a non-thiopurine immunosuppressant (e.g. methotrexate or a biologic) | correct B: Avoid azathioprine and choose a non-thiopurine immunosuppressant (e.g. methotrexate or a biologic) | RIGHT" data-tag="D1204-16 Pharmacology: Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine"><label class="opt" for="a16_1"><span class="l">B</span><span class="t">Avoid azathioprine and choose a non-thiopurine immunosuppressant (e.g. methotrexate or a biologic)</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1204-16" id="a16_2" value="D1204-16 | Pharmacology | Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine | chose C: Start the standard dose of 2–2.5 mg/kg/day and check a blood count monthly | correct B: Avoid azathioprine and choose a non-thiopurine immunosuppressant (e.g. methotrexate or a biologic) | WRONG" data-tag="D1204-16 Pharmacology: Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine"><label class="opt" for="a16_2"><span class="l">C</span><span class="t">Start the standard dose of 2–2.5 mg/kg/day and check a blood count monthly</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1204-16" id="a16_3" value="D1204-16 | Pharmacology | Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine | chose D: Combine low-dose azathioprine with allopurinol to reduce the toxic metabolites | correct B: Avoid azathioprine and choose a non-thiopurine immunosuppressant (e.g. methotrexate or a biologic) | WRONG" data-tag="D1204-16 Pharmacology: Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine"><label class="opt" for="a16_3"><span class="l">D</span><span class="t">Combine low-dose azathioprine with allopurinol to reduce the toxic metabolites</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. Avoid azathioprine and choose a non-thiopurine immunosuppressant (e.g. methotrexate or a biologic)</div>
+<div class="expl"><h4>Explanation</h4><p>Azathioprine is converted to 6-mercaptopurine. TPMT methylates 6-MP into an inactive path; when TPMT is absent, the drug is shunted into 6-thioguanine nucleotides, which build up in marrow and cause severe, potentially fatal myelosuppression at normal doses. For a non-malignant disease in a poor metabolizer, the standard guidance is to use a non-thiopurine drug (only if a thiopurine is essential, a drastically reduced dose, about 10%, given three times a week is used). Standard dosing with monthly counts is wrong: aplasia can appear within weeks, before the monthly count catches it. A higher dose is wrong and inverts the mechanism: TPMT inactivates the drug, so its absence means more active toxic drug, not less. Allopurinol is wrong: it inhibits xanthine oxidase, the other inactivating path, and raises 6-TGN further; low-dose allopurinol co-therapy is used only in specialist practice for patients with normal TPMT who shunt to 6-MMP.</p><div class="one"><b>One-liner to remember: No TPMT = too much 6-TGN = marrow aplasia. Non-malignant disease: avoid thiopurine; never raise dose; allopurinol makes it worse.</b></div><div class="credit">Concept: Azathioprine with absent TPMT activity (poor metabolizer) in IBD – avoid thiopurine, use a non-thiopurine</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q16" aria-label="Doubt about question 16"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p15">‹ Prev</label><label class="btn primary" for="p17">Next ›</label></div>
+</section>
+<section class="q card" id="q17" data-s="Medicine">
+<div class="meta"><span class="qno">Question 17 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 32-year-old woman has recurrent cramps. BP 106/68 mmHg. K+ 2.9 mmol/L, HCO3− 31 mmol/L, Mg2+ low, urine calcium/creatinine ratio low, urine chloride high. Diuretic screen is negative. Genetic testing confirms the diagnosis. The transporter that is defective in her disease is the target of which drug?</div>
+<div class="opts"><input type="radio" class="ans w s2" name="D1204-17" id="a17_0" value="D1204-17 | Medicine | Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics | chose A: Furosemide | correct C: Hydrochlorothiazide | WRONG" data-tag="D1204-17 Medicine: Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics"><label class="opt" for="a17_0"><span class="l">A</span><span class="t">Furosemide</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1204-17" id="a17_1" value="D1204-17 | Medicine | Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics | chose B: Spironolactone | correct C: Hydrochlorothiazide | WRONG" data-tag="D1204-17 Medicine: Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics"><label class="opt" for="a17_1"><span class="l">B</span><span class="t">Spironolactone</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="D1204-17" id="a17_2" value="D1204-17 | Medicine | Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics | chose C: Hydrochlorothiazide | correct C: Hydrochlorothiazide | RIGHT" data-tag="D1204-17 Medicine: Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics"><label class="opt" for="a17_2"><span class="l">C</span><span class="t">Hydrochlorothiazide</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1204-17" id="a17_3" value="D1204-17 | Medicine | Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics | chose D: Amiloride | correct C: Hydrochlorothiazide | WRONG" data-tag="D1204-17 Medicine: Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics"><label class="opt" for="a17_3"><span class="l">D</span><span class="t">Amiloride</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Hydrochlorothiazide</div>
+<div class="expl"><h4>Explanation</h4><p>Normotensive hypokalaemic alkalosis with high urine chloride, LOW urine calcium and low magnesium is Gitelman syndrome: loss of function of the thiazide-sensitive NaCl cotransporter (NCC, gene SLC12A3) in the distal convoluted tubule. It behaves like lifelong thiazide use, which is why thiazides also lower urinary calcium. Furosemide is wrong: it blocks NKCC2 in the thick ascending limb; Bartter syndrome mimics a loop diuretic and gives normal or high urine calcium. Amiloride is wrong: it blocks ENaC in the collecting duct; ENaC gain of function is Liddle syndrome, which causes hypertension. Spironolactone is wrong: it blocks the mineralocorticoid receptor, which is not defective here; amiloride or spironolactone may be used to treat Gitelman, but neither drug&#x27;s target is the faulty transporter.</p><div class="one"><b>One-liner to remember: Gitelman = NCC = thiazide target (low urine Ca). Bartter = NKCC2 = loop target (high urine Ca).</b></div><div class="credit">Concept: Gitelman – the defective transporter is the target of thiazides (NCC, SLC12A3), Bartter mimics loop diuretics</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q17" aria-label="Doubt about question 17"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p16">‹ Prev</label><label class="btn primary" for="p18">Next ›</label></div>
+</section>
+<section class="q card" id="q18" data-s="Microbiology">
+<div class="meta"><span class="qno">Question 18 of 20</span><span><span class="tag">Microbiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 50-year-old man with uncontrolled diabetes in ketoacidosis has a black eschar on the palate and nasal turbinate. Biopsy shows broad, ribbon-like, pauci-septate hyphae branching at right angles, invading vessels. Which of the following is NOT appropriate?</div>
+<div class="opts"><input type="radio" class="ans w s3" name="D1204-18" id="a18_0" value="D1204-18 | Microbiology | Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant) | chose A: Urgent surgical debridement of the necrotic tissue | correct B: Starting voriconazole as the primary antifungal | WRONG" data-tag="D1204-18 Microbiology: Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant)"><label class="opt" for="a18_0"><span class="l">A</span><span class="t">Urgent surgical debridement of the necrotic tissue</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="D1204-18" id="a18_1" value="D1204-18 | Microbiology | Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant) | chose B: Starting voriconazole as the primary antifungal | correct B: Starting voriconazole as the primary antifungal | RIGHT" data-tag="D1204-18 Microbiology: Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant)"><label class="opt" for="a18_1"><span class="l">B</span><span class="t">Starting voriconazole as the primary antifungal</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1204-18" id="a18_2" value="D1204-18 | Microbiology | Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant) | chose C: Correcting the ketoacidosis and hyperglycaemia | correct B: Starting voriconazole as the primary antifungal | WRONG" data-tag="D1204-18 Microbiology: Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant)"><label class="opt" for="a18_2"><span class="l">C</span><span class="t">Correcting the ketoacidosis and hyperglycaemia</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1204-18" id="a18_3" value="D1204-18 | Microbiology | Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant) | chose D: Starting high-dose liposomal amphotericin B | correct B: Starting voriconazole as the primary antifungal | WRONG" data-tag="D1204-18 Microbiology: Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant)"><label class="opt" for="a18_3"><span class="l">D</span><span class="t">Starting high-dose liposomal amphotericin B</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. Starting voriconazole as the primary antifungal</div>
+<div class="expl"><h4>Explanation</h4><p>The picture is rhino-orbital-cerebral mucormycosis (Mucorales, e.g. Rhizopus): broad aseptate or pauci-septate ribbon-like hyphae branching at wide (near right) angles, with angioinvasion and necrosis. Voriconazole is NOT appropriate because Mucorales are intrinsically resistant to it; breakthrough mucormycosis is a known complication of voriconazole prophylaxis. (Voriconazole is the drug of choice for invasive aspergillosis, which has narrow, septate hyphae with acute-angle branching.) The three other options are the pillars of treatment: liposomal amphotericin B first-line (isavuconazole or posaconazole as alternatives or step-down), early aggressive surgical debridement, and reversing the predisposing factor, especially ketoacidosis, which impairs neutrophil function and frees iron that the fungus uses.</p><div class="one"><b>One-liner to remember: Mucor: amphotericin B + debridement + fix DKA. Voriconazole does not work (it is for Aspergillus).</b></div><div class="credit">Concept: Mucormycosis – NOT appropriate: voriconazole (Mucorales are intrinsically resistant)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q18" aria-label="Doubt about question 18"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p17">‹ Prev</label><label class="btn primary" for="p19">Next ›</label></div>
+</section>
+<section class="q card" id="q19" data-s="Medicine">
+<div class="meta"><span class="qno">Question 19 of 20</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 19-year-old athlete has a harsh ejection systolic murmur at the left sternal border, without radiation to the carotids. Echo shows asymmetric septal hypertrophy with systolic anterior motion of the mitral valve. Which manoeuvre will make the murmur SOFTER?</div>
+<div class="opts"><input type="radio" class="ans w s2" name="D1204-19" id="a19_0" value="D1204-19 | Medicine | HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it | chose A: The strain phase of the Valsalva manoeuvre | correct D: Squatting from a standing position | WRONG" data-tag="D1204-19 Medicine: HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it"><label class="opt" for="a19_0"><span class="l">A</span><span class="t">The strain phase of the Valsalva manoeuvre</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1204-19" id="a19_1" value="D1204-19 | Medicine | HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it | chose B: Inhalation of amyl nitrite | correct D: Squatting from a standing position | WRONG" data-tag="D1204-19 Medicine: HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it"><label class="opt" for="a19_1"><span class="l">B</span><span class="t">Inhalation of amyl nitrite</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1204-19" id="a19_2" value="D1204-19 | Medicine | HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it | chose C: Standing up quickly from a squat | correct D: Squatting from a standing position | WRONG" data-tag="D1204-19 Medicine: HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it"><label class="opt" for="a19_2"><span class="l">C</span><span class="t">Standing up quickly from a squat</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="D1204-19" id="a19_3" value="D1204-19 | Medicine | HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it | chose D: Squatting from a standing position | correct D: Squatting from a standing position | RIGHT" data-tag="D1204-19 Medicine: HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it"><label class="opt" for="a19_3"><span class="l">D</span><span class="t">Squatting from a standing position</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Squatting from a standing position</div>
+<div class="expl"><h4>Explanation</h4><p>In hypertrophic obstructive cardiomyopathy the outflow obstruction is dynamic: it worsens when the left ventricle is smaller (less preload) or when afterload falls. Squatting increases venous return (preload) and raises systemic vascular resistance (afterload), so the ventricle is fuller, the obstruction eases and the murmur softens. Sustained handgrip also softens it by raising afterload. Standing from a squat is wrong: venous return falls suddenly, the ventricle shrinks and the murmur becomes louder. Valsalva strain is wrong: reduced venous return makes it louder, which is the classic bedside way to tell HOCM from aortic stenosis (AS murmur gets softer). Amyl nitrite is wrong: it is a vasodilator that lowers afterload and makes the HOCM murmur louder.</p><div class="one"><b>One-liner to remember: HOCM: anything that fills or squeezes the LV (squat, handgrip, leg raise) = softer; Valsalva, standing, amyl nitrite = louder.</b></div><div class="credit">Concept: HOCM murmur – squatting (more preload and afterload) softens it; Valsalva, standing and amyl nitrite louden it</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q19" aria-label="Doubt about question 19"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p18">‹ Prev</label><label class="btn primary" for="p20">Next ›</label></div>
+</section>
+<section class="q card" id="q20" data-s="OBG">
+<div class="meta"><span class="qno">Question 20 of 20</span><span><span class="tag">OBG</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">In Rh(D)-negative women, anti-D immunoglobulin prophylaxis is indicated in all of the following EXCEPT:</div>
+<div class="opts"><input type="radio" class="ans w s4" name="D1204-20" id="a20_0" value="D1204-20 | OBG | Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive) | chose A: An unsensitised woman after external cephalic version at 37 weeks | correct D: A primigravida at 28 weeks whose indirect Coombs test shows anti-D antibody at a titre of 1:32, with no anti-D given in this pregnancy | WRONG" data-tag="D1204-20 OBG: Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive)"><label class="opt" for="a20_0"><span class="l">A</span><span class="t">An unsensitised woman after external cephalic version at 37 weeks</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1204-20" id="a20_1" value="D1204-20 | OBG | Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive) | chose B: An unsensitised woman after surgical evacuation for a missed miscarriage at 9 weeks | correct D: A primigravida at 28 weeks whose indirect Coombs test shows anti-D antibody at a titre of 1:32, with no anti-D given in this pregnancy | WRONG" data-tag="D1204-20 OBG: Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive)"><label class="opt" for="a20_1"><span class="l">B</span><span class="t">An unsensitised woman after surgical evacuation for a missed miscarriage at 9 weeks</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1204-20" id="a20_2" value="D1204-20 | OBG | Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive) | chose C: An unsensitised woman after laparoscopic salpingectomy for a tubal ectopic pregnancy | correct D: A primigravida at 28 weeks whose indirect Coombs test shows anti-D antibody at a titre of 1:32, with no anti-D given in this pregnancy | WRONG" data-tag="D1204-20 OBG: Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive)"><label class="opt" for="a20_2"><span class="l">C</span><span class="t">An unsensitised woman after laparoscopic salpingectomy for a tubal ectopic pregnancy</span><span class="m"></span></label>
+<input type="radio" class="ans c s4" name="D1204-20" id="a20_3" value="D1204-20 | OBG | Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive) | chose D: A primigravida at 28 weeks whose indirect Coombs test shows anti-D antibody at a titre of 1:32, with no anti-D given in this pregnancy | correct D: A primigravida at 28 weeks whose indirect Coombs test shows anti-D antibody at a titre of 1:32, with no anti-D given in this pregnancy | RIGHT" data-tag="D1204-20 OBG: Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive)"><label class="opt" for="a20_3"><span class="l">D</span><span class="t">A primigravida at 28 weeks whose indirect Coombs test shows anti-D antibody at a titre of 1:32, with no anti-D given in this pregnancy</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. A primigravida at 28 weeks whose indirect Coombs test shows anti-D antibody at a titre of 1:32, with no anti-D given in this pregnancy</div>
+<div class="expl"><h4>Explanation</h4><p>Anti-D immunoglobulin prevents sensitisation by clearing fetal Rh-positive cells before the mother&#x27;s immune system responds. Once she has made her own anti-D (indirect Coombs test positive with a titre of 1:32, not explained by passive anti-D), she is already isoimmunised and prophylaxis no longer helps; she is managed as an alloimmunised pregnancy with serial titres and fetal MCA Doppler for anaemia. All three other events can cause feto-maternal haemorrhage in an unsensitised Rh-negative woman and need anti-D: surgical evacuation of miscarriage, ectopic pregnancy, and external cephalic version.</p><div class="one"><b>One-liner to remember: Anti-D prevents sensitisation; it is useless once the mother already has anti-D (ICT positive).</b></div><div class="credit">Concept: Anti-D prophylaxis – NOT indicated once the woman is already sensitised (ICT positive)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q20" aria-label="Doubt about question 20"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p19">‹ Prev</label><label class="btn primary" for="p21">Finish › Summary</label></div>
+</section>
+<section class="card" id="q21">
+ <div class="qno">Your result</div>
+ <div class="big"><span class="sum-r"></span> / 20 correct</div>
+ <div style="color:var(--muted)">Wrong: <b class="sum-w"></b> · Questions you haven't answered are not counted.</div>
+ <div class="row">
+  <label class="btn primary" for="rv">Review wrong answers</label>
+  <label class="btn" for="p1">Back to Q1</label>
+  <label class="btn rcopen" for="rc">Reset quiz</label>
+ </div>
+ <div class="rcbox card"><b>Reset all answers and start again?</b>
+  <div class="row"><button type="reset" class="btn danger" id="resetYes">Yes, reset</button><label class="btn" for="rc">Cancel</label></div></div>
+ <div class="send card"><b>Send my results to Grok Bot</b><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">Sends every answer (subject, concept, your option, correct option) and any doubts you typed, so your weak concepts can be analysed. You can send again any time; your progress here is kept.</div>
+  <button type="submit" class="btn primary" id="sendBtn">📤 Send my results</button>
+  <div class="sent-ok" id="sentOk">Sent! Tell Grok Bot to check your results.</div>
+  <div class="sent-err" id="sentErr">Couldn't send – check your internet and tap again, or copy your results below.</div>
+  <div id="copyResWrap" class="copy-res-wrap">
+    <button type="button" class="btn" id="copyResBtn">Copy results to paste in Grok Bot</button>
+    <div class="doubt-fb" id="copyResFb" aria-live="polite"></div>
+  </div></div>
+ <table><thead><tr><th>Subject</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Total</th></tr></thead><tbody><tr><td>Anaesthesia</td><td class="n ok"><span class="c-s0r"></span></td><td class="n bad"><span class="c-s0w"></span></td><td class="n">2</td></tr><tr><td>Anatomy</td><td class="n ok"><span class="c-s1r"></span></td><td class="n bad"><span class="c-s1w"></span></td><td class="n">1</td></tr><tr><td>Medicine</td><td class="n ok"><span class="c-s2r"></span></td><td class="n bad"><span class="c-s2w"></span></td><td class="n">2</td></tr><tr><td>Microbiology</td><td class="n ok"><span class="c-s3r"></span></td><td class="n bad"><span class="c-s3w"></span></td><td class="n">2</td></tr><tr><td>OBG</td><td class="n ok"><span class="c-s4r"></span></td><td class="n bad"><span class="c-s4w"></span></td><td class="n">1</td></tr><tr><td>Orthopedics</td><td class="n ok"><span class="c-s5r"></span></td><td class="n bad"><span class="c-s5w"></span></td><td class="n">1</td></tr><tr><td>PSM</td><td class="n ok"><span class="c-s6r"></span></td><td class="n bad"><span class="c-s6w"></span></td><td class="n">1</td></tr><tr><td>Pathology</td><td class="n ok"><span class="c-s7r"></span></td><td class="n bad"><span class="c-s7w"></span></td><td class="n">1</td></tr><tr><td>Pediatrics</td><td class="n ok"><span class="c-s8r"></span></td><td class="n bad"><span class="c-s8w"></span></td><td class="n">1</td></tr><tr><td>Pharmacology</td><td class="n ok"><span class="c-s9r"></span></td><td class="n bad"><span class="c-s9w"></span></td><td class="n">3</td></tr><tr><td>Physiology</td><td class="n ok"><span class="c-s10r"></span></td><td class="n bad"><span class="c-s10w"></span></td><td class="n">2</td></tr><tr><td>Psychiatry</td><td class="n ok"><span class="c-s11r"></span></td><td class="n bad"><span class="c-s11w"></span></td><td class="n">1</td></tr><tr><td>Radiology</td><td class="n ok"><span class="c-s12r"></span></td><td class="n bad"><span class="c-s12w"></span></td><td class="n">1</td></tr><tr><td>Surgery</td><td class="n ok"><span class="c-s13r"></span></td><td class="n bad"><span class="c-s13w"></span></td><td class="n">1</td></tr></tbody></table>
+ <p class="note">If "Review wrong answers" shows nothing, you have no wrong answers yet. Questions are on high-yield, frequently tested NEET PG topics (2020–2026 trends), not verbatim previous-year questions. Facts follow standard textbooks (Harrison, Robbins, KDT, Park, Bailey &amp; Love, Williams/DC Dutta, Nelson/Ghai, Khurana, Dhingra).</p><p class="note">Image credits: Q2: Free air under the diaphragm and on CT – Cerevisae / Wikimedia Commons, CC BY-SA 4.0. Images are used under their stated licences.</p>
+</section>
+</main>
+<div class="live">Score <b class="r"></b> correct · <b class="w"></b> wrong · out of 20</div>
+</form>
+<script>
+/* Optional enhancement. The quiz works without this script (pure HTML/CSS).
+   Saves answers + current question + review/palette state on every action and restores them on load.
+   Doubts are stored in a sibling localStorage key (resume key is never wiped). */
+(function(){try{
+ var f=document.getElementById("quiz"),K="neetpg_daily_20261204_v1",DK=K+"_doubts",S=null;
+ try{S=window.localStorage;S.setItem(K+"_t","1");S.removeItem(K+"_t")}catch(e){S=null}
+ function quizName(){var el=f.querySelector('input[name="quiz"]');return el&&el.value?el.value:document.title}
+ function measureChrome(){
+  var live=document.querySelector(".live"),hd=document.querySelector(".hd");
+  if(live) document.documentElement.style.setProperty("--live-h",live.offsetHeight+"px");
+  if(hd) document.documentElement.style.setProperty("--hd-h",hd.offsetHeight+"px");
+ }
+ measureChrome();
+ window.addEventListener("resize",measureChrome);
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",measureChrome);window.visualViewport.addEventListener("scroll",measureChrome)}
+ /* iOS Safari scrolls a focused hidden radio into view and desyncs the visual
+    viewport, so the header/nav can be seen but not tapped. Blur those controls. */
+ document.addEventListener("focusin",function(e){
+  var t=e.target;
+  if(t&&(t.classList.contains("pg")||t.classList.contains("tg")||t.classList.contains("ans"))){try{t.blur()}catch(x){}}
+ },true);
+ function state(){var a={};f.querySelectorAll("input.ans:checked").forEach(function(i){var s=i.id.split("_");a[s[0]]=s[1]});
+  var p=f.querySelector("input.pg:checked");return {a:a,p:p?p.id:"p1",rv:document.getElementById("rv").checked,y:window.scrollY||0,ts:Date.now()}}
+ function save(){if(!S)return;try{S.setItem(K,JSON.stringify(state()))}catch(e){}}
+ function loadDoubts(){if(!S)return {};try{return JSON.parse(S.getItem(DK)||"{}")||{}}catch(e){return {}}}
+ function saveDoubts(d){if(!S)return;try{S.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function collectDoubts(){var d=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(!id)return;var v=(ta.value||"").trim();if(v)d[id]=v;else delete d[id]});return d}
+ function persistDoubts(){saveDoubts(collectDoubts())}
+ var d=null;if(S){try{d=JSON.parse(S.getItem(K)||"null")}catch(e){d=null}}
+ if(d&&d.a){for(var n in d.a){var el=document.getElementById(n+"_"+d.a[n]);if(el)el.checked=true}
+  var pg=document.getElementById(d.p);if(pg)pg.checked=true;
+  var rvEl=document.getElementById("rv");if(rvEl)rvEl.checked=!!d.rv;
+  var y=d.y||0;requestAnimationFrame(function(){window.scrollTo(0,y);measureChrome()})}
+ window.__resume={key:K,storage:!!S,restored:!!(d&&d.a)};
+ (function(){var db=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(id&&db[id])ta.value=db[id]})})();
+ function scrollTopSafe(){
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(x){}
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);measureChrome()});
+ }
+ function scrollResIntoView(r){
+  if(!r)return;
+  var hd=document.querySelector(".hd");
+  var topPad=(hd?hd.getBoundingClientRect().bottom:0)+8;
+  var sec=r.closest("section");
+  var qnav=sec?sec.querySelector(".qnav"):null;
+  var live=document.querySelector(".live");
+  var botPad=(live?live.getBoundingClientRect().height:50)+(qnav?qnav.getBoundingClientRect().height:60)+8;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var rect=r.getBoundingClientRect();
+  if(rect.top<topPad||rect.bottom>vh-botPad){
+   var y=window.scrollY+rect.top-topPad;
+   try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}
+  }
+ }
+ f.addEventListener("change",function(e){var t=e.target;
+  if(t.classList.contains("pg")){var tp=document.getElementById("tp");if(tp)tp.checked=false;scrollTopSafe()}
+  if(t.id==="tp"){requestAnimationFrame(function(){measureChrome();if(t.checked){var hd=document.querySelector(".hd");if(hd)hd.scrollIntoView({block:"start"})}})}
+  save();
+  if(t.classList.contains("ans")){var r=t.parentNode.querySelector(".res");setTimeout(function(){scrollResIntoView(r)},60)}});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){ta.value=""});if(S)try{S.removeItem(DK)}catch(e){}scrollTopSafe();save()},0)});
+ var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(save,300)},{passive:true});
+ var dtm=null;f.addEventListener("input",function(e){if(e.target&&e.target.classList.contains("doubt-ta")){clearTimeout(dtm);dtm=setTimeout(persistDoubts,200)}});
+ function textOf(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+ function qMeta(sec){
+  var chosen=sec.querySelector("input.ans:checked"),correct=sec.querySelector("input.ans.c");
+  function optLine(inp){if(!inp)return "(not answered)";var lab=inp.nextElementSibling;return (textOf(lab&&lab.querySelector(".l"))+". "+textOf(lab&&lab.querySelector(".t"))).replace(/^\. /,"")}
+  var cred=sec.querySelector(".expl .credit");
+  var concept=cred?textOf(cred).replace(/^Concept:\s*/,""):"";
+  return {id:sec.id,qno:textOf(sec.querySelector(".qno"))||sec.id,subject:sec.getAttribute("data-s")||textOf(sec.querySelector(".tag")),concept:concept,stem:textOf(sec.querySelector(".stem")),chose:optLine(chosen),correct:optLine(correct),right:!!(chosen&&chosen.classList.contains("c")),answered:!!chosen};
+ }
+ function doubtPrompt(sec,doubtText){
+  var m=qMeta(sec);
+  return ["I have a doubt from my NEET PG quiz. Please explain it clearly.","","Quiz: "+quizName(),"Question: "+m.qno,"Subject / concept: "+m.subject+(m.concept?" — "+m.concept:""),"","Question:",m.stem,"","I chose: "+m.chose,"Correct answer: "+m.correct,"","My doubt:",(doubtText||"").trim()||"(no text typed)","","Please answer this doubt in the context of this question."].join("\n");
+ }
+ function resultsText(){
+  var r=0,w=0,na=0,body=[];
+  f.querySelectorAll("section.q").forEach(function(sec){
+   var m=qMeta(sec),dv=((sec.querySelector(".doubt-ta")||{}).value||"").trim();
+   if(!m.answered){na++;body.push("","— "+m.qno+" ["+m.subject+"] NOT ATTEMPTED")}
+   else{if(m.right)r++;else w++;body.push("","— "+m.qno+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(m.right?"RIGHT":"WRONG"));body.push("  Stem: "+m.stem);body.push("  I chose: "+m.chose);body.push("  Correct: "+m.correct)}
+   if(dv)body.push("  Doubt: "+dv);
+  });
+  return ["NEET PG quiz results to analyse","","Quiz: "+quizName(),"Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n");
+ }
+ function copyText(text){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+ }
+ function flash(el,msg,ok){if(!el)return;el.textContent=msg;el.className="doubt-fb "+(ok?"ok":"err");el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none"},2500)}
+ f.addEventListener("click",function(e){
+  var btn=e.target.closest(".doubt-copy");if(!btn)return;e.preventDefault();
+  var box=btn.closest(".doubt"),sec=btn.closest("section"),ta=box&&box.querySelector(".doubt-ta"),fb=box&&box.querySelector(".doubt-fb");
+  persistDoubts();
+  copyText(doubtPrompt(sec,ta?ta.value:"")).then(function(ok){if(ok!==false)flash(fb,"Copied! Paste it in Grok Bot chat",true);else flash(fb,"Couldn't copy — long-press and copy the text",false)});
+ });
+ function fill(){
+  var all=f.querySelectorAll("section.q"),r=0,w=0,na=[],wc=[],ds=[];
+  persistDoubts();
+  all.forEach(function(s){var c=s.querySelector("input.ans:checked"),ta=s.querySelector(".doubt-ta"),dv=ta&&ta.value.trim();if(dv)ds.push(s.id+": "+dv);if(!c){na.push(s.id.replace("q","Q"));return}if(c.classList.contains("c"))r++;else{w++;wc.push(c.getAttribute("data-tag"))}});
+  var dt=new Date(),ist="";try{ist=dt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST | "}catch(x){}
+  var ts=document.getElementById("f_ts"),sc=document.getElementById("f_score"),fn=document.getElementById("f_na"),fw=document.getElementById("f_wc"),fd=document.getElementById("f_doubts");
+  if(ts)ts.value=ist+dt.toISOString();
+  if(sc)sc.value=r+" correct, "+w+" wrong, "+na.length+" not attempted (of "+all.length+")";
+  if(fn)fn.value=na.join(", ")||"none";
+  if(fw)fw.value=wc.join(" || ")||"none";
+  if(fd)fd.value=ds.length?ds.join(" || "):"none";
+ }
+ function showCopyFallback(on){var c=document.getElementById("copyResWrap");if(!c)return;if(on)c.classList.add("is-fallback");else c.classList.remove("is-fallback")}
+ f.addEventListener("submit",function(e){
+  try{fill()}catch(x){}
+  if(!window.fetch||!window.FormData)return;
+  e.preventDefault();
+  var b=document.getElementById("sendBtn"),ok=document.getElementById("sentOk"),er=document.getElementById("sentErr");
+  function done(success,msg){
+   try{clearTimeout(slow1)}catch(x){}
+   if(b){b.disabled=false;b.textContent=success?"📤 Send again":"📤 Send my results"}
+   if(ok){ok.style.display=success?"block":"none";if(success&&msg)ok.textContent=msg}
+   if(er){er.style.display=success?"none":"block";if(!success&&msg)er.textContent=msg}
+   if(!success)showCopyFallback(true);
+  }
+  if(b){b.disabled=true;b.textContent="Sending…"}
+  if(ok)ok.style.display="none";if(er)er.style.display="none";
+  var ac=typeof AbortController!=="undefined"?new AbortController():null;
+  var finished=false;
+  /*SLOW_SEND_PATCH*/var slow1=setTimeout(function(){if(!finished&&b)b.textContent="Sending… slow server, keep this page open (up to 1 min)"},6000);
+  var to=setTimeout(function(){if(finished)return;try{if(ac)ac.abort()}catch(x){}if(!ac&&!finished){finished=true;done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.")}},120000);
+  try{
+   var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
+   var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
+   var opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)};
+   if(ac)opts.signal=ac.signal;
+   fetch(url,opts).then(function(r){
+    var ct=(r.headers&&r.headers.get("content-type"))||"";
+    if(ct.indexOf("json")!==-1)return r.json();
+    return r.text().then(function(t){try{return JSON.parse(t)}catch(x){if(!r.ok)throw new Error("bad status");return {success:r.ok}}});
+   }).then(function(j){
+    var good=j&&(j.success===true||String(j.success).toLowerCase()==="true");
+    if(good){finished=true;done(true,"Sent! Tell Grok Bot to check your results.")}
+    else throw new Error("not success");
+   }).catch(function(){
+    if(finished)return;finished=true;
+    done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.");
+   }).then(function(){clearTimeout(to)});
+  }catch(err){finished=true;clearTimeout(to);done(false,"Couldn't send. Copy your results below and paste them in Grok Bot.")}
+ });
+ var copyBtn=document.getElementById("copyResBtn");
+ if(copyBtn)copyBtn.addEventListener("click",function(){
+  try{fill()}catch(x){}
+  var fb=document.getElementById("copyResFb");
+  copyText(resultsText()).then(function(ok){if(fb){fb.style.display="block";fb.className="doubt-fb "+(ok!==false?"ok":"err");fb.textContent=ok!==false?"Copied! Paste it in Grok Bot chat":"Couldn't copy automatically — long-press and copy."}});
+ });
+ window.addEventListener("pagehide",function(){save();persistDoubts()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();persistDoubts()}});
+}catch(e){}})();
+</script>
+</body>
+</html>
