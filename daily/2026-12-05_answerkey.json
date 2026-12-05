@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1205-01",
+  "subject": "Pharmacology",
+  "concept": "Low-dose methotrexate + co-trimoxazole pancytopenia – additive antifolate + reduced renal clearance; rescue with folinic acid, not folic acid",
+  "stem": "A 64-year-old woman with rheumatoid arthritis takes methotrexate 15 mg once a week with folic acid 5 mg once a week. She was given co-trimoxazole DS twice daily for a UTI. Eight days later she has painful mouth ulcers. Hb 8.1 g/dL, TLC 1,800/µL, platelets 42,000/µL. Creatinine has risen slightly from 0.9 to 1.3 mg/dL. Besides stopping both drugs, what is the correct explanation and specific treatment?",
+  "options": {
+   "A": "Trimethoprim adds to DHFR inhibition and both drugs reduce renal tubular excretion of methotrexate; give folinic acid (leucovorin)",
+   "B": "Co-trimoxazole induces CYP enzymes and creates a toxic methotrexate metabolite; give glucarpidase to every such patient",
+   "C": "This is a sulfonamide-induced aplastic anaemia unrelated to methotrexate; give G-CSF and continue methotrexate",
+   "D": "Methotrexate toxicity comes from folate deficiency, so raise the folic acid to 5 mg every day"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1205-02",
+  "subject": "Pediatrics",
+  "concept": "Transient tachypnoea of the newborn – delayed lung-fluid clearance after elective LSCS (no labour catecholamine/ENaC surge); fluid in the fissure",
+  "stem": "A 39-week baby born by elective caesarean section without labour develops a respiratory rate of 80/min, mild grunting and subcostal retractions within the first hour. SpO2 is 94% on 30% oxygen. Chest X-ray shows prominent perihilar streaking, fluid in the horizontal fissure and well-expanded lungs. He is much better by 36 hours. What is the underlying mechanism?",
+  "options": {
+   "A": "Chemical pneumonitis and airway plugging from aspirated meconium",
+   "B": "Persistent pulmonary hypertension with a right-to-left shunt across the ductus",
+   "C": "Surfactant deficiency causing alveolar collapse at end-expiration",
+   "D": "Delayed clearance of fetal lung fluid, because without labour there was no catecholamine surge to activate epithelial sodium channels"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1205-03",
+  "subject": "Anaesthesia",
+  "concept": "Cisatracurium in combined hepatic and renal failure – Hofmann elimination, independent of liver and kidney",
+  "stem": "A 52-year-old man with Child–Pugh C cirrhosis and hepatorenal AKI (creatinine 3.4 mg/dL) needs an emergency laparotomy for a perforated duodenal ulcer. After induction, a non-depolarising neuromuscular blocker is needed for maintenance. Which agent has a duration of action least affected by his liver and kidney failure?",
+  "options": {
+   "A": "Rocuronium",
+   "B": "Vecuronium",
+   "C": "Pancuronium",
+   "D": "Cisatracurium"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1205-04",
+  "subject": "PSM",
+  "concept": "Rabies re-exposure after complete PrEP/PEP – mucosal lick (Cat III): wash + 2 booster doses (day 0, 3), NO RIG",
+  "stem": "A 26-year-old staff nurse completed a documented 3-dose rabies pre-exposure prophylaxis course 2 years ago. Today a stray dog licked her lower lip and some saliva got into her mouth. The dog cannot be traced. What is the correct management under the Indian national (NRCP) guidelines?",
+  "options": {
+   "A": "Rabies immunoglobulin plus a full fresh post-exposure course, because a mucosal lick is Category III and the PrEP was more than a year ago",
+   "B": "Thorough washing, then 2 booster doses of rabies vaccine on days 0 and 3; rabies immunoglobulin is not given",
+   "C": "Washing only; complete PrEP within 3 years gives full protection, so no vaccine is needed",
+   "D": "Category II exposure: vaccine only (full course), no immunoglobulin"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1205-05",
+  "subject": "Pharmacology",
+  "concept": "CMS-style: Breastfeeding – radioactive iodine therapy is contraindicated; methimazole (≤20 mg/day), PTU and propranolol are compatible",
+  "stem": "A 29-year-old woman, 4 months postpartum and exclusively breastfeeding, has a relapse of Graves' disease (free T4 high, TRAb positive). She wants to keep breastfeeding. Which of the following treatment options is CONTRAINDICATED while she continues to breastfeed?",
+  "options": {
+   "A": "Propylthiouracil in a moderate dose",
+   "B": "Radioactive iodine (I-131) ablation",
+   "C": "Propranolol for symptom control",
+   "D": "Methimazole up to 20 mg per day"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1205-06",
+  "subject": "Physiology",
+  "concept": "Hypoxaemia with a normal A–a gradient – pure alveolar hypoventilation (opioid overdose); calculate PAO2 with the alveolar gas equation",
+  "stem": "A 22-year-old man is brought in unresponsive with pinpoint pupils and a respiratory rate of 6/min. Room-air ABG at sea level (PB 760 mmHg, PH2O 47 mmHg, RQ 0.8): pH 7.18, PaCO2 70 mmHg, PaO2 55 mmHg. The chest is clear. What is the main mechanism of his hypoxaemia?",
+  "options": {
+   "A": "Alveolar hypoventilation – the A–a gradient is about 7 mmHg (normal)",
+   "B": "Right-to-left shunt from aspiration – the A–a gradient is about 40 mmHg",
+   "C": "Diffusion limitation – the A–a gradient is about 95 mmHg",
+   "D": "V/Q mismatch – the A–a gradient is about 25 mmHg"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1205-07",
+  "subject": "Orthopedics",
+  "concept": "CMS-style: Eponymous spine fractures – INCORRECT pair: Jefferson is a C1 burst from axial load; Hangman is bilateral C2 pars",
+  "stem": "A 19-year-old dives into the shallow end of a pool and has neck pain without neurological deficit. CT shows a fracture. While discussing eponymous spinal fractures on rounds, which of the following pairings is INCORRECT?",
+  "options": {
+   "A": "Clay-shoveler's fracture – avulsion of the spinous process of C7 (or C6/T1)",
+   "B": "Jefferson fracture – bilateral fracture of the pars interarticularis of C2 from hyperextension",
+   "C": "Hangman's fracture – bilateral pars interarticularis fracture of C2 (traumatic spondylolisthesis of the axis)",
+   "D": "Chance fracture – horizontal flexion-distraction fracture through a thoracolumbar vertebra, classically with a lap seat belt"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1205-08",
+  "subject": "Ophthalmology",
+  "concept": "KF ring vs Fleischer ring – copper in peripheral Descemet's (starts superiorly, reaches the limbus) vs iron at the base of a keratoconus cone",
+  "stem": "A 17-year-old boy has a hand tremor, slurred speech and an ALT of 160 U/L. Vision is 6/6 in both eyes. On slit-lamp examination there is a golden-brown band in the deep peripheral cornea, at the superior pole only, running right up to the limbus with no clear gap. Which statement about this finding is correct?",
+  "options": {
+   "A": "A partial ring makes Wilson disease unlikely, because neurological Wilson disease always shows a complete ring",
+   "B": "It is copper in the anterior lens capsule (sunflower cataract), which will soon reduce vision and need surgery",
+   "C": "It is iron in the basal epithelium (Fleischer ring), so the next step is corneal topography for keratoconus",
+   "D": "It is copper in Descemet's membrane; the ring usually appears superiorly first, then inferiorly, and it fades with chelation"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1205-09",
+  "subject": "Dermatology",
+  "concept": "SSSS vs TEN – subcorneal (granular-layer) split from exfoliative toxin on Dsg-1; mucosa spared, blisters sterile",
+  "stem": "A 3-year-old has fever, irritability and very tender erythema that started around the mouth and in the flexures. Within a day, large flaccid blisters appear that wrinkle and peel with gentle pressure (Nikolsky positive), and there is radial crusting around the mouth. The oral mucosa and conjunctivae are normal. He has taken no new drugs. Which finding is expected?",
+  "options": {
+   "A": "Staphylococci are grown from the intact blisters, so topical mupirocin alone is enough",
+   "B": "Frozen section of peeled skin shows a split high in the epidermis at the granular layer, and cultures from the intact blisters are sterile",
+   "C": "Biopsy shows suprabasal acantholysis with intercellular IgG against desmoglein-3",
+   "D": "Frozen section shows full-thickness epidermal necrosis with a subepidermal split"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1205-10",
+  "subject": "Biochemistry",
+  "concept": "Lipoprotein lipase deficiency (type I) – creamy top layer over a clear infranatant, pancreatitis, eruptive xanthomas; restrict dietary fat, statins useless",
+  "stem": "An 8-year-old boy has recurrent abdominal pain and one episode of acute pancreatitis. He has crops of small yellow papules on the buttocks, and the retinal vessels look creamy-white on fundoscopy. Fasting triglycerides are 2,400 mg/dL and cholesterol is mildly raised. Plasma left overnight at 4 °C forms a thick creamy top layer over a clear infranatant. What is the most likely defect and the mainstay of treatment?",
+  "options": {
+   "A": "Apo E2/E2 (type III dysbetalipoproteinaemia) – palmar xanthomas; fibrate",
+   "B": "Type V hyperlipoproteinaemia – excess VLDL as well; a fibrate is curative",
+   "C": "LDL-receptor defect (familial hypercholesterolaemia) – high-dose statin",
+   "D": "Lipoprotein lipase (or apo C-II) deficiency – type I; strict dietary fat restriction, with medium-chain triglycerides as a fat source"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1205-11",
+  "subject": "Anatomy",
+  "concept": "Bilateral recurrent laryngeal nerve palsy – paramedian cords: good voice but stridor; EBSLN gives loss of high pitch with a safe airway",
+  "stem": "A 38-year-old woman develops inspiratory stridor within minutes of extubation after a total thyroidectomy. Her neck is flat and soft, serum calcium is normal, and when she speaks her voice is surprisingly close to normal. Fibreoptic laryngoscopy shows both vocal cords lying near the midline, not abducting on inspiration. Which explanation is correct?",
+  "options": {
+   "A": "Bilateral recurrent laryngeal nerve palsy: posterior cricoarytenoids (the only abductors) are paralysed, so the cords lie paramedian – good voice, narrowed airway",
+   "B": "Unilateral recurrent laryngeal nerve palsy: one paramedian cord is enough to cause severe stridor",
+   "C": "Bilateral external branch of superior laryngeal nerve injury: cricothyroid paralysis narrows the glottis and causes stridor",
+   "D": "Bilateral combined recurrent and superior laryngeal (vagal) palsy: cords in the cadaveric position cause stridor with a normal voice"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1205-12",
+  "subject": "Medicine",
+  "concept": "Gitelman – hypokalaemia persisting on KCl and Mg: add a K-sparing diuretic (amiloride); never thiazide or salt restriction",
+  "stem": "A 28-year-old woman has genetically confirmed Gitelman syndrome. She has been taking oral potassium chloride and magnesium for 3 months. Serum Mg2+ is now 0.78 mmol/L (normal), but K+ is still 2.9 mmol/L, she still has cramps, and BP is 100/64 mmHg. What is the most appropriate addition to her treatment?",
+  "options": {
+   "A": "Furosemide, to block the remaining NaCl reabsorption upstream",
+   "B": "Amiloride (or spironolactone/eplerenone), while keeping a liberal salt intake",
+   "C": "A low-salt diet, to cut sodium delivery to the distal nephron",
+   "D": "Hydrochlorothiazide, to lower her urinary calcium and potassium losses"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1205-13",
+  "subject": "FMT",
+  "concept": "OP poisoning – atropine toxicity on the infusion (delirium, fever, ileus, retention): stop, then restart at 70–80% of the rate",
+  "stem": "A 35-year-old man with chlorpyrifos poisoning was atropinised with doubling boluses (1.8, 3.6 and 7.2 mg; total 12.6 mg) until his chest was clear, HR above 80/min and SBP above 80 mmHg. He was then started on an atropine infusion of about 2 mg/h. Six hours later he is agitated and pulling at his lines. Temperature 38.9 °C, HR 140/min, skin dry and flushed, bowel sounds absent, bladder palpable. The chest is clear, SpO2 is 97% on 2 L of oxygen, and the pupils are 7 mm. What is the best next step?",
+  "options": {
+   "A": "Keep the same infusion rate and give haloperidol for the agitation",
+   "B": "Increase the infusion, because tachycardia and agitation show the cholinergic crisis is getting worse",
+   "C": "Give physostigmine to reverse the anticholinergic delirium quickly",
+   "D": "Stop the atropine infusion, review every 15–30 minutes, and restart at about 70–80% of the previous rate once the anticholinergic features settle"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1205-14",
+  "subject": "Orthopedics",
+  "concept": "Posterior shoulder dislocation after a seizure – arm locked in internal rotation; a 'normal' AP film misses it, so get an axillary view",
+  "stem": "A 30-year-old man has severe right shoulder pain after a generalised tonic–clonic seizure. The arm is held adducted and internally rotated, and he cannot externally rotate it even passively. The coracoid is unusually prominent and there is fullness at the back of the shoulder. The AP X-ray was reported as 'no dislocation', but the humeral head looks symmetrically rounded and the joint space looks widened. What is the best interpretation and next step?",
+  "options": {
+   "A": "No dislocation, since the AP film is normal – treat as a rotator-cuff contusion in a sling",
+   "B": "Anterior dislocation, the commonest type after seizures – reduce by Kocher's manoeuvre",
+   "C": "Posterior dislocation – get an axillary lateral (or scapular Y) view or CT before reduction",
+   "D": "Inferior dislocation (luxatio erecta) – reduce by traction–counter-traction"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1205-15",
+  "subject": "Surgery",
+  "concept": "Post-thyroidectomy neck haematoma with stridor – open the wound at the bedside first (SCOOP), not CT, calcium or ward intubation",
+  "stem": "A 45-year-old woman is in the ward 4 hours after a total thyroidectomy. Her neck is swollen and tense under the dressing. She has increasing stridor, is anxious, and her SpO2 has fallen from 98% to 91% on oxygen. What is the single most important immediate step?",
+  "options": {
+   "A": "Attempt orotracheal intubation in the ward before the wound is touched",
+   "B": "IV calcium gluconate, because post-thyroidectomy hypocalcaemia causes laryngospasm",
+   "C": "Urgent contrast CT of the neck to confirm a haematoma before any intervention",
+   "D": "Open the wound at the bedside – remove the skin clips or sutures and the strap-muscle sutures to let the haematoma out – then take her back to theatre"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1205-16",
+  "subject": "Pathology",
+  "concept": "Synpharyngitic haematuria – IgA nephropathy with normal C3 (mesangial IgA) vs PSGN after a 1–3 week latency with low C3",
+  "stem": "A 20-year-old man notices cola-coloured urine 2 days after a sore throat started. He had the same thing once last year during a cold. BP 124/78 mmHg, no oedema, creatinine normal, urine shows dysmorphic RBCs and RBC casts, C3 is normal, and ASO titre is normal. Which renal biopsy finding is expected?",
+  "options": {
+   "A": "Subepithelial 'humps' with granular IgG and C3 deposits",
+   "B": "Linear IgG along the glomerular basement membrane",
+   "C": "Dominant mesangial IgA deposits on immunofluorescence",
+   "D": "Splitting and lamellation ('basket-weave') of the glomerular basement membrane"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1205-17",
+  "subject": "Anaesthesia",
+  "concept": "CMS-style: Inhalational agents – methoxyflurane fluoride nephrotoxicity, sevoflurane for induction, desflurane too pungent, N2O expands closed air spaces",
+  "stem": "Consider these statements about inhalational anaesthetics:\n1. Methoxyflurane can cause high-output (vasopressin-resistant) renal failure because its metabolism releases inorganic fluoride\n2. Sevoflurane is the agent of choice for inhalational induction in children because it is non-pungent and has a low blood–gas solubility\n3. Desflurane is the best agent for inhalational induction because it has the lowest blood–gas partition coefficient of the volatile agents\n4. Nitrous oxide is avoided in pneumothorax and bowel obstruction because it diffuses into closed air spaces faster than nitrogen leaves them\nWhich statements are correct?",
+  "options": {
+   "A": "1, 2 and 4 only",
+   "B": "1 and 4 only",
+   "C": "1, 2, 3 and 4",
+   "D": "2 and 3 only"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1205-18",
+  "subject": "PSM",
+  "concept": "CMS-style: MMR/rubella vaccine given inadvertently in early pregnancy – not an indication for termination; reassure",
+  "stem": "A 26-year-old woman received MMR vaccine in a catch-up campaign. Three weeks later she finds she is 5 weeks pregnant. Her rubella IgM is positive. She is anxious and asks whether she should terminate the pregnancy. What is the correct advice?",
+  "options": {
+   "A": "Reassure her; inadvertent rubella vaccination in pregnancy is not an indication for termination, because no case of congenital rubella syndrome from the vaccine virus has been documented",
+   "B": "Give rubella immunoglobulin now to neutralise the vaccine virus and prevent fetal infection",
+   "C": "The positive rubella IgM shows the fetus is infected; advise termination",
+   "D": "Advise medical termination, because the vaccine virus causes congenital rubella syndrome in about 20% of exposed fetuses"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1205-19",
+  "subject": "Microbiology",
+  "concept": "Listeria meningitis in an elderly or immunosuppressed patient – cephalosporins are intrinsically inactive; add ampicillin",
+  "stem": "A 72-year-old man on prednisolone 30 mg/day for polymyalgia rheumatica has fever, headache, neck stiffness, ataxia and a new left facial palsy. CSF: 600 cells/µL (mostly neutrophils), protein 150 mg/dL, glucose mildly low. Gram stain shows a few short Gram-positive rods. He was started on ceftriaxone plus vancomycin. What is the most important change?",
+  "options": {
+   "A": "Switch ceftriaxone to cefepime, which has better Gram-positive cover",
+   "B": "Treat the rods as diphtheroid contaminants and give dexamethasone alone",
+   "C": "No change is needed, because vancomycin covers all Gram-positive organisms",
+   "D": "Add ampicillin (with or without gentamicin), because Listeria is intrinsically resistant to all cephalosporins"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1205-20",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – third-person voices discussing him vs thought block, grandiose delusion and second-person abuse",
+  "stem": "A 24-year-old man has had a 5-month illness. His family and the ward notes describe these four features. Which ONE of them is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "A voice speaks straight to him – 'you are worthless, go and jump off the roof'",
+   "B": "He hears two voices talking to each other about him, calling him 'he' – 'he is useless, he will fail again'",
+   "C": "In mid-sentence he suddenly stops, says his mind went blank, and cannot pick up the thread; he gives no explanation of why it happened",
+   "D": "He is certain he is a chosen messenger of God, sent to save the country"
+  },
+  "correct": "B",
+  "image": null
+ }
+]
