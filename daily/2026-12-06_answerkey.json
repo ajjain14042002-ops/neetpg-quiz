@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1206-01",
+  "subject": "Surgery",
+  "concept": "CMS-style: ATLS – penetrating precordial wound with hypotension, distended neck veins, central trachea and equal breath sounds = cardiac tamponade, not tension pneumothorax",
+  "stem": "A 25-year-old man has a stab wound just left of the sternum in the 4th intercostal space. BP 76/58 mmHg, HR 128/min. Neck veins are distended, the trachea is central, breath sounds are equal and normal on both sides, and heart sounds are muffled. What is the most likely diagnosis and immediate step?",
+  "options": {
+   "A": "Tension pneumothorax; immediate needle decompression in the 2nd intercostal space, midclavicular line",
+   "B": "Hypovolaemic shock; give 2 L of crystalloid rapidly and reassess before any procedure",
+   "C": "Cardiac tamponade; confirm with FAST and proceed to urgent surgical decompression (pericardiocentesis only as a temporising step if surgery is not immediately available)",
+   "D": "Massive haemothorax; insert a large-bore chest drain in the 5th intercostal space"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1206-02",
+  "subject": "Microbiology",
+  "concept": "Dengue – the critical (plasma leak) phase begins around defervescence; rising haematocrit with a rapid platelet fall is a warning sign",
+  "stem": "A 24-year-old with dengue (NS1 positive on day 2) is on day 5 of illness. His fever has just settled and he says he feels better and wants to go home. Haematocrit has risen from 40% to 48% since yesterday, platelets have fallen from 90,000 to 38,000/µL, and he has mild abdominal pain and tender hepatomegaly. BP 110/90 mmHg. What is the correct interpretation?",
+  "options": {
+   "A": "The fever has broken, so he is in the recovery phase and can be discharged",
+   "B": "He is entering the critical phase with plasma leakage (narrow pulse pressure, rising haematocrit); admit, monitor closely and start IV crystalloids",
+   "C": "Platelets below 50,000 need prophylactic platelet transfusion now even without bleeding",
+   "D": "Rising haematocrit shows recovering bone marrow; recheck in 3 days"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1206-03",
+  "subject": "Surgery",
+  "concept": "Acute mesenteric embolism – pain out of proportion to signs in AF; urgent CT angiography; a normal lactate does not exclude it",
+  "stem": "A 72-year-old woman with atrial fibrillation (not on anticoagulation) has had severe central abdominal pain for 4 hours and vomited twice. She is writhing in pain, but the abdomen is soft with only mild tenderness and no guarding. WBC 16,000/µL, serum lactate 1.6 mmol/L (normal). What is the most appropriate next step?",
+  "options": {
+   "A": "Urgent CT angiography of the abdomen, with early vascular/surgical review",
+   "B": "Colonoscopy, to look for ischaemic colitis",
+   "C": "Reassure and observe; a normal lactate rules out bowel ischaemia",
+   "D": "Wait for signs of peritonitis before imaging, because the abdomen is soft"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1206-04",
+  "subject": "Medicine",
+  "concept": "Refractory hypokalaemia – correct magnesium first: low intracellular Mg removes the block on ROMK and keeps K wasting going",
+  "stem": "A 45-year-old man with chronic diarrhoea and a long history of omeprazole use has K+ 2.7 mmol/L. He has received 120 mmol of potassium chloride over 2 days, but K+ has only risen to 2.9 mmol/L. Urine K+ remains high. ECG shows U waves and prolonged QT. Serum Mg2+ is 0.45 mmol/L. What is the main reason the potassium will not correct, and the right next step?",
+  "options": {
+   "A": "The kidney cannot excrete potassium when Mg2+ is low; stop potassium and recheck in 24 hours",
+   "B": "PPIs cause renal tubular acidosis; give sodium bicarbonate, which will correct the potassium on its own",
+   "C": "Hypomagnesaemia increases renal K+ secretion through ROMK channels; give IV magnesium sulphate alongside the potassium",
+   "D": "Hypomagnesaemia blocks the Na+/K+-ATPase so potassium cannot enter cells; switch to IV potassium phosphate"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1206-05",
+  "subject": "Biochemistry",
+  "concept": "Wilson disease labs – total serum copper is LOW (low ceruloplasmin) while free (non-ceruloplasmin) copper and 24-h urinary copper are HIGH",
+  "stem": "A 19-year-old has tremor, slurred speech and mildly raised transaminases. Slit-lamp shows Kayser–Fleischer rings. Which set of copper results is most consistent with Wilson disease (not acute liver failure)?",
+  "options": {
+   "A": "Normal ceruloplasmin, low total serum copper, low 24-hour urinary copper",
+   "B": "High ceruloplasmin, high total serum copper, high 24-hour urinary copper",
+   "C": "Low ceruloplasmin, high total serum copper, low 24-hour urinary copper",
+   "D": "Low ceruloplasmin, low total serum copper, high free (non-ceruloplasmin-bound) serum copper, high 24-hour urinary copper"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1206-06",
+  "subject": "ENT",
+  "concept": "Gradenigo syndrome – petrous apicitis: CN VI palsy, retro-orbital (CN V) pain and persistent otorrhoea",
+  "stem": "A 14-year-old has had a foul ear discharge from the left ear for 3 weeks after a bout of acute otitis media. He now has severe deep pain behind the left eye and double vision on looking to the left. The left eye cannot abduct. Where is the infection most likely to have spread?",
+  "options": {
+   "A": "The facial nerve canal, through a dehiscent tympanic segment",
+   "B": "The lateral (sigmoid) sinus, causing otitic hydrocephalus",
+   "C": "The cavernous sinus, from thrombophlebitis of the ophthalmic veins",
+   "D": "The petrous apex of the temporal bone, irritating the abducens nerve in Dorello's canal and the trigeminal ganglion"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1206-07",
+  "subject": "Anatomy",
+  "concept": "Intercostal needle or drain – the main intercostal vessels and nerve run in the costal groove at the lower border of the rib above (VAN); pass just above the rib below",
+  "stem": "During a diagnostic pleural tap in the 7th intercostal space in the posterior axillary line, the needle is passed hugging the lower border of the 7th rib. The patient then develops a large haemothorax. Which vessel was most likely injured?",
+  "options": {
+   "A": "The lateral thoracic artery",
+   "B": "The posterior intercostal artery running along the upper border of the 8th rib",
+   "C": "The internal thoracic (mammary) artery",
+   "D": "The posterior intercostal artery running in the costal groove along the lower border of the 7th rib"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1206-08",
+  "subject": "OBG",
+  "concept": "CMS-style: Primary amenorrhoea with absent uterus – MRKH (46,XX, normal pubic hair, female testosterone) vs CAIS (46,XY, scant pubic hair, male-range testosterone)",
+  "stem": "A 17-year-old girl presents with primary amenorrhoea. She has normal breast development but very sparse pubic and axillary hair. The vagina is a short blind pouch and no uterus is seen on ultrasound. Bilateral inguinal swellings are noted. Which result best fits the diagnosis?",
+  "options": {
+   "A": "Karyotype 46,XY with serum testosterone in the normal male range",
+   "B": "Karyotype 46,XX with serum testosterone in the normal female range",
+   "C": "Karyotype 46,XX with raised 17-hydroxyprogesterone",
+   "D": "Karyotype 45,X with raised FSH and streak gonads"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1206-09",
+  "subject": "Pathology",
+  "concept": "Leukaemoid reaction vs CML – high LAP score, toxic granulation and Döhle bodies, no basophilia; CML has low LAP and BCR-ABL1",
+  "stem": "A 70-year-old man with severe lobar pneumonia has WBC 58,000/µL. The smear shows neutrophils with left shift down to myelocytes, prominent toxic granulation and Döhle bodies. Basophils and eosinophils are not increased, and the spleen is not palpable. Which additional finding would most strongly support a leukaemoid reaction rather than chronic myeloid leukaemia?",
+  "options": {
+   "A": "Detection of the BCR-ABL1 fusion transcript by RT-PCR",
+   "B": "A low LAP score with absolute basophilia",
+   "C": "A 'myelocyte bulge' with more myelocytes than metamyelocytes",
+   "D": "A high leukocyte alkaline phosphatase (LAP/NAP) score"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1206-10",
+  "subject": "Medicine",
+  "concept": "Addisonian crisis in known Addison's – hydrocortisone 100 mg IV/IM at once plus saline and dextrose; fludrocortisone unnecessary at high hydrocortisone doses",
+  "stem": "A 34-year-old woman with known primary adrenal insufficiency (on hydrocortisone and fludrocortisone) has had vomiting and diarrhoea for 24 hours and could not keep her tablets down. She is drowsy. BP 78/46 mmHg, HR 124/min, Na+ 124 mmol/L, K+ 5.9 mmol/L, glucose 3.1 mmol/L. What is the most appropriate immediate management?",
+  "options": {
+   "A": "Treat the hyperkalaemia first with insulin-dextrose and calcium, then give steroids once K+ is below 5.5",
+   "B": "Hydrocortisone 100 mg IV (or IM) immediately, with rapid 0.9% saline and IV dextrose; continue hydrocortisone about 200 mg/24 h",
+   "C": "Send a random cortisol and ACTH, and withhold steroids until the results confirm a crisis",
+   "D": "Double the oral fludrocortisone dose, because the hyperkalaemia and hyponatraemia show the problem is mineralocorticoid"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1206-11",
+  "subject": "FMT",
+  "concept": "Split laceration over the scalp mimics an incised wound – tissue bridges, bruised irregular margins and crushed hair bulbs give it away",
+  "stem": "A man is found dead after a fight. On the scalp over the parietal bone there is a linear 5 cm wound with fairly clean-looking edges, suggesting a knife wound to the police. Which finding on careful examination best shows that it is actually a laceration caused by a blunt weapon?",
+  "options": {
+   "A": "Strands of nerves, vessels and connective tissue bridging the depth of the wound, with abraded and bruised margins",
+   "B": "Length of the wound greater than its depth, with a tailing at one end",
+   "C": "Clean-cut hair ends at the wound edges and no bruising of the margins",
+   "D": "Gaping of the wound across the direction of Langer's lines"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1206-12",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – made volitional acts (passivity) vs catatonic posturing, alogia/flat affect and plain persecutory delusion",
+  "stem": "A 22-year-old student is admitted with a 4-month psychotic illness. The admitting notes record the four features below. Which ONE of them is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "He answers in one or two words after long pauses, and his face shows almost no emotion",
+   "B": "He says, 'When my arm lifts the glass it is not me doing it – the neighbour's radio beam moves my arm, I just watch'",
+   "C": "He is convinced his neighbours are poisoning his food to get rid of him",
+   "D": "He holds an awkward posture for over an hour, and when the examiner raises his arm it stays where it is put"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1206-13",
+  "subject": "PSM",
+  "concept": "Rabies Category III – RIG can still be given up to day 7 of the vaccine course; infiltrate the wound, do not restart vaccine, delay suturing",
+  "stem": "A 32-year-old man was bitten on the hand by a stray dog 3 days ago; the bite drew blood. At a sub-centre he was given only the day-0 dose of rabies vaccine; no rabies immunoglobulin was available. He has never been vaccinated before. Today (day 3) he reaches a district hospital where RIG is available. The wound is gaping. What is the correct management?",
+  "options": {
+   "A": "Infiltrate RIG into and around the wound now, give the day-3 vaccine dose as scheduled, and delay any suturing",
+   "B": "Restart the full vaccine course from day 0 together with RIG, because the first dose was given without RIG",
+   "C": "Suture the wound primarily to reduce viral entry, then give the whole RIG dose intramuscularly into the gluteal region",
+   "D": "RIG is no longer useful more than 72 hours after the bite; just continue the vaccine schedule"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1206-14",
+  "subject": "Pediatrics",
+  "concept": "Live vaccines after high-dose steroids – prednisolone ≥2 mg/kg/day (or ≥20 mg/day) for ≥14 days: wait at least 1 month after stopping",
+  "stem": "A 4-year-old boy weighing 16 kg with nephrotic syndrome has been on prednisolone 2 mg/kg/day (32 mg/day) for 6 weeks; it is now being tapered and will stop in 2 weeks. He is due for his varicella and second MMR doses. He has never had chickenpox. What is the correct advice on vaccination?",
+  "options": {
+   "A": "Give the live vaccines once the dose is tapered below 2 mg/kg/day, even while still on steroids",
+   "B": "Never give live vaccines to a child who has had nephrotic syndrome",
+   "C": "Defer the live vaccines (MMR, varicella) until at least 1 month after prednisolone is stopped; inactivated vaccines can be given meanwhile",
+   "D": "Give MMR and varicella now; oral corticosteroids do not affect live vaccines"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1206-15",
+  "subject": "Radiology",
+  "concept": "Suspected PE in pregnancy with a normal chest X-ray – perfusion (V/Q) scan preferred: lower maternal breast dose than CTPA; both fetal doses are small",
+  "stem": "A 29-year-old woman at 24 weeks of pregnancy has sudden pleuritic chest pain and breathlessness. HR 108/min, SpO2 94%. She has no leg symptoms. The chest X-ray is normal. LMWH has been started while she waits for imaging. Which imaging choice and reasoning is most appropriate?",
+  "options": {
+   "A": "MRI pulmonary angiography with gadolinium is first-line because it involves no ionising radiation",
+   "B": "CTPA is contraindicated throughout pregnancy because of fetal radiation; rely on a normal D-dimer to exclude PE",
+   "C": "Stop LMWH until imaging confirms PE, because anticoagulation should not be given in pregnancy without a diagnosis",
+   "D": "A perfusion (V/Q) scan, because with a normal chest X-ray it is usually diagnostic and gives a much lower radiation dose to the maternal breast than CTPA"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1206-16",
+  "subject": "Pharmacology",
+  "concept": "Cocaine-induced chest pain with hypertension and tachycardia – CONTRAINDICATED: non-selective beta-blocker (unopposed alpha); benzodiazepines first",
+  "stem": "A 26-year-old man has chest pain 1 hour after snorting cocaine at a party. He is agitated and sweating. BP 186/112 mmHg, HR 132/min, temperature 37.9 °C. ECG shows sinus tachycardia with 1 mm ST depression in V4–V6. Which drug is CONTRAINDICATED in his acute management?",
+  "options": {
+   "A": "IV phentolamine",
+   "B": "IV propranolol",
+   "C": "Sublingual or IV glyceryl trinitrate",
+   "D": "IV lorazepam (or diazepam)"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1206-17",
+  "subject": "Medicine",
+  "concept": "CMS-style: Insulin preparations – INCORRECT statement: glargine must never be mixed in the same syringe with other insulins",
+  "stem": "During a diabetes teaching session for interns, which of the following statements about insulin preparations is INCORRECT?",
+  "options": {
+   "A": "Insulin lispro starts acting in about 15 minutes and can be injected just before (or right after) a meal",
+   "B": "Regular (soluble) human insulin is the preparation traditionally given as an IV infusion in diabetic ketoacidosis",
+   "C": "Insulin glargine can be mixed with regular insulin in the same syringe to reduce the number of injections",
+   "D": "NPH (isophane) insulin is a cloudy suspension and must be rolled gently before drawing it up"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1206-18",
+  "subject": "Psychiatry",
+  "concept": "Alcoholic hallucinosis vs delirium tremens – clear sensorium and auditory hallucinations at 12–48 h vs disorientation, autonomic storm and visual hallucinations at 48–96 h",
+  "stem": "A 42-year-old man who drinks heavily stopped drinking 20 hours ago before elective surgery. He is frightened because he hears men outside the window threatening to beat him. He is fully oriented to time, place and person, attention is intact, and he can give a coherent history. Temperature 37.1 °C, HR 92/min, BP 134/84 mmHg, no tremor. What is the most likely diagnosis?",
+  "options": {
+   "A": "Delirium tremens",
+   "B": "Wernicke encephalopathy",
+   "C": "Alcoholic hallucinosis",
+   "D": "Late-onset schizophrenia unmasked by abstinence"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1206-19",
+  "subject": "FMT",
+  "concept": "OP poisoning – intermediate syndrome (24–96 h: neck flexor, proximal, cranial nerve and respiratory weakness) is not helped by atropine; ventilate",
+  "stem": "A 30-year-old farmer was treated for organophosphate (fenthion) poisoning. His cholinergic crisis settled with atropine and his chest has been clear for a day. On day 3 he cannot lift his head off the pillow, has bilateral ptosis, weak shoulder abduction and hip flexion, and his single-breath count is falling. Pupils are 4 mm, HR 96/min, no secretions, no fasciculations. Distal power and sensation are normal. What is the most likely diagnosis and key management?",
+  "options": {
+   "A": "Atropine toxicity; stop the infusion and give physostigmine",
+   "B": "Recurrent cholinergic crisis; restart doubling atropine boluses until the weakness improves",
+   "C": "OP-induced delayed polyneuropathy (OPIDN); start physiotherapy, it will recover over weeks",
+   "D": "Intermediate syndrome; monitor respiratory function closely and intubate/ventilate early – more atropine will not help"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1206-20",
+  "subject": "Medicine",
+  "concept": "CMS-style: HIV occupational PEP – start as soon as possible, within 72 h; TDF + 3TC + DTG for 28 days; do not wait for source viral load",
+  "stem": "A 27-year-old resident sustained a deep needlestick from a hollow-bore needle used on a patient with known HIV infection on ART; the source's current viral load is unknown. Because of a busy night shift, she reports it 30 hours later. Her baseline HIV test is negative. What is the correct advice according to current Indian (NACO) guidelines?",
+  "options": {
+   "A": "Wait for the source patient's viral load; give PEP only if it is detectable",
+   "B": "Start zidovudine monotherapy for 28 days because the exposure is more than 24 hours old",
+   "C": "PEP is ineffective after 24 hours, so only follow-up HIV testing is needed",
+   "D": "Start PEP now with tenofovir + lamivudine + dolutegravir for 28 days; it is still within the 72-hour window"
+  },
+  "correct": "D",
+  "image": null
+ }
+]
