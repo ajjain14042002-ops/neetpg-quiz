@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NEET PG Daily 10 – 7 Dec 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2233;--muted:#667085;--border:#e3e7ef;--accent:#4f46e5;--accent2:#eef0ff;
+--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--chip:#f0f2f7;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--live-h:calc(44px + var(--sab));--hd-h:calc(88px + var(--sat));--qnav-h:62px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171d2b;--text:#e7eaf2;--muted:#98a2b3;--border:#2a3245;--accent:#818cf8;--accent2:#232a45;
+--ok:#22c55e;--okbg:#10291b;--bad:#f87171;--badbg:#341618;--chip:#202838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;scroll-padding-top:var(--hd-h);scroll-padding-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+html,body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+body{margin:0}
+form{max-width:720px;margin:0 auto;padding:0 max(14px,var(--sal)) calc(var(--live-h) + var(--qnav-h) + 12px) max(14px,var(--sar))}
+/* Visually hide radios/toggles WITHOUT position:fixed at the top of the screen.
+   Fixed 1px radios at top:0 made iOS Safari focus-scroll, leaving the header
+   visible but untappable, and Prev/Next jumped out of the visual viewport. */
+input.pg,input.ans,input.tg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + var(--sat)) 0 8px;border-bottom:1px solid var(--border)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-weight:700;font-size:15px}
+.score{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-align:center;user-select:none;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:13px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.dis{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.hy{background:var(--chip);color:var(--muted);font-weight:600}
+.qno{font-size:13px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;font-weight:600;margin:12px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:relative}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer;min-height:56px;touch-action:manipulation}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt .t{flex:1;padding-top:3px}
+.opt .m{font-weight:800;padding-top:3px}
+.opt:active{transform:scale(.99)}
+/* answer feedback (works with scripts OFF) */
+input.c:checked+.opt,.opts:has(input.ans:checked) input.c+.opt{border-color:var(--ok);background:var(--okbg)}
+input.c:checked+.opt .l,.opts:has(input.ans:checked) input.c+.opt .l{background:var(--ok);border-color:var(--ok);color:#fff}
+input.c:checked+.opt .m::after,.opts:has(input.ans:checked) input.c+.opt .m::after{content:"✓"}
+input.w:checked+.opt{border-color:var(--bad);background:var(--badbg)}
+input.w:checked+.opt .l{background:var(--bad);border-color:var(--bad);color:#fff}
+input.w:checked+.opt .m::after{content:"✗"}
+.opts:has(input.ans:checked) .opt{pointer-events:none;cursor:default}
+input.ans:checked~.opt{pointer-events:none}
+.res{display:none;scroll-margin-top:calc(var(--hd-h) + 8px);scroll-margin-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+input.ans:checked~.res{display:block}
+.verdict{margin-top:14px;font-weight:800;font-size:16px;display:none}
+.okv{color:var(--ok)}.badv{color:var(--bad)}
+input.c:checked~.res .okv,input.w:checked~.res .badv{display:block}
+.expl{margin-top:8px;border-top:1px dashed var(--border);padding-top:10px}
+.expl h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.expl p{margin:0 0 10px}
+.one{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}
+/* Sticky Prev/Next stay above the fixed score bar and never slide under it
+   when an explanation expands or iOS resizes the visual viewport. */
+.qnav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:var(--live-h);z-index:4;background:var(--bg);padding:8px 0;border-top:1px solid var(--border)}
+.qnav>*{flex:1}
+.doubt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.doubt-title{font-weight:700;font-size:14px;margin:0 0 8px}
+.doubt-ta{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;min-height:84px;resize:vertical;margin:0 0 8px}
+.doubt-ta:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.doubt .doubt-copy{width:100%}
+.doubt-fb{display:none;font-weight:700;font-size:13px;margin-top:8px}
+.doubt-fb.ok{color:var(--ok);display:block}
+.doubt-fb.err{color:var(--bad);display:block}
+/* paging: keep inactive pages in the DOM for CSS counters, but do NOT park
+   them far off-screen (iOS Safari expands the scrollable overflow). */
+main{position:relative}
+main>section{position:absolute;visibility:hidden;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);left:0;top:0;margin:0;pointer-events:none}
+/* palette */
+.palwrap{display:none}
+#tp:checked~.ph .palwrap{display:block}
+#tp:checked~.ph .palbtn-open{display:none}
+#tp:not(:checked)~.ph .palbtn-close{display:none}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.pal label{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;min-height:38px;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--border)}
+/* live score via CSS counters (no JS needed) — fixed at the bottom, above the home indicator */
+.live{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 14px calc(8px + var(--sab));font-size:14px;text-align:center;z-index:5}
+.live b.r::after{content:counter(r)}
+.live b.w::after{content:counter(w)}
+.sum-r::after{content:counter(r)}.sum-w::after{content:counter(w)}
+.big{font-size:36px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* review-wrong mode: show every wrongly answered question as a list */
+.rvbar{display:none;position:sticky;top:0;z-index:6;background:var(--card);padding:12px 16px;margin-top:10px;padding-top:calc(12px + var(--sat))}
+#rv:checked~.rvbar{display:block}
+#rv:checked~main>section{position:absolute!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;left:0!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#rv:checked~main>section.q:has(input.w:checked){position:static!important;visibility:visible!important;height:auto!important;width:auto!important;overflow:visible!important;left:auto!important;clip:auto!important;clip-path:none!important;pointer-events:auto!important}
+#rv:checked~main .qnav{display:none}
+#rv:checked~.ph{display:none}
+/* in-page reset confirm */
+.rcbox{display:none}
+#rc:checked~main .rcbox{display:block}
+#rc:checked~main .rcopen{display:none}
+.qimg{margin:10px 0 2px}.qimg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--border);background:#000}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.send{margin-top:14px}.send .btn{width:100%}
+.sent-ok{display:none;color:var(--ok);font-weight:700;margin-top:8px}
+.sent-err{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.copy-res-wrap{margin-top:10px}
+.copy-res-wrap.is-fallback #copyResBtn{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+form{counter-reset:r 0 w 0 s0r 0 s0w 0 s1r 0 s1w 0 s2r 0 s2w 0 s3r 0 s3w 0 s4r 0 s4w 0 s5r 0 s5w 0 s6r 0 s6w 0 s7r 0 s7w 0 s8r 0 s8w 0 s9r 0 s9w 0}
+.s0.c:checked{counter-increment:r s0r}
+.s0.w:checked{counter-increment:w s0w}
+.s1.c:checked{counter-increment:r s1r}
+.s1.w:checked{counter-increment:w s1w}
+.s2.c:checked{counter-increment:r s2r}
+.s2.w:checked{counter-increment:w s2w}
+.s3.c:checked{counter-increment:r s3r}
+.s3.w:checked{counter-increment:w s3w}
+.s4.c:checked{counter-increment:r s4r}
+.s4.w:checked{counter-increment:w s4w}
+.s5.c:checked{counter-increment:r s5r}
+.s5.w:checked{counter-increment:w s5w}
+.s6.c:checked{counter-increment:r s6r}
+.s6.w:checked{counter-increment:w s6w}
+.s7.c:checked{counter-increment:r s7r}
+.s7.w:checked{counter-increment:w s7w}
+.s8.c:checked{counter-increment:r s8r}
+.s8.w:checked{counter-increment:w s8w}
+.s9.c:checked{counter-increment:r s9r}
+.s9.w:checked{counter-increment:w s9w}
+#p1:checked~main #q1,#p2:checked~main #q2,#p3:checked~main #q3,#p4:checked~main #q4,#p5:checked~main #q5,#p6:checked~main #q6,#p7:checked~main #q7,#p8:checked~main #q8,#p9:checked~main #q9,#p10:checked~main #q10,#p11:checked~main #q11{position:static;visibility:visible;height:auto;overflow:visible;width:auto;left:auto;clip:auto;clip-path:none;pointer-events:auto}
+form:has(input[name="D1207t-01"].c:checked) .pal label[for="p1"],form:has(input[name="D1207t-02"].c:checked) .pal label[for="p2"],form:has(input[name="D1207t-03"].c:checked) .pal label[for="p3"],form:has(input[name="D1207t-04"].c:checked) .pal label[for="p4"],form:has(input[name="D1207t-05"].c:checked) .pal label[for="p5"],form:has(input[name="D1207t-06"].c:checked) .pal label[for="p6"],form:has(input[name="D1207t-07"].c:checked) .pal label[for="p7"],form:has(input[name="D1207t-08"].c:checked) .pal label[for="p8"],form:has(input[name="D1207t-09"].c:checked) .pal label[for="p9"],form:has(input[name="D1207t-10"].c:checked) .pal label[for="p10"]{background:var(--ok);border-color:var(--ok);color:#fff}
+form:has(input[name="D1207t-01"].w:checked) .pal label[for="p1"],form:has(input[name="D1207t-02"].w:checked) .pal label[for="p2"],form:has(input[name="D1207t-03"].w:checked) .pal label[for="p3"],form:has(input[name="D1207t-04"].w:checked) .pal label[for="p4"],form:has(input[name="D1207t-05"].w:checked) .pal label[for="p5"],form:has(input[name="D1207t-06"].w:checked) .pal label[for="p6"],form:has(input[name="D1207t-07"].w:checked) .pal label[for="p7"],form:has(input[name="D1207t-08"].w:checked) .pal label[for="p8"],form:has(input[name="D1207t-09"].w:checked) .pal label[for="p9"],form:has(input[name="D1207t-10"].w:checked) .pal label[for="p10"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#p1:checked~.ph .pal label[for="p1"],#p2:checked~.ph .pal label[for="p2"],#p3:checked~.ph .pal label[for="p3"],#p4:checked~.ph .pal label[for="p4"],#p5:checked~.ph .pal label[for="p5"],#p6:checked~.ph .pal label[for="p6"],#p7:checked~.ph .pal label[for="p7"],#p8:checked~.ph .pal label[for="p8"],#p9:checked~.ph .pal label[for="p9"],#p10:checked~.ph .pal label[for="p10"]{outline:3px solid var(--accent);outline-offset:1px}
+.c-s0r::after{content:counter(s0r)}.c-s0w::after{content:counter(s0w)}
+.c-s1r::after{content:counter(s1r)}.c-s1w::after{content:counter(s1w)}
+.c-s2r::after{content:counter(s2r)}.c-s2w::after{content:counter(s2w)}
+.c-s3r::after{content:counter(s3r)}.c-s3w::after{content:counter(s3w)}
+.c-s4r::after{content:counter(s4r)}.c-s4w::after{content:counter(s4w)}
+.c-s5r::after{content:counter(s5r)}.c-s5w::after{content:counter(s5w)}
+.c-s6r::after{content:counter(s6r)}.c-s6w::after{content:counter(s6w)}
+.c-s7r::after{content:counter(s7r)}.c-s7w::after{content:counter(s7w)}
+.c-s8r::after{content:counter(s8r)}.c-s8w::after{content:counter(s8w)}
+.c-s9r::after{content:counter(s9r)}.c-s9w::after{content:counter(s9w)}
+.stem{white-space:pre-line}</style>
+</head>
+<body>
+<form id="quiz" autocomplete="off" action="https://formsubmit.co/ad00935d28258f1287be438f3a666fd7" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="NEET PG Daily 10 – 2026-12-07 – results">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://ajjain14042002-ops.github.io/neetpg-quiz/daily/2026-12-07-10.html?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
+<input type="hidden" name="quiz" value="Daily 10 – 2026-12-07">
+<input type="hidden" name="submitted_at" id="f_ts" value="(no-JS submit – see email timestamp)">
+<input type="hidden" name="score" id="f_score" value="see answers below">
+<input type="hidden" name="not_attempted" id="f_na" value="">
+<input type="hidden" name="wrong_concepts" id="f_wc" value="">
+<input type="hidden" name="doubts" id="f_doubts" value="">
+<input type="radio" name="pg" class="pg" id="p1" value="last viewed page 1" checked><input type="radio" name="pg" class="pg" id="p2" value="last viewed page 2"><input type="radio" name="pg" class="pg" id="p3" value="last viewed page 3"><input type="radio" name="pg" class="pg" id="p4" value="last viewed page 4"><input type="radio" name="pg" class="pg" id="p5" value="last viewed page 5"><input type="radio" name="pg" class="pg" id="p6" value="last viewed page 6"><input type="radio" name="pg" class="pg" id="p7" value="last viewed page 7"><input type="radio" name="pg" class="pg" id="p8" value="last viewed page 8"><input type="radio" name="pg" class="pg" id="p9" value="last viewed page 9"><input type="radio" name="pg" class="pg" id="p10" value="last viewed page 10"><input type="radio" name="pg" class="pg" id="p11" value="last viewed page 11">
+<input type="checkbox" class="tg" id="tp"><input type="checkbox" class="tg" id="rv"><input type="checkbox" class="tg" id="rc">
+<div class="hd ph">
+ <div class="top"><div class="title"><a href="./" style="color:inherit;text-decoration:none">‹ Menu</a> · NEET PG Daily 10 – 7 Dec 2026</div><div class="score">Not timed · 10 questions</div></div>
+ <div class="row">
+  <label class="btn small palbtn-open" for="tp">▦ Question palette</label>
+  <label class="btn small palbtn-close" for="tp">✕ Close palette</label>
+  <label class="btn small" for="p11">📊 Summary</label>
+ </div>
+ <div class="palwrap card">
+  <b>Jump to question</b>
+  <div class="pal"><label for="p1">1</label><label for="p2">2</label><label for="p3">3</label><label for="p4">4</label><label for="p5">5</label><label for="p6">6</label><label for="p7">7</label><label for="p8">8</label><label for="p9">9</label><label for="p10">10</label></div>
+  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Wrong</span><span><i></i>Not attempted</span></div>
+ </div>
+</div>
+<div class="rvbar card"><b>Reviewing your wrong answers</b> (scroll down)<div class="row"><label class="btn primary" for="rv">✕ Exit review</label></div></div>
+<main>
+<section class="q card" id="q1" data-s="Surgery">
+<div class="meta"><span class="qno">Question 1 of 10</span><span><span class="tag">Surgery</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 30-year-old man undergoes emergency splenectomy for a grade V splenic injury after a road traffic accident. When should he receive pneumococcal, Haemophilus influenzae type b and meningococcal vaccines?</div>
+<div class="opts"><input type="radio" class="ans w s9" name="D1207t-01" id="a1_0" value="D1207t-01 | Surgery | CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful) | chose A: Only after 6 months, once he has fully recovered from the trauma | correct B: About 2 weeks after surgery, or before discharge if he may not return for follow-up | WRONG" data-tag="D1207t-01 Surgery: CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful)"><label class="opt" for="a1_0"><span class="l">A</span><span class="t">Only after 6 months, once he has fully recovered from the trauma</span><span class="m"></span></label>
+<input type="radio" class="ans c s9" name="D1207t-01" id="a1_1" value="D1207t-01 | Surgery | CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful) | chose B: About 2 weeks after surgery, or before discharge if he may not return for follow-up | correct B: About 2 weeks after surgery, or before discharge if he may not return for follow-up | RIGHT" data-tag="D1207t-01 Surgery: CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful)"><label class="opt" for="a1_1"><span class="l">B</span><span class="t">About 2 weeks after surgery, or before discharge if he may not return for follow-up</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1207t-01" id="a1_2" value="D1207t-01 | Surgery | CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful) | chose C: They are not needed in adults, only in children under 5 years | correct B: About 2 weeks after surgery, or before discharge if he may not return for follow-up | WRONG" data-tag="D1207t-01 Surgery: CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful)"><label class="opt" for="a1_2"><span class="l">C</span><span class="t">They are not needed in adults, only in children under 5 years</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1207t-01" id="a1_3" value="D1207t-01 | Surgery | CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful) | chose D: On the first postoperative day, because the immune response is best immediately after splenectomy | correct B: About 2 weeks after surgery, or before discharge if he may not return for follow-up | WRONG" data-tag="D1207t-01 Surgery: CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful)"><label class="opt" for="a1_3"><span class="l">D</span><span class="t">On the first postoperative day, because the immune response is best immediately after splenectomy</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. About 2 weeks after surgery, or before discharge if he may not return for follow-up</div>
+<div class="expl"><h4>Explanation</h4><p>After splenectomy the main risk is overwhelming post-splenectomy infection, mostly from encapsulated organisms (Streptococcus pneumoniae, Haemophilus influenzae type b, Neisseria meningitidis). For elective splenectomy, vaccines are given at least 2 weeks before surgery. After an emergency splenectomy, they are given about 2 weeks after the operation, when the antibody response is better than in the immediate postoperative period. If the patient may not come back, they are given before discharge rather than missed. Annual influenza vaccine, antibiotic prophylaxis (often penicillin, especially in the first years and in children) and an emergency antibiotic supply are also advised. Day 1 gives a poorer response. Waiting 6 months leaves him unprotected during the highest-risk period. Adults need the vaccines as well as children; OPSI can occur at any age.</p><div class="one"><b>One-liner to remember: Splenectomy vaccines: elective ≥2 weeks before; emergency ~2 weeks after (or before discharge). Pneumococcus, Hib, meningococcus + yearly flu.</b></div><div class="credit">Concept: CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q1" aria-label="Doubt about question 1"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><span class="btn dis">‹ Prev</span><label class="btn primary" for="p2">Next ›</label></div>
+</section>
+<section class="q card" id="q2" data-s="PSM">
+<div class="meta"><span class="qno">Question 2 of 10</span><span><span class="tag">PSM</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">In an unvaccinated person, which of the following animal exposures does NOT need rabies immunoglobulin (vaccine alone is enough after wound washing)?</div>
+<div class="opts"><input type="radio" class="ans c s7" name="D1207t-02" id="a2_0" value="D1207t-02 | PSM | Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III | chose A: A pet puppy nibbled the uncovered forearm, leaving red marks but no bleeding | correct A: A pet puppy nibbled the uncovered forearm, leaving red marks but no bleeding | RIGHT" data-tag="D1207t-02 PSM: Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III"><label class="opt" for="a2_0"><span class="l">A</span><span class="t">A pet puppy nibbled the uncovered forearm, leaving red marks but no bleeding</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1207t-02" id="a2_1" value="D1207t-02 | PSM | Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III | chose B: A stray dog licked a fresh abrasion on the knee | correct A: A pet puppy nibbled the uncovered forearm, leaving red marks but no bleeding | WRONG" data-tag="D1207t-02 PSM: Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III"><label class="opt" for="a2_1"><span class="l">B</span><span class="t">A stray dog licked a fresh abrasion on the knee</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1207t-02" id="a2_2" value="D1207t-02 | PSM | Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III | chose C: A single scratch from a stray cat that drew a drop of blood | correct A: A pet puppy nibbled the uncovered forearm, leaving red marks but no bleeding | WRONG" data-tag="D1207t-02 PSM: Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III"><label class="opt" for="a2_2"><span class="l">C</span><span class="t">A single scratch from a stray cat that drew a drop of blood</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1207t-02" id="a2_3" value="D1207t-02 | PSM | Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III | chose D: A bat flew into the bedroom and scratched the sleeping child&#x27;s cheek | correct A: A pet puppy nibbled the uncovered forearm, leaving red marks but no bleeding | WRONG" data-tag="D1207t-02 PSM: Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III"><label class="opt" for="a2_3"><span class="l">D</span><span class="t">A bat flew into the bedroom and scratched the sleeping child&#x27;s cheek</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. A pet puppy nibbled the uncovered forearm, leaving red marks but no bleeding</div>
+<div class="expl"><h4>Explanation</h4><p>Categories (WHO / India NRCP): Category I = touching or feeding the animal, or a lick on intact skin – no PEP. Category II = nibbling of uncovered skin, or minor scratches or abrasions WITHOUT bleeding – wound washing and vaccine, no RIG. Category III = any bite or scratch that breaks the skin and bleeds, licks on broken skin, saliva on a mucous membrane (lips, mouth, eye), and any direct contact with bats – wound washing, vaccine AND RIG. So the nibbling with no bleeding is Category II. A lick on a fresh abrasion is broken skin, Category III. A bat scratch is Category III; bat exposure is always treated as Category III. A scratch that draws blood, even a single drop, is transdermal, so Category III. Remember the vaccine schedule is never restarted, and in a previously fully vaccinated person RIG is not needed in any category.</p><div class="one"><b>One-liner to remember: Cat II = nibble or scratch with NO blood → vaccine only. Any blood, broken skin, mucosa or bat → Cat III → add RIG.</b></div><div class="credit">Concept: Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q2" aria-label="Doubt about question 2"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p1">‹ Prev</label><label class="btn primary" for="p3">Next ›</label></div>
+</section>
+<section class="q card" id="q3" data-s="Anaesthesia">
+<div class="meta"><span class="qno">Question 3 of 10</span><span><span class="tag">Anaesthesia</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">During a pre-anaesthetic check, a patient sitting upright opens the mouth fully and protrudes the tongue without saying &#x27;aah&#x27;. Only the soft palate and the base of the uvula are visible; the faucial pillars and the rest of the uvula are hidden. What is the Mallampati class and its meaning?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1207t-03" id="a3_0" value="D1207t-03 | Anaesthesia | CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy | chose A: Class I; the view is normal because the patient did not phonate | correct C: Class III; it predicts difficult laryngoscopy and intubation, so a difficult-airway plan should be ready | WRONG" data-tag="D1207t-03 Anaesthesia: CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy"><label class="opt" for="a3_0"><span class="l">A</span><span class="t">Class I; the view is normal because the patient did not phonate</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1207t-03" id="a3_1" value="D1207t-03 | Anaesthesia | CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy | chose B: Class II; it predicts an easy intubation | correct C: Class III; it predicts difficult laryngoscopy and intubation, so a difficult-airway plan should be ready | WRONG" data-tag="D1207t-03 Anaesthesia: CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy"><label class="opt" for="a3_1"><span class="l">B</span><span class="t">Class II; it predicts an easy intubation</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1207t-03" id="a3_2" value="D1207t-03 | Anaesthesia | CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy | chose C: Class III; it predicts difficult laryngoscopy and intubation, so a difficult-airway plan should be ready | correct C: Class III; it predicts difficult laryngoscopy and intubation, so a difficult-airway plan should be ready | RIGHT" data-tag="D1207t-03 Anaesthesia: CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy"><label class="opt" for="a3_2"><span class="l">C</span><span class="t">Class III; it predicts difficult laryngoscopy and intubation, so a difficult-airway plan should be ready</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1207t-03" id="a3_3" value="D1207t-03 | Anaesthesia | CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy | chose D: Class IV; only the hard palate is visible, so intubation will certainly fail | correct C: Class III; it predicts difficult laryngoscopy and intubation, so a difficult-airway plan should be ready | WRONG" data-tag="D1207t-03 Anaesthesia: CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy"><label class="opt" for="a3_3"><span class="l">D</span><span class="t">Class IV; only the hard palate is visible, so intubation will certainly fail</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Class III; it predicts difficult laryngoscopy and intubation, so a difficult-airway plan should be ready</div>
+<div class="expl"><h4>Explanation</h4><p>Modified Mallampati (Samsoon and Young): Class I – soft palate, fauces, whole uvula and pillars visible. Class II – soft palate, fauces and uvula visible. Class III – soft palate and only the base of the uvula. Class IV – soft palate not visible, only the hard palate. Classes III and IV predict difficult laryngoscopy and intubation, but the test alone has limited accuracy, so it is combined with mouth opening, thyromental distance (under about 6 cm suggests difficulty), neck movement and mandibular protrusion. Class II includes the whole uvula, which is not seen here. Class IV means only the hard palate is visible, and even then difficulty is predicted, not certain. Phonation is avoided because it lifts the soft palate and can falsely improve the class; doing the test correctly does not make the view &#x27;normal&#x27;.</p><div class="one"><b>One-liner to remember: Mallampati: I all; II uvula; III base of uvula; IV hard palate only. III–IV = expect difficult laryngoscopy.</b></div><div class="credit">Concept: CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q3" aria-label="Doubt about question 3"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p2">‹ Prev</label><label class="btn primary" for="p4">Next ›</label></div>
+</section>
+<section class="q card" id="q4" data-s="Biochemistry">
+<div class="meta"><span class="qno">Question 4 of 10</span><span><span class="tag">Biochemistry</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 58-year-old strict vegetarian has macrocytic anaemia (MCV 112 fL) and tingling in both feet. Serum B12 is borderline and red-cell folate is borderline. Which result most specifically shows that vitamin B12 deficiency is present?</div>
+<div class="opts"><input type="radio" class="ans c s2" name="D1207t-04" id="a4_0" value="D1207t-04 | Biochemistry | B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both | chose A: Raised serum methylmalonic acid | correct A: Raised serum methylmalonic acid | RIGHT" data-tag="D1207t-04 Biochemistry: B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both"><label class="opt" for="a4_0"><span class="l">A</span><span class="t">Raised serum methylmalonic acid</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1207t-04" id="a4_1" value="D1207t-04 | Biochemistry | B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both | chose B: Raised serum LDH and indirect bilirubin | correct A: Raised serum methylmalonic acid | WRONG" data-tag="D1207t-04 Biochemistry: B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both"><label class="opt" for="a4_1"><span class="l">B</span><span class="t">Raised serum LDH and indirect bilirubin</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1207t-04" id="a4_2" value="D1207t-04 | Biochemistry | B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both | chose C: Raised plasma homocysteine | correct A: Raised serum methylmalonic acid | WRONG" data-tag="D1207t-04 Biochemistry: B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both"><label class="opt" for="a4_2"><span class="l">C</span><span class="t">Raised plasma homocysteine</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1207t-04" id="a4_3" value="D1207t-04 | Biochemistry | B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both | chose D: Hypersegmented neutrophils on the blood film | correct A: Raised serum methylmalonic acid | WRONG" data-tag="D1207t-04 Biochemistry: B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both"><label class="opt" for="a4_3"><span class="l">D</span><span class="t">Hypersegmented neutrophils on the blood film</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Raised serum methylmalonic acid</div>
+<div class="expl"><h4>Explanation</h4><p>Vitamin B12 is a cofactor for two enzymes. Methylmalonyl-CoA mutase (adenosylcobalamin) turns methylmalonyl-CoA into succinyl-CoA, so B12 deficiency raises methylmalonic acid; folate is not involved in this step, so MMA stays normal in pure folate deficiency. Methionine synthase (methylcobalamin) needs both B12 and folate (methyl-THF) to turn homocysteine into methionine, so homocysteine rises in either deficiency and cannot separate them. Hypersegmented neutrophils, raised LDH and indirect bilirubin come from ineffective erythropoiesis in any megaloblastic anaemia, B12 or folate. The build-up of abnormal fatty acids from excess methylmalonyl-CoA is thought to add to the myelin damage, which is why neurological features point to B12. Never give folic acid alone when B12 deficiency has not been excluded.</p><div class="one"><b>One-liner to remember: MMA up = B12 only. Homocysteine up = B12 or folate. Film and haemolysis markers do not separate them.</b></div><div class="credit">Concept: B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q4" aria-label="Doubt about question 4"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p3">‹ Prev</label><label class="btn primary" for="p5">Next ›</label></div>
+</section>
+<section class="q card" id="q5" data-s="Anatomy">
+<div class="meta"><span class="qno">Question 5 of 10</span><span><span class="tag">Anatomy</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A fish bone lodged in the right piriform fossa is removed with forceps under local anaesthesia, with some mucosal tearing. Afterwards the patient&#x27;s voice is normal, but he coughs and chokes when drinking because liquid enters the laryngeal inlet without him feeling it. Which nerve has most likely been injured?</div>
+<div class="opts"><input type="radio" class="ans w s1" name="D1207t-05" id="a5_0" value="D1207t-05 | Anatomy | Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch | chose A: The glossopharyngeal nerve, which gives sensation to the vocal folds | correct C: The internal laryngeal nerve, which runs just beneath the mucosa of the piriform recess and gives sensation to the larynx above the vocal folds | WRONG" data-tag="D1207t-05 Anatomy: Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch"><label class="opt" for="a5_0"><span class="l">A</span><span class="t">The glossopharyngeal nerve, which gives sensation to the vocal folds</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1207t-05" id="a5_1" value="D1207t-05 | Anatomy | Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch | chose B: The recurrent laryngeal nerve, which supplies all intrinsic muscles except cricothyroid | correct C: The internal laryngeal nerve, which runs just beneath the mucosa of the piriform recess and gives sensation to the larynx above the vocal folds | WRONG" data-tag="D1207t-05 Anatomy: Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch"><label class="opt" for="a5_1"><span class="l">B</span><span class="t">The recurrent laryngeal nerve, which supplies all intrinsic muscles except cricothyroid</span><span class="m"></span></label>
+<input type="radio" class="ans c s1" name="D1207t-05" id="a5_2" value="D1207t-05 | Anatomy | Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch | chose C: The internal laryngeal nerve, which runs just beneath the mucosa of the piriform recess and gives sensation to the larynx above the vocal folds | correct C: The internal laryngeal nerve, which runs just beneath the mucosa of the piriform recess and gives sensation to the larynx above the vocal folds | RIGHT" data-tag="D1207t-05 Anatomy: Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch"><label class="opt" for="a5_2"><span class="l">C</span><span class="t">The internal laryngeal nerve, which runs just beneath the mucosa of the piriform recess and gives sensation to the larynx above the vocal folds</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1207t-05" id="a5_3" value="D1207t-05 | Anatomy | Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch | chose D: The external laryngeal nerve, which supplies the cricothyroid muscle | correct C: The internal laryngeal nerve, which runs just beneath the mucosa of the piriform recess and gives sensation to the larynx above the vocal folds | WRONG" data-tag="D1207t-05 Anatomy: Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch"><label class="opt" for="a5_3"><span class="l">D</span><span class="t">The external laryngeal nerve, which supplies the cricothyroid muscle</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. The internal laryngeal nerve, which runs just beneath the mucosa of the piriform recess and gives sensation to the larynx above the vocal folds</div>
+<div class="expl"><h4>Explanation</h4><p>The internal laryngeal branch of the superior laryngeal nerve pierces the thyrohyoid membrane with the superior laryngeal artery and runs just under the mucous membrane of the piriform recess. It supplies sensation to the laryngeal mucosa above the vocal folds, which triggers the protective cough. Damage gives silent or poorly sensed aspiration with a normal voice. It is also why local anaesthetic placed in the piriform fossa anaesthetises the upper larynx. The external laryngeal nerve supplies cricothyroid; injury (classically at the superior thyroid pedicle) causes loss of high pitch and voice fatigue, not sensory loss. This is the internal-versus-external slip from D1203-04, from the opposite side. The recurrent laryngeal nerve would cause hoarseness from a paralysed cord; its sensory field is below the vocal folds. The glossopharyngeal nerve supplies the pharynx and the posterior third of the tongue, not the vocal folds.</p><div class="one"><b>One-liner to remember: Internal laryngeal = sensory above the cords (lies under piriform recess mucosa) → silent aspiration, normal voice. External = cricothyroid → high pitch lost.</b></div><div class="credit">Concept: Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q5" aria-label="Doubt about question 5"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p4">‹ Prev</label><label class="btn primary" for="p6">Next ›</label></div>
+</section>
+<section class="q card" id="q6" data-s="Psychiatry">
+<div class="meta"><span class="qno">Question 6 of 10</span><span><span class="tag">Psychiatry</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 24-year-old man is brought by his family with a 5-month illness. The psychiatry resident lists four features from the interview. Which ONE is a Schneiderian first-rank symptom?</div>
+<div class="opts"><input type="radio" class="ans w s8" name="D1207t-06" id="a6_0" value="D1207t-06 | Psychiatry | Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect | chose A: He answers in a few words after long pauses, and his face shows almost no emotion | correct D: He saw a red car parked outside the hospital and at that instant &#x27;knew&#x27; he had been chosen to lead a revolution | WRONG" data-tag="D1207t-06 Psychiatry: Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect"><label class="opt" for="a6_0"><span class="l">A</span><span class="t">He answers in a few words after long pauses, and his face shows almost no emotion</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1207t-06" id="a6_1" value="D1207t-06 | Psychiatry | Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect | chose B: He is convinced the police are following him and tapping his phone to arrest him | correct D: He saw a red car parked outside the hospital and at that instant &#x27;knew&#x27; he had been chosen to lead a revolution | WRONG" data-tag="D1207t-06 Psychiatry: Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect"><label class="opt" for="a6_1"><span class="l">B</span><span class="t">He is convinced the police are following him and tapping his phone to arrest him</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1207t-06" id="a6_2" value="D1207t-06 | Psychiatry | Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect | chose C: A voice tells him directly, &#x27;You are useless, go and jump off the roof&#x27; | correct D: He saw a red car parked outside the hospital and at that instant &#x27;knew&#x27; he had been chosen to lead a revolution | WRONG" data-tag="D1207t-06 Psychiatry: Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect"><label class="opt" for="a6_2"><span class="l">C</span><span class="t">A voice tells him directly, &#x27;You are useless, go and jump off the roof&#x27;</span><span class="m"></span></label>
+<input type="radio" class="ans c s8" name="D1207t-06" id="a6_3" value="D1207t-06 | Psychiatry | Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect | chose D: He saw a red car parked outside the hospital and at that instant &#x27;knew&#x27; he had been chosen to lead a revolution | correct D: He saw a red car parked outside the hospital and at that instant &#x27;knew&#x27; he had been chosen to lead a revolution | RIGHT" data-tag="D1207t-06 Psychiatry: Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect"><label class="opt" for="a6_3"><span class="l">D</span><span class="t">He saw a red car parked outside the hospital and at that instant &#x27;knew&#x27; he had been chosen to lead a revolution</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. He saw a red car parked outside the hospital and at that instant &#x27;knew&#x27; he had been chosen to lead a revolution</div>
+<div class="expl"><h4>Explanation</h4><p>Delusional perception is the only delusion on Schneider&#x27;s first-rank list. It has two stages: a normal perception (a red car, a traffic light, a cough) and then a sudden, fully formed delusional meaning that has no logical link to what was seen. That is the red-car statement. The voice that says &#x27;You are useless, go and jump&#x27; talks TO him in the second person; first-rank voices talk ABOUT him in the third person (arguing about him or giving a running commentary), or speak his own thoughts aloud (thought echo). Command voices are common and dangerous, but they are not first-rank. Being followed and phone-tapped is a plain persecutory delusion. However fixed it is, it is not first-rank. Few words, long pauses and an emotionless face are alogia and flat affect, negative symptoms. They matter for prognosis but are not on the list; this is the same trap as D1203-19. First-rank list: thought echo, third-person voices (arguing or commentary), thought insertion, withdrawal and broadcasting, passivity (made feelings, impulses, acts, somatic passivity), and delusional perception.</p><div class="one"><b>One-liner to remember: Delusional perception = normal percept + sudden unrelated delusional meaning = FRS. Second-person commands, persecutory delusions, negatives = NOT FRS.</b></div><div class="credit">Concept: Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q6" aria-label="Doubt about question 6"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p5">‹ Prev</label><label class="btn primary" for="p7">Next ›</label></div>
+</section>
+<section class="q card" id="q7" data-s="FMT">
+<div class="meta"><span class="qno">Question 7 of 10</span><span><span class="tag">FMT</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 35-year-old man drank dimethoate (a dimethyl organophosphate) 2 days ago at a remote village and was given only atropine. At the district hospital, a resident plans to start a pralidoxime infusion now &#x27;to reactivate the enzyme&#x27;. Why is pralidoxime started at this point unlikely to help?</div>
+<div class="opts"><input type="radio" class="ans w s3" name="D1207t-07" id="a7_0" value="D1207t-07 | FMT | OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate) | chose A: Pralidoxime does not cross the blood–brain barrier, so it cannot act on any synapse | correct C: The phosphorylated acetylcholinesterase has undergone ageing (loss of an alkyl group), after which an oxime can no longer reactivate it | WRONG" data-tag="D1207t-07 FMT: OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate)"><label class="opt" for="a7_0"><span class="l">A</span><span class="t">Pralidoxime does not cross the blood–brain barrier, so it cannot act on any synapse</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1207t-07" id="a7_1" value="D1207t-07 | FMT | OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate) | chose B: Dimethoate is a carbamate, and oximes are not effective in carbamate poisoning | correct C: The phosphorylated acetylcholinesterase has undergone ageing (loss of an alkyl group), after which an oxime can no longer reactivate it | WRONG" data-tag="D1207t-07 FMT: OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate)"><label class="opt" for="a7_1"><span class="l">B</span><span class="t">Dimethoate is a carbamate, and oximes are not effective in carbamate poisoning</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="D1207t-07" id="a7_2" value="D1207t-07 | FMT | OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate) | chose C: The phosphorylated acetylcholinesterase has undergone ageing (loss of an alkyl group), after which an oxime can no longer reactivate it | correct C: The phosphorylated acetylcholinesterase has undergone ageing (loss of an alkyl group), after which an oxime can no longer reactivate it | RIGHT" data-tag="D1207t-07 FMT: OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate)"><label class="opt" for="a7_2"><span class="l">C</span><span class="t">The phosphorylated acetylcholinesterase has undergone ageing (loss of an alkyl group), after which an oxime can no longer reactivate it</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1207t-07" id="a7_3" value="D1207t-07 | FMT | OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate) | chose D: Pralidoxime acts only at muscarinic receptors, which atropine has already blocked | correct C: The phosphorylated acetylcholinesterase has undergone ageing (loss of an alkyl group), after which an oxime can no longer reactivate it | WRONG" data-tag="D1207t-07 FMT: OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate)"><label class="opt" for="a7_3"><span class="l">D</span><span class="t">Pralidoxime acts only at muscarinic receptors, which atropine has already blocked</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. The phosphorylated acetylcholinesterase has undergone ageing (loss of an alkyl group), after which an oxime can no longer reactivate it</div>
+<div class="expl"><h4>Explanation</h4><p>Organophosphates phosphorylate the active site of acetylcholinesterase. An oxime such as pralidoxime can pull the phosphoryl group off and reactivate the enzyme, but only until the bound complex &#x27;ages&#x27;: it loses an alkyl group and becomes permanently stable. After ageing, recovery needs new enzyme to be made over days to weeks. Ageing is fastest with dimethyl compounds (dimethoate, about 3–4 hours) and slower with diethyl compounds (hours to days). So oximes must be given early to be of any use. Atropine blocks only muscarinic receptors; pralidoxime&#x27;s useful effect is on the enzyme, and clinically it matters most at nicotinic (neuromuscular) sites where atropine does nothing, so &#x27;muscarinic only&#x27; is backwards. Dimethoate is an organophosphate, not a carbamate (carbamates bind the enzyme reversibly and do not age). Pralidoxime crosses the blood–brain barrier poorly, but that limits central effects only; it still acts at peripheral synapses, so that is not the reason here.</p><div class="one"><b>One-liner to remember: Oxime works only before &#x27;ageing&#x27; of the OP–enzyme complex (dimethyl OPs age in hours). Atropine = muscarinic; oxime matters at nicotinic sites.</b></div><div class="credit">Concept: OP poisoning – pralidoxime fails if given late because phosphorylated AChE &#x27;ages&#x27; (dealkylation; fastest with dimethyl OPs such as dimethoate)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q7" aria-label="Doubt about question 7"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p6">‹ Prev</label><label class="btn primary" for="p8">Next ›</label></div>
+</section>
+<section class="q card" id="q8" data-s="Orthopedics">
+<div class="meta"><span class="qno">Question 8 of 10</span><span><span class="tag">Orthopedics</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 13-year-old obese boy has had a limp and pain in the left knee for 4 weeks. The knee examination is normal. When the left hip is flexed, the thigh rolls into external rotation, and internal rotation is lost. He can walk with a limp. AP and frog-leg lateral X-rays of the hips show that Klein&#x27;s line no longer cuts the left femoral epiphysis. What is the correct management?</div>
+<div class="opts"><input type="radio" class="ans w s6" name="D1207t-08" id="a8_0" value="D1207t-08 | Orthopedics | SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN) | chose A: Skin traction for 3 weeks to reduce the slip gradually, then mobilise | correct C: Stop weight-bearing and arrange in situ fixation of the epiphysis with a cannulated screw, without attempting to reduce the slip | WRONG" data-tag="D1207t-08 Orthopedics: SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN)"><label class="opt" for="a8_0"><span class="l">A</span><span class="t">Skin traction for 3 weeks to reduce the slip gradually, then mobilise</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1207t-08" id="a8_1" value="D1207t-08 | Orthopedics | SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN) | chose B: Closed manipulation under anaesthesia to reduce the slip, followed by a hip spica | correct C: Stop weight-bearing and arrange in situ fixation of the epiphysis with a cannulated screw, without attempting to reduce the slip | WRONG" data-tag="D1207t-08 Orthopedics: SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN)"><label class="opt" for="a8_1"><span class="l">B</span><span class="t">Closed manipulation under anaesthesia to reduce the slip, followed by a hip spica</span><span class="m"></span></label>
+<input type="radio" class="ans c s6" name="D1207t-08" id="a8_2" value="D1207t-08 | Orthopedics | SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN) | chose C: Stop weight-bearing and arrange in situ fixation of the epiphysis with a cannulated screw, without attempting to reduce the slip | correct C: Stop weight-bearing and arrange in situ fixation of the epiphysis with a cannulated screw, without attempting to reduce the slip | RIGHT" data-tag="D1207t-08 Orthopedics: SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN)"><label class="opt" for="a8_2"><span class="l">C</span><span class="t">Stop weight-bearing and arrange in situ fixation of the epiphysis with a cannulated screw, without attempting to reduce the slip</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1207t-08" id="a8_3" value="D1207t-08 | Orthopedics | SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN) | chose D: Rest, analgesia and physiotherapy for the knee, and review in 6 weeks | correct C: Stop weight-bearing and arrange in situ fixation of the epiphysis with a cannulated screw, without attempting to reduce the slip | WRONG" data-tag="D1207t-08 Orthopedics: SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN)"><label class="opt" for="a8_3"><span class="l">D</span><span class="t">Rest, analgesia and physiotherapy for the knee, and review in 6 weeks</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Stop weight-bearing and arrange in situ fixation of the epiphysis with a cannulated screw, without attempting to reduce the slip</div>
+<div class="expl"><h4>Explanation</h4><p>Slipped capital femoral epiphysis typically affects obese boys aged about 10–16. Hip pathology often refers pain to the knee along the obturator nerve, which is why the knee examination is normal. Obligatory external rotation on flexion (Drehmann sign) is classic. On the AP film Klein&#x27;s line (along the superior neck) normally cuts part of the epiphysis; in SCFE it misses it or cuts less of it, and the frog-leg lateral shows the slip best. A stable slip (child can walk) is pinned in situ with a single cannulated screw to stop further slipping. Forceful manipulation can tear the retinacular vessels and cause avascular necrosis of the femoral head, so it is avoided. Treating the knee misses the hip diagnosis and allows the slip to progress. Traction and gradual reduction carry the same AVN risk and delay fixation.</p><div class="one"><b>One-liner to remember: Adolescent knee pain = examine the hip. SCFE: Drehmann sign, Klein&#x27;s line → pin in situ, never manipulate.</b></div><div class="credit">Concept: SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q8" aria-label="Doubt about question 8"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p7">‹ Prev</label><label class="btn primary" for="p9">Next ›</label></div>
+</section>
+<section class="q card" id="q9" data-s="OBG">
+<div class="meta"><span class="qno">Question 9 of 10</span><span><span class="tag">OBG</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 26-year-old woman with severe pre-eclampsia (BP 162/108 mmHg on labetalol) delivers vaginally. Twenty minutes later she has an atonic PPH of 900 mL despite uterine massage and an oxytocin infusion. She has no history of asthma. Which drug is CONTRAINDICATED in her?</div>
+<div class="opts"><input type="radio" class="ans w s5" name="D1207t-09" id="a9_0" value="D1207t-09 | OBG | Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h | chose A: Misoprostol 800 µg sublingual | correct C: Methylergometrine 0.2 mg IM | WRONG" data-tag="D1207t-09 OBG: Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h"><label class="opt" for="a9_0"><span class="l">A</span><span class="t">Misoprostol 800 µg sublingual</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1207t-09" id="a9_1" value="D1207t-09 | OBG | Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h | chose B: Carboprost (15-methyl PGF2α) 250 µg IM | correct C: Methylergometrine 0.2 mg IM | WRONG" data-tag="D1207t-09 OBG: Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h"><label class="opt" for="a9_1"><span class="l">B</span><span class="t">Carboprost (15-methyl PGF2α) 250 µg IM</span><span class="m"></span></label>
+<input type="radio" class="ans c s5" name="D1207t-09" id="a9_2" value="D1207t-09 | OBG | Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h | chose C: Methylergometrine 0.2 mg IM | correct C: Methylergometrine 0.2 mg IM | RIGHT" data-tag="D1207t-09 OBG: Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h"><label class="opt" for="a9_2"><span class="l">C</span><span class="t">Methylergometrine 0.2 mg IM</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1207t-09" id="a9_3" value="D1207t-09 | OBG | Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h | chose D: Tranexamic acid 1 g IV | correct C: Methylergometrine 0.2 mg IM | WRONG" data-tag="D1207t-09 OBG: Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h"><label class="opt" for="a9_3"><span class="l">D</span><span class="t">Tranexamic acid 1 g IV</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Methylergometrine 0.2 mg IM</div>
+<div class="expl"><h4>Explanation</h4><p>Ergot alkaloids (ergometrine, methylergometrine) cause sustained smooth muscle contraction, including vascular smooth muscle, and can produce a sharp rise in BP, stroke or eclampsia. They are contraindicated in hypertension, pre-eclampsia and heart disease. Carboprost is the next line after oxytocin in this woman; its main contraindication is asthma (bronchospasm), which she does not have. Misoprostol is a usable alternative; side effects are shivering and fever, not hypertension. Tranexamic acid is not a uterotonic, but the WHO recommends 1 g IV within 3 hours of birth in any PPH; it is not contraindicated here. Watch the inverted stem: the question asks which is CONTRAINDICATED, not which works best.</p><div class="one"><b>One-liner to remember: PPH: ergometrine NO in hypertension/pre-eclampsia/heart disease; carboprost NO in asthma; TXA within 3 h.</b></div><div class="credit">Concept: Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q9" aria-label="Doubt about question 9"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p8">‹ Prev</label><label class="btn primary" for="p10">Next ›</label></div>
+</section>
+<section class="q card" id="q10" data-s="Medicine">
+<div class="meta"><span class="qno">Question 10 of 10</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 28-year-old woman has confirmed Gitelman syndrome (SLC12A3 variants). BP 98/62 mmHg. She has cramps and fatigue; K+ 2.9 mmol/L, Mg2+ 0.5 mmol/L, HCO3- 31 mmol/L. Which long-term plan is most appropriate?</div>
+<div class="opts"><input type="radio" class="ans c s4" name="D1207t-10" id="a10_0" value="D1207t-10 | Medicine | Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics | chose A: Liberal dietary salt, oral magnesium and potassium chloride supplements, adding amiloride or spironolactone only if hypokalaemia persists | correct A: Liberal dietary salt, oral magnesium and potassium chloride supplements, adding amiloride or spironolactone only if hypokalaemia persists | RIGHT" data-tag="D1207t-10 Medicine: Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics"><label class="opt" for="a10_0"><span class="l">A</span><span class="t">Liberal dietary salt, oral magnesium and potassium chloride supplements, adding amiloride or spironolactone only if hypokalaemia persists</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1207t-10" id="a10_1" value="D1207t-10 | Medicine | Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics | chose B: Furosemide, to correct the metabolic alkalosis by increasing bicarbonate excretion | correct A: Liberal dietary salt, oral magnesium and potassium chloride supplements, adding amiloride or spironolactone only if hypokalaemia persists | WRONG" data-tag="D1207t-10 Medicine: Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics"><label class="opt" for="a10_1"><span class="l">B</span><span class="t">Furosemide, to correct the metabolic alkalosis by increasing bicarbonate excretion</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1207t-10" id="a10_2" value="D1207t-10 | Medicine | Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics | chose C: A low-salt diet with an ACE inhibitor, to bring down her high renin and aldosterone | correct A: Liberal dietary salt, oral magnesium and potassium chloride supplements, adding amiloride or spironolactone only if hypokalaemia persists | WRONG" data-tag="D1207t-10 Medicine: Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics"><label class="opt" for="a10_2"><span class="l">C</span><span class="t">A low-salt diet with an ACE inhibitor, to bring down her high renin and aldosterone</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1207t-10" id="a10_3" value="D1207t-10 | Medicine | Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics | chose D: Low-dose hydrochlorothiazide, to reduce urinary calcium loss and protect her bones | correct A: Liberal dietary salt, oral magnesium and potassium chloride supplements, adding amiloride or spironolactone only if hypokalaemia persists | WRONG" data-tag="D1207t-10 Medicine: Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics"><label class="opt" for="a10_3"><span class="l">D</span><span class="t">Low-dose hydrochlorothiazide, to reduce urinary calcium loss and protect her bones</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Liberal dietary salt, oral magnesium and potassium chloride supplements, adding amiloride or spironolactone only if hypokalaemia persists</div>
+<div class="expl"><h4>Explanation</h4><p>Gitelman is loss of function of the thiazide-sensitive NCC in the distal convoluted tubule, so the patient behaves as if permanently on a thiazide: salt wasting, mild volume depletion, high renin and aldosterone, hypokalaemia, metabolic alkalosis, hypomagnesaemia and hypocalciuria. Treatment replaces what is lost: liberal salt, oral magnesium (correct Mg first, or K will not hold) and KCl. If K stays low, a potassium-sparing drug (amiloride, spironolactone or eplerenone) is added. A low-salt diet with an ACE inhibitor is wrong: the high renin is a correct response to salt loss, and salt restriction plus an ACE inhibitor in a woman with BP 98/62 worsens volume depletion and risks hypotension. Hydrochlorothiazide is wrong: it blocks the same transporter that is already broken, worsening salt, K and Mg loss. Furosemide is wrong: a loop diuretic causes more K and H+ loss and worsens the alkalosis.</p><div class="one"><b>One-liner to remember: Gitelman = built-in thiazide. Give salt + Mg + KCl, then amiloride/spironolactone. Never salt restriction, never thiazide or loop diuretic.</b></div><div class="credit">Concept: Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q10" aria-label="Doubt about question 10"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p9">‹ Prev</label><label class="btn primary" for="p11">Finish › Summary</label></div>
+</section>
+<section class="card" id="q11">
+ <div class="qno">Your result</div>
+ <div class="big"><span class="sum-r"></span> / 10 correct</div>
+ <div style="color:var(--muted)">Wrong: <b class="sum-w"></b> · Questions you haven't answered are not counted.</div>
+ <div class="row">
+  <label class="btn primary" for="rv">Review wrong answers</label>
+  <label class="btn" for="p1">Back to Q1</label>
+  <label class="btn rcopen" for="rc">Reset quiz</label>
+ </div>
+ <div class="rcbox card"><b>Reset all answers and start again?</b>
+  <div class="row"><button type="reset" class="btn danger" id="resetYes">Yes, reset</button><label class="btn" for="rc">Cancel</label></div></div>
+ <div class="send card"><b>Send my results to Grok Bot</b><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">Sends every answer (subject, concept, your option, correct option) and any doubts you typed, so your weak concepts can be analysed. You can send again any time; your progress here is kept.</div>
+  <button type="submit" class="btn primary" id="sendBtn">📤 Send my results</button>
+  <div class="sent-ok" id="sentOk">Sent! Tell Grok Bot to check your results.</div>
+  <div class="sent-err" id="sentErr">Couldn't send – check your internet and tap again, or copy your results below.</div>
+  <div id="copyResWrap" class="copy-res-wrap">
+    <button type="button" class="btn" id="copyResBtn">Copy results to paste in Grok Bot</button>
+    <div class="doubt-fb" id="copyResFb" aria-live="polite"></div>
+  </div></div>
+ <table><thead><tr><th>Subject</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Total</th></tr></thead><tbody><tr><td>Anaesthesia</td><td class="n ok"><span class="c-s0r"></span></td><td class="n bad"><span class="c-s0w"></span></td><td class="n">1</td></tr><tr><td>Anatomy</td><td class="n ok"><span class="c-s1r"></span></td><td class="n bad"><span class="c-s1w"></span></td><td class="n">1</td></tr><tr><td>Biochemistry</td><td class="n ok"><span class="c-s2r"></span></td><td class="n bad"><span class="c-s2w"></span></td><td class="n">1</td></tr><tr><td>FMT</td><td class="n ok"><span class="c-s3r"></span></td><td class="n bad"><span class="c-s3w"></span></td><td class="n">1</td></tr><tr><td>Medicine</td><td class="n ok"><span class="c-s4r"></span></td><td class="n bad"><span class="c-s4w"></span></td><td class="n">1</td></tr><tr><td>OBG</td><td class="n ok"><span class="c-s5r"></span></td><td class="n bad"><span class="c-s5w"></span></td><td class="n">1</td></tr><tr><td>Orthopedics</td><td class="n ok"><span class="c-s6r"></span></td><td class="n bad"><span class="c-s6w"></span></td><td class="n">1</td></tr><tr><td>PSM</td><td class="n ok"><span class="c-s7r"></span></td><td class="n bad"><span class="c-s7w"></span></td><td class="n">1</td></tr><tr><td>Psychiatry</td><td class="n ok"><span class="c-s8r"></span></td><td class="n bad"><span class="c-s8w"></span></td><td class="n">1</td></tr><tr><td>Surgery</td><td class="n ok"><span class="c-s9r"></span></td><td class="n bad"><span class="c-s9w"></span></td><td class="n">1</td></tr></tbody></table>
+ <p class="note">If "Review wrong answers" shows nothing, you have no wrong answers yet. Questions are on high-yield, frequently tested NEET PG topics (2020–2026 trends), not verbatim previous-year questions. Facts follow standard textbooks (Harrison, Robbins, KDT, Park, Bailey &amp; Love, Williams/DC Dutta, Nelson/Ghai, Khurana, Dhingra).</p>
+</section>
+</main>
+<div class="live">Score <b class="r"></b> correct · <b class="w"></b> wrong · out of 10</div>
+</form>
+<script>
+/* Optional enhancement. The quiz works without this script (pure HTML/CSS).
+   Saves answers + current question + review/palette state on every action and restores them on load.
+   Doubts are stored in a sibling localStorage key (resume key is never wiped). */
+(function(){try{
+ var f=document.getElementById("quiz"),K="neetpg_daily_20261207t_v1",DK=K+"_doubts",S=null;
+ try{S=window.localStorage;S.setItem(K+"_t","1");S.removeItem(K+"_t")}catch(e){S=null}
+ function quizName(){var el=f.querySelector('input[name="quiz"]');return el&&el.value?el.value:document.title}
+ function measureChrome(){
+  var live=document.querySelector(".live"),hd=document.querySelector(".hd");
+  if(live) document.documentElement.style.setProperty("--live-h",live.offsetHeight+"px");
+  if(hd) document.documentElement.style.setProperty("--hd-h",hd.offsetHeight+"px");
+ }
+ measureChrome();
+ window.addEventListener("resize",measureChrome);
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",measureChrome);window.visualViewport.addEventListener("scroll",measureChrome)}
+ /* iOS Safari scrolls a focused hidden radio into view and desyncs the visual
+    viewport, so the header/nav can be seen but not tapped. Blur those controls. */
+ document.addEventListener("focusin",function(e){
+  var t=e.target;
+  if(t&&(t.classList.contains("pg")||t.classList.contains("tg")||t.classList.contains("ans"))){try{t.blur()}catch(x){}}
+ },true);
+ function state(){var a={};f.querySelectorAll("input.ans:checked").forEach(function(i){var s=i.id.split("_");a[s[0]]=s[1]});
+  var p=f.querySelector("input.pg:checked");return {a:a,p:p?p.id:"p1",rv:document.getElementById("rv").checked,y:window.scrollY||0,ts:Date.now()}}
+ function save(){if(!S)return;try{S.setItem(K,JSON.stringify(state()))}catch(e){}}
+ function loadDoubts(){if(!S)return {};try{return JSON.parse(S.getItem(DK)||"{}")||{}}catch(e){return {}}}
+ function saveDoubts(d){if(!S)return;try{S.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function collectDoubts(){var d=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(!id)return;var v=(ta.value||"").trim();if(v)d[id]=v;else delete d[id]});return d}
+ function persistDoubts(){saveDoubts(collectDoubts())}
+ var d=null;if(S){try{d=JSON.parse(S.getItem(K)||"null")}catch(e){d=null}}
+ if(d&&d.a){for(var n in d.a){var el=document.getElementById(n+"_"+d.a[n]);if(el)el.checked=true}
+  var pg=document.getElementById(d.p);if(pg)pg.checked=true;
+  var rvEl=document.getElementById("rv");if(rvEl)rvEl.checked=!!d.rv;
+  var y=d.y||0;requestAnimationFrame(function(){window.scrollTo(0,y);measureChrome()})}
+ window.__resume={key:K,storage:!!S,restored:!!(d&&d.a)};
+ (function(){var db=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(id&&db[id])ta.value=db[id]})})();
+ function scrollTopSafe(){
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(x){}
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);measureChrome()});
+ }
+ function scrollResIntoView(r){
+  if(!r)return;
+  var hd=document.querySelector(".hd");
+  var topPad=(hd?hd.getBoundingClientRect().bottom:0)+8;
+  var sec=r.closest("section");
+  var qnav=sec?sec.querySelector(".qnav"):null;
+  var live=document.querySelector(".live");
+  var botPad=(live?live.getBoundingClientRect().height:50)+(qnav?qnav.getBoundingClientRect().height:60)+8;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var rect=r.getBoundingClientRect();
+  if(rect.top<topPad||rect.bottom>vh-botPad){
+   var y=window.scrollY+rect.top-topPad;
+   try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}
+  }
+ }
+ f.addEventListener("change",function(e){var t=e.target;
+  if(t.classList.contains("pg")){var tp=document.getElementById("tp");if(tp)tp.checked=false;scrollTopSafe()}
+  if(t.id==="tp"){requestAnimationFrame(function(){measureChrome();if(t.checked){var hd=document.querySelector(".hd");if(hd)hd.scrollIntoView({block:"start"})}})}
+  save();
+  if(t.classList.contains("ans")){var r=t.parentNode.querySelector(".res");setTimeout(function(){scrollResIntoView(r)},60)}});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){ta.value=""});if(S)try{S.removeItem(DK)}catch(e){}scrollTopSafe();save()},0)});
+ var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(save,300)},{passive:true});
+ var dtm=null;f.addEventListener("input",function(e){if(e.target&&e.target.classList.contains("doubt-ta")){clearTimeout(dtm);dtm=setTimeout(persistDoubts,200)}});
+ function textOf(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+ function qMeta(sec){
+  var chosen=sec.querySelector("input.ans:checked"),correct=sec.querySelector("input.ans.c");
+  function optLine(inp){if(!inp)return "(not answered)";var lab=inp.nextElementSibling;return (textOf(lab&&lab.querySelector(".l"))+". "+textOf(lab&&lab.querySelector(".t"))).replace(/^\. /,"")}
+  var cred=sec.querySelector(".expl .credit");
+  var concept=cred?textOf(cred).replace(/^Concept:\s*/,""):"";
+  return {id:sec.id,qno:textOf(sec.querySelector(".qno"))||sec.id,subject:sec.getAttribute("data-s")||textOf(sec.querySelector(".tag")),concept:concept,stem:textOf(sec.querySelector(".stem")),chose:optLine(chosen),correct:optLine(correct),right:!!(chosen&&chosen.classList.contains("c")),answered:!!chosen};
+ }
+ function doubtPrompt(sec,doubtText){
+  var m=qMeta(sec);
+  return ["I have a doubt from my NEET PG quiz. Please explain it clearly.","","Quiz: "+quizName(),"Question: "+m.qno,"Subject / concept: "+m.subject+(m.concept?" — "+m.concept:""),"","Question:",m.stem,"","I chose: "+m.chose,"Correct answer: "+m.correct,"","My doubt:",(doubtText||"").trim()||"(no text typed)","","Please answer this doubt in the context of this question."].join("\n");
+ }
+ function resultsText(){
+  var r=0,w=0,na=0,body=[];
+  f.querySelectorAll("section.q").forEach(function(sec){
+   var m=qMeta(sec),dv=((sec.querySelector(".doubt-ta")||{}).value||"").trim();
+   if(!m.answered){na++;body.push("","— "+m.qno+" ["+m.subject+"] NOT ATTEMPTED")}
+   else{if(m.right)r++;else w++;body.push("","— "+m.qno+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(m.right?"RIGHT":"WRONG"));body.push("  Stem: "+m.stem);body.push("  I chose: "+m.chose);body.push("  Correct: "+m.correct)}
+   if(dv)body.push("  Doubt: "+dv);
+  });
+  return ["NEET PG quiz results to analyse","","Quiz: "+quizName(),"Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n");
+ }
+ function copyText(text){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+ }
+ function flash(el,msg,ok){if(!el)return;el.textContent=msg;el.className="doubt-fb "+(ok?"ok":"err");el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none"},2500)}
+ f.addEventListener("click",function(e){
+  var btn=e.target.closest(".doubt-copy");if(!btn)return;e.preventDefault();
+  var box=btn.closest(".doubt"),sec=btn.closest("section"),ta=box&&box.querySelector(".doubt-ta"),fb=box&&box.querySelector(".doubt-fb");
+  persistDoubts();
+  copyText(doubtPrompt(sec,ta?ta.value:"")).then(function(ok){if(ok!==false)flash(fb,"Copied! Paste it in Grok Bot chat",true);else flash(fb,"Couldn't copy — long-press and copy the text",false)});
+ });
+ function fill(){
+  var all=f.querySelectorAll("section.q"),r=0,w=0,na=[],wc=[],ds=[];
+  persistDoubts();
+  all.forEach(function(s){var c=s.querySelector("input.ans:checked"),ta=s.querySelector(".doubt-ta"),dv=ta&&ta.value.trim();if(dv)ds.push(s.id+": "+dv);if(!c){na.push(s.id.replace("q","Q"));return}if(c.classList.contains("c"))r++;else{w++;wc.push(c.getAttribute("data-tag"))}});
+  var dt=new Date(),ist="";try{ist=dt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST | "}catch(x){}
+  var ts=document.getElementById("f_ts"),sc=document.getElementById("f_score"),fn=document.getElementById("f_na"),fw=document.getElementById("f_wc"),fd=document.getElementById("f_doubts");
+  if(ts)ts.value=ist+dt.toISOString();
+  if(sc)sc.value=r+" correct, "+w+" wrong, "+na.length+" not attempted (of "+all.length+")";
+  if(fn)fn.value=na.join(", ")||"none";
+  if(fw)fw.value=wc.join(" || ")||"none";
+  if(fd)fd.value=ds.length?ds.join(" || "):"none";
+ }
+ function showCopyFallback(on){var c=document.getElementById("copyResWrap");if(!c)return;if(on)c.classList.add("is-fallback");else c.classList.remove("is-fallback")}
+ f.addEventListener("submit",function(e){
+  try{fill()}catch(x){}
+  if(!window.fetch||!window.FormData)return;
+  e.preventDefault();
+  var b=document.getElementById("sendBtn"),ok=document.getElementById("sentOk"),er=document.getElementById("sentErr");
+  function done(success,msg){
+   try{clearTimeout(slow1)}catch(x){}
+   if(b){b.disabled=false;b.textContent=success?"📤 Send again":"📤 Send my results"}
+   if(ok){ok.style.display=success?"block":"none";if(success&&msg)ok.textContent=msg}
+   if(er){er.style.display=success?"none":"block";if(!success&&msg)er.textContent=msg}
+   if(!success)showCopyFallback(true);
+  }
+  if(b){b.disabled=true;b.textContent="Sending…"}
+  if(ok)ok.style.display="none";if(er)er.style.display="none";
+  var ac=typeof AbortController!=="undefined"?new AbortController():null;
+  var finished=false;
+  /*SLOW_SEND_PATCH*/var slow1=setTimeout(function(){if(!finished&&b)b.textContent="Sending… slow server, keep this page open (up to 1 min)"},6000);
+  var to=setTimeout(function(){if(finished)return;try{if(ac)ac.abort()}catch(x){}if(!ac&&!finished){finished=true;done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.")}},120000);
+  try{
+   var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
+   var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
+   var opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)};
+   if(ac)opts.signal=ac.signal;
+   fetch(url,opts).then(function(r){
+    var ct=(r.headers&&r.headers.get("content-type"))||"";
+    if(ct.indexOf("json")!==-1)return r.json();
+    return r.text().then(function(t){try{return JSON.parse(t)}catch(x){if(!r.ok)throw new Error("bad status");return {success:r.ok}}});
+   }).then(function(j){
+    var good=j&&(j.success===true||String(j.success).toLowerCase()==="true");
+    if(good){finished=true;done(true,"Sent! Tell Grok Bot to check your results.")}
+    else throw new Error("not success");
+   }).catch(function(){
+    if(finished)return;finished=true;
+    done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.");
+   }).then(function(){clearTimeout(to)});
+  }catch(err){finished=true;clearTimeout(to);done(false,"Couldn't send. Copy your results below and paste them in Grok Bot.")}
+ });
+ var copyBtn=document.getElementById("copyResBtn");
+ if(copyBtn)copyBtn.addEventListener("click",function(){
+  try{fill()}catch(x){}
+  var fb=document.getElementById("copyResFb");
+  copyText(resultsText()).then(function(ok){if(fb){fb.style.display="block";fb.className="doubt-fb "+(ok!==false?"ok":"err");fb.textContent=ok!==false?"Copied! Paste it in Grok Bot chat":"Couldn't copy automatically — long-press and copy."}});
+ });
+ window.addEventListener("pagehide",function(){save();persistDoubts()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();persistDoubts()}});
+}catch(e){}})();
+</script>
+</body>
+</html>

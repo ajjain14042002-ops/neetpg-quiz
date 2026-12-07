@@ -1,0 +1,142 @@
+[
+ {
+  "id": "D1207t-01",
+  "subject": "Surgery",
+  "concept": "CMS-style: Splenectomy vaccines – elective: at least 2 weeks before surgery; emergency: about 2 weeks after (or before discharge if follow-up is doubtful)",
+  "stem": "A 30-year-old man undergoes emergency splenectomy for a grade V splenic injury after a road traffic accident. When should he receive pneumococcal, Haemophilus influenzae type b and meningococcal vaccines?",
+  "options": {
+   "A": "Only after 6 months, once he has fully recovered from the trauma",
+   "B": "About 2 weeks after surgery, or before discharge if he may not return for follow-up",
+   "C": "They are not needed in adults, only in children under 5 years",
+   "D": "On the first postoperative day, because the immune response is best immediately after splenectomy"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1207t-02",
+  "subject": "PSM",
+  "concept": "Rabies exposure category – NOT needing RIG: nibbling of uncovered skin or a minor scratch without bleeding (Category II); bleeding scratch, lick on broken skin and bat contact are Category III",
+  "stem": "In an unvaccinated person, which of the following animal exposures does NOT need rabies immunoglobulin (vaccine alone is enough after wound washing)?",
+  "options": {
+   "A": "A pet puppy nibbled the uncovered forearm, leaving red marks but no bleeding",
+   "B": "A stray dog licked a fresh abrasion on the knee",
+   "C": "A single scratch from a stray cat that drew a drop of blood",
+   "D": "A bat flew into the bedroom and scratched the sleeping child's cheek"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1207t-03",
+  "subject": "Anaesthesia",
+  "concept": "CMS-style: Mallampati (Samsoon–Young) – class III = soft palate and base of uvula only; predicts difficult laryngoscopy",
+  "stem": "During a pre-anaesthetic check, a patient sitting upright opens the mouth fully and protrudes the tongue without saying 'aah'. Only the soft palate and the base of the uvula are visible; the faucial pillars and the rest of the uvula are hidden. What is the Mallampati class and its meaning?",
+  "options": {
+   "A": "Class I; the view is normal because the patient did not phonate",
+   "B": "Class II; it predicts an easy intubation",
+   "C": "Class III; it predicts difficult laryngoscopy and intubation, so a difficult-airway plan should be ready",
+   "D": "Class IV; only the hard palate is visible, so intubation will certainly fail"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1207t-04",
+  "subject": "Biochemistry",
+  "concept": "B12 vs folate deficiency – methylmalonic acid is raised only in B12 deficiency (methylmalonyl-CoA mutase); homocysteine is raised in both",
+  "stem": "A 58-year-old strict vegetarian has macrocytic anaemia (MCV 112 fL) and tingling in both feet. Serum B12 is borderline and red-cell folate is borderline. Which result most specifically shows that vitamin B12 deficiency is present?",
+  "options": {
+   "A": "Raised serum methylmalonic acid",
+   "B": "Raised serum LDH and indirect bilirubin",
+   "C": "Raised plasma homocysteine",
+   "D": "Hypersegmented neutrophils on the blood film"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1207t-05",
+  "subject": "Anatomy",
+  "concept": "Internal laryngeal nerve under the piriform recess mucosa – injury removes sensation above the vocal folds (aspiration, poor cough), voice normal; external branch = cricothyroid, high pitch",
+  "stem": "A fish bone lodged in the right piriform fossa is removed with forceps under local anaesthesia, with some mucosal tearing. Afterwards the patient's voice is normal, but he coughs and chokes when drinking because liquid enters the laryngeal inlet without him feeling it. Which nerve has most likely been injured?",
+  "options": {
+   "A": "The glossopharyngeal nerve, which gives sensation to the vocal folds",
+   "B": "The recurrent laryngeal nerve, which supplies all intrinsic muscles except cricothyroid",
+   "C": "The internal laryngeal nerve, which runs just beneath the mucosa of the piriform recess and gives sensation to the larynx above the vocal folds",
+   "D": "The external laryngeal nerve, which supplies the cricothyroid muscle"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1207t-06",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – delusional perception (normal percept, sudden private delusional meaning) vs second-person command voice, plain persecutory delusion and alogia/flat affect",
+  "stem": "A 24-year-old man is brought by his family with a 5-month illness. The psychiatry resident lists four features from the interview. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "He answers in a few words after long pauses, and his face shows almost no emotion",
+   "B": "He is convinced the police are following him and tapping his phone to arrest him",
+   "C": "A voice tells him directly, 'You are useless, go and jump off the roof'",
+   "D": "He saw a red car parked outside the hospital and at that instant 'knew' he had been chosen to lead a revolution"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1207t-07",
+  "subject": "FMT",
+  "concept": "OP poisoning – pralidoxime fails if given late because phosphorylated AChE 'ages' (dealkylation; fastest with dimethyl OPs such as dimethoate)",
+  "stem": "A 35-year-old man drank dimethoate (a dimethyl organophosphate) 2 days ago at a remote village and was given only atropine. At the district hospital, a resident plans to start a pralidoxime infusion now 'to reactivate the enzyme'. Why is pralidoxime started at this point unlikely to help?",
+  "options": {
+   "A": "Pralidoxime does not cross the blood–brain barrier, so it cannot act on any synapse",
+   "B": "Dimethoate is a carbamate, and oximes are not effective in carbamate poisoning",
+   "C": "The phosphorylated acetylcholinesterase has undergone ageing (loss of an alkyl group), after which an oxime can no longer reactivate it",
+   "D": "Pralidoxime acts only at muscarinic receptors, which atropine has already blocked"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1207t-08",
+  "subject": "Orthopedics",
+  "concept": "SCFE – obese adolescent with knee pain and obligatory external rotation on hip flexion: in situ screw fixation; never forcibly reduce (AVN)",
+  "stem": "A 13-year-old obese boy has had a limp and pain in the left knee for 4 weeks. The knee examination is normal. When the left hip is flexed, the thigh rolls into external rotation, and internal rotation is lost. He can walk with a limp. AP and frog-leg lateral X-rays of the hips show that Klein's line no longer cuts the left femoral epiphysis. What is the correct management?",
+  "options": {
+   "A": "Skin traction for 3 weeks to reduce the slip gradually, then mobilise",
+   "B": "Closed manipulation under anaesthesia to reduce the slip, followed by a hip spica",
+   "C": "Stop weight-bearing and arrange in situ fixation of the epiphysis with a cannulated screw, without attempting to reduce the slip",
+   "D": "Rest, analgesia and physiotherapy for the knee, and review in 6 weeks"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1207t-09",
+  "subject": "OBG",
+  "concept": "Atonic PPH in severe pre-eclampsia – ergometrine/methylergometrine CONTRAINDICATED (hypertension); carboprost avoided in asthma; tranexamic acid within 3 h",
+  "stem": "A 26-year-old woman with severe pre-eclampsia (BP 162/108 mmHg on labetalol) delivers vaginally. Twenty minutes later she has an atonic PPH of 900 mL despite uterine massage and an oxytocin infusion. She has no history of asthma. Which drug is CONTRAINDICATED in her?",
+  "options": {
+   "A": "Misoprostol 800 µg sublingual",
+   "B": "Carboprost (15-methyl PGF2α) 250 µg IM",
+   "C": "Methylergometrine 0.2 mg IM",
+   "D": "Tranexamic acid 1 g IV"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1207t-10",
+  "subject": "Medicine",
+  "concept": "Gitelman long-term management – liberal salt + oral Mg + KCl (add amiloride/spironolactone if needed); never salt restriction, thiazides or loop diuretics",
+  "stem": "A 28-year-old woman has confirmed Gitelman syndrome (SLC12A3 variants). BP 98/62 mmHg. She has cramps and fatigue; K+ 2.9 mmol/L, Mg2+ 0.5 mmol/L, HCO3- 31 mmol/L. Which long-term plan is most appropriate?",
+  "options": {
+   "A": "Liberal dietary salt, oral magnesium and potassium chloride supplements, adding amiloride or spironolactone only if hypokalaemia persists",
+   "B": "Furosemide, to correct the metabolic alkalosis by increasing bicarbonate excretion",
+   "C": "A low-salt diet with an ACE inhibitor, to bring down her high renin and aldosterone",
+   "D": "Low-dose hydrochlorothiazide, to reduce urinary calcium loss and protect her bones"
+  },
+  "correct": "A",
+  "image": null
+ }
+]
