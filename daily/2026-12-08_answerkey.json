@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1208-01",
+  "subject": "ENT",
+  "concept": "Vocal nodules – bilateral, symmetric at the junction of the anterior one-third and posterior two-thirds of the cords: first line is voice therapy and vocal hygiene; NOT immediate microlaryngeal excision",
+  "stem": "A 32-year-old primary school teacher has had hoarseness that worsens through the working week for 4 months. She does not smoke. Laryngoscopy shows small, symmetrical, whitish swellings on the free edge of both vocal cords at the junction of the anterior one-third and posterior two-thirds, with normal cord mobility. Which of the following is NOT appropriate as first-line management?",
+  "options": {
+   "A": "Treating coexisting laryngopharyngeal reflux, if present",
+   "B": "Vocal hygiene: avoid shouting and voice overuse, and keep well hydrated",
+   "C": "Voice therapy with a speech-language therapist",
+   "D": "Immediate microlaryngoscopic excision of both nodules"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1208-02",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – thought broadcasting (belief that his thoughts spread out so others know them) vs incongruous affect, second-person command voice and catatonic waxy flexibility",
+  "stem": "A 22-year-old student has had 6 months of social withdrawal and falling grades. On the ward, four observations are recorded. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "When the examiner raises his arm, he keeps it in that awkward position for several minutes",
+   "B": "He smiles and giggles while describing his grandmother's recent death",
+   "C": "He stops talking mid-sentence and says there is no point, because his thoughts leak out of his head and everyone in the room already knows them",
+   "D": "A voice says to him, 'Don't eat that food, it is poisoned'"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1208-03",
+  "subject": "Anatomy",
+  "concept": "Superior gluteal nerve palsy – gluteus medius/minimus weak: standing on the affected leg, the OPPOSITE side of the pelvis sags (positive Trendelenburg); nerve is purely motor; inferior gluteal = gluteus maximus (stairs, rising)",
+  "stem": "After a total hip replacement on the right through a lateral approach, a 60-year-old man has an injury to the right superior gluteal nerve. Which finding is expected?",
+  "options": {
+   "A": "When he stands on his right leg alone, the left side of his pelvis sags",
+   "B": "Loss of skin sensation over the lateral side of the right thigh",
+   "C": "Difficulty rising from a chair and climbing stairs because hip extension is weak",
+   "D": "When he stands on his left leg alone, the right side of his pelvis sags"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1208-04",
+  "subject": "FMT",
+  "concept": "OP poisoning – atropinisation endpoint is a clear chest (with HR >80, SBP >80, dry axillae); dilated pupils and tachycardia do not mean enough atropine – keep doubling the bolus every 5 min, then infuse",
+  "stem": "A 30-year-old farmer who drank an organophosphate is being treated in the emergency room. After several atropine boluses his pupils are now dilated and his heart rate is 118/min, but he still has crackles and wheeze over both lungs, copious oral secretions, wet axillae and BP 84/50 mmHg. What is the most appropriate next step?",
+  "options": {
+   "A": "Stop atropine, because dilated pupils and tachycardia show he is already fully atropinised",
+   "B": "Start an atropine infusion at 10–20% of the total dose given so far, without further boluses",
+   "C": "Give intravenous metoprolol to control the tachycardia before any more atropine",
+   "D": "Give the next atropine bolus at double the previous dose and keep doubling every 5 minutes until the chest is clear, then start an infusion"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1208-05",
+  "subject": "PSM",
+  "concept": "CMS-style: Secondary attack rate – numerator = cases within one incubation period after the primary case; denominator = susceptible contacts (exclude the primary case and anyone already immune)",
+  "stem": "A child develops measles in a family of 6 (the child plus 5 other members). One of the other 5 had measles in childhood. Within one incubation period, 2 more family members develop measles. What is the secondary attack rate?",
+  "options": {
+   "A": "40%",
+   "B": "50%",
+   "C": "60%",
+   "D": "33%"
+  },
+  "correct": "B",
+  "image": null
+ }
+]
