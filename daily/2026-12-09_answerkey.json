@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1209-01",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – thought insertion (alien thoughts placed by an outside agency) vs OCD obsessions (recognised as own), second-person command voice and alogia",
+  "stem": "A 24-year-old man is brought by his family with 8 months of withdrawal and odd behaviour. Four statements are recorded at interview. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "\"A voice keeps telling me, 'Go and jump from the terrace.'\"",
+   "B": "His answers are short, empty and slow, and he offers almost nothing on his own (poverty of speech)",
+   "C": "\"I keep getting thoughts that my hands are dirty. I know they come from my own mind and are silly, but I cannot stop them.\"",
+   "D": "\"The thoughts about my neighbour's daughter are not mine. The man upstairs is putting them into my head with a machine.\""
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1209-02",
+  "subject": "FMT",
+  "concept": "Methanol poisoning – optic nerve toxicity is due to formic acid (formate inhibits cytochrome c oxidase), not methanol itself or formaldehyde; folinic acid speeds formate clearance; oxalate is ethylene glycol",
+  "stem": "Six hours after drinking illicit liquor, a 40-year-old man complains of seeing 'as if in a snowstorm'. He has a high anion gap metabolic acidosis, and fundoscopy shows a hyperaemic, swollen optic disc. Which substance is mainly responsible for the damage to his optic nerve?",
+  "options": {
+   "A": "Formic acid (formate)",
+   "B": "Formaldehyde",
+   "C": "Methanol itself, acting directly on the retina",
+   "D": "Oxalic acid"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1209-03",
+  "subject": "Ophthalmology",
+  "concept": "Kayser–Fleischer ring EXCEPT stem – NOT pathognomonic of Wilson (also in chronic cholestasis such as PBC); copper in Descemet's membrane, near-universal in neurological Wilson, fades with chelation",
+  "stem": "A 19-year-old with tremor, dysarthria and falling school performance has a golden-brown ring at the edge of both corneas on slit-lamp examination. All of the following statements about this ring are true EXCEPT:",
+  "options": {
+   "A": "It is due to copper deposited in Descemet's membrane at the periphery of the cornea",
+   "B": "Its presence is pathognomonic of Wilson disease",
+   "C": "It is present in almost all patients with neurological Wilson disease",
+   "D": "It can fade or disappear with successful chelation therapy"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1209-04",
+  "subject": "Medicine",
+  "concept": "CMS-style: Lateral medullary (Wallenberg) syndrome – ipsilateral Horner, contralateral body pain/temperature loss, dysphagia/hoarseness (nucleus ambiguus); tongue deviation (XII) belongs to MEDIAL medullary syndrome",
+  "stem": "A 58-year-old hypertensive man develops sudden vertigo and unsteadiness. MRI shows an infarct of the left lateral medulla (vertebral artery / PICA territory). Consider the following findings:\n1. Left-sided Horner syndrome\n2. Loss of pain and temperature sensation over the right side of the body\n3. Deviation of the tongue to the left on protrusion\n4. Difficulty swallowing and a hoarse voice\nWhich of the above are expected?",
+  "options": {
+   "A": "1, 2 and 4 only",
+   "B": "2, 3 and 4 only",
+   "C": "1, 2 and 3 only",
+   "D": "1, 2, 3 and 4"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1209-05",
+  "subject": "Radiology",
+  "concept": "Golden S sign (reverse S sign of Golden) – right upper lobe collapse with a central hilar mass (bronchogenic carcinoma) vs luftsichel (LUL collapse), RML silhouette and effusion meniscus",
+  "stem": "A 63-year-old smoker has haemoptysis and weight loss. His PA chest X-ray shows a dense right upper zone opacity. The minor fissure is pulled upwards; its lateral part is concave downward, but its medial part bulges convexly around a rounded right hilar mass, so the edge forms a reversed 'S'. What does this sign indicate?",
+  "options": {
+   "A": "A right-sided pleural effusion with a meniscus at its upper edge",
+   "B": "Collapse of the left upper lobe, with the aerated superior segment of the lower lobe forming a crescent beside the aortic arch",
+   "C": "Right middle lobe consolidation that obscures the right heart border",
+   "D": "Collapse of the right upper lobe caused by a central obstructing mass, typically a bronchogenic carcinoma"
+  },
+  "correct": "D",
+  "image": null
+ }
+]
