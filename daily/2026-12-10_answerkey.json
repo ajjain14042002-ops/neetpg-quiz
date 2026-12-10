@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1210-01",
+  "subject": "OBG",
+  "concept": "Shoulder dystocia – CONTRAINDICATED: fundal pressure (worsens impaction, causes brachial plexus injury and uterine rupture); use McRoberts, suprapubic pressure, internal manoeuvres and posterior arm delivery",
+  "stem": "During a vaginal delivery of a macrosomic baby, the head delivers and then retracts against the perineum (turtle sign), and gentle axial traction fails to deliver the shoulders. Help has been called. Which of the following is CONTRAINDICATED?",
+  "options": {
+   "A": "Suprapubic pressure behind the anterior shoulder",
+   "B": "Fundal pressure",
+   "C": "Delivery of the posterior arm",
+   "D": "McRoberts manoeuvre (hyperflexion of the maternal hips against the abdomen)"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1210-02",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – third-person running commentary voice vs second-person command voice, alogia + flat affect and plain persecutory delusion",
+  "stem": "A 26-year-old man has had a psychotic illness for 6 months. Four findings are recorded at interview. Which ONE of them is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "He answers in one or two words after long pauses, and his face shows almost no change in expression",
+   "B": "He hears a man's voice describing what he is doing as he does it: 'Now he is getting up… now he is going to the kitchen… now he is picking up the knife.'",
+   "C": "He is convinced his neighbours have joined together to poison his food and drive him out",
+   "D": "He hears a voice speaking straight to him: 'You are useless. Go and cut yourself.'"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1210-03",
+  "subject": "Medicine",
+  "concept": "CMS-style: Snake bite (T086) – combination: unclotted 20WBCT = venom-induced consumption coagulopathy → ASV; neostigmine–atropine trial in cobra neuroparalysis; no tight tourniquet; children get the SAME ASV dose as adults",
+  "stem": "Regarding the management of snake bite in India, consider the following statements:\n1. Blood that does not clot in the 20-minute whole blood clotting test (20WBCT) after a viper bite indicates venom-induced coagulopathy, and anti-snake venom (ASV) should be given.\n2. In a cobra bite with ptosis and weakness, a trial of neostigmine (with atropine) may improve the neuromuscular weakness.\n3. A tight arterial tourniquet should be applied above the bite to stop venom spreading.\n4. Children should receive a smaller dose of ASV than adults, calculated by body weight.\nWhich of the statements given above is/are correct?",
+  "options": {
+   "A": "1, 2 and 4 only",
+   "B": "2, 3 and 4 only",
+   "C": "1 and 3 only",
+   "D": "1 and 2 only"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1210-04",
+  "subject": "PSM",
+  "concept": "Rabies Cat III bite from a vaccinated pet dog – start full PEP with RIG at once; 10-day observation of the dog only allows the course to be stopped later, it never delays PEP",
+  "stem": "A 6-year-old girl is bitten on the cheek by the family's pet dog. There is a single bite through the skin that bled. The dog was vaccinated against rabies 11 months ago, is healthy and can be watched at home. What is the MOST appropriate management?",
+  "options": {
+   "A": "Suture the wound at once for a good cosmetic result; give RIG only if the dog dies",
+   "B": "Wash the wound and give the vaccine alone, without RIG, because the dog is vaccinated and there is only one bite",
+   "C": "Wash the wound and watch the dog for 10 days; start PEP only if the dog becomes ill, because it is vaccinated",
+   "D": "Wash the wound with soap and running water for 15 minutes, infiltrate rabies immunoglobulin into the wound and start the vaccine today; keep the dog under observation for 10 days"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1210-05",
+  "subject": "Surgery",
+  "concept": "CMS-style: Thyroid FNAC limits (T124) – follicular neoplasm (Bethesda IV): FNAC cannot separate follicular adenoma from carcinoma because carcinoma is defined by capsular/vascular invasion → diagnostic lobectomy",
+  "stem": "A 38-year-old woman has a 2.5-cm solitary thyroid nodule. TSH is normal. FNAC is reported as 'follicular neoplasm' (Bethesda category IV). What is the MOST appropriate next step, and why?",
+  "options": {
+   "A": "Intraoperative frozen section, which reliably separates follicular adenoma from carcinoma",
+   "B": "Radioiodine scan; a cold nodule proves follicular carcinoma and needs total thyroidectomy",
+   "C": "Diagnostic lobectomy (hemithyroidectomy), because follicular carcinoma is diagnosed only by capsular or vascular invasion on histology of the whole nodule",
+   "D": "Repeat FNAC with more passes; enough cells will separate adenoma from carcinoma"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1210-06",
+  "subject": "PSM",
+  "concept": "Two screening tests in SERIES (both must be positive) – net sensitivity falls (product of sensitivities) and net specificity rises; parallel testing does the opposite",
+  "stem": "A screening programme uses Test A (sensitivity 90%, specificity 80%) followed by Test B (sensitivity 80%, specificity 90%) only in those positive on Test A. A person is labelled positive only if BOTH tests are positive. Assuming the tests are independent, what are the net sensitivity and net specificity of this strategy?",
+  "options": {
+   "A": "Net sensitivity 72%, net specificity 98%",
+   "B": "Net sensitivity 90%, net specificity 90%",
+   "C": "Net sensitivity 85%, net specificity 85%",
+   "D": "Net sensitivity 98%, net specificity 72%"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1210-07",
+  "subject": "Psychiatry",
+  "concept": "Bipolar I depression – NOT appropriate: antidepressant (SSRI) monotherapy, which risks a switch to mania and rapid cycling; use quetiapine, lurasidone, lamotrigine or lithium",
+  "stem": "A 29-year-old woman who was admitted with a manic episode 2 years ago now has 5 weeks of low mood, hypersomnia, poor concentration and hopelessness. She is not on any medicine now. Which of the following is NOT an appropriate first treatment?",
+  "options": {
+   "A": "Lurasidone",
+   "B": "Escitalopram on its own",
+   "C": "Lamotrigine (titrated slowly)",
+   "D": "Quetiapine"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1210-08",
+  "subject": "Anaesthesia",
+  "concept": "Interscalene brachial plexus block – ipsilateral phrenic nerve block (hemidiaphragmatic paresis) occurs in almost 100% at standard volumes; avoid in severe COPD or contralateral diaphragm palsy",
+  "stem": "A 70-year-old man with severe COPD (FEV1 32% predicted, on home oxygen) is listed for shoulder arthroscopy. A junior suggests an interscalene brachial plexus block so that general anaesthesia can be avoided. Which complication of the interscalene block is the MAIN reason it is risky in THIS patient?",
+  "options": {
+   "A": "Hoarseness from recurrent laryngeal nerve block",
+   "B": "Horner syndrome from spread to the cervical sympathetic chain",
+   "C": "Pneumothorax, which is the commonest complication of this approach",
+   "D": "Ipsilateral phrenic nerve block, causing hemidiaphragmatic paresis in nearly all patients at standard volumes"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1210-09",
+  "subject": "Pharmacology",
+  "concept": "Azathioprine with allopurinol – if the combination cannot be avoided, cut azathioprine to about one quarter of the dose and monitor blood counts closely (xanthine oxidase blocks 6-MP inactivation)",
+  "stem": "A 52-year-old renal-transplant recipient on azathioprine 100 mg daily, tacrolimus and prednisolone has recurrent gout. The team decides allopurinol is essential. What is the CORRECT adjustment?",
+  "options": {
+   "A": "Use febuxostat instead of allopurinol, because febuxostat does not affect azathioprine",
+   "B": "No change is needed; allopurinol interacts with 6-mercaptopurine, not with azathioprine",
+   "C": "Reduce azathioprine to about one quarter of the dose (25 mg daily) and check full blood counts frequently, or switch azathioprine to mycophenolate",
+   "D": "Increase azathioprine, because allopurinol speeds up its breakdown and lowers its levels"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1210-10",
+  "subject": "Medicine",
+  "concept": "Gitelman mimic – surreptitious thiazide use reproduces NCC blockade exactly (high urine Cl, low urine Ca, low Mg, high renin); only a urine diuretic screen separates them",
+  "stem": "A 24-year-old fashion model has fatigue and cramps. BP 98/62 mmHg. K+ 2.9 mmol/L, HCO3- 31 mmol/L, Mg2+ 0.55 mmol/L. Spot urine Cl- 70 mmol/L (high), urine calcium/creatinine ratio LOW. Plasma renin and aldosterone are both high. Gitelman syndrome is suspected, but her friend says she 'takes water pills to look thin'. Which test BEST separates Gitelman syndrome from secret thiazide use?",
+  "options": {
+   "A": "Plasma renin and aldosterone – both are high in Gitelman but suppressed by thiazides",
+   "B": "Spot urine chloride – it is high in Gitelman but low with thiazide use",
+   "C": "Urine diuretic screen (ideally on more than one sample, as use may be intermittent)",
+   "D": "Urine calcium/creatinine ratio – it is low in Gitelman but high with thiazide use"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1210-11",
+  "subject": "Pediatrics",
+  "concept": "Bilious vomiting in a neonate – malrotation with midgut volvulus until proven otherwise; urgent upper GI contrast study (or laparotomy if unstable), a soft abdomen and normal X-ray do not reassure",
+  "stem": "A 4-day-old term baby who had been feeding well suddenly starts vomiting bright green fluid four times in 3 hours. He is alert, the abdomen is soft and NOT distended, and he passed meconium on day 1. A plain abdominal X-ray shows little gas beyond the stomach and duodenum but is otherwise unremarkable. What is the MOST appropriate next step?",
+  "options": {
+   "A": "Reassure; this is gastro-oesophageal reflux, which is common in newborns",
+   "B": "Urgent upper GI contrast study to look for malrotation with midgut volvulus (a duodenojejunal flexure right of the midline or a corkscrew duodenum), with surgical review now",
+   "C": "Pass a nasogastric tube and observe for 24 hours, because a soft, non-distended abdomen excludes a surgical cause",
+   "D": "Abdominal ultrasound for pyloric stenosis and feeding advice if normal"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1210-12",
+  "subject": "Medicine",
+  "concept": "CMS-style: Light's criteria pitfall (T060) – in heart failure after diuresis, a transudate can meet an exudate criterion; a serum–pleural fluid albumin gradient >1.2 g/dL confirms a transudate",
+  "stem": "A 72-year-old man with known heart failure has had bilateral pleural effusions treated with IV furosemide for 4 days. A diagnostic tap of the right side shows: pleural protein 3.4 g/dL (serum 6.0 g/dL), pleural LDH 120 U/L (serum 300 U/L; upper limit of normal for serum 220 U/L), pleural albumin 1.6 g/dL (serum 3.2 g/dL). By Light's criteria the protein ratio is 0.57. What is the BEST interpretation?",
+  "options": {
+   "A": "Probably a transudate from heart failure, made to look like an exudate by diuresis; the serum–pleural albumin gradient of 1.6 g/dL (>1.2) supports a transudate",
+   "B": "Exudate; malignancy must be excluded with cytology and thoracoscopy",
+   "C": "Neither, because Light's criteria call an exudate only when ALL three criteria are met",
+   "D": "Exudate; a parapneumonic effusion is likely, so check pleural pH and start antibiotics"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1210-13",
+  "subject": "Microbiology",
+  "concept": "HBeAg-negative chronic hepatitis B (precore/basal-core-promoter mutant) – HBeAg negative with anti-HBe but HBV DNA >2000 IU/mL and raised ALT = active disease needing treatment, not an inactive carrier",
+  "stem": "A 46-year-old man has been HBsAg-positive for 3 years. HBeAg negative, anti-HBe positive, IgM anti-HBc negative. HBV DNA 2 × 10^5 IU/mL. ALT 96 U/L (twice the upper limit) on two occasions 3 months apart. Elastography shows significant fibrosis. What is the CORRECT interpretation and plan?",
+  "options": {
+   "A": "Resolved infection after e-antigen seroconversion; no follow-up is needed",
+   "B": "HBeAg-negative chronic hepatitis B (precore or core-promoter mutant virus still replicating); start long-term tenofovir or entecavir",
+   "C": "Inactive HBsAg carrier, because seroconversion to anti-HBe means replication has stopped; monitor ALT once a year",
+   "D": "Acute hepatitis B in the window period; repeat serology in 6 weeks"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1210-14",
+  "subject": "FMT",
+  "concept": "OP poisoning – after doubling-dose atropine loading, maintain with an infusion of 10–20% of the total loading dose per hour (not small bradycardia-style boluses, not stopping)",
+  "stem": "A 35-year-old farmer with chlorpyrifos poisoning is being atropinised. Starting with 3 mg IV and doubling the dose every 5 minutes, a total of 21 mg (3 + 6 + 12 mg) has been given. His chest is now clear on auscultation, HR 98/min, SBP 110 mmHg, axillae dry, and pupils no longer pinpoint. What is the BEST next step with atropine?",
+  "options": {
+   "A": "Start an infusion of 21 mg per hour, so that the full loading dose is repeated every hour",
+   "B": "Stop atropine now; the end-points are reached, and more atropine will only cause toxicity",
+   "C": "Start an atropine infusion of about 2–4 mg per hour (10–20% of the total loading dose each hour) and reassess often, titrating to chest signs, HR and BP",
+   "D": "Give 0.5 mg IV boluses only if the heart rate falls below 60/min, as for symptomatic bradycardia"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1210-15",
+  "subject": "Medicine",
+  "concept": "Heparin-induced thrombocytopenia (type II) – stop ALL heparin including LMWH and flushes, start a non-heparin anticoagulant (argatroban/fondaparinux/DOAC); no platelet transfusion; no warfarin until platelets recover",
+  "stem": "A 64-year-old man on unfractionated heparin after hip replacement has a platelet count of 95 × 10^9/L on day 7 (it was 260 × 10^9/L before surgery). He now has a swollen left calf with DVT on Doppler. He has no bleeding. The 4T score is high and the PF4–heparin antibody test has been sent. What is the BEST immediate management?",
+  "options": {
+   "A": "Stop heparin and give a platelet transfusion before starting any anticoagulant",
+   "B": "Stop all heparin (including flushes) and start a non-heparin anticoagulant such as argatroban or fondaparinux at a treatment dose",
+   "C": "Stop heparin and start warfarin today, so that he is on long-term anticoagulation quickly",
+   "D": "Switch unfractionated heparin to enoxaparin at a treatment dose"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1210-16",
+  "subject": "Orthopedics",
+  "concept": "Extension supracondylar fracture – direction of displacement predicts the nerve: posteromedial displacement of the distal fragment puts the RADIAL nerve at risk; posterolateral puts the median/AIN and brachial artery at risk",
+  "stem": "A 7-year-old falls on his outstretched hand. The lateral X-ray shows a completely displaced extension-type supracondylar fracture (Gartland III), and the AP view shows the distal fragment displaced POSTEROMEDIALLY, with the proximal fragment's sharp end pushed laterally. Which nerve is MOST at risk in THIS displacement pattern?",
+  "options": {
+   "A": "Ulnar nerve",
+   "B": "Anterior interosseous nerve",
+   "C": "Axillary nerve",
+   "D": "Radial nerve"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1210-17",
+  "subject": "Pediatrics",
+  "concept": "Hepatic Wilson disease in a child – KF ring is often ABSENT (only about half of hepatic presentations), so its absence never excludes Wilson; Coombs-negative haemolysis with acute liver failure is a classic clue",
+  "stem": "An 11-year-old boy has 2 weeks of jaundice. Hb 7.8 g/dL with reticulocytes 9%, direct Coombs test negative. AST 420 U/L, ALT 160 U/L, total bilirubin 16 mg/dL, ALP LOW for age. INR 2.3. Viral hepatitis markers are negative. Careful slit-lamp examination shows NO Kayser–Fleischer ring. Which statement is CORRECT?",
+  "options": {
+   "A": "Coombs-negative haemolysis points to G6PD deficiency rather than copper, so Wilson disease is unlikely",
+   "B": "With no KF ring, copper is still held in the liver, so free serum copper will be low and the urine copper test is unhelpful",
+   "C": "Wilson disease is excluded, because a KF ring is present in almost every patient with Wilson disease",
+   "D": "A normal slit-lamp examination does not exclude Wilson disease here; send serum ceruloplasmin and a 24-hour urinary copper (and consider liver copper) urgently"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1210-18",
+  "subject": "Ophthalmology",
+  "concept": "Ischaemic CRVO (diffuse four-quadrant haemorrhages, extensive capillary non-perfusion) – neovascular glaucoma at about 3 months ('100-day glaucoma'); treat the cause with panretinal photocoagulation plus anti-VEGF, not iridotomy or pilocarpine",
+  "stem": "A 66-year-old hypertensive man had sudden painless loss of vision in the right eye to finger counting. His fundus photograph (a) and fluorescein angiogram (b) are shown; the angiogram also showed widespread capillary non-perfusion. He missed follow-up. He returns 3 months later with a painful red right eye, IOP 52 mmHg and new vessels on the iris and in the angle. Which treatment addresses the CAUSE of this new problem?",
+  "options": {
+   "A": "Laser peripheral iridotomy, as for primary angle-closure glaucoma",
+   "B": "Topical pilocarpine 2% four times daily to open the angle",
+   "C": "Topical steroid alone, as this is anterior uveitis with a raised IOP",
+   "D": "Panretinal photocoagulation (with intravitreal anti-VEGF), to remove the ischaemic retina that is driving new vessel growth"
+  },
+  "correct": "D",
+  "image": "crvo_d"
+ },
+ {
+  "id": "D1210-19",
+  "subject": "Surgery",
+  "concept": "Phyllodes tumour – wide local excision with ≥1 cm margins; NO axillary surgery (spreads by blood, nodal metastasis is rare); enucleation like a fibroadenoma recurs",
+  "stem": "A 41-year-old woman has a breast lump that has grown from 2 cm to 7 cm in 4 months. It is smooth, mobile, and the overlying skin is stretched and shiny. Axillary nodes are not palpable. Core biopsy shows a borderline phyllodes tumour with a cellular stroma. What is the MOST appropriate surgery?",
+  "options": {
+   "A": "Wide local excision with sentinel lymph node biopsy",
+   "B": "Enucleation (shelling out) through a periareolar incision, as for a fibroadenoma",
+   "C": "Wide local excision aiming for a clear margin of at least 1 cm, without axillary surgery (mastectomy only if a clear margin cannot be achieved)",
+   "D": "Modified radical mastectomy with axillary clearance"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1210-20",
+  "subject": "Pathology",
+  "concept": "CMS-style: Stages of iron deficiency (T080) – ferritin falls FIRST (store depletion) while transferrin saturation, ZPP, Hb and MCV are still normal; then iron-deficient erythropoiesis; then microcytic anaemia",
+  "stem": "A 30-year-old man who has donated blood every 3 months for 4 years has routine tests: Hb 13.6 g/dL, MCV 87 fL, serum ferritin 9 ng/mL, transferrin saturation 24%, zinc protoporphyrin normal. Which stage of iron deficiency is he in?",
+  "options": {
+   "A": "No iron deficiency, because Hb and MCV are normal",
+   "B": "Iron-deficient erythropoiesis (stage 2)",
+   "C": "Iron-deficiency anaemia (stage 3)",
+   "D": "Iron depletion (stage 1): body iron stores are exhausted, but red-cell production is not yet iron-restricted"
+  },
+  "correct": "D",
+  "image": null
+ }
+]
