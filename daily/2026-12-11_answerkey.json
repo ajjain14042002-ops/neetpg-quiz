@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1211-01",
+  "subject": "Orthopedics",
+  "concept": "DDH by age – 6 to 18 months (or Pavlik failure): closed reduction under GA (arthrogram ± adductor tenotomy) and hip spica; Pavlik harness is for <6 months; open reduction ± osteotomy after ~18 months",
+  "stem": "A 9-month-old girl is brought because her mother noticed asymmetric thigh skin folds. Examination shows limited abduction of the left hip, an apparently shorter left thigh with the knees at different heights when both hips and knees are flexed (positive Galeazzi sign), and a negative Ortolani test. An X-ray confirms a dislocated left hip. What is the most appropriate treatment?",
+  "options": {
+   "A": "Closed reduction under general anaesthesia (with an arthrogram and adductor tenotomy if needed), then a hip spica cast",
+   "B": "Open reduction with a Salter innominate osteotomy",
+   "C": "Pavlik harness for 12 weeks, with weekly ultrasound checks",
+   "D": "Triple nappies and observation until she starts walking"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1211-02",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) – mean ±1 SD ≈ 68%, ±2 SD ≈ 95%, ±3 SD ≈ 99.7%; one tail beyond +2 SD ≈ 2.5% (exactly 2.3%)",
+  "stem": "In a survey of 1000 healthy adult women, haemoglobin is normally distributed with a mean of 12 g/dL and a standard deviation of 1 g/dL. About how many of these women would be expected to have a haemoglobin ABOVE 14 g/dL?",
+  "options": {
+   "A": "About 46",
+   "B": "About 23",
+   "C": "About 50",
+   "D": "About 160"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1211-03",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – delusional perception (normal perception, then a sudden unrelated delusional meaning) vs plain persecutory delusion, second-person command voice and catatonic mutism",
+  "stem": "A 24-year-old man is brought by his family after 4 months of increasingly odd behaviour. Four findings are recorded. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "He saw a crow land on the window sill this morning and at that instant knew, with complete certainty, that he had been chosen to lead a new religion",
+   "B": "A voice tells him, 'Don't trust your mother, leave the house now'",
+   "C": "He firmly believes his office colleagues are plotting to have him sacked and are reading his emails",
+   "D": "He has stopped speaking entirely and resists every attempt to move his arms"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1211-04",
+  "subject": "Medicine",
+  "concept": "Gitelman long-term management – NOT appropriate: dietary salt restriction (patients are salt-wasting and should take a liberal salt intake); Mg and K supplements are the cornerstone, add amiloride/spironolactone if hypokalaemia persists",
+  "stem": "A 25-year-old woman has confirmed Gitelman syndrome: BP 104/66 mmHg, K+ 2.9 mmol/L, Mg2+ 0.5 mmol/L, metabolic alkalosis, low urinary calcium, and genetic testing showing an SLC12A3 mutation. She asks about long-term treatment. Which of the following is NOT appropriate advice?",
+  "options": {
+   "A": "Take oral magnesium supplements every day, in divided doses",
+   "B": "Take oral potassium chloride supplements",
+   "C": "Restrict dietary salt so that less sodium reaches the distal tubule and less potassium is lost",
+   "D": "Add amiloride or spironolactone if hypokalaemia persists despite supplements"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1211-05",
+  "subject": "Dermatology",
+  "concept": "Type 2 lepra reaction (ENL) during MB-MDT – continue MDT unchanged and give oral prednisolone (neuritis present); never stop MDT for a reaction; differs from type 1 reversal reaction and dapsone hypersensitivity",
+  "stem": "A 28-year-old man with lepromatous leprosy is in the fourth month of multibacillary MDT. Over 3 days he develops fever, joint pains and crops of tender, red, evanescent nodules on the face and extensor surfaces of the arms and thighs. His old skin patches look unchanged, and his right ulnar nerve is thickened and tender with new tingling in the little finger. What is the most appropriate management?",
+  "options": {
+   "A": "Dapsone hypersensitivity syndrome: stop dapsone permanently and continue rifampicin and clofazimine",
+   "B": "Type 1 (reversal) reaction: stop MDT until the reaction settles, then restart it",
+   "C": "Type 2 lepra reaction (erythema nodosum leprosum): continue MDT unchanged and start oral prednisolone",
+   "D": "Type 2 lepra reaction: stop MDT, because the reaction is caused by the drugs"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
