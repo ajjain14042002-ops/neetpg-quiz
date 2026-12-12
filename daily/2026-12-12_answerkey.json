@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1212-01",
+  "subject": "Physiology",
+  "concept": "Aldosterone escape – primary hyperaldosteronism gives hypertension and hypokalaemia but no oedema, because pressure natriuresis and ANP limit sodium retention while K+ and H+ loss continue",
+  "stem": "A 38-year-old woman has BP 168/104 mmHg, K+ 2.8 mmol/L, bicarbonate 32 mmol/L, a high plasma aldosterone and a suppressed renin; CT shows a 1.5 cm left adrenal adenoma. There is no peripheral oedema. Which mechanism best explains the absence of oedema?",
+  "options": {
+   "A": "Aldosterone acts only on potassium secretion and does not cause any sodium retention",
+   "B": "After a few days of sodium retention, the raised blood pressure and atrial natriuretic peptide increase sodium excretion so sodium balance is restored (aldosterone escape), while potassium wasting continues",
+   "C": "The suppressed renin lowers angiotensin II, which blocks aldosterone's action on the collecting duct",
+   "D": "Hypokalaemia causes nephrogenic diabetes insipidus, and the resulting polyuria removes the excess sodium"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1212-02",
+  "subject": "PSM",
+  "concept": "CMS-style: Dependency ratio (T002) – (under-15 + 65 and over) / (15–64) × 100; not dependents / total population, not the young-age or old-age ratio alone",
+  "stem": "A district has 3,00,000 people aged under 15 years, 8,00,000 aged 15–64 years and 1,00,000 aged 65 years and over. What is its total dependency ratio?",
+  "options": {
+   "A": "50",
+   "B": "33.3",
+   "C": "37.5",
+   "D": "12.5"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1212-03",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – thought echo (hearing his own thoughts spoken aloud as he thinks them) vs second-person command voice, flat affect and catatonic posturing",
+  "stem": "A 27-year-old man with 5 months of social withdrawal is assessed. Four findings are recorded. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "Whenever he thinks something, he hears his own thought spoken aloud in the room at the same moment, word for word",
+   "B": "His face shows almost no emotion and his voice is monotonous, even when he talks about his father's death",
+   "C": "A loud male voice orders him, 'You are useless, go and cut yourself'",
+   "D": "He holds his arm raised above his head for over an hour, even after being asked to lower it"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1212-04",
+  "subject": "PSM",
+  "concept": "Normal distribution applied to a count – ONE tail beyond 2 SD ≈ 2.5% (not 5% for both tails, not 16% beyond 1 SD)",
+  "stem": "Haemoglobin in 400 healthy adult women in a survey follows a normal distribution with mean 13 g/dL and SD 1 g/dL. About how many of the 400 women will have a haemoglobin BELOW 11 g/dL?",
+  "options": {
+   "A": "About 1",
+   "B": "About 20",
+   "C": "About 64",
+   "D": "About 10"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1212-05",
+  "subject": "Biochemistry",
+  "concept": "Thiamine (TPP) enzymes EXCEPT – pyruvate carboxylase uses biotin; TPP serves PDH, α-ketoglutarate dehydrogenase and transketolase; glucose before thiamine can precipitate Wernicke",
+  "stem": "A 46-year-old man with chronic alcohol use is given IV 25% dextrose for a low glucose in the emergency department. Over the next hours he becomes confused, with nystagmus, bilateral lateral rectus palsy and a wide-based gait. The vitamin he lacks is the cofactor for all of the following enzymes EXCEPT:",
+  "options": {
+   "A": "Transketolase",
+   "B": "Pyruvate dehydrogenase",
+   "C": "Pyruvate carboxylase",
+   "D": "α-Ketoglutarate dehydrogenase"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
