@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1212x-01",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) – count BETWEEN two unequal cut-offs (−2 SD to +1 SD) = 100% − lower one-tail (2.5%) − upper one-tail (16%) ≈ 81.5%, a new one-tail test",
+  "stem": "Fasting plasma glucose in 1000 healthy adults in a survey follows a normal distribution with mean 90 mg/dL and SD 10 mg/dL. About how many of the 1000 adults will have a fasting glucose BETWEEN 70 and 100 mg/dL?",
+  "options": {
+   "A": "About 475",
+   "B": "About 185",
+   "C": "About 815",
+   "D": "About 340"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1212x-02",
+  "subject": "Surgery",
+  "concept": "Thyroidectomy – external branch of the superior laryngeal nerve at the superior thyroid pedicle: cricothyroid muscle, loss of high pitch and voice fatigue, speaking voice near normal; internal branch = aspiration, RLN = hoarseness",
+  "stem": "A 41-year-old woman has a total thyroidectomy for a multinodular goitre; the upper-pole vessels were ligated together well above the gland. Two weeks later her ordinary speaking voice sounds almost normal to her family, but she cannot sing high notes, her voice tires by evening, and she has a lower, monotonous pitch. She has no hoarseness, stridor, or coughing or choking when drinking. Which nerve was MOST likely injured, and at which step?",
+  "options": {
+   "A": "The external branch of the superior laryngeal nerve, while ligating the superior thyroid pedicle",
+   "B": "The recurrent laryngeal nerve, while ligating the inferior thyroid artery near the ligament of Berry",
+   "C": "The external branch of the superior laryngeal nerve, while ligating the inferior thyroid artery",
+   "D": "The internal branch of the superior laryngeal nerve, while ligating the superior thyroid pedicle"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1212x-03",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – somatic passivity (bodily sensations experienced as imposed by an outside force) vs second-person command voice, catatonic negativism and alogia with flat affect; hypochondriacal delusions are not passivity",
+  "stem": "A 25-year-old man has had a 6-month illness with social withdrawal and odd behaviour. Four findings are recorded at interview. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "He feels that his stomach is rotting away and full of worms, and cannot be persuaded otherwise",
+   "B": "He resists every attempt to move his limbs and stays rigid against the examiner's hands",
+   "C": "A male voice speaks to him directly: 'You are worthless, do not eat anything'",
+   "D": "He feels electric currents being pushed through his abdomen by a machine, and is certain the sensations are forced into his body from outside"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1212x-04",
+  "subject": "Medicine",
+  "concept": "Gitelman vs Bartter – the DRUG that reproduces each: Gitelman = chronic thiazide (NCC, DCT, low urine Ca, low Mg); Bartter = loop diuretic (NKCC2, TAL, high urine Ca); acetazolamide and amiloride do not fit",
+  "stem": "A 29-year-old woman has muscle cramps and fatigue. BP 100/64 mmHg. K+ 2.7 mmol/L, HCO3- 31 mmol/L, Mg2+ 0.52 mmol/L (low). Spot urine chloride is high and the urine calcium/creatinine ratio is LOW. A urine diuretic screen is negative, and genetic testing confirms Gitelman syndrome. Chronic, hidden use of which drug would reproduce this exact picture?",
+  "options": {
+   "A": "Amiloride",
+   "B": "Hydrochlorothiazide",
+   "C": "Acetazolamide",
+   "D": "Furosemide"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1212x-05",
+  "subject": "FMT",
+  "concept": "OP poisoning – atropinisation endpoint with the old signs present: clear chest, dry axillae, HR >80 and SBP >80 mean stop doubling even if pupils are still pinpoint; pupils are not an endpoint",
+  "stem": "A 32-year-old farmer who drank chlorpyrifos is being atropinised with doubling IV boluses every 5 minutes. He now has a clear chest on auscultation, dry axillae, heart rate 96/min, blood pressure 112/70 mmHg and SpO2 98% on oxygen. His pupils are still pinpoint (1–2 mm). What is the MOST appropriate next step?",
+  "options": {
+   "A": "Stop the doubling boluses and start an atropine infusion to maintain atropinisation, at about 10–20% of the total loading dose per hour",
+   "B": "Continue doubling the atropine dose every 5 minutes until the pupils dilate",
+   "C": "Give naloxone, because persistent pinpoint pupils indicate opioid co-ingestion",
+   "D": "Give pralidoxime alone and stop all atropine now, because the pupils are still constricted"
+  },
+  "correct": "A",
+  "image": null
+ }
+]
