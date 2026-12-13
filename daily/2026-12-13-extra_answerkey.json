@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1213x-01",
+  "subject": "ENT",
+  "concept": "Laryngeal nerves – unilateral internal branch of SLN injury after thyroid surgery (sensory loss above the vocal folds: coughing/aspiration on liquids, normal voice) vs external branch (cricothyroid, loss of high pitch, runs with superior thyroid artery) and RLN (hoarseness)",
+  "stem": "A 46-year-old woman underwent a difficult total thyroidectomy for a large retrosternal goitre. A week later her speaking voice is normal, she can sing high notes, and there is no hoarseness or stridor. However, every time she drinks water she coughs and chokes, and she says she does not feel the liquid entering her throat properly. Fibreoptic laryngoscopy shows mobile vocal cords but reduced sensation of the laryngeal mucosa above the cords on one side. Which nerve was MOST likely injured?",
+  "options": {
+   "A": "The recurrent laryngeal nerve, which supplies all intrinsic laryngeal muscles except the cricothyroid",
+   "B": "The hypoglossal nerve, which supplies the muscles of the tongue",
+   "C": "The external branch of the superior laryngeal nerve, which supplies the cricothyroid muscle",
+   "D": "The internal branch of the superior laryngeal nerve, which is sensory to the larynx above the vocal folds"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1213x-02",
+  "subject": "Medicine",
+  "concept": "Cardiology – acute inferior STEMI with right ventricular infarction (hypotension, raised JVP, clear lungs; ST elevation in V4R): give IV saline for preload, AVOID nitrates/diuretics/morphine-type preload reducers; urgent reperfusion",
+  "stem": "A 58-year-old man has 2 hours of central chest pain with sweating. BP 82/54 mmHg, HR 52/min, SpO2 97% on air. The neck veins are distended and the lung fields are clear on auscultation. The 12-lead ECG shows ST-segment elevation of 3 mm in leads II, III and aVF, with ST elevation greater in lead III than in lead II, and ST depression in leads I and aVL. A right-sided lead V4R shows 1.5 mm of ST elevation. Which treatment is MOST appropriate for his hypotension right now, alongside urgent reperfusion?",
+  "options": {
+   "A": "Intravenous noradrenaline as the first measure, with fluids restricted",
+   "B": "Intravenous furosemide to reduce cardiac filling pressures",
+   "C": "Intravenous normal saline boluses to raise right ventricular preload",
+   "D": "Sublingual nitroglycerin for the chest pain"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1213x-03",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – made impulses (a sudden urge to act experienced as imposed by an outside agency, not his own will) vs second-person command voice, plain delusion of control by cameras and catatonic stereotypy",
+  "stem": "A 27-year-old man with a 5-month illness is assessed. Four findings are recorded. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "A voice speaks to him: 'Jump in front of the bus, you deserve to die'",
+   "B": "While standing quietly at a bus stop he felt a sudden urge, which he knew was not his own, to leap in front of the bus: 'something outside me pushed the urge into me'",
+   "C": "He repeats the same rocking movement for hours and cannot say why he does it",
+   "D": "He believes hidden cameras in the walls record everything he does and control what happens to him"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1213x-04",
+  "subject": "FMT",
+  "concept": "OP poisoning – OP-induced delayed polyneuropathy (OPIDN): 1–3 weeks later, distal symmetrical sensorimotor neuropathy from neuropathy target esterase inhibition; not intermediate syndrome (24–96 h, proximal/neck/cranial), atropine toxicity or recurrent cholinergic crisis",
+  "stem": "A 28-year-old man was discharged well 10 days after treatment for poisoning with an organophosphate pesticide. He now returns with progressive weakness of both feet and legs, difficulty walking, tingling and numbness in the feet, and bilateral foot drop. Power is reduced distally in the legs and, less so, in the hands; hip flexion, shoulder abduction and neck flexion are normal, there is no ptosis, and breathing is comfortable. There are no secretions, pupils are normal, and he has no fever or agitation. What is the MOST likely explanation?",
+  "options": {
+   "A": "Atropine toxicity; the weakness is from the anticholinergic drug given earlier",
+   "B": "Recurrent cholinergic crisis; restart atropine boluses and an infusion",
+   "C": "Organophosphate-induced delayed polyneuropathy, from inhibition of neuropathy target esterase, treated supportively with physiotherapy",
+   "D": "Intermediate syndrome; admit for respiratory monitoring and prepare to ventilate"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1213x-05",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) – count OUTSIDE an asymmetric range (−1 SD to +2 SD): outside = lower one-tail (15.9%) + upper one-tail (2.3%) ≈ 18.2% ≈ 182; inside ≈ 818 is the complement trap",
+  "stem": "Haemoglobin of 1000 healthy adult women in a community survey follows a normal distribution with mean 12.0 g/dL and SD 1.0 g/dL. About how many of these 1000 women will have a haemoglobin OUTSIDE the range 11.0 to 14.0 g/dL?",
+  "options": {
+   "A": "About 182",
+   "B": "About 818",
+   "C": "About 46",
+   "D": "About 159"
+  },
+  "correct": "A",
+  "image": null
+ }
+]
