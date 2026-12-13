@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1213-01",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – made feelings (passivity of affect: an emotion experienced as imposed from outside) vs second-person command voice, plain persecutory delusion and alogia with flat affect",
+  "stem": "A 24-year-old man with 4 months of declining function is interviewed. Four findings are recorded. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "A voice tells him, 'You must not eat, they have poisoned your food'",
+   "B": "He gives one-word replies and shows little emotional expression throughout the interview",
+   "C": "He says a wave of sadness came over him that was not his own: the neighbours' radio transmitter 'puts their sorrow into me'",
+   "D": "He is convinced his colleagues are plotting to get him dismissed and are following him home"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1213-02",
+  "subject": "Pathology",
+  "concept": "Type III (immune-complex) hypersensitivity – serum sickness after heterologous antivenom; EXCEPT stem: Goodpasture (anti-GBM) is type II, while Arthus reaction, PSGN and lupus nephritis are type III",
+  "stem": "A 35-year-old farmer received polyvalent anti-snake venom (equine) for a viper bite. Nine days later he develops fever, an urticarial rash, polyarthralgia and proteinuria; serum C3 is low. The mechanism of this reaction underlies all of the following EXCEPT:",
+  "options": {
+   "A": "Goodpasture syndrome",
+   "B": "Lupus nephritis",
+   "C": "Arthus reaction",
+   "D": "Post-streptococcal glomerulonephritis"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1213-03",
+  "subject": "PSM",
+  "concept": "Normal distribution applied to a count – values ABOVE +1 SD ≈ 16% (one tail of the 32% outside ±1 SD), not 32%, not 2.5%",
+  "stem": "Birth weights of 1000 term newborns in a district hospital follow a normal distribution with mean 3.0 kg and SD 0.5 kg. About how many babies will weigh MORE than 3.5 kg?",
+  "options": {
+   "A": "About 25",
+   "B": "About 340",
+   "C": "About 320",
+   "D": "About 160"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1213-04",
+  "subject": "Pharmacology",
+  "concept": "Anthracycline cardiotoxicity – cumulative-dose, largely irreversible dilated cardiomyopathy with doxorubicin; dexrazoxane (iron chelator) is the cardioprotectant, not mesna, amifostine or leucovorin",
+  "stem": "A 52-year-old woman treated 2 years ago for breast cancer with a doxorubicin-containing regimen (cumulative dose about 550 mg/m²) now has exertional breathlessness and bilateral basal crackles. Echo shows a dilated left ventricle with global hypokinesia and ejection fraction 30%; coronary angiography is normal. Which agent, given with the chemotherapy, is used specifically to reduce this complication?",
+  "options": {
+   "A": "Leucovorin (folinic acid)",
+   "B": "Amifostine",
+   "C": "Mesna",
+   "D": "Dexrazoxane"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1213-05",
+  "subject": "PSM",
+  "concept": "CMS-style: Cold chain (T021) – freeze-sensitive adsorbed vaccines (Hep B, pentavalent, DPT, Td, PCV, IPV) are damaged by freezing; OPV is the most heat-sensitive but freezing does not harm it",
+  "stem": "During a cold-chain visit to a PHC, the ice-lined refrigerator (ILR) log shows the temperature dropped to −3 °C overnight. Which of these vaccines stored in the ILR can still be used without any concern about freezing damage?",
+  "options": {
+   "A": "Td vaccine",
+   "B": "Oral polio vaccine (OPV)",
+   "C": "Hepatitis B vaccine",
+   "D": "Pentavalent vaccine"
+  },
+  "correct": "B",
+  "image": null
+ }
+]
