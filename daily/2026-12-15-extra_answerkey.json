@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1215x-01",
+  "subject": "Pharmacology",
+  "concept": "Digoxin toxicity – hyperkalaemia reflects severe poisoning (Na/K-ATPase block); IV calcium is CONTRAINDICATED (may worsen arrhythmias, 'stone heart'); treat with digoxin-specific antibody fragments (DigiFab), atropine for bradyarrhythmia, and correct hypokalaemia/hypomagnesaemia",
+  "stem": "A 76-year-old woman taking digoxin for atrial fibrillation presents with nausea, blurred vision with yellow-green halos and confusion. Her pulse is 44/min and ECG shows atrial fibrillation with a very slow ventricular response and frequent ventricular ectopics. Serum potassium is 6.1 mmol/L and creatinine is raised. The resident suggests IV calcium gluconate for the hyperkalaemia. Which statement is correct?",
+  "options": {
+   "A": "Furosemide should be given first to lower the potassium by increasing urinary loss",
+   "B": "IV calcium is the first step, as in any hyperkalaemia, to stabilise the myocardium",
+   "C": "IV calcium is contraindicated; digoxin-specific antibody fragments are the specific treatment",
+   "D": "The hyperkalaemia shows that digoxin toxicity is mild and will settle if digoxin is withheld"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1215x-02",
+  "subject": "Pathology",
+  "concept": "Peripheral smear description – G6PD deficiency: acute intravascular haemolysis after an oxidant drug (primaquine), bite cells and blister cells, Heinz bodies on supravital stain (brilliant cresyl blue); enzyme assay may be normal during the acute attack",
+  "stem": "A 22-year-old man develops dark urine, jaundice and fatigue on the third day of primaquine given for radical cure of Plasmodium vivax malaria. Haemoglobin has fallen from 14.2 to 9.0 g/dL, indirect bilirubin and LDH are raised, haptoglobin is low and the direct Coombs test is negative. The peripheral smear (described) shows red cells with a semicircular 'bite' taken out of one edge, and cells in which the haemoglobin is pushed to one side leaving a pale rim ('blister' cells). A supravital stain with brilliant cresyl blue shows multiple deep-purple inclusions attached to the red cell membrane. What is the most likely underlying disorder?",
+  "options": {
+   "A": "Glucose-6-phosphate dehydrogenase deficiency",
+   "B": "Hereditary spherocytosis",
+   "C": "Pyruvate kinase deficiency",
+   "D": "Warm autoimmune haemolytic anaemia"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1215x-03",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) – HALF-RANGE from the mean to +1 SD ≈ 34.1% (half of 68.3%); the full ±1 SD range (68.3%) and the mean-to-+2 SD half-range (47.7%) are the traps",
+  "stem": "Fasting blood glucose of 1000 healthy adults in a screening camp follows a normal distribution with mean 90 mg/dL and SD 10 mg/dL. About how many of these 1000 adults will have a fasting glucose BETWEEN 90 and 100 mg/dL?",
+  "options": {
+   "A": "About 683",
+   "B": "About 341",
+   "C": "About 477",
+   "D": "About 159"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1215x-04",
+  "subject": "Microbiology",
+  "concept": "Intrinsic resistance with INEFFECTIVE wording – Stenotrophomonas maltophilia is intrinsically resistant to carbapenems (chromosomal L1 metallo-β-lactamase); co-trimoxazole is the drug of choice, with levofloxacin and minocycline as alternatives",
+  "stem": "A 62-year-old man ventilated in the ICU for 12 days has been on meropenem for 8 days. He develops fever and new purulent tracheal secretions. Culture grows a Gram-negative non-fermenting rod that oxidises maltose, is oxidase-negative and is identified as Stenotrophomonas maltophilia. Which ONE of the following drugs would be INEFFECTIVE against this organism?",
+  "options": {
+   "A": "Meropenem",
+   "B": "Minocycline",
+   "C": "Levofloxacin",
+   "D": "Co-trimoxazole"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1215x-05",
+  "subject": "Medicine",
+  "concept": "CMS-style: JVP waveform (T057) – REGULAR cannon a waves on EVERY beat with a regular pulse = atria and ventricles contracting together on every beat: AV junctional (nodal) rhythm (or VT/ventricular pacing with 1:1 retrograde conduction); irregular cannon waves = complete heart block; AF = no a waves; TR = giant cv (v) waves",
+  "stem": "A 64-year-old man on digoxin complains of fatigue. His pulse is 48/min and perfectly regular. The JVP shows a prominent cannon a wave with every single beat, and each cannon wave is equally spaced from the next. A carotid sinus massage slows the pulse transiently but the cannon waves remain regular, one per beat. Which rhythm is most likely?",
+  "options": {
+   "A": "Severe tricuspid regurgitation",
+   "B": "Atrial fibrillation with a slow ventricular response",
+   "C": "AV junctional (nodal) rhythm",
+   "D": "Complete (third-degree) heart block"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
