@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1216y-01",
+  "subject": "Dermatology",
+  "concept": "Image: clinical photograph – expanding annular rash with central clearing and an outer red ring (bull's-eye) = erythema migrans of early Lyme disease (Borrelia burgdorferi, Ixodes tick); treat with doxycycline; vs tinea corporis, granuloma annulare and erythema multiforme",
+  "stem": "A 35-year-old woman from a forested area of the north-eastern United States noticed a small red spot on her upper arm 10 days ago, which has slowly grown to about 12 cm across. It is not painful and itches only slightly. She does not recall an insect bite. The lesion is shown. What is the most appropriate treatment?",
+  "options": {
+   "A": "Topical corticosteroid",
+   "B": "Oral doxycycline",
+   "C": "Oral aciclovir",
+   "D": "Topical terbinafine"
+  },
+  "correct": "B",
+  "image": "em_1216y"
+ },
+ {
+  "id": "D1216y-02",
+  "subject": "Medicine",
+  "concept": "Image: 12-lead ECG – type 1 Brugada pattern (coved ≥2 mm ST elevation in V1–V2 descending into an inverted T wave) with syncope / family history of sudden death → SCN5A sodium-channel loss of function; ICD for secondary prevention; avoid Na-channel blockers and fever. Discriminate from anterior STEMI, acute pericarditis and RBBB",
+  "stem": "A 34-year-old man is brought in after a brief fainting episode while resting at night. His elder brother died suddenly in his sleep at the age of 38. Examination and echocardiography are normal, and troponin is negative. His 12-lead ECG is shown. What is the most likely diagnosis?",
+  "options": {
+   "A": "Acute pericarditis",
+   "B": "Brugada syndrome (type 1 pattern)",
+   "C": "Right bundle branch block with a normal heart",
+   "D": "Acute anteroseptal STEMI from LAD occlusion"
+  },
+  "correct": "B",
+  "image": "brugada_1216y"
+ },
+ {
+  "id": "D1216y-03",
+  "subject": "Pathology",
+  "concept": "Image: peripheral blood smear – neutrophil with ≥6 nuclear lobes (hypersegmented) plus large oval red cells (macro-ovalocytes) = megaloblastic anaemia (B12/folate deficiency); vs iron deficiency (microcytic hypochromic, pencil cells), thalassaemia trait and anaemia of chronic disease",
+  "stem": "A 62-year-old strict vegetarian woman complains of fatigue, tingling in both feet and a sore tongue. Haemoglobin is 7.8 g/dL and MCV is 118 fL. Her peripheral blood smear is shown. Which deficiency best explains the smear findings?",
+  "options": {
+   "A": "Anaemia of chronic disease",
+   "B": "Beta-thalassaemia trait",
+   "C": "Iron deficiency",
+   "D": "Vitamin B12 deficiency"
+  },
+  "correct": "D",
+  "image": "hyperseg_1216y"
+ },
+ {
+  "id": "D1216y-04",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) with shaded curve – range from +1 SD to +2 SD = (mean to +2 SD) − (mean to +1 SD) = 47.7% − 34.1% = 13.6%; traps: the one tail beyond +2 SD (2.3%), the one tail beyond +1 SD (15.9%) and the half-range mean to +2 SD (47.7%)",
+  "stem": "Serum total cholesterol of 1000 adults in a survey follows a normal distribution with mean 200 mg/dL and SD 20 mg/dL. The figure shows the distribution, and the shaded area is the part asked about. About how many of these 1000 adults have a cholesterol in the shaded range?",
+  "options": {
+   "A": "About 23",
+   "B": "About 136",
+   "C": "About 159",
+   "D": "About 477"
+  },
+  "correct": "B",
+  "image": "normcurve_1216y"
+ },
+ {
+  "id": "D1216y-05",
+  "subject": "Pediatrics",
+  "concept": "Image: neonatal abdominal radiograph – double bubble with no distal bowel gas = duodenal atresia (associated with Down syndrome); vs malrotation with midgut volvulus (usually some distal gas, sick neonate, urgent upper GI contrast), pyloric stenosis (older infant, non-bilious) and Hirschsprung (distended loops, delayed meconium)",
+  "stem": "A 1-day-old newborn with trisomy 21 starts vomiting after feeds. A nasogastric tube is in place. The plain abdominal radiograph is shown. What is the most likely diagnosis?",
+  "options": {
+   "A": "Malrotation with midgut volvulus",
+   "B": "Duodenal atresia",
+   "C": "Hypertrophic pyloric stenosis",
+   "D": "Hirschsprung disease"
+  },
+  "correct": "B",
+  "image": "duodatres_1216y"
+ }
+]
