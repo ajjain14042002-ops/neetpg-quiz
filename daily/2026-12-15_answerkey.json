@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1215-01",
+  "subject": "Anatomy",
+  "concept": "Foot drop – common peroneal (fibular neck) palsy vs L5 radiculopathy: preserved ankle INVERSION (tibialis posterior, tibial nerve, L5 root) points to the peroneal nerve; EHL weakness, dorsal-foot numbness and a normal ankle jerk occur in both",
+  "stem": "A 30-year-old man has foot drop the day after a tight below-knee plaster was applied. You must decide between common peroneal nerve palsy at the fibular neck and an L5 radiculopathy from a disc prolapse. Which examination finding best points to common peroneal nerve palsy?",
+  "options": {
+   "A": "The ankle jerk is preserved",
+   "B": "Extension of the big toe is weak",
+   "C": "Ankle inversion strength is normal",
+   "D": "Sensation is reduced over the dorsum of the foot"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1215-02",
+  "subject": "Medicine",
+  "concept": "CMS-style: JVP waveform (T057) – IRREGULAR intermittent cannon a waves with variable S1 and a slow regular pulse = AV dissociation of complete heart block; AF has no a waves; TR gives giant v (cv) waves",
+  "stem": "A 70-year-old man presents with dizzy spells. His pulse is 38/min and regular. The JVP shows large 'cannon' a waves that appear intermittently and irregularly, and the first heart sound varies in intensity from beat to beat. What is the most likely diagnosis?",
+  "options": {
+   "A": "Severe tricuspid regurgitation",
+   "B": "Atrial fibrillation with a slow ventricular response",
+   "C": "Sinus bradycardia",
+   "D": "Complete (third-degree) heart block"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1215-03",
+  "subject": "PSM",
+  "concept": "Normal distribution applied to a count – values between −2 SD and the MEAN ≈ 47.5% (half of 95%), not 95%, not 34%, not the 2.5% tail",
+  "stem": "Haemoglobin values of 2000 healthy women in a survey follow a normal distribution with mean 12.0 g/dL and SD 1.0 g/dL. About how many women will have haemoglobin BETWEEN 10.0 and 12.0 g/dL?",
+  "options": {
+   "A": "About 680",
+   "B": "About 1900",
+   "C": "About 950",
+   "D": "About 50"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1215-04",
+  "subject": "Psychiatry",
+  "concept": "Schneider FRS – thought withdrawal (thoughts experienced as removed by an outside agency) vs thought block (objective sudden stop, no delusional explanation), second-person command voice and catatonic waxy flexibility",
+  "stem": "A 22-year-old student is assessed for 3 months of social withdrawal and falling marks. Four observations are recorded. Which ONE is a Schneiderian first-rank symptom?",
+  "options": {
+   "A": "A voice says to him, 'You are worthless, go and jump off the terrace'",
+   "B": "He says that while he is thinking, his thoughts are pulled out of his head by a machine at the college, leaving his mind empty",
+   "C": "Mid-sentence he stops abruptly; asked why, he says his mind just went blank and he cannot explain it",
+   "D": "He holds his arm raised in an awkward posture for many minutes, and it stays wherever the examiner places it"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1215-05",
+  "subject": "Microbiology",
+  "concept": "Listeria monocytogenes meningitis – intrinsic resistance to ALL cephalosporins; INEFFECTIVE stem: ceftriaxone alone fails, ampicillin/penicillin (± gentamicin) is the treatment, cotrimoxazole if penicillin-allergic",
+  "stem": "A 72-year-old man on long-term prednisolone presents with fever, headache and neck stiffness. CSF shows neutrophilic pleocytosis and low glucose; Gram stain shows short Gram-positive bacilli. Culture grows a narrow-zone β-haemolytic organism with tumbling motility at 25 °C. Which drug, if used ALONE, would be INEFFECTIVE?",
+  "options": {
+   "A": "Cotrimoxazole",
+   "B": "Benzylpenicillin (penicillin G)",
+   "C": "Ceftriaxone",
+   "D": "Ampicillin"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
