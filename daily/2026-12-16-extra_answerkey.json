@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1216x-01",
+  "subject": "Medicine",
+  "concept": "Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected",
+  "stem": "A 58-year-old man with alcohol use disorder and poor nutrition is found drowsy. Serum sodium is 108 mmol/L, plasma osmolality is low, urine osmolality is inappropriately high, and he is clinically euvolaemic; small-cell lung cancer is later found. Over the next 6 hours his sodium is corrected from 108 to 122 mmol/L with hypertonic saline, and he becomes more alert. Two days later he develops dysarthria, dysphagia and flaccid quadriparesis. Which error in management best explains the new deficit?",
+  "options": {
+   "A": "Fluid restriction should have been the only treatment, because saline always worsens SIADH",
+   "B": "The deficit is caused by ongoing hyponatraemia, so the sodium should now be raised further",
+   "C": "The serum sodium was raised too slowly, allowing cerebral oedema to progress",
+   "D": "The serum sodium was raised too quickly, causing osmotic demyelination"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1216x-02",
+  "subject": "Pediatrics",
+  "concept": "Described abdominal X-ray – neonatal bilious vomiting with a 'double bubble' and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast",
+  "stem": "A 1-day-old newborn with Down syndrome has repeated bilious vomiting since the first feed. The abdomen is not distended. The plain abdominal radiograph (described) shows two large gas-filled bubbles in the upper abdomen, one on the left and one to the right of the midline, with NO gas anywhere beyond them in the rest of the abdomen. What is the most likely diagnosis?",
+  "options": {
+   "A": "Hirschsprung disease",
+   "B": "Hypertrophic pyloric stenosis",
+   "C": "Malrotation with midgut volvulus",
+   "D": "Duodenal atresia"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1216x-03",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps",
+  "stem": "Serum creatinine of 2000 healthy adults follows a normal distribution with mean 0.9 mg/dL and SD 0.1 mg/dL. About how many of these 2000 adults will have a serum creatinine BELOW the mean but NOT lower than 0.8 mg/dL?",
+  "options": {
+   "A": "About 318",
+   "B": "About 683",
+   "C": "About 954",
+   "D": "About 1366"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1216x-04",
+  "subject": "Medicine",
+  "concept": "CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves",
+  "stem": "Two elderly patients are examined at the bedside.\nPatient X: pulse 40/min and regular. The JVP shows large cannon a waves that appear only now and then, at irregular intervals, and the first heart sound changes in loudness from beat to beat.\nPatient Y: pulse 55/min and regular. The JVP shows a large cannon a wave on every beat, and the cannon waves are evenly spaced.\nWhich pairing of rhythms is correct?",
+  "options": {
+   "A": "Patient X: complete heart block; Patient Y: severe tricuspid regurgitation",
+   "B": "Patient X: complete heart block; Patient Y: AV junctional rhythm",
+   "C": "Patient X: atrial fibrillation with a slow ventricular response; Patient Y: AV junctional rhythm",
+   "D": "Patient X: AV junctional rhythm; Patient Y: complete heart block"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1216x-05",
+  "subject": "Pharmacology",
+  "concept": "Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided",
+  "stem": "A 72-year-old man with heart failure takes digoxin 0.25 mg daily and has had a stable serum digoxin level of 1.4 ng/mL for months. Furosemide is increased for worsening oedema, and no potassium supplement is added. A week later he has nausea, visual halos and palpitations. ECG shows bidirectional ventricular tachycardia. Serum potassium is 2.8 mmol/L and the digoxin level is 1.5 ng/mL. What is the best explanation for his toxicity?",
+  "options": {
+   "A": "The digoxin level of 1.5 ng/mL proves that the arrhythmia is not caused by digoxin",
+   "B": "Bidirectional ventricular tachycardia is typical of hypokalaemia alone and is unrelated to digoxin",
+   "C": "Furosemide raised the serum digoxin level by blocking its renal excretion",
+   "D": "Hypokalaemia increased digoxin binding to Na/K-ATPase, so toxicity occurred despite an unchanged digoxin level"
+  },
+  "correct": "D",
+  "image": null
+ }
+]

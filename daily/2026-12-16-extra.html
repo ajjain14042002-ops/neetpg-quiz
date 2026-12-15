@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NEET PG Extra 5 – 16 Dec 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2233;--muted:#667085;--border:#e3e7ef;--accent:#4f46e5;--accent2:#eef0ff;
+--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--chip:#f0f2f7;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--live-h:calc(44px + var(--sab));--hd-h:calc(88px + var(--sat));--qnav-h:62px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171d2b;--text:#e7eaf2;--muted:#98a2b3;--border:#2a3245;--accent:#818cf8;--accent2:#232a45;
+--ok:#22c55e;--okbg:#10291b;--bad:#f87171;--badbg:#341618;--chip:#202838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;scroll-padding-top:var(--hd-h);scroll-padding-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+html,body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+body{margin:0}
+form{max-width:720px;margin:0 auto;padding:0 max(14px,var(--sal)) calc(var(--live-h) + var(--qnav-h) + 12px) max(14px,var(--sar))}
+/* Visually hide radios/toggles WITHOUT position:fixed at the top of the screen.
+   Fixed 1px radios at top:0 made iOS Safari focus-scroll, leaving the header
+   visible but untappable, and Prev/Next jumped out of the visual viewport. */
+input.pg,input.ans,input.tg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + var(--sat)) 0 8px;border-bottom:1px solid var(--border)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-weight:700;font-size:15px}
+.score{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-align:center;user-select:none;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:13px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.dis{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.hy{background:var(--chip);color:var(--muted);font-weight:600}
+.qno{font-size:13px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;font-weight:600;margin:12px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:relative}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer;min-height:56px;touch-action:manipulation}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt .t{flex:1;padding-top:3px}
+.opt .m{font-weight:800;padding-top:3px}
+.opt:active{transform:scale(.99)}
+/* answer feedback (works with scripts OFF) */
+input.c:checked+.opt,.opts:has(input.ans:checked) input.c+.opt{border-color:var(--ok);background:var(--okbg)}
+input.c:checked+.opt .l,.opts:has(input.ans:checked) input.c+.opt .l{background:var(--ok);border-color:var(--ok);color:#fff}
+input.c:checked+.opt .m::after,.opts:has(input.ans:checked) input.c+.opt .m::after{content:"✓"}
+input.w:checked+.opt{border-color:var(--bad);background:var(--badbg)}
+input.w:checked+.opt .l{background:var(--bad);border-color:var(--bad);color:#fff}
+input.w:checked+.opt .m::after{content:"✗"}
+.opts:has(input.ans:checked) .opt{pointer-events:none;cursor:default}
+input.ans:checked~.opt{pointer-events:none}
+.res{display:none;scroll-margin-top:calc(var(--hd-h) + 8px);scroll-margin-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+input.ans:checked~.res{display:block}
+.verdict{margin-top:14px;font-weight:800;font-size:16px;display:none}
+.okv{color:var(--ok)}.badv{color:var(--bad)}
+input.c:checked~.res .okv,input.w:checked~.res .badv{display:block}
+.expl{margin-top:8px;border-top:1px dashed var(--border);padding-top:10px}
+.expl h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.expl p{margin:0 0 10px}
+.one{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}
+/* Sticky Prev/Next stay above the fixed score bar and never slide under it
+   when an explanation expands or iOS resizes the visual viewport. */
+.qnav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:var(--live-h);z-index:4;background:var(--bg);padding:8px 0;border-top:1px solid var(--border)}
+.qnav>*{flex:1}
+.doubt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.doubt-title{font-weight:700;font-size:14px;margin:0 0 8px}
+.doubt-ta{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;min-height:84px;resize:vertical;margin:0 0 8px}
+.doubt-ta:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.doubt .doubt-copy{width:100%}
+.doubt-fb{display:none;font-weight:700;font-size:13px;margin-top:8px}
+.doubt-fb.ok{color:var(--ok);display:block}
+.doubt-fb.err{color:var(--bad);display:block}
+/* paging: keep inactive pages in the DOM for CSS counters, but do NOT park
+   them far off-screen (iOS Safari expands the scrollable overflow). */
+main{position:relative}
+main>section{position:absolute;visibility:hidden;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);left:0;top:0;margin:0;pointer-events:none}
+/* palette */
+.palwrap{display:none}
+#tp:checked~.ph .palwrap{display:block}
+#tp:checked~.ph .palbtn-open{display:none}
+#tp:not(:checked)~.ph .palbtn-close{display:none}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.pal label{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;min-height:38px;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--border)}
+/* live score via CSS counters (no JS needed) — fixed at the bottom, above the home indicator */
+.live{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 14px calc(8px + var(--sab));font-size:14px;text-align:center;z-index:5}
+.live b.r::after{content:counter(r)}
+.live b.w::after{content:counter(w)}
+.sum-r::after{content:counter(r)}.sum-w::after{content:counter(w)}
+.big{font-size:36px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* review-wrong mode: show every wrongly answered question as a list */
+.rvbar{display:none;position:sticky;top:0;z-index:6;background:var(--card);padding:12px 16px;margin-top:10px;padding-top:calc(12px + var(--sat))}
+#rv:checked~.rvbar{display:block}
+#rv:checked~main>section{position:absolute!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;left:0!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#rv:checked~main>section.q:has(input.w:checked){position:static!important;visibility:visible!important;height:auto!important;width:auto!important;overflow:visible!important;left:auto!important;clip:auto!important;clip-path:none!important;pointer-events:auto!important}
+#rv:checked~main .qnav{display:none}
+#rv:checked~.ph{display:none}
+/* in-page reset confirm */
+.rcbox{display:none}
+#rc:checked~main .rcbox{display:block}
+#rc:checked~main .rcopen{display:none}
+.qimg{margin:10px 0 2px}.qimg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--border);background:#000}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.send{margin-top:14px}.send .btn{width:100%}
+.sent-ok{display:none;color:var(--ok);font-weight:700;margin-top:8px}
+.sent-err{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.copy-res-wrap{margin-top:10px}
+.copy-res-wrap.is-fallback #copyResBtn{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+form{counter-reset:r 0 w 0 s0r 0 s0w 0 s1r 0 s1w 0 s2r 0 s2w 0 s3r 0 s3w 0}
+.s0.c:checked{counter-increment:r s0r}
+.s0.w:checked{counter-increment:w s0w}
+.s1.c:checked{counter-increment:r s1r}
+.s1.w:checked{counter-increment:w s1w}
+.s2.c:checked{counter-increment:r s2r}
+.s2.w:checked{counter-increment:w s2w}
+.s3.c:checked{counter-increment:r s3r}
+.s3.w:checked{counter-increment:w s3w}
+#p1:checked~main #q1,#p2:checked~main #q2,#p3:checked~main #q3,#p4:checked~main #q4,#p5:checked~main #q5,#p6:checked~main #q6{position:static;visibility:visible;height:auto;overflow:visible;width:auto;left:auto;clip:auto;clip-path:none;pointer-events:auto}
+form:has(input[name="D1216x-01"].c:checked) .pal label[for="p1"],form:has(input[name="D1216x-02"].c:checked) .pal label[for="p2"],form:has(input[name="D1216x-03"].c:checked) .pal label[for="p3"],form:has(input[name="D1216x-04"].c:checked) .pal label[for="p4"],form:has(input[name="D1216x-05"].c:checked) .pal label[for="p5"]{background:var(--ok);border-color:var(--ok);color:#fff}
+form:has(input[name="D1216x-01"].w:checked) .pal label[for="p1"],form:has(input[name="D1216x-02"].w:checked) .pal label[for="p2"],form:has(input[name="D1216x-03"].w:checked) .pal label[for="p3"],form:has(input[name="D1216x-04"].w:checked) .pal label[for="p4"],form:has(input[name="D1216x-05"].w:checked) .pal label[for="p5"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#p1:checked~.ph .pal label[for="p1"],#p2:checked~.ph .pal label[for="p2"],#p3:checked~.ph .pal label[for="p3"],#p4:checked~.ph .pal label[for="p4"],#p5:checked~.ph .pal label[for="p5"]{outline:3px solid var(--accent);outline-offset:1px}
+.c-s0r::after{content:counter(s0r)}.c-s0w::after{content:counter(s0w)}
+.c-s1r::after{content:counter(s1r)}.c-s1w::after{content:counter(s1w)}
+.c-s2r::after{content:counter(s2r)}.c-s2w::after{content:counter(s2w)}
+.c-s3r::after{content:counter(s3r)}.c-s3w::after{content:counter(s3w)}
+.stem{white-space:pre-line}</style>
+</head>
+<body>
+<form id="quiz" autocomplete="off" action="https://formsubmit.co/ad00935d28258f1287be438f3a666fd7" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="NEET PG Extra 5 – 2026-12-16 – results">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://ajjain14042002-ops.github.io/neetpg-quiz/daily/2026-12-16-extra.html?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
+<input type="hidden" name="quiz" value="Extra 5 – 2026-12-16">
+<input type="hidden" name="submitted_at" id="f_ts" value="(no-JS submit – see email timestamp)">
+<input type="hidden" name="score" id="f_score" value="see answers below">
+<input type="hidden" name="not_attempted" id="f_na" value="">
+<input type="hidden" name="wrong_concepts" id="f_wc" value="">
+<input type="hidden" name="doubts" id="f_doubts" value="">
+<input type="radio" name="pg" class="pg" id="p1" value="last viewed page 1" checked><input type="radio" name="pg" class="pg" id="p2" value="last viewed page 2"><input type="radio" name="pg" class="pg" id="p3" value="last viewed page 3"><input type="radio" name="pg" class="pg" id="p4" value="last viewed page 4"><input type="radio" name="pg" class="pg" id="p5" value="last viewed page 5"><input type="radio" name="pg" class="pg" id="p6" value="last viewed page 6">
+<input type="checkbox" class="tg" id="tp"><input type="checkbox" class="tg" id="rv"><input type="checkbox" class="tg" id="rc">
+<div class="hd ph">
+ <div class="top"><div class="title"><a href="./" style="color:inherit;text-decoration:none">‹ Menu</a> · NEET PG Extra 5 – 16 Dec 2026</div><div class="score">Not timed · 5 questions</div></div>
+ <div class="row">
+  <label class="btn small palbtn-open" for="tp">▦ Question palette</label>
+  <label class="btn small palbtn-close" for="tp">✕ Close palette</label>
+  <label class="btn small" for="p6">📊 Summary</label>
+ </div>
+ <div class="palwrap card">
+  <b>Jump to question</b>
+  <div class="pal"><label for="p1">1</label><label for="p2">2</label><label for="p3">3</label><label for="p4">4</label><label for="p5">5</label></div>
+  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Wrong</span><span><i></i>Not attempted</span></div>
+ </div>
+</div>
+<div class="rvbar card"><b>Reviewing your wrong answers</b> (scroll down)<div class="row"><label class="btn primary" for="rv">✕ Exit review</label></div></div>
+<main>
+<section class="q card" id="q1" data-s="Medicine">
+<div class="meta"><span class="qno">Question 1 of 5</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 58-year-old man with alcohol use disorder and poor nutrition is found drowsy. Serum sodium is 108 mmol/L, plasma osmolality is low, urine osmolality is inappropriately high, and he is clinically euvolaemic; small-cell lung cancer is later found. Over the next 6 hours his sodium is corrected from 108 to 122 mmol/L with hypertonic saline, and he becomes more alert. Two days later he develops dysarthria, dysphagia and flaccid quadriparesis. Which error in management best explains the new deficit?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1216x-01" id="a1_0" value="D1216x-01 | Medicine | Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected | chose A: Fluid restriction should have been the only treatment, because saline always worsens SIADH | correct D: The serum sodium was raised too quickly, causing osmotic demyelination | WRONG" data-tag="D1216x-01 Medicine: Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected"><label class="opt" for="a1_0"><span class="l">A</span><span class="t">Fluid restriction should have been the only treatment, because saline always worsens SIADH</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1216x-01" id="a1_1" value="D1216x-01 | Medicine | Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected | chose B: The deficit is caused by ongoing hyponatraemia, so the sodium should now be raised further | correct D: The serum sodium was raised too quickly, causing osmotic demyelination | WRONG" data-tag="D1216x-01 Medicine: Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected"><label class="opt" for="a1_1"><span class="l">B</span><span class="t">The deficit is caused by ongoing hyponatraemia, so the sodium should now be raised further</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1216x-01" id="a1_2" value="D1216x-01 | Medicine | Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected | chose C: The serum sodium was raised too slowly, allowing cerebral oedema to progress | correct D: The serum sodium was raised too quickly, causing osmotic demyelination | WRONG" data-tag="D1216x-01 Medicine: Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected"><label class="opt" for="a1_2"><span class="l">C</span><span class="t">The serum sodium was raised too slowly, allowing cerebral oedema to progress</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1216x-01" id="a1_3" value="D1216x-01 | Medicine | Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected | chose D: The serum sodium was raised too quickly, causing osmotic demyelination | correct D: The serum sodium was raised too quickly, causing osmotic demyelination | RIGHT" data-tag="D1216x-01 Medicine: Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected"><label class="opt" for="a1_3"><span class="l">D</span><span class="t">The serum sodium was raised too quickly, causing osmotic demyelination</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. The serum sodium was raised too quickly, causing osmotic demyelination</div>
+<div class="expl"><h4>Explanation</h4><p>This is chronic hyponatraemia from SIADH (small-cell lung cancer): euvolaemic, low plasma osmolality, inappropriately concentrated urine. Brain cells adapt to chronic hyponatraemia by losing osmolytes, so if the extracellular sodium is raised quickly, water leaves brain cells and oligodendrocytes are damaged: osmotic demyelination syndrome (central pontine and extrapontine myelinolysis). It appears 2–6 days AFTER overcorrection, with dysarthria, dysphagia, quadriparesis and a locked-in picture, exactly as here. The sodium rose 14 mmol/L in 6 hours, far beyond the safe limit. In chronic hyponatraemia the aim is about 4–6 mmol/L per 24 hours, and no more than 8 mmol/L in 24 hours in high-risk patients such as this man (alcohol use disorder, malnutrition, very low starting sodium, hypokalaemia, liver disease). So the error was raising sodium too quickly. Raising it too slowly is not the problem here: he improved neurologically after correction, and the delayed deficit is typical of demyelination, not oedema. Fluid restriction is the usual treatment for chronic asymptomatic SIADH, but hypertonic saline is appropriate for severe symptoms; saline does not &#x27;always worsen&#x27; SIADH, and isotonic saline is simply ineffective or unpredictable in SIADH. The deficit is not from ongoing hyponatraemia, and raising the sodium further would be the wrong direction; if overcorrection is recognised early, the sodium can be re-lowered with desmopressin and dextrose 5%.</p><div class="one"><b>One-liner to remember: Chronic hyponatraemia: correct slowly, about 4–6 mmol/L/day and ≤8 mmol/L/day if high risk (alcohol, malnutrition, liver disease, hypokalaemia). Too-rapid correction → osmotic demyelination 2–6 days later (dysarthria, dysphagia, quadriparesis).</b></div><div class="credit">Concept: Endocrine misconception – chronic symptomatic hyponatraemia: correct SLOWLY (about 4–6 mmol/L per 24 h, no more than 8) to avoid osmotic demyelination; rapid correction risk is highest in alcohol use disorder, malnutrition, liver disease and hypokalaemia; hypertonic saline boluses are for severe symptoms (seizures), then re-lower if overcorrected</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q1" aria-label="Doubt about question 1"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><span class="btn dis">‹ Prev</span><label class="btn primary" for="p2">Next ›</label></div>
+</section>
+<section class="q card" id="q2" data-s="Pediatrics">
+<div class="meta"><span class="qno">Question 2 of 5</span><span><span class="tag">Pediatrics</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 1-day-old newborn with Down syndrome has repeated bilious vomiting since the first feed. The abdomen is not distended. The plain abdominal radiograph (described) shows two large gas-filled bubbles in the upper abdomen, one on the left and one to the right of the midline, with NO gas anywhere beyond them in the rest of the abdomen. What is the most likely diagnosis?</div>
+<div class="opts"><input type="radio" class="ans w s2" name="D1216x-02" id="a2_0" value="D1216x-02 | Pediatrics | Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast | chose A: Hirschsprung disease | correct D: Duodenal atresia | WRONG" data-tag="D1216x-02 Pediatrics: Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast"><label class="opt" for="a2_0"><span class="l">A</span><span class="t">Hirschsprung disease</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1216x-02" id="a2_1" value="D1216x-02 | Pediatrics | Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast | chose B: Hypertrophic pyloric stenosis | correct D: Duodenal atresia | WRONG" data-tag="D1216x-02 Pediatrics: Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast"><label class="opt" for="a2_1"><span class="l">B</span><span class="t">Hypertrophic pyloric stenosis</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1216x-02" id="a2_2" value="D1216x-02 | Pediatrics | Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast | chose C: Malrotation with midgut volvulus | correct D: Duodenal atresia | WRONG" data-tag="D1216x-02 Pediatrics: Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast"><label class="opt" for="a2_2"><span class="l">C</span><span class="t">Malrotation with midgut volvulus</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="D1216x-02" id="a2_3" value="D1216x-02 | Pediatrics | Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast | chose D: Duodenal atresia | correct D: Duodenal atresia | RIGHT" data-tag="D1216x-02 Pediatrics: Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast"><label class="opt" for="a2_3"><span class="l">D</span><span class="t">Duodenal atresia</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Duodenal atresia</div>
+<div class="expl"><h4>Explanation</h4><p>The &#x27;double bubble&#x27; is gas in a distended stomach (the left bubble) and a distended proximal duodenum (the right bubble). When there is no gas at all beyond the duodenum, the obstruction is complete and lies in the duodenum: duodenal atresia. It presents on day 1 with bilious vomiting (the atresia is usually distal to the ampulla of Vater), and because the obstruction is high the abdomen is not distended. Duodenal atresia is strongly associated with Down syndrome (about a quarter to a third of cases), annular pancreas and congenital heart disease, as in this baby with Down syndrome. Hypertrophic pyloric stenosis presents at 3–6 weeks with projectile NON-bilious vomiting; the obstruction is proximal to the ampulla, and there is no double bubble with absent distal gas on day 1. Malrotation with midgut volvulus also causes bilious vomiting in a neonate, but the plain film is often non-specific and usually shows some distal gas; it is a surgical emergency diagnosed by an urgent upper GI contrast study, and it does not give a double bubble with a completely gasless distal abdomen. Hirschsprung disease presents with delayed passage of meconium and abdominal distension, and the plain film shows dilated bowel loops with gas throughout, not a double bubble. Management of duodenal atresia: nasogastric decompression, IV fluids, look for associated anomalies, then duodenoduodenostomy.</p><div class="one"><b>One-liner to remember: Neonate + bilious vomiting + double bubble with NO distal gas = duodenal atresia (think Down syndrome, annular pancreas, cardiac anomalies). Pyloric stenosis = older infant, non-bilious; volvulus = usually some distal gas, upper GI contrast urgent.</b></div><div class="credit">Concept: Described abdominal X-ray – neonatal bilious vomiting with a &#x27;double bubble&#x27; and no distal gas = duodenal atresia (associated with Down syndrome, annular pancreas, cardiac anomalies); contrast enema for microcolon is not needed for diagnosis; malrotation with volvulus usually has distal gas and needs urgent upper GI contrast</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q2" aria-label="Doubt about question 2"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p1">‹ Prev</label><label class="btn primary" for="p3">Next ›</label></div>
+</section>
+<section class="q card" id="q3" data-s="PSM">
+<div class="meta"><span class="qno">Question 3 of 5</span><span><span class="tag">PSM</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Serum creatinine of 2000 healthy adults follows a normal distribution with mean 0.9 mg/dL and SD 0.1 mg/dL. About how many of these 2000 adults will have a serum creatinine BELOW the mean but NOT lower than 0.8 mg/dL?</div>
+<div class="opts"><input type="radio" class="ans w s1" name="D1216x-03" id="a3_0" value="D1216x-03 | PSM | CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps | chose A: About 318 | correct B: About 683 | WRONG" data-tag="D1216x-03 PSM: CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps"><label class="opt" for="a3_0"><span class="l">A</span><span class="t">About 318</span><span class="m"></span></label>
+<input type="radio" class="ans c s1" name="D1216x-03" id="a3_1" value="D1216x-03 | PSM | CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps | chose B: About 683 | correct B: About 683 | RIGHT" data-tag="D1216x-03 PSM: CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps"><label class="opt" for="a3_1"><span class="l">B</span><span class="t">About 683</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1216x-03" id="a3_2" value="D1216x-03 | PSM | CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps | chose C: About 954 | correct B: About 683 | WRONG" data-tag="D1216x-03 PSM: CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps"><label class="opt" for="a3_2"><span class="l">C</span><span class="t">About 954</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1216x-03" id="a3_3" value="D1216x-03 | PSM | CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps | chose D: About 1366 | correct B: About 683 | WRONG" data-tag="D1216x-03 PSM: CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps"><label class="opt" for="a3_3"><span class="l">D</span><span class="t">About 1366</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. About 683</div>
+<div class="expl"><h4>Explanation</h4><p>If one end is the mean, halve it. First mark the cut-offs in SD units. 0.8 mg/dL = 0.9 − 0.1, so it is exactly −1 SD. &#x27;Below the mean but not lower than 0.8&#x27; means the slice from −1 SD UP TO the mean: one side of the bell only, a HALF-range. Between −1 SD and +1 SD lies 68.3% of people, and the curve is symmetric, so each half is 68.3 ÷ 2 = 34.15%. From −1 SD to the mean ≈ 34.1% → about 683 of 2000. &#x27;About 1366&#x27; is the FULL range from −1 SD to +1 SD (68.3% of 2000): the same half-range slip as before, using the whole symmetric range when the slice starts or ends at the mean. &#x27;About 954&#x27; is the half-range from −2 SD to the mean (half of 95.4% = 47.7%); the lower cut-off here is −1 SD, not −2 SD. &#x27;About 318&#x27; is the single lower tail BELOW −1 SD (15.9% of 2000), i.e. people with creatinine under 0.8, which is exactly the group the words &#x27;not lower than 0.8&#x27; exclude. Method: write each cut-off in SDs, ask &#x27;Does one end sit on the mean?&#x27;, if yes halve the symmetric percentage (68.3% → 34.1%, 95.4% → 47.7%), then check whether the question asks for inside or outside.</p><div class="one"><b>One-liner to remember: If one end is the mean, halve it. −1 SD to the mean = half of 68.3% ≈ 34.1% ≈ 683 of 2000. Full −1 to +1 SD = 68.3% ≈ 1366 (trap). −2 SD to the mean = half of 95.4% ≈ 47.7%.</b></div><div class="credit">Concept: CMS-style: Normal distribution (T016) – HALF-RANGE BELOW the mean: from −1 SD up to the MEAN ≈ 34.1% (half of 68.3%); full ±1 SD range (68.3%) and the −2 SD-to-mean half-range (47.7%) are traps</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q3" aria-label="Doubt about question 3"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p2">‹ Prev</label><label class="btn primary" for="p4">Next ›</label></div>
+</section>
+<section class="q card" id="q4" data-s="Medicine">
+<div class="meta"><span class="qno">Question 4 of 5</span><span><span class="tag">Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">Two elderly patients are examined at the bedside.
+Patient X: pulse 40/min and regular. The JVP shows large cannon a waves that appear only now and then, at irregular intervals, and the first heart sound changes in loudness from beat to beat.
+Patient Y: pulse 55/min and regular. The JVP shows a large cannon a wave on every beat, and the cannon waves are evenly spaced.
+Which pairing of rhythms is correct?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1216x-04" id="a4_0" value="D1216x-04 | Medicine | CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves | chose A: Patient X: complete heart block; Patient Y: severe tricuspid regurgitation | correct B: Patient X: complete heart block; Patient Y: AV junctional rhythm | WRONG" data-tag="D1216x-04 Medicine: CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves"><label class="opt" for="a4_0"><span class="l">A</span><span class="t">Patient X: complete heart block; Patient Y: severe tricuspid regurgitation</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1216x-04" id="a4_1" value="D1216x-04 | Medicine | CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves | chose B: Patient X: complete heart block; Patient Y: AV junctional rhythm | correct B: Patient X: complete heart block; Patient Y: AV junctional rhythm | RIGHT" data-tag="D1216x-04 Medicine: CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves"><label class="opt" for="a4_1"><span class="l">B</span><span class="t">Patient X: complete heart block; Patient Y: AV junctional rhythm</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1216x-04" id="a4_2" value="D1216x-04 | Medicine | CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves | chose C: Patient X: atrial fibrillation with a slow ventricular response; Patient Y: AV junctional rhythm | correct B: Patient X: complete heart block; Patient Y: AV junctional rhythm | WRONG" data-tag="D1216x-04 Medicine: CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves"><label class="opt" for="a4_2"><span class="l">C</span><span class="t">Patient X: atrial fibrillation with a slow ventricular response; Patient Y: AV junctional rhythm</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1216x-04" id="a4_3" value="D1216x-04 | Medicine | CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves | chose D: Patient X: AV junctional rhythm; Patient Y: complete heart block | correct B: Patient X: complete heart block; Patient Y: AV junctional rhythm | WRONG" data-tag="D1216x-04 Medicine: CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves"><label class="opt" for="a4_3"><span class="l">D</span><span class="t">Patient X: AV junctional rhythm; Patient Y: complete heart block</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. Patient X: complete heart block; Patient Y: AV junctional rhythm</div>
+<div class="expl"><h4>Explanation</h4><p>Cannon a waves appear when the right atrium contracts against a closed tricuspid valve. The key is whether they are IRREGULAR or REGULAR. In complete heart block the atria and ventricles beat independently (AV dissociation), so they coincide only occasionally: cannon waves come intermittently and at IRREGULAR intervals, the ventricular escape rhythm is slow and regular, and S1 varies in intensity. That is Patient X. In an AV junctional rhythm the impulse travels down to the ventricles and backwards to the atria, so atria and ventricles contract together on EVERY beat: a cannon wave appears regularly with each beat. That is Patient Y. So the correct pairing is X = complete heart block, Y = junctional rhythm. The reversed pairing swaps the two patterns. Atrial fibrillation cannot explain Patient X: there is no organised atrial contraction, so there are NO a waves at all (only a single cv wave), and the pulse is usually irregularly irregular. Severe tricuspid regurgitation cannot explain Patient Y: it produces giant v (cv) waves during ventricular systole, with a pulsatile liver, not presystolic a waves on every beat. Rule: cannon a waves that are regular, one per beat = junctional rhythm (also VT or ventricular pacing with 1:1 retrograde conduction); cannon waves that are irregular = complete heart block.</p><div class="one"><b>One-liner to remember: Cannon a waves IRREGULAR (slow regular pulse, variable S1) = complete heart block. Cannon a waves REGULAR, on every beat = junctional rhythm. AF has no a waves; TR gives giant systolic cv waves.</b></div><div class="credit">Concept: CMS-style: JVP waveform (T057) – two-patient comparison: cannon a waves IRREGULARLY spaced with a slow regular pulse = complete heart block (AV dissociation); cannon a waves REGULARLY on every beat = AV junctional rhythm; AF = no a waves; TR = giant systolic cv waves</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q4" aria-label="Doubt about question 4"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p3">‹ Prev</label><label class="btn primary" for="p5">Next ›</label></div>
+</section>
+<section class="q card" id="q5" data-s="Pharmacology">
+<div class="meta"><span class="qno">Question 5 of 5</span><span><span class="tag">Pharmacology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 72-year-old man with heart failure takes digoxin 0.25 mg daily and has had a stable serum digoxin level of 1.4 ng/mL for months. Furosemide is increased for worsening oedema, and no potassium supplement is added. A week later he has nausea, visual halos and palpitations. ECG shows bidirectional ventricular tachycardia. Serum potassium is 2.8 mmol/L and the digoxin level is 1.5 ng/mL. What is the best explanation for his toxicity?</div>
+<div class="opts"><input type="radio" class="ans w s3" name="D1216x-05" id="a5_0" value="D1216x-05 | Pharmacology | Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided | chose A: The digoxin level of 1.5 ng/mL proves that the arrhythmia is not caused by digoxin | correct D: Hypokalaemia increased digoxin binding to Na/K-ATPase, so toxicity occurred despite an unchanged digoxin level | WRONG" data-tag="D1216x-05 Pharmacology: Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided"><label class="opt" for="a5_0"><span class="l">A</span><span class="t">The digoxin level of 1.5 ng/mL proves that the arrhythmia is not caused by digoxin</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1216x-05" id="a5_1" value="D1216x-05 | Pharmacology | Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided | chose B: Bidirectional ventricular tachycardia is typical of hypokalaemia alone and is unrelated to digoxin | correct D: Hypokalaemia increased digoxin binding to Na/K-ATPase, so toxicity occurred despite an unchanged digoxin level | WRONG" data-tag="D1216x-05 Pharmacology: Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided"><label class="opt" for="a5_1"><span class="l">B</span><span class="t">Bidirectional ventricular tachycardia is typical of hypokalaemia alone and is unrelated to digoxin</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1216x-05" id="a5_2" value="D1216x-05 | Pharmacology | Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided | chose C: Furosemide raised the serum digoxin level by blocking its renal excretion | correct D: Hypokalaemia increased digoxin binding to Na/K-ATPase, so toxicity occurred despite an unchanged digoxin level | WRONG" data-tag="D1216x-05 Pharmacology: Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided"><label class="opt" for="a5_2"><span class="l">C</span><span class="t">Furosemide raised the serum digoxin level by blocking its renal excretion</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="D1216x-05" id="a5_3" value="D1216x-05 | Pharmacology | Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided | chose D: Hypokalaemia increased digoxin binding to Na/K-ATPase, so toxicity occurred despite an unchanged digoxin level | correct D: Hypokalaemia increased digoxin binding to Na/K-ATPase, so toxicity occurred despite an unchanged digoxin level | RIGHT" data-tag="D1216x-05 Pharmacology: Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided"><label class="opt" for="a5_3"><span class="l">D</span><span class="t">Hypokalaemia increased digoxin binding to Na/K-ATPase, so toxicity occurred despite an unchanged digoxin level</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Hypokalaemia increased digoxin binding to Na/K-ATPase, so toxicity occurred despite an unchanged digoxin level</div>
+<div class="expl"><h4>Explanation</h4><p>Digoxin inhibits the Na/K-ATPase. Potassium and digoxin compete for the same binding site on the pump, so when serum potassium is LOW, more digoxin binds and its effect (and toxicity) increases, even if the serum digoxin concentration has not changed. Loop and thiazide diuretics cause potassium loss, which is why hypokalaemia is the classic precipitant of digoxin toxicity, and why potassium is kept in the high-normal range in patients on digoxin. Bidirectional ventricular tachycardia (beat-to-beat alternation of the QRS axis) is a classic, though uncommon, digoxin-toxic rhythm; atrial tachycardia with AV block and frequent ventricular ectopics (bigeminy) are other characteristic rhythms. So the correct explanation is that hypokalaemia increased digoxin binding despite an unchanged level. A level within the usual range does NOT exclude toxicity: levels must be read together with potassium, magnesium, calcium, renal function and the ECG, and toxicity can occur at &#x27;therapeutic&#x27; levels when potassium is low. Furosemide does not meaningfully block digoxin excretion; its relevant effect here is potassium loss. Hypokalaemia alone can cause ectopics, but bidirectional VT in a patient on digoxin points to digoxin toxicity. Management: correct potassium (and magnesium), stop or reduce digoxin, and give digoxin-specific antibody fragments if there are life-threatening arrhythmias; avoid IV calcium.</p><div class="one"><b>One-liner to remember: Low K+ → more digoxin binds Na/K-ATPase → toxicity even with an unchanged &#x27;therapeutic&#x27; level. Diuretic-induced hypokalaemia is the classic precipitant. Bidirectional VT, atrial tachycardia with block and ventricular bigeminy are classic digoxin rhythms.</b></div><div class="credit">Concept: Digoxin toxicity – hypokalaemia (loop/thiazide diuretics) increases digoxin binding to Na/K-ATPase and precipitates toxicity even when the digoxin level is within the usual range; classic arrhythmias are bidirectional VT, atrial tachycardia with AV block, and frequent ventricular ectopics; correct K+, give DigiFab if severe; IV calcium is avoided</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q5" aria-label="Doubt about question 5"></textarea>
+  <button type="button" class="btn primary doubt-copy">Copy doubt for Grok Bot</button>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p4">‹ Prev</label><label class="btn primary" for="p6">Finish › Summary</label></div>
+</section>
+<section class="card" id="q6">
+ <div class="qno">Your result</div>
+ <div class="big"><span class="sum-r"></span> / 5 correct</div>
+ <div style="color:var(--muted)">Wrong: <b class="sum-w"></b> · Questions you haven't answered are not counted.</div>
+ <div class="row">
+  <label class="btn primary" for="rv">Review wrong answers</label>
+  <label class="btn" for="p1">Back to Q1</label>
+  <label class="btn rcopen" for="rc">Reset quiz</label>
+ </div>
+ <div class="rcbox card"><b>Reset all answers and start again?</b>
+  <div class="row"><button type="reset" class="btn danger" id="resetYes">Yes, reset</button><label class="btn" for="rc">Cancel</label></div></div>
+ <div class="send card"><b>Send my results to Grok Bot</b><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">Sends every answer (subject, concept, your option, correct option) and any doubts you typed, so your weak concepts can be analysed. You can send again any time; your progress here is kept.</div>
+  <button type="submit" class="btn primary" id="sendBtn">📤 Send my results</button>
+  <div class="sent-ok" id="sentOk">Sent! Tell Grok Bot to check your results.</div>
+  <div class="sent-err" id="sentErr">Couldn't send – check your internet and tap again, or copy your results below.</div>
+  <div id="copyResWrap" class="copy-res-wrap">
+    <button type="button" class="btn" id="copyResBtn">Copy results to paste in Grok Bot</button>
+    <div class="doubt-fb" id="copyResFb" aria-live="polite"></div>
+  </div></div>
+ <table><thead><tr><th>Subject</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Total</th></tr></thead><tbody><tr><td>Medicine</td><td class="n ok"><span class="c-s0r"></span></td><td class="n bad"><span class="c-s0w"></span></td><td class="n">2</td></tr><tr><td>PSM</td><td class="n ok"><span class="c-s1r"></span></td><td class="n bad"><span class="c-s1w"></span></td><td class="n">1</td></tr><tr><td>Pediatrics</td><td class="n ok"><span class="c-s2r"></span></td><td class="n bad"><span class="c-s2w"></span></td><td class="n">1</td></tr><tr><td>Pharmacology</td><td class="n ok"><span class="c-s3r"></span></td><td class="n bad"><span class="c-s3w"></span></td><td class="n">1</td></tr></tbody></table>
+ <p class="note">If "Review wrong answers" shows nothing, you have no wrong answers yet. Questions are on high-yield, frequently tested NEET PG topics (2020–2026 trends), not verbatim previous-year questions. Facts follow standard textbooks (Harrison, Robbins, KDT, Park, Bailey &amp; Love, Williams/DC Dutta, Nelson/Ghai, Khurana, Dhingra).</p>
+</section>
+</main>
+<div class="live">Score <b class="r"></b> correct · <b class="w"></b> wrong · out of 5</div>
+</form>
+<script>
+/* Optional enhancement. The quiz works without this script (pure HTML/CSS).
+   Saves answers + current question + review/palette state on every action and restores them on load.
+   Doubts are stored in a sibling localStorage key (resume key is never wiped). */
+(function(){try{
+ var f=document.getElementById("quiz"),K="neetpg_daily_20261216x_v1",DK=K+"_doubts",S=null;
+ try{S=window.localStorage;S.setItem(K+"_t","1");S.removeItem(K+"_t")}catch(e){S=null}
+ function quizName(){var el=f.querySelector('input[name="quiz"]');return el&&el.value?el.value:document.title}
+ function measureChrome(){
+  var live=document.querySelector(".live"),hd=document.querySelector(".hd");
+  if(live) document.documentElement.style.setProperty("--live-h",live.offsetHeight+"px");
+  if(hd) document.documentElement.style.setProperty("--hd-h",hd.offsetHeight+"px");
+ }
+ measureChrome();
+ window.addEventListener("resize",measureChrome);
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",measureChrome);window.visualViewport.addEventListener("scroll",measureChrome)}
+ /* iOS Safari scrolls a focused hidden radio into view and desyncs the visual
+    viewport, so the header/nav can be seen but not tapped. Blur those controls. */
+ document.addEventListener("focusin",function(e){
+  var t=e.target;
+  if(t&&(t.classList.contains("pg")||t.classList.contains("tg")||t.classList.contains("ans"))){try{t.blur()}catch(x){}}
+ },true);
+ function state(){var a={};f.querySelectorAll("input.ans:checked").forEach(function(i){var s=i.id.split("_");a[s[0]]=s[1]});
+  var p=f.querySelector("input.pg:checked");return {a:a,p:p?p.id:"p1",rv:document.getElementById("rv").checked,y:window.scrollY||0,ts:Date.now()}}
+ function save(){if(!S)return;try{S.setItem(K,JSON.stringify(state()))}catch(e){}}
+ function loadDoubts(){if(!S)return {};try{return JSON.parse(S.getItem(DK)||"{}")||{}}catch(e){return {}}}
+ function saveDoubts(d){if(!S)return;try{S.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function collectDoubts(){var d=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(!id)return;var v=(ta.value||"").trim();if(v)d[id]=v;else delete d[id]});return d}
+ function persistDoubts(){saveDoubts(collectDoubts())}
+ var d=null;if(S){try{d=JSON.parse(S.getItem(K)||"null")}catch(e){d=null}}
+ if(d&&d.a){for(var n in d.a){var el=document.getElementById(n+"_"+d.a[n]);if(el)el.checked=true}
+  var pg=document.getElementById(d.p);if(pg)pg.checked=true;
+  var rvEl=document.getElementById("rv");if(rvEl)rvEl.checked=!!d.rv;
+  var y=d.y||0;requestAnimationFrame(function(){window.scrollTo(0,y);measureChrome()})}
+ window.__resume={key:K,storage:!!S,restored:!!(d&&d.a)};
+ (function(){var db=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(id&&db[id])ta.value=db[id]})})();
+ function scrollTopSafe(){
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(x){}
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);measureChrome()});
+ }
+ function scrollResIntoView(r){
+  if(!r)return;
+  var hd=document.querySelector(".hd");
+  var topPad=(hd?hd.getBoundingClientRect().bottom:0)+8;
+  var sec=r.closest("section");
+  var qnav=sec?sec.querySelector(".qnav"):null;
+  var live=document.querySelector(".live");
+  var botPad=(live?live.getBoundingClientRect().height:50)+(qnav?qnav.getBoundingClientRect().height:60)+8;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var rect=r.getBoundingClientRect();
+  if(rect.top<topPad||rect.bottom>vh-botPad){
+   var y=window.scrollY+rect.top-topPad;
+   try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}
+  }
+ }
+ f.addEventListener("change",function(e){var t=e.target;
+  if(t.classList.contains("pg")){var tp=document.getElementById("tp");if(tp)tp.checked=false;scrollTopSafe()}
+  if(t.id==="tp"){requestAnimationFrame(function(){measureChrome();if(t.checked){var hd=document.querySelector(".hd");if(hd)hd.scrollIntoView({block:"start"})}})}
+  save();
+  if(t.classList.contains("ans")){var r=t.parentNode.querySelector(".res");setTimeout(function(){scrollResIntoView(r)},60)}});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){ta.value=""});if(S)try{S.removeItem(DK)}catch(e){}scrollTopSafe();save()},0)});
+ var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(save,300)},{passive:true});
+ var dtm=null;f.addEventListener("input",function(e){if(e.target&&e.target.classList.contains("doubt-ta")){clearTimeout(dtm);dtm=setTimeout(persistDoubts,200)}});
+ function textOf(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+ function qMeta(sec){
+  var chosen=sec.querySelector("input.ans:checked"),correct=sec.querySelector("input.ans.c");
+  function optLine(inp){if(!inp)return "(not answered)";var lab=inp.nextElementSibling;return (textOf(lab&&lab.querySelector(".l"))+". "+textOf(lab&&lab.querySelector(".t"))).replace(/^\. /,"")}
+  var cred=sec.querySelector(".expl .credit");
+  var concept=cred?textOf(cred).replace(/^Concept:\s*/,""):"";
+  return {id:sec.id,qno:textOf(sec.querySelector(".qno"))||sec.id,subject:sec.getAttribute("data-s")||textOf(sec.querySelector(".tag")),concept:concept,stem:textOf(sec.querySelector(".stem")),chose:optLine(chosen),correct:optLine(correct),right:!!(chosen&&chosen.classList.contains("c")),answered:!!chosen};
+ }
+ function doubtPrompt(sec,doubtText){
+  var m=qMeta(sec);
+  return ["I have a doubt from my NEET PG quiz. Please explain it clearly.","","Quiz: "+quizName(),"Question: "+m.qno,"Subject / concept: "+m.subject+(m.concept?" — "+m.concept:""),"","Question:",m.stem,"","I chose: "+m.chose,"Correct answer: "+m.correct,"","My doubt:",(doubtText||"").trim()||"(no text typed)","","Please answer this doubt in the context of this question."].join("\n");
+ }
+ function resultsText(){
+  var r=0,w=0,na=0,body=[];
+  f.querySelectorAll("section.q").forEach(function(sec){
+   var m=qMeta(sec),dv=((sec.querySelector(".doubt-ta")||{}).value||"").trim();
+   if(!m.answered){na++;body.push("","— "+m.qno+" ["+m.subject+"] NOT ATTEMPTED")}
+   else{if(m.right)r++;else w++;body.push("","— "+m.qno+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(m.right?"RIGHT":"WRONG"));body.push("  Stem: "+m.stem);body.push("  I chose: "+m.chose);body.push("  Correct: "+m.correct)}
+   if(dv)body.push("  Doubt: "+dv);
+  });
+  return ["NEET PG quiz results to analyse","","Quiz: "+quizName(),"Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n");
+ }
+ function copyText(text){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+ }
+ function flash(el,msg,ok){if(!el)return;el.textContent=msg;el.className="doubt-fb "+(ok?"ok":"err");el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none"},2500)}
+ f.addEventListener("click",function(e){
+  var btn=e.target.closest(".doubt-copy");if(!btn)return;e.preventDefault();
+  var box=btn.closest(".doubt"),sec=btn.closest("section"),ta=box&&box.querySelector(".doubt-ta"),fb=box&&box.querySelector(".doubt-fb");
+  persistDoubts();
+  copyText(doubtPrompt(sec,ta?ta.value:"")).then(function(ok){if(ok!==false)flash(fb,"Copied! Paste it in Grok Bot chat",true);else flash(fb,"Couldn't copy — long-press and copy the text",false)});
+ });
+ function fill(){
+  var all=f.querySelectorAll("section.q"),r=0,w=0,na=[],wc=[],ds=[];
+  persistDoubts();
+  all.forEach(function(s){var c=s.querySelector("input.ans:checked"),ta=s.querySelector(".doubt-ta"),dv=ta&&ta.value.trim();if(dv)ds.push(s.id+": "+dv);if(!c){na.push(s.id.replace("q","Q"));return}if(c.classList.contains("c"))r++;else{w++;wc.push(c.getAttribute("data-tag"))}});
+  var dt=new Date(),ist="";try{ist=dt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST | "}catch(x){}
+  var ts=document.getElementById("f_ts"),sc=document.getElementById("f_score"),fn=document.getElementById("f_na"),fw=document.getElementById("f_wc"),fd=document.getElementById("f_doubts");
+  if(ts)ts.value=ist+dt.toISOString();
+  if(sc)sc.value=r+" correct, "+w+" wrong, "+na.length+" not attempted (of "+all.length+")";
+  if(fn)fn.value=na.join(", ")||"none";
+  if(fw)fw.value=wc.join(" || ")||"none";
+  if(fd)fd.value=ds.length?ds.join(" || "):"none";
+ }
+ function showCopyFallback(on){var c=document.getElementById("copyResWrap");if(!c)return;if(on)c.classList.add("is-fallback");else c.classList.remove("is-fallback")}
+ f.addEventListener("submit",function(e){
+  try{fill()}catch(x){}
+  if(!window.fetch||!window.FormData)return;
+  e.preventDefault();
+  var b=document.getElementById("sendBtn"),ok=document.getElementById("sentOk"),er=document.getElementById("sentErr");
+  function done(success,msg){
+   try{clearTimeout(slow1)}catch(x){}
+   if(b){b.disabled=false;b.textContent=success?"📤 Send again":"📤 Send my results"}
+   if(ok){ok.style.display=success?"block":"none";if(success&&msg)ok.textContent=msg}
+   if(er){er.style.display=success?"none":"block";if(!success&&msg)er.textContent=msg}
+   if(!success)showCopyFallback(true);
+  }
+  if(b){b.disabled=true;b.textContent="Sending…"}
+  if(ok)ok.style.display="none";if(er)er.style.display="none";
+  var ac=typeof AbortController!=="undefined"?new AbortController():null;
+  var finished=false;
+  /*SLOW_SEND_PATCH*/var slow1=setTimeout(function(){if(!finished&&b)b.textContent="Sending… slow server, keep this page open (up to 1 min)"},6000);
+  var to=setTimeout(function(){if(finished)return;try{if(ac)ac.abort()}catch(x){}if(!ac&&!finished){finished=true;done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.")}},120000);
+  try{
+   var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
+   var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
+   var opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)};
+   if(ac)opts.signal=ac.signal;
+   fetch(url,opts).then(function(r){
+    var ct=(r.headers&&r.headers.get("content-type"))||"";
+    if(ct.indexOf("json")!==-1)return r.json();
+    return r.text().then(function(t){try{return JSON.parse(t)}catch(x){if(!r.ok)throw new Error("bad status");return {success:r.ok}}});
+   }).then(function(j){
+    var good=j&&(j.success===true||String(j.success).toLowerCase()==="true");
+    if(good){finished=true;done(true,"Sent! Tell Grok Bot to check your results.")}
+    else throw new Error("not success");
+   }).catch(function(){
+    if(finished)return;finished=true;
+    done(false,"Not confirmed yet – it may still have arrived (the server is slow). To be safe, copy your results below and paste them in Grok Bot.");
+   }).then(function(){clearTimeout(to)});
+  }catch(err){finished=true;clearTimeout(to);done(false,"Couldn't send. Copy your results below and paste them in Grok Bot.")}
+ });
+ var copyBtn=document.getElementById("copyResBtn");
+ if(copyBtn)copyBtn.addEventListener("click",function(){
+  try{fill()}catch(x){}
+  var fb=document.getElementById("copyResFb");
+  copyText(resultsText()).then(function(ok){if(fb){fb.style.display="block";fb.className="doubt-fb "+(ok!==false?"ok":"err");fb.textContent=ok!==false?"Copied! Paste it in Grok Bot chat":"Couldn't copy automatically — long-press and copy."}});
+ });
+ window.addEventListener("pagehide",function(){save();persistDoubts()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();persistDoubts()}});
+}catch(e){}})();
+</script>
+</body>
+</html>
