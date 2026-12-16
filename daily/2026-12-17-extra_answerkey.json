@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1217x-01",
+  "subject": "ENT",
+  "concept": "External branch of the superior laryngeal nerve (EBSLN) – cricothyroid (vocal cord tensor); unilateral injury: inability to reach high notes, voice fatigue, slightly breathy voice, speaking voice often near normal; runs with the superior thyroid artery at the superior thyroid pedicle. RLN injury: hoarseness; bilateral RLN: stridor; internal SLN: aspiration with normal voice",
+  "stem": "A 38-year-old professional singer has a subtotal thyroidectomy for a multinodular goitre. Afterwards her speaking voice is only slightly weaker, but she cannot sing high notes, her voice tires quickly by the evening, and she has no choking or aspiration when drinking. Laryngoscopy shows a bowed vocal fold with mild rotation of the posterior glottis to one side. Which nerve was most likely injured?",
+  "options": {
+   "A": "Hypoglossal nerve",
+   "B": "External branch of the superior laryngeal nerve",
+   "C": "Internal branch of the superior laryngeal nerve",
+   "D": "Recurrent laryngeal nerve"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1217x-02",
+  "subject": "Medicine",
+  "concept": "Pericarditis treatment – early post-MI pericarditis (1–3 days after MI): high-dose ASPIRIN is preferred; other NSAIDs (ibuprofen, indomethacin) and corticosteroids impair infarct healing and raise the risk of myocardial rupture/ventricular aneurysm; colchicine for recurrence. Contrast with idiopathic/viral pericarditis (ibuprofen/aspirin + colchicine; steroids not first-line)",
+  "stem": "A 58-year-old man had an anterior STEMI treated with primary PCI 2 days ago. He now has pleuritic chest pain that is worse lying flat and better sitting forward, and a scratchy rub is heard at the left sternal edge. ECG shows no new ST elevation, and there is no reinfarction on troponin trend. Which anti-inflammatory treatment is preferred for this pericarditis?",
+  "options": {
+   "A": "Indomethacin",
+   "B": "Prednisolone",
+   "C": "High-dose aspirin",
+   "D": "Ibuprofen"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1217x-03",
+  "subject": "FMT",
+  "concept": "Organophosphate poisoning – endpoints of atropinisation: clear chest (dry lungs), dry axillae, heart rate >80/min, systolic BP >80 mmHg, pupils no longer pinpoint (pupils are NOT a reliable endpoint). After atropinisation, maintain with an infusion of 10–20% of the loading dose per hour; signs of atropine toxicity (delirium, fever, absent bowel sounds, urinary retention) → stop and restart later at a lower rate",
+  "stem": "A 35-year-old farmer is admitted after drinking an organophosphate pesticide. He has pinpoint pupils, vomiting, diarrhoea, sweating, drooling and bilateral crepitations, with heart rate 52/min and BP 90/60 mmHg. Atropine is given as doubling boluses every 5 minutes. Which set of findings shows that he is adequately atropinised, so that doubling can stop and an infusion can be started?",
+  "options": {
+   "A": "Chest clear, heart rate 130/min, dry flushed skin, delirium and absent bowel sounds",
+   "B": "Heart rate 60/min, chest clear, axillae dry",
+   "C": "Pupils dilated, even though crepitations are still heard over both lung bases",
+   "D": "Chest clear on auscultation, dry axillae, heart rate 92/min, systolic BP 100 mmHg"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1217x-04",
+  "subject": "Pharmacology",
+  "concept": "Digoxin toxicity – re-test of calcium contraindication in a new form: digoxin toxicity with hyperkalaemia and bradycardia; IV calcium is contraindicated ('stone heart'); DigiFab is specific; atropine for bradycardia; lignocaine for ventricular arrhythmias",
+  "stem": "A 68-year-old man on digoxin and furosemide presents with vomiting and seeing yellow halos. His pulse is 40/min, and the ECG shows atrial fibrillation with a slow ventricular response and frequent ventricular ectopics. Potassium is 5.8 mmol/L and digoxin level is 3.6 ng/mL. Which of the following should NOT be given?",
+  "options": {
+   "A": "Intravenous calcium gluconate",
+   "B": "Intravenous lignocaine",
+   "C": "Intravenous atropine",
+   "D": "Digoxin-specific antibody fragments"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1217x-05",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) with shaded curve – asymmetric range spanning the mean, from −1 SD to +2 SD (INSIDE) = 34.1 + 47.7 = 81.8% ≈ 818 of 1000; traps: outside (15.9 + 2.3 = 18.2% ≈ 182), symmetric ±1 SD (68.3%), symmetric ±2 SD (95.4%)",
+  "stem": "Haemoglobin of 1000 healthy pregnant women follows a normal distribution with mean 11.0 g/dL and SD 1.0 g/dL. The figure shows the distribution, and the shaded area is the part asked about. About how many of these 1000 women have a haemoglobin in the shaded range?",
+  "options": {
+   "A": "About 683",
+   "B": "About 954",
+   "C": "About 182",
+   "D": "About 818"
+  },
+  "correct": "D",
+  "image": "normcurve_1217x"
+ }
+]
