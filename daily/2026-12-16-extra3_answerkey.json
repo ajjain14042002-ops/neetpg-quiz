@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1216z-01",
+  "subject": "Surgery",
+  "concept": "Acute aortic dissection – severe tearing chest/back pain with pulse or BP difference between arms; CT angiography if stable; type A (ascending) → emergency surgery; type B → medical, IV beta-blocker first to lower heart rate and dP/dt, then add vasodilator. Do not thrombolyse, anticoagulate or give a vasodilator before beta-blockade",
+  "stem": "A 64-year-old man with long-standing hypertension has sudden, severe tearing pain between his shoulder blades. Blood pressure is 190/105 mmHg in the right arm and 150/90 mmHg in the left arm, and the left radial pulse is weaker. ECG shows left ventricular hypertrophy without ST elevation, and troponin is normal. CT angiography shows an intimal flap beginning just distal to the left subclavian artery and extending down the descending aorta. What is the most appropriate initial management?",
+  "options": {
+   "A": "Emergency surgical repair of the ascending aorta",
+   "B": "Intravenous nitroprusside alone, started immediately to bring the systolic pressure down quickly",
+   "C": "Intravenous beta-blocker to lower the heart rate first, then a vasodilator if needed, with blood pressure control",
+   "D": "Thrombolysis with tenecteplase, because the pain is severe and cardiac in origin"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1216z-02",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) with shaded curve – band from −2 SD to −1 SD (left side, not touching the mean) = (mean to −2 SD) − (mean to −1 SD) = 47.7 − 34.1 = 13.6%; traps: tail beyond −2 SD (2.3%), tail beyond −1 SD (15.9%), half-range −2 SD to mean (47.7%)",
+  "stem": "Serum sodium of 1000 healthy adults follows a normal distribution with mean 140 mmol/L and SD 3 mmol/L. The figure shows the distribution, and the shaded area is the part asked about. About how many of these 1000 adults have a serum sodium in the shaded range?",
+  "options": {
+   "A": "About 23",
+   "B": "About 136",
+   "C": "About 477",
+   "D": "About 159"
+  },
+  "correct": "B",
+  "image": "normcurve_1216z"
+ },
+ {
+  "id": "D1216z-03",
+  "subject": "Medicine",
+  "concept": "Image: 12-lead ECG – acute pericarditis: widespread concave ST elevation in several territories + PR-segment depression (PR elevation with ST depression in aVR), no reciprocal ST depression in other leads, no Q waves; vs STEMI (territorial, reciprocal depression, convex STE), early repolarisation (young, healthy, J-point notch, stable) and myocarditis; treatment NSAID + colchicine",
+  "stem": "A 26-year-old man has had sharp central chest pain for 2 days, worse on lying flat and on deep inspiration and relieved by sitting forward. He had a flu-like illness last week. Temperature is 37.8 °C, troponin is normal, and a faint scratchy sound is heard at the left sternal edge when he leans forward. His 12-lead ECG is shown. What is the most appropriate treatment?",
+  "options": {
+   "A": "Emergency coronary angiography with primary PCI",
+   "B": "Systemic corticosteroids as first-line therapy",
+   "C": "Therapeutic anticoagulation with heparin",
+   "D": "Ibuprofen plus colchicine"
+  },
+  "correct": "D",
+  "image": "peri_1216z"
+ },
+ {
+  "id": "D1216z-04",
+  "subject": "Dermatology",
+  "concept": "Annular plaques – tinea corporis vs erythema migrans (Lyme): tinea = itchy, scaly raised advancing border, slower, KOH shows septate hyphae, topical terbinafine; erythema migrans = expanding over days, little itch, usually no scale, tick exposure, oral doxycycline; topical steroid worsens tinea (tinea incognito)",
+  "stem": "A 30-year-old man has had an itchy rash on his forearm for 4 weeks. It began as a small scaly spot and has slowly enlarged to a 5 cm ring. On examination there is a ring-shaped plaque with a raised, scaly, red border and a clearer centre. His pet cat has a patch of hair loss. What is the most appropriate treatment?",
+  "options": {
+   "A": "Topical betamethasone",
+   "B": "Oral doxycycline",
+   "C": "Oral aciclovir",
+   "D": "Topical terbinafine"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1216z-05",
+  "subject": "Pharmacology",
+  "concept": "Pheochromocytoma preoperative preparation – alpha-blockade (phenoxybenzamine) FIRST, then beta-blocker only after adequate alpha-blockade; beta-blocker alone leaves unopposed alpha vasoconstriction → hypertensive crisis. Metyrosine inhibits tyrosine hydroxylase",
+  "stem": "A 42-year-old woman has paroxysmal headaches, palpitations and sweating, with blood pressure of 190/110 mmHg. Plasma free metanephrines are markedly raised, and CT shows a 4 cm adrenal mass. She is to undergo adrenalectomy in 2 weeks. On the ward she is started on propranolol alone for her tachycardia, and within hours her blood pressure rises to 230/130 mmHg with severe headache. What is the best explanation?",
+  "options": {
+   "A": "Propranolol caused reflex release of adrenaline from the tumour through baroreceptor activation",
+   "B": "The rise is unrelated to the drug and represents spontaneous tumour necrosis with catecholamine release",
+   "C": "Beta-blockade is correct, but the dose was too low to control catecholamine-induced tachycardia",
+   "D": "Beta-blockade left alpha-mediated vasoconstriction unopposed; alpha-blockade should have been started first"
+  },
+  "correct": "D",
+  "image": null
+ }
+]
