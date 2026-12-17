@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1217-01",
+  "subject": "PSM",
+  "concept": "Rabies post-exposure prophylaxis – a lick on BROKEN skin (fresh abrasion) is Category III: wound washing for 15 min + anti-rabies vaccine + rabies immunoglobulin infiltrated into the wound; start at once – 10-day observation of the dog never delays PEP. Cat I = licks on intact skin (wash only); Cat II = nibbling uncovered skin / minor scratches without bleeding (wash + vaccine)",
+  "stem": "A 7-year-old boy fell and scraped his knee this morning. An hour later, while the fresh abrasion was still raw, a neighbourhood puppy licked the wound. There was no bite or scratch. The puppy is healthy and playful, can be watched by the family, and its vaccination status is unknown. The child has never received rabies vaccine. What is the correct management?",
+  "options": {
+   "A": "Wash the wound and observe the puppy for 10 days; start vaccine only if the puppy becomes ill or dies",
+   "B": "Wash the wound thoroughly with soap and water only; no vaccine is needed because there was no bite",
+   "C": "Wash the wound and give anti-rabies vaccine alone; immunoglobulin is not needed because there was no bite",
+   "D": "Wash the wound with soap and running water for 15 minutes, then give anti-rabies vaccine and rabies immunoglobulin infiltrated into the wound, starting today"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1217-02",
+  "subject": "Pharmacology",
+  "concept": "Myasthenia gravis – drugs that can unmask or worsen weakness: FLUOROQUINOLONES (boxed warning), aminoglycosides, macrolides/telithromycin, IV magnesium, beta-blockers; beta-lactams generally safe for community-acquired pneumonia in MG",
+  "stem": "A 45-year-old woman with generalized myasthenia gravis, well controlled on pyridostigmine and low-dose prednisolone, develops fever, productive cough and right lower-zone consolidation. She is alert, oxygen saturation is 96% on room air, and she is to be treated as an outpatient. She has no drug allergies. Which of the following antibiotics is best AVOIDED in her?",
+  "options": {
+   "A": "Cefuroxime axetil",
+   "B": "Levofloxacin",
+   "C": "Amoxicillin",
+   "D": "Amoxicillin–clavulanate"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1217-03",
+  "subject": "PSM",
+  "concept": "CMS-style: Normal distribution (T016) – HALF-range from the MEAN to +3 SD = 99.7/2 = 49.85% ≈ 997 of 2000; traps: full ±3 SD (99.7% = 1994), ±2 SD (95.4% = 1908), tail beyond +3 SD (0.15% = 3)",
+  "stem": "Fasting serum cholesterol in a sample of 2000 healthy adults is normally distributed with a mean of 180 mg/dL and a standard deviation of 20 mg/dL. Approximately how many of these adults will have a cholesterol value between 180 and 240 mg/dL?",
+  "options": {
+   "A": "1994",
+   "B": "1908",
+   "C": "997",
+   "D": "3"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1217-04",
+  "subject": "Psychiatry",
+  "concept": "Panic disorder – long-term first-line pharmacotherapy is an SSRI started at a low dose (with CBT); benzodiazepines only short-term bridge (dependence, rebound); propranolol and buspirone are not effective for panic disorder",
+  "stem": "A 30-year-old woman has had repeated sudden attacks over 4 months: within minutes she develops a pounding heart, breathlessness, tingling in her fingers and a fear that she is dying, peaking by 10 minutes and settling within half an hour. Several attacks came 'out of the blue' while she was relaxing at home. ECG, Holter monitoring, echocardiography and TSH are normal. She now avoids the metro in case an attack happens there. A general practitioner gave her alprazolam 0.5 mg three times daily, which helps, and she asks for a long-term plan. Which is the most appropriate long-term drug treatment?",
+  "options": {
+   "A": "Continue regular alprazolam as long-term monotherapy, since it is working",
+   "B": "Replace alprazolam with propranolol to block the adrenergic symptoms",
+   "C": "Start sertraline at a low dose and increase gradually, alongside CBT, then taper the alprazolam once the SSRI is working",
+   "D": "Replace alprazolam with buspirone, a non-addictive anxiolytic"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1217-05",
+  "subject": "Radiology",
+  "concept": "Situs inversus totalis on chest radiograph (dextrocardia + right-sided gastric bubble) with chronic sinusitis/bronchiectasis/male infertility = Kartagener syndrome (primary ciliary dyskinesia): defective axonemal DYNEIN arms; differentiate from cystic fibrosis (CFTR) and Young syndrome (normal cilia)",
+  "stem": "A 26-year-old man has had a wet cough with thick sputum most days since childhood, recurrent sinus infections, and two episodes of otitis media with effusion as a child. He and his wife have been trying to conceive for 2 years; semen analysis shows a normal sperm count. Sweat chloride is 22 mmol/L. His frontal chest radiograph is shown (the R marker is at the top left of the image). What is the most likely underlying defect?",
+  "options": {
+   "A": "Inspissated epididymal secretions blocking sperm transport, with structurally normal cilia",
+   "B": "Absent or defective dynein arms in the axonemes of motile cilia and sperm flagella",
+   "C": "Misfolded CFTR chloride channel that is degraded before reaching the cell membrane",
+   "D": "Defective NADPH oxidase in neutrophils causing recurrent catalase-positive infections"
+  },
+  "correct": "B",
+  "image": "situs_1217"
+ }
+]
