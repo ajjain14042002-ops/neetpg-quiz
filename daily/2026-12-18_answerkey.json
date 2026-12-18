@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1218-01",
+  "subject": "FMT",
+  "concept": "Lead poisoning (plumbism) – basophilic stippling is caused by inhibition of PYRIMIDINE 5'-NUCLEOTIDASE (accumulated undegraded rRNA); ALA dehydratase & ferrochelatase cause sideroblastic anaemia/protoporphyrin; encephalopathy chelation = BAL first, then CaNa2EDTA",
+  "stem": "A 38-year-old battery-recycling worker presents with colicky abdominal pain, constipation, right wrist drop, and microcytic hypochromic anaemia (Hb 9.2 g/dL) showing prominent coarse basophilic stippling on peripheral smear. Blood lead level is 82 µg/dL with confusion and ataxia. Inhibition of which enzyme directly produces the basophilic stippling of red blood cells, and what is the preferred initial chelation strategy?",
+  "options": {
+   "A": "Ferrochelatase; give oral D-penicillamine monotherapy",
+   "B": "Pyrimidine 5'-nucleotidase; give intramuscular dimercaprol (BAL) first, followed 4 hours later by intravenous CaNa2EDTA",
+   "C": "Glucose-6-phosphate dehydrogenase; give oral succimer (DMSA) alone",
+   "D": "Delta-aminolevulinic acid (ALA) dehydratase; give intravenous CaNa2EDTA alone as first-line monotherapy"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1218-02",
+  "subject": "PSM",
+  "concept": "CMS-style (T020): Open Vial Policy (India UIP 2015) – applies for up to 28 days to liquid multi-dose vaccines (OPV, DPT, Td, Hep B, liquid Pentavalent, IPV, PCV); EXCLUDES reconstituted freeze-dried vaccines (BCG, Measles/MR, JE → discard after 4 h)",
+  "stem": "Under India's revised Open Vial Policy (Universal Immunisation Programme), opened multi-dose vials of eligible vaccines may be reused in subsequent immunisation sessions for up to 28 days if within expiry, cold chain is maintained, VVM is usable, and aseptic precautions were followed. Which of the following vaccines is NOT covered under the Open Vial Policy and must be discarded within 4 hours of reconstitution?",
+  "options": {
+   "A": "Measles–Rubella (MR) vaccine",
+   "B": "Oral Polio Vaccine (OPV)",
+   "C": "Hepatitis B vaccine",
+   "D": "Liquid Pentavalent (DPT–Hep B–Hib) vaccine"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1218-03",
+  "subject": "Ophthalmology",
+  "concept": "Kayser–Fleischer ring (real image) – copper deposition in DESCEMET'S MEMBRANE of peripheral cornea in Wilson disease (ATP7B); co-occurring lens finding is SUNFLOWER CATARACT in anterior lens capsule (not Bowman's/epithelium)",
+  "stem": "A 19-year-old man presents with progressive dysarthria, drooling, asymmetric proximal 'wing-beating' tremor, and mildly elevated serum transaminases. Examination of the anterior segment reveals the peripheral corneal finding shown below. In which exact corneal layer is this pigment deposited, and what is the other classic ocular manifestation of the same disorder?",
+  "options": {
+   "A": "Bowman's membrane; posterior subcapsular cataract",
+   "B": "Corneal epithelium; Fleischer ring",
+   "C": "Corneal stroma; Vossius ring on the anterior lens capsule",
+   "D": "Descemet's membrane; sunflower cataract in the anterior lens capsule"
+  },
+  "correct": "D",
+  "image": "kf_ring"
+ },
+ {
+  "id": "D1218-04",
+  "subject": "Surgery",
+  "concept": "CMS-style (T112): Wound healing – Type III collagen (early proliferative) replaced by Type I collagen (remodelling); max tensile strength ≈ 80% of normal skin (never 100%); wound contraction = myofibroblasts; Vitamin C = proline/lysine hydroxylation (Cu = lysyl oxidase)",
+  "stem": "Which of the following statements regarding normal cutaneous surgical wound healing by primary intention is CORRECT?",
+  "options": {
+   "A": "Vitamin C deficiency impairs wound healing by directly inhibiting copper-dependent lysyl oxidase cross-linking",
+   "B": "Wound tensile strength reaches 100% of unwounded skin by 6 weeks post-operatively",
+   "C": "Type III collagen deposited during the proliferative phase is progressively replaced by Type I collagen during remodelling, achieving a maximum tensile strength of approximately 80% of unwounded skin",
+   "D": "Wound contraction is driven primarily by circulating neutrophils during the acute inflammatory phase"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1218-05",
+  "subject": "OBG",
+  "concept": "Magnesium sulphate toxicity in eclampsia – 100% renally excreted (oliguria precipitates toxicity); earliest sign = loss of patellar DTR (8–10 mEq/L), then respiratory depression (>12 mEq/L); antidote = 10 mL of 10% IV CALCIUM GLUCONATE",
+  "stem": "A 26-year-old primigravida with eclampsia is receiving maintenance intravenous magnesium sulphate at 2 g/hour. Over the past 3 hours her urine output has dropped to 12 mL/hour. On reassessment, her patellar deep tendon reflexes are absent and her respiratory rate has fallen to 9/min with SpO2 88% on room air. What is the immediate next pharmacological step, and why did this complication occur?",
+  "options": {
+   "A": "Halve the magnesium sulphate infusion to 1 g/hour and recheck serum Mg2+ in 2 hours; hepatic clearance is impaired in preeclampsia",
+   "B": "Stop the magnesium sulphate infusion immediately and give 10 mL of 10% IV calcium gluconate slowly over 3 minutes; Mg2+ is almost exclusively cleared by glomerular filtration, so oliguria caused accumulation",
+   "C": "Continue magnesium sulphate to prevent recurrent seizures and administer IV furosemide 40 mg to restore urine output",
+   "D": "Stop magnesium sulphate and administer IV naloxone 0.4 mg to reverse respiratory depression"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1218-06",
+  "subject": "Medicine",
+  "concept": "JVP waveforms – IRREGULAR cannon a waves + variable S1 intensity = complete (3rd-degree) AV block with AV dissociation; REGULAR cannon a waves on every beat = junctional rhythm / VT with 1:1 retrograde; AF = absent a waves; TR = giant cv waves",
+  "stem": "A 68-year-old man admitted with an acute inferior myocardial infarction suddenly becomes light-headed. Pulse is 36/min and regular, BP is 88/54 mmHg. Neck-vein examination shows intermittent, IRREGULAR, towering venous pulsations ('cannon a waves'), and cardiac auscultation reveals beat-to-beat variation in the intensity of S1. Which mechanism and rhythm best explain these bedside findings?",
+  "options": {
+   "A": "Acute severe tricuspid regurgitation from right ventricular papillary muscle dysfunction",
+   "B": "Atrial fibrillation with a slow ventricular response",
+   "C": "Accelerated junctional rhythm with 1:1 retrograde ventriculoatrial conduction",
+   "D": "Complete (third-degree) AV block with AV dissociation, causing intermittent atrial contraction against a closed tricuspid valve"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1218-07",
+  "subject": "Microbiology",
+  "concept": "Listeria monocytogenes – intrinsic resistance to ALL cephalosporins (low-affinity PBP3/PBP5); drug of choice is ampicillin (+ gentamicin); alternative is TMP-SMX or meropenem; read INEFFECTIVE wording",
+  "stem": "A 67-year-old man on chronic prednisolone for polymyalgia rheumatica presents with 2 days of fever, headache, neck stiffness, and confusion. CSF shows WBC 680/µL (lymphocyte/monocyte predominance), glucose 26 mg/dL, protein 190 mg/dL, and Gram stain shows short Gram-positive rods that exhibit tumbling motility in broth at 25°C. Which of the following intravenous antibiotics is INEFFECTIVE against this pathogen due to intrinsic resistance?",
+  "options": {
+   "A": "Meropenem",
+   "B": "Ceftriaxone",
+   "C": "Ampicillin",
+   "D": "Trimethoprim–sulfamethoxazole"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1218-08",
+  "subject": "Pharmacology",
+  "concept": "Azathioprine/6-MP + febuxostat (xanthine oxidase inhibitor, like allopurinol) – blocks inactivation of 6-MP to 6-thiouric acid, shunting to myelotoxic 6-TGN → severe pancytopenia; distinguish from TPMT/NUDT15 genetic deficiency",
+  "stem": "A 42-year-old man with Crohn disease maintained on oral azathioprine 150 mg/day develops gouty arthritis and is started on febuxostat 40 mg/day. Three weeks later he presents with fever, oral ulcers, Hb 7.4 g/dL, WBC 850/µL, and platelets 26,000/µL. Inhibition of which enzyme by febuxostat precipitated this severe pancytopenia?",
+  "options": {
+   "A": "Hypoxanthine-guanine phosphoribosyltransferase (HGPRT)",
+   "B": "Thiopurine S-methyltransferase (TPMT)",
+   "C": "Dihydrofolate reductase (DHFR)",
+   "D": "Xanthine oxidase"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1218-09",
+  "subject": "Medicine",
+  "concept": "CMS-style (T058): Inferior STEMI with RIGHT VENTRICULAR INFARCTION (real 15-lead ECG: STE III > II, aVF + STE in V4R) + hypotension, raised JVP, clear lungs → IV fluids + reperfusion; NITRATES (nitroglycerin) are CONTRAINDICATED",
+  "stem": "A 58-year-old man presents with 2 hours of severe retrosternal chest pain and diaphoresis. Pulse is 98/min, BP is 82/50 mmHg, JVP is elevated to 13 cm H2O with a positive Kussmaul sign, and lung fields are completely clear bilaterally. His 15-lead ECG is shown below. Alongside urgent coronary reperfusion and cautious isotonic saline boluses, which of the following medications is CONTRAINDICATED?",
+  "options": {
+   "A": "Intravenous unfractionated heparin",
+   "B": "Chewed oral aspirin 300 mg",
+   "C": "Sublingual or intravenous nitroglycerin",
+   "D": "Oral P2Y12 inhibitor loading dose prior to primary PCI"
+  },
+  "correct": "C",
+  "image": "stemi_ecg"
+ },
+ {
+  "id": "D1218-10",
+  "subject": "OBG",
+  "concept": "CMS-style (T158): Bacterial vaginosis (Amsel criteria: thin grey discharge, pH >4.5, positive whiff test with 10% KOH, clue cells, minimal inflammation) → metronidazole/clindamycin; routine male partner treatment NOT required (unlike Trichomonas)",
+  "stem": "A 29-year-old woman presents with a thin, homogeneous, greyish-white vaginal discharge and a fishy odour that worsens after sexual intercourse and menstruation. Speculum examination shows minimal vulvovaginal erythema. Vaginal fluid pH is 5.2, addition of 10% KOH produces a strong amine (fishy) odour, and saline wet mount shows epithelial cells coated with adherent coccobacilli ('clue cells') and very few leukocytes. Which statement regarding her diagnosis and management is MOST accurate?",
+  "options": {
+   "A": "Bacterial vaginosis; treat with oral or intravaginal metronidazole (or clindamycin), and routine treatment of asymptomatic male sexual partners is NOT required",
+   "B": "Bacterial vaginosis; treat with single-dose oral azithromycin and mandate concurrent partner treatment to prevent recurrence",
+   "C": "Vulvovaginal candidiasis; treat with single-dose oral fluconazole",
+   "D": "Trichomoniasis; treat both the patient and her sexual partner simultaneously with metronidazole"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1218-11",
+  "subject": "PSM",
+  "concept": "Screening biases – LEAD-TIME BIAS (earlier diagnosis shifts clock forward, artificially prolonging post-diagnosis survival with ZERO reduction in age-specific mortality); contrast length-time bias, Berkson bias, Neyman bias",
+  "stem": "A newly introduced blood biomarker detects pancreatic adenocarcinoma an average of 18 months earlier than clinical symptom onset. In an observational cohort, screened patients survive a mean of 26 months after diagnosis compared with 8 months in unscreened patients, yet age-specific mortality from pancreatic cancer is identical in both groups. Which bias accounts for this apparent survival advantage?",
+  "options": {
+   "A": "Berkson's bias",
+   "B": "Neyman's (incidence–prevalence) bias",
+   "C": "Lead-time bias",
+   "D": "Length-time bias"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1218-12",
+  "subject": "Surgery",
+  "concept": "Hungry bone syndrome post-parathyroidectomy – hypocalcaemia + HYPOPHOSPHATAEMIA + hypomagnesaemia + NORMAL/HIGH PTH + high ALP (bone remineralisation); contrast with post-op hypoparathyroidism (HYPERphosphataemia + LOW PTH)",
+  "stem": "Five days after parathyroidectomy for severe primary hyperparathyroidism with radiologic osteitis fibrosa cystica, a 52-year-old woman develops circumoral paraesthesias and Chvostek sign. Labs: corrected serum Ca2+ 6.7 mg/dL, serum phosphate 1.6 mg/dL (low), serum Mg2+ 1.1 mg/dL (low), serum PTH 74 pg/mL (normal-high), and markedly elevated alkaline phosphatase. What is the most likely diagnosis?",
+  "options": {
+   "A": "Pseudohypoparathyroidism",
+   "B": "Post-operative acute pancreatitis",
+   "C": "Permanent post-operative hypoparathyroidism",
+   "D": "Hungry bone syndrome"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1218-13",
+  "subject": "Medicine",
+  "concept": "Metabolic alkalosis splitter – normotensive + hypokalaemia + LOW urine chloride (<15 mEq/L) = saline-responsive (surreptitious vomiting/diuretic remote); HIGH urine chloride (>20 mEq/L) = Gitelman (hypocalciuria, hypomagnesaemia) vs Bartter (hypercalciuria); hypertensive = Liddle/Conn",
+  "stem": "A 24-year-old woman presents with fatigue and intermittent muscle cramps. She denies taking any medications. BP is 102/66 mmHg without orthostatic drop. Labs: serum Na+ 138 mEq/L, K+ 2.7 mEq/L, Cl− 91 mEq/L, HCO3− 35 mEq/L, arterial pH 7.49, serum Mg2+ 2.0 mg/dL (normal). Spot urine biochemistry shows Na+ 14 mEq/L, Cl− 8 mEq/L, K+ 40 mEq/L, and normal urine calcium. Which is the most likely diagnosis?",
+  "options": {
+   "A": "Surreptitious vomiting (saline-responsive metabolic alkalosis)",
+   "B": "Liddle syndrome (collecting duct ENaC gain-of-function)",
+   "C": "Gitelman syndrome (DCT Na+–Cl− cotransporter defect)",
+   "D": "Bartter syndrome (TAL Na+–K+–2Cl− cotransporter defect)"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1218-14",
+  "subject": "Microbiology",
+  "concept": "CMS-style combination stem: Hepatitis B serology – window period (HBsAg−, anti-HBs−, IgM anti-HBc+), vaccine immunity (isolated anti-HBs+, anti-HBc−), chronic HBV (>6 mo HBsAg+), HBeAg (high replication/infectivity)",
+  "stem": "Consider the following statements regarding Hepatitis B virus (HBV) serology:\n1. A patient with HBsAg negative, anti-HBs negative, and IgM anti-HBc positive is in the acute 'window period' and can still transmit infection.\n2. A healthcare worker with isolated anti-HBs >100 mIU/mL, HBsAg negative, and total anti-HBc negative has immunity from past natural HBV infection.\n3. Persistence of HBsAg for more than 6 months defines chronic HBV infection.\n4. Presence of HBeAg correlates with active viral replication and high infectivity.\n\nWhich of the above statements are CORRECT?",
+  "options": {
+   "A": "1, 2, 3, and 4",
+   "B": "1, 3, and 4 only",
+   "C": "1, 2, and 4 only",
+   "D": "1 and 3 only"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1218-15",
+  "subject": "Medicine",
+  "concept": "Acute promyelocytic leukaemia (APL, t(15;17) PML-RARA) with Auer rod (real smear) + DIC – start oral ALL-TRANS RETINOIC ACID (ATRA) IMMEDIATELY on morphological/clinical suspicion without waiting for cytogenetics",
+  "stem": "A 34-year-old woman presents with 4 days of spontaneous gingival bleeding, widespread ecchymoses, and epistaxis. Labs: Hb 8.6 g/dL, WBC 3,100/µL, platelets 16,000/µL, PT 22 s, aPTT 48 s, fibrinogen 65 mg/dL, and markedly elevated D-dimer. Peripheral blood smear shows blasts containing the needle-like cytoplasmic inclusion shown below. While urgent FISH for t(15;17) is pending, what is the single most critical immediate disease-specific step?",
+  "options": {
+   "A": "Start oral imatinib mesylate immediately while awaiting karyotyping",
+   "B": "Initiate standard '7+3' cytarabine plus daunorubicin induction alone without ATRA",
+   "C": "Withhold all targeted agents until FISH/RT-PCR confirms the PML-RARA translocation to avoid differentiation syndrome",
+   "D": "Start oral all-trans retinoic acid (ATRA) immediately without waiting for cytogenetic confirmation, alongside aggressive cryoprecipitate/platelet support"
+  },
+  "correct": "D",
+  "image": "auer_rod"
+ },
+ {
+  "id": "D1218-16",
+  "subject": "PSM",
+  "concept": "Normal distribution – ONE TAIL below −1 SD = (100 − 68.3)/2 = 15.85% ≈ 15.9%; traps: both tails outside ±1 SD (31.7% = 634), half-range mean to −1 SD (34.15% = 683), full ±1 SD (68.3% = 1366)",
+  "stem": "Birth weights of 2,000 consecutive term newborns in a tertiary hospital follow a normal distribution with a mean of 3,000 g and a standard deviation of 400 g. Referring to the shaded region in the curve below, approximately how many newborns weigh LESS than 2,600 g?",
+  "options": {
+   "A": "1,366",
+   "B": "634",
+   "C": "318",
+   "D": "683"
+  },
+  "correct": "C",
+  "image": "normal_1218"
+ },
+ {
+  "id": "D1218-17",
+  "subject": "Anaesthesia",
+  "concept": "Malignant hyperthermia (RYR1) – EARLIEST and most sensitive sign under GA is abrupt unexplained rise in END-TIDAL CO2 (EtCO2), NOT hyperthermia (late sign); triggered by volatile agents + succinylcholine; treat with IV DANTROLENE",
+  "stem": "Twenty minutes after induction of general anaesthesia with sevoflurane and succinylcholine for an elective laparoscopic hernia repair, a 26-year-old man develops an abrupt, unexplained rise in end-tidal CO2 (EtCO2) from 36 to 68 mmHg despite doubling minute ventilation, along with sinus tachycardia (140/min) and masseter muscle rigidity. His oesophageal core temperature is 37.6°C. What is the most likely diagnosis and immediate definitive pharmacological treatment?",
+  "options": {
+   "A": "CO2 absorption from pneumoperitoneum; observe and withhold dantrolene unless core temperature exceeds 39.5°C",
+   "B": "Neuroleptic malignant syndrome; administer intravenous bromocriptine and lorazepam",
+   "C": "Malignant hyperthermia; stop sevoflurane, hyperventilate with 100% O2, and administer intravenous dantrolene sodium immediately",
+   "D": "Light plane of anaesthesia; deepen sevoflurane concentration and administer a second dose of succinylcholine"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1218-18",
+  "subject": "ENT",
+  "concept": "Juvenile nasopharyngeal angiofibroma (JNA) – adolescent male, recurrent profuse unilateral epistaxis, arises at sphenopalatine foramen, Holman–Miller (antral) sign on CT, biopsy CONTRAINDICATED (catastrophic bleed), preoperative embolisation + surgical excision",
+  "stem": "A 15-year-old boy presents with an 8-month history of recurrent, profuse, unprovoked left-sided epistaxis and progressive left nasal obstruction. Diagnostic nasal endoscopy reveals a smooth, lobulated, reddish-pink vascular mass filling the posterior left nasal cavity. Contrast-enhanced CT shows a strongly enhancing mass centred at the sphenopalatine foramen with anterior bowing of the posterior wall of the left maxillary sinus. Which of the following best describes the diagnostic sign and the most appropriate next step in management?",
+  "options": {
+   "A": "Phelps sign of glomus jugulare; perform an endoscopic transnasal incisional biopsy for histological grading",
+   "B": "Holman–Miller sign of antrochoanal polyp; perform an office punch biopsy followed by intranasal corticosteroids",
+   "C": "Frog-face deformity of inverted papilloma; perform an office punch biopsy followed by definitive external-beam radiotherapy",
+   "D": "Holman–Miller (antral) sign of juvenile nasopharyngeal angiofibroma; AVOID biopsy and proceed to angiography with preoperative embolisation followed by surgical excision"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1218-19",
+  "subject": "Medicine",
+  "concept": "Acute idiopathic/viral pericarditis – first-line therapy is high-dose NSAID (ibuprofen/aspirin) PLUS colchicine for 3 months to halve recurrence; systemic corticosteroids are NOT first-line because they increase recurrence rates",
+  "stem": "A 30-year-old man presents 10 days after a viral upper respiratory infection with sharp retrosternal chest pain that worsens on inspiration and supine posture and improves on leaning forward. Examination reveals a scratchy pericardial friction rub. ECG shows diffuse concave-upward ST-segment elevation with PR-segment depression, high-sensitivity troponin I is normal, and echocardiography shows a trivial pericardial effusion with normal ventricular function. Renal function is normal and he has no history of peptic ulcer disease. Which of the following is the most appropriate first-line pharmacological regimen?",
+  "options": {
+   "A": "High-dose oral ibuprofen monotherapy for 2 weeks, reserving colchicine strictly for a first recurrence",
+   "B": "Low-molecular-weight heparin plus oral aspirin to prevent mural thrombosis",
+   "C": "High-dose oral ibuprofen (tapered over weeks) plus oral colchicine for 3 months, with gastroprotection",
+   "D": "Oral prednisolone 0.5 mg/kg/day plus colchicine, because steroids achieve faster symptom resolution and lower recurrence"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1218-20",
+  "subject": "Pediatrics",
+  "concept": "Congenital adrenal hyperplasia splitter – 11β-hydroxylase (CYP11B1) deficiency = 46,XX virilisation + HYPERTENSION + hypokalaemia (excess 11-deoxycorticosterone); contrast 21-hydroxylase (salt-wasting hypotension) and 17α-hydroxylase (hypertension WITHOUT virilisation)",
+  "stem": "A 4-year-old genetic female (46,XX) who had ambiguous genitalia at birth now presents with premature pubarche, advanced bone age, BP 144/96 mmHg, serum K+ 2.9 mEq/L, metabolic alkalosis, and suppressed plasma renin activity. Serum 11-deoxycortisol and 11-deoxycorticosterone (DOC) are markedly elevated. Which adrenal enzyme is deficient?",
+  "options": {
+   "A": "11β-hydroxylase (CYP11B1)",
+   "B": "21-hydroxylase (CYP21A2)",
+   "C": "17α-hydroxylase (CYP17A1)",
+   "D": "3β-hydroxysteroid dehydrogenase (HSD3B2)"
+  },
+  "correct": "A",
+  "image": null
+ }
+]
