@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D1219-01",
+  "subject": "Physiology",
+  "concept": "Brown-Séquard syndrome (spinal cord hemisection at right T8) – ipsilateral UMN weakness + ipsilateral dorsal column loss below T8; CONTRALATERAL pain/temperature loss starting 1–2 segments below T8",
+  "stem": "A 26-year-old man sustains a clean knife stab wound that completely hemisects the RIGHT half of his spinal cord at the T8 spinal segment. Six weeks later, once spinal shock has resolved, which combination of neurological deficits is expected BELOW the level of the lesion?",
+  "options": {
+   "A": "Right-sided spastic weakness and loss of pain/temperature, with left-sided loss of vibration and proprioception",
+   "B": "Right-sided spastic weakness and loss of vibration/proprioception, with left-sided loss of pain and temperature starting 1–2 segments below T8",
+   "C": "Left-sided spastic weakness and loss of vibration/proprioception, with right-sided loss of pain and temperature starting at T8",
+   "D": "Bilateral loss of pain and temperature with preserved vibration and proprioception below T8"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1219-02",
+  "subject": "Medicine",
+  "concept": "JVP waveform – REGULAR cannon a waves on every beat = AVNRT or junctional rhythm (1:1 retrograde atrial contraction against closed tricuspid valve); irregular cannon a = complete heart block",
+  "stem": "A 42-year-old woman presents with abrupt-onset palpitations and a sensation of rapid pounding in her neck. Heart rate is 168/min and completely regular, BP is 116/74 mmHg, and ECG shows a narrow-complex regular tachycardia without visible P waves. Neck vein examination demonstrates prominent, REGULAR cannon a waves occurring with every single heartbeat ('frog sign'). What is the underlying haemodynamic mechanism?",
+  "options": {
+   "A": "Loss of coordinated atrial contraction with systolic regurgitation into the right atrium, typical of atrial fibrillation with TR",
+   "B": "Complete AV dissociation with intermittent atrial contraction against a closed tricuspid valve, typical of third-degree heart block",
+   "C": "Exaggerated atrial contraction against a stiff, non-compliant right ventricle, typical of severe pulmonary stenosis",
+   "D": "Simultaneous atrial and ventricular contraction on every beat against a closed tricuspid valve, typical of AVNRT or junctional rhythm"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1219-03",
+  "subject": "Orthopedics",
+  "concept": "Supracondylar humerus fracture – PINK PULSELESS HAND after closed reduction and pinning = close inpatient neurovascular observation; WHITE/COLD pulseless hand = urgent vascular exploration",
+  "stem": "A 7-year-old boy sustains a displaced extension-type (Gartland type III) supracondylar fracture of the right humerus. Urgent closed reduction and percutaneous K-wire fixation achieve anatomic alignment. Immediately post-reduction, the radial pulse remains impalpable by palpation and absent on handheld Doppler, but the hand is warm and pink with capillary refill <2 seconds, brisk venous return, and a normal pulse oximetry waveform on the index finger. What is the MOST appropriate next step?",
+  "options": {
+   "A": "Remove the K-wires and apply a tight circumferential above-elbow plaster cast at 120° flexion",
+   "B": "Perform immediate open exploration of the brachial artery in the cubital fossa",
+   "C": "Start systemic intravenous unfractionated heparin and arrange immediate digital subtraction angiography",
+   "D": "Admit for close serial neurovascular monitoring in a non-circumferential splint at slight elbow flexion (~45°), without immediate vascular exploration"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1219-04",
+  "subject": "PSM",
+  "concept": "Normal distribution – OUTSIDE ±2 SD (BOTH tails combined: < −2 SD OR > +2 SD) = 100 − 95.4 = 4.6%; traps: single tail 2.3% (35), inside ±2 SD 95.4% (1431), half-range mean to +2 SD 47.7% (716)",
+  "stem": "Serum biomarker scores in 1,500 healthy adults follow a normal distribution with a mean of 100 and a standard deviation of 15. Referring to the shaded regions in the curve below, approximately how many adults have a score OUTSIDE the range of 70 to 130 (i.e. less than 70 OR greater than 130)?",
+  "options": {
+   "A": "1,431",
+   "B": "35",
+   "C": "69",
+   "D": "716"
+  },
+  "correct": "C",
+  "image": "normal_1219"
+ },
+ {
+  "id": "D1219-05",
+  "subject": "Microbiology",
+  "concept": "Nocardia (real modified ZN stain) – aerobic, beaded, branching filamentous weakly acid-fast bacilli; pulmonary-CNS tropism in immunocompromised; DOC = TMP-SMX",
+  "stem": "A 49-year-old renal transplant recipient on tacrolimus, mycophenolate, and prednisolone presents with 4 weeks of low-grade fever, productive cough with cavitary right upper-lobe nodules, and new left-sided focal seizures with a ring-enhancing right frontal brain lesion on MRI. A modified Ziehl–Neelsen (1% H2SO4) stain of his bronchoalveolar lavage fluid is shown below. What is the first-line antimicrobial drug of choice?",
+  "options": {
+   "A": "Intravenous voriconazole",
+   "B": "Trimethoprim–sulfamethoxazole (TMP-SMX)",
+   "C": "Standard four-drug antitubercular therapy (rifampicin, isoniazid, pyrazinamide, ethambutol)",
+   "D": "High-dose intravenous penicillin G"
+  },
+  "correct": "B",
+  "image": "nocardia_zn"
+ },
+ {
+  "id": "D1219-06",
+  "subject": "OBG",
+  "concept": "CMS-style (T164): Emergency contraception – Copper-IUD is MOST effective (>99%, up to 120 h / 5 days, unaffected by BMI >30); LNG loses efficacy in obesity and licensed to 72 h",
+  "stem": "A 27-year-old nulliparous woman with a BMI of 35 kg/m² and no history of pelvic inflammatory disease presents 96 hours (4 days) after a single episode of unprotected intercourse seeking the single MOST effective method of emergency contraception. Which option should be recommended?",
+  "options": {
+   "A": "Insertion of a copper-bearing intrauterine device (Cu-IUD)",
+   "B": "Single-dose oral levonorgestrel 1.5 mg",
+   "C": "Yuzpe regimen (combined ethinyl oestradiol + levonorgestrel pills repeated after 12 hours)",
+   "D": "Single-dose oral ulipristal acetate 30 mg"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1219-07",
+  "subject": "FMT",
+  "concept": "Organophosphate poisoning – atropinisation endpoint is CLEAR CHEST (dried bronchial secretions) + HR >80 + SBP >80; dilated pupils and tachycardia are NOT endpoints to stop",
+  "stem": "A 34-year-old farmer is brought 90 minutes after ingesting chlorpyrifos with pinpoint pupils, profuse bronchorrhoea, bilateral coarse crepitations, heart rate 48/min, and BP 84/52 mmHg. He receives doubling IV atropine boluses every 5 minutes (2 mg → 4 mg → 8 mg). After 15 minutes, his pupils are widely dilated at 6 mm, heart rate is 118/min, BP is 104/66 mmHg, and skin is warm, but bilateral wet crepitations and frothy endotracheal secretions persist. What is the MOST appropriate next step regarding atropine?",
+  "options": {
+   "A": "Continue doubling IV atropine boluses every 5 minutes until lung fields are clear and bronchial secretions dry, then start a maintenance infusion",
+   "B": "Halve the atropine dose and withhold further boluses because heart rate exceeds 100/min",
+   "C": "Switch from atropine to pralidoxime monotherapy because dilated pupils mean muscarinic receptors are saturated",
+   "D": "Stop atropine boluses immediately because mydriasis and tachycardia indicate full atropinisation"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1219-08",
+  "subject": "Dermatology",
+  "concept": "Early localized Lyme disease (Erythema migrans) – expanding painless non-scaly annular plaque, KOH negative → start oral doxycycline IMMEDIATELY without waiting for serology",
+  "stem": "A 36-year-old man returns from a 10-day trekking trip in the wooded hills of Himachal Pradesh with a slowly expanding, painless, warm erythematous annular plaque on his posterior thigh (now 11 cm across with faint central clearing) accompanied by low-grade fever and myalgias. There is no peripheral scaling, vesicles, or pruritus, and a KOH mount from the border is negative. What is the MOST appropriate next step?",
+  "options": {
+   "A": "Defer antibiotics until two-tier Borrelia burgdorferi ELISA and Western blot return positive",
+   "B": "Prescribe topical terbinafine cream for 2 weeks because the annular border indicates tinea corporis",
+   "C": "Start intravenous ceftriaxone for 28 days as first-line therapy for early localized disease",
+   "D": "Start oral doxycycline immediately on clinical grounds without waiting for Lyme serology"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1219-09",
+  "subject": "Medicine",
+  "concept": "Gitelman syndrome (NCC / SLC12A3 defect) – normotensive hypokalaemic metabolic alkalosis + high urine Cl + hypocalciuria + hypomagnesaemia; salt restriction and thiazides are NOT appropriate",
+  "stem": "A 29-year-old woman evaluated for muscle cramps and fatigue has BP 104/66 mmHg, serum K+ 2.6 mEq/L, HCO3− 31 mEq/L, Mg2+ 1.1 mg/dL, urine Cl− 64 mEq/L, and a markedly low urinary calcium-to-creatinine ratio. Diuretic screen is negative. Which of the following long-term management measures is NOT appropriate for this condition?",
+  "options": {
+   "A": "Dietary sodium restriction combined with low-dose hydrochlorothiazide",
+   "B": "Liberal dietary sodium chloride intake",
+   "C": "Oral potassium chloride and magnesium supplementation",
+   "D": "Addition of amiloride or spironolactone if hypokalaemia persists"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1219-10",
+  "subject": "Pharmacology",
+  "concept": "Digoxin toxicity with hyperkalaemia – IV calcium gluconate is CONTRAINDICATED (intracellular Ca overload / 'stone heart'); Digoxin-specific Fab (DigiFab) is first-line",
+  "stem": "A 68-year-old man with heart failure and CKD stage 4 on digoxin and furosemide presents with nausea, yellow-green halos, bidirectional ventricular tachycardia, serum digoxin 5.4 ng/mL, and serum potassium 6.8 mEq/L. Which of the following interventions is classically CONTRAINDICATED in this patient?",
+  "options": {
+   "A": "Intravenous magnesium sulphate",
+   "B": "Intravenous calcium gluconate",
+   "C": "Digoxin-specific antibody (Fab) fragments",
+   "D": "Intravenous insulin with dextrose"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1219-11",
+  "subject": "Pathology",
+  "concept": "Chronic granulomatous disease (CGD, NADPH oxidase deficiency) – catalase-positive infections; spared from catalase-negative organisms because bacterial H2O2 feeds host myeloperoxidase",
+  "stem": "A 5-year-old boy has a history of recurrent Staphylococcus aureus suppurative lymphadenitis, a Serratia marcescens hepatic abscess, and invasive Aspergillus pneumonia. Dihydrorhodamine (DHR) 123 flow cytometry demonstrates complete absence of neutrophil fluorescence after phorbol myristate acetate stimulation. Despite this severe phagocytic defect, he rarely suffers invasive infections from Streptococcus pneumoniae. What is the immunological explanation?",
+  "options": {
+   "A": "Catalase-negative bacteria generate their own hydrogen peroxide, which the patient's intact myeloperoxidase uses to form bactericidal hypochlorous acid",
+   "B": "Streptococcus pneumoniae is cleared exclusively by NK cells and CD8+ cytotoxic T lymphocytes rather than neutrophils",
+   "C": "Complement-mediated membrane attack complex lyses Gram-positive streptococci directly without phagocyte involvement",
+   "D": "NADPH oxidase is only required for killing fungi and Gram-negative bacilli, not Gram-positive cocci"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1219-12",
+  "subject": "Orthopedics",
+  "concept": "Osteosarcoma of distal femur (real radiograph) – malignant osteoid-producing metaphyseal tumour in adolescent; standard sequence is neoadjuvant chemotherapy → wide limb-salvage resection → adjuvant chemotherapy",
+  "stem": "A 15-year-old boy presents with 3 months of progressive distal thigh pain worse at night and a firm, warm, non-pulsatile swelling above the knee. Serum alkaline phosphatase is elevated. An AP radiograph of the knee is shown below, and core-needle biopsy reveals pleomorphic spindle cells producing lacy pink osteoid. Staging CT chest shows no pulmonary metastases. What is the standard definitive treatment sequence?",
+  "options": {
+   "A": "Definitive high-dose external-beam radiotherapy alone because the tumour is highly radiosensitive",
+   "B": "Neoadjuvant multi-agent chemotherapy, followed by wide surgical resection with limb-salvage reconstruction, followed by adjuvant chemotherapy",
+   "C": "Immediate above-knee amputation without systemic chemotherapy because staging CT chest is clear",
+   "D": "Extended intralesional curettage with polymethylmethacrylate (PMMA) cement packing"
+  },
+  "correct": "B",
+  "image": "osteosarcoma"
+ },
+ {
+  "id": "D1219-13",
+  "subject": "Anatomy",
+  "concept": "Femoral hernia anatomy – below and lateral to pubic tubercle; medial border of femoral ring is lacunar ligament, where aberrant obturator artery (corona mortis) risks haemorrhage",
+  "stem": "A 64-year-old woman presents with a painful, tense, irreducible groin lump situated BELOW and LATERAL to the pubic tubercle, with bilious vomiting. During emergency repair of the strangulated hernia, the surgeon divides the rigid MEDIAL boundary of the hernial ring to release the constricted bowel loop and encounters brisk arterial bleeding. Which structure was divided, and which anomalous vessel is classically responsible for this haemorrhage?",
+  "options": {
+   "A": "Lacunar (Gimbernat's) ligament; aberrant obturator artery arising from the inferior epigastric artery",
+   "B": "Inguinal (Poupart's) ligament; superficial circumflex iliac artery",
+   "C": "Pectineal (Cooper's) ligament; deep external pudendal artery",
+   "D": "Femoral sheath lateral septum; profunda femoris artery"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1219-14",
+  "subject": "Surgery",
+  "concept": "Thyroidectomy nerve injury – External branch of superior laryngeal nerve (EBSLN) injured at superior thyroid pedicle → cricothyroid paralysis → loss of high-pitched voice and vocal fatigue",
+  "stem": "A 38-year-old classical singer undergoes total thyroidectomy for a large multinodular goitre. To control brisk bleeding at the upper pole of the right thyroid lobe, the surgeon places a mass ligature high on the superior thyroid vascular pedicle. Postoperatively, her speaking voice has normal volume without hoarseness or stridor, and she swallows liquids without coughing or aspiration, but she can no longer hit high notes and experiences rapid vocal fatigue. Which nerve was injured?",
+  "options": {
+   "A": "Unilateral recurrent laryngeal nerve",
+   "B": "External branch of the superior laryngeal nerve",
+   "C": "Ansa cervicalis",
+   "D": "Internal branch of the superior laryngeal nerve"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1219-15",
+  "subject": "Ophthalmology",
+  "concept": "Phacolytic glaucoma – hypermature Morgagnian cataract with intact capsule; macrophage-laden lens proteins block an OPEN angle (deep AC) → lower IOP medically then cataract extraction",
+  "stem": "A 74-year-old man who ignored a mature white cataract in his left eye for 4 years presents with acute severe ocular pain, redness, and vomiting. Visual acuity is hand movements with accurate light projection. Slit-lamp examination shows corneal oedema, a DEEP anterior chamber with intense flare and floating white flocculent particles settling as a pseudohypopyon, a milky-white hypermature lens with an intact anterior capsule, IOP 54 mmHg, and a wide-open angle on gonioscopy. What is the underlying mechanism and definitive treatment?",
+  "options": {
+   "A": "Autoimmune granulomatous uveitis triggered by lens capsule rupture; start long-term systemic cyclophosphamide",
+   "B": "Neovascularisation of the iris angle secondary to central retinal vein occlusion; give intravitreal anti-VEGF and PRP",
+   "C": "Macrophages engorged with leaked high-molecular-weight lens proteins occluding an open trabecular meshwork; control IOP medically, then perform cataract extraction",
+   "D": "Pupillary block from an intumescent swollen lens causing angle closure; perform urgent Nd:YAG laser peripheral iridotomy"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1219-16",
+  "subject": "Dermatology",
+  "concept": "Type 1 (reversal) lepra reaction – acute oedema/erythema of existing borderline plaques + acute neuritis (Type IV DTH); treat with systemic prednisolone and CONTINUE MDT unchanged",
+  "stem": "A 31-year-old man with borderline tuberculoid (BT) leprosy is 3 months into multibacillary MDT (rifampicin, dapsone, clofazimine) when his previously flat hypopigmented plaques on the forearm and face suddenly become bright red, swollen, and warm, accompanied by acute severe pain over the right ulnar nerve at the elbow and new weakness of finger abduction. He has no fever and no new tender subcutaneous nodules elsewhere. What is the MOST appropriate management?",
+  "options": {
+   "A": "Stop MDT immediately because rifampicin and dapsone are causing a drug reaction, and start oral thalidomide",
+   "B": "Reassure the patient and prescribe NSAIDs alone because reversal reactions are self-limiting",
+   "C": "Start oral prednisolone immediately and continue MDT unchanged",
+   "D": "Start oral thalidomide and withhold corticosteroids because steroids worsen mycobacterial load"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1219-17",
+  "subject": "Pediatrics",
+  "concept": "CMS-style (T104): Neonatal resuscitation (NRP 8th ed) – NON-vigorous baby born through meconium-stained amniotic fluid: do NOT perform routine endotracheal suctioning; initial steps + PPV",
+  "stem": "A term 39-week neonate is delivered vaginally through thick meconium-stained amniotic fluid. At birth, the baby is limp with poor tone, not crying, apnoeic, and has a heart rate of 76/min. According to current Neonatal Resuscitation Program (NRP) guidelines, what is the MOST appropriate immediate action?",
+  "options": {
+   "A": "Perform immediate direct laryngoscopy and endotracheal intubation for tracheal meconium suctioning before giving any breaths",
+   "B": "Begin chest compressions immediately at a 3:1 ratio while preparing intravenous epinephrine",
+   "C": "Bring to the radiant warmer, perform initial steps (warm, dry, position, clear mouth/nose secretions only if obstructing, stimulate), and initiate positive-pressure ventilation (PPV) within the first minute",
+   "D": "Give free-flow 100% oxygen by mask and observe for 3 minutes before starting PPV"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1219-18",
+  "subject": "Surgery",
+  "concept": "CMS-style (T119): Acute subdural haematoma (real head CT) – crescentic concave collection crossing sutures but bounded by dural reflections (falx/tentorium); torn bridging cortical veins",
+  "stem": "A 71-year-old man taking warfarin for atrial fibrillation slips in the bathroom, strikes his occiput, and is brought 4 hours later with GCS 8 and a dilated, poorly reactive left pupil. His non-contrast axial head CT is shown below. Which vessel is classically torn, and how do cranial sutures and dural reflections constrain this collection?",
+  "options": {
+   "A": "Bridging cortical veins entering the superior sagittal sinus; crosses cranial sutures freely but cannot cross the falx cerebri or tentorium",
+   "B": "Lenticulostriate perforating arteries; confined within the putamen and internal capsule parenchyma",
+   "C": "Saccular aneurysm of the anterior communicating artery; distributes exclusively within the basal cisterns and Sylvian fissures",
+   "D": "Middle meningeal artery at the pterion; bounded by cranial sutures and cannot cross them, but can cross the midline falx"
+  },
+  "correct": "A",
+  "image": "sdh_ct"
+ },
+ {
+  "id": "D1219-19",
+  "subject": "Biochemistry",
+  "concept": "Pellagra (niacin / B3 deficiency) in carcinoid syndrome – excessive conversion of dietary tryptophan to serotonin (5-HT) depletes the kynurenine-to-NAD pathway",
+  "stem": "A 57-year-old man with a metastatic ileal neuroendocrine tumour causing episodic flushing, wheezing, and right-sided tricuspid regurgitation develops symmetric hyperpigmented, scaly, photosensitive dermatitis around his neck ('Casal's necklace'), watery diarrhoea, and confusion. Urinary 5-HIAA is markedly elevated. What is the primary biochemical mechanism behind his mucocutaneous and neuropsychiatric syndrome?",
+  "options": {
+   "A": "Diversion of dietary tryptophan into excessive serotonin synthesis, depleting endogenous niacin (NAD/NADP) production",
+   "B": "Inhibition of pyridoxal phosphate-dependent ALA synthase causing acquired porphyria",
+   "C": "Impaired intestinal absorption of fat-soluble vitamin A due to bile acid malabsorption",
+   "D": "Excessive urinary excretion of riboflavin triggered by tumour-secreted vasoactive peptides"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1219-20",
+  "subject": "Medicine",
+  "concept": "CMS-style (T056): Austin Flint murmur in severe aortic regurgitation – low-pitched apical mid-diastolic rumble, NO opening snap, NO loud S1, DECREASES with amyl nitrite (unlike MS)",
+  "stem": "A 56-year-old man with severe chronic aortic regurgitation has BP 162/44 mmHg, a collapsing pulse, a blowing early diastolic decrescendo murmur along the left sternal border, and a low-pitched mid-diastolic rumbling murmur at the cardiac apex (Austin Flint murmur). All of the following statements about this apical murmur are true EXCEPT:",
+  "options": {
+   "A": "It indicates haemodynamically severe aortic regurgitation rather than structural rheumatic mitral stenosis",
+   "B": "It results from the aortic regurgitant jet impinging on and partially closing the anterior mitral leaflet during diastole",
+   "C": "It increases in intensity after inhalation of amyl nitrite",
+   "D": "It is unaccompanied by an opening snap or a loud first heart sound (S1)"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
