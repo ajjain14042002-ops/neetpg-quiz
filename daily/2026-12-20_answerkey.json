@@ -1,0 +1,142 @@
+[
+ {
+  "id": "D1220-01",
+  "subject": "Medicine",
+  "concept": "CMS-style (T075): Subclinical hypothyroidism in pregnancy – elevated TSH (6.8 mIU/L) with normal free T4 and positive anti-TPO antibodies requires immediate oral levothyroxine (target first-trimester TSH <2.5 mIU/L)",
+  "stem": "A 28-year-old primigravida at 8 weeks of gestation attends her first antenatal visit feeling well, with no goitre or hypothyroid symptoms. Routine antenatal screening shows serum TSH 6.8 mIU/L (non-pregnant reference 0.4–4.0), normal serum free T4 1.15 ng/dL (ref 0.8–1.8), and strongly positive anti-TPO antibodies (420 IU/mL). What is the most appropriate management?",
+  "options": {
+   "A": "Reassure and repeat thyroid function tests only in the third trimester, because free T4 is normal and she is asymptomatic",
+   "B": "Start oral levothyroxine now and titrate every 4 weeks to maintain first-trimester TSH below 2.5 mIU/L",
+   "C": "Defer levothyroxine unless serum TSH exceeds 10 mIU/L on a repeat sample 6 weeks later",
+   "D": "Start low-dose propylthiouracil during the first trimester and switch to carbimazole in the second trimester"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1220-02",
+  "subject": "ENT",
+  "concept": "Juvenile nasopharyngeal angiofibroma (JNA) – adolescent male, unilateral obstruction, profuse epistaxis, Holman–Miller sign; outpatient punch biopsy is STRICTLY CONTRAINDICATED",
+  "stem": "A 16-year-old boy presents with 8 months of progressive left-sided nasal obstruction, hyponasal speech, and recurrent episodes of profuse, spontaneous unilateral epistaxis requiring nasal packing. Nasal endoscopy reveals a smooth, lobulated, reddish-purple mass filling the left posterior nasal cavity and nasopharynx. Contrast CT shows an intensely enhancing mass centred at the sphenopalatine foramen with anterior bowing of the posterior wall of the left maxillary sinus. Which next step is STRICTLY CONTRAINDICATED?",
+  "options": {
+   "A": "Transnasal punch biopsy of the mass in the outpatient clinic to confirm histology before planning surgery",
+   "B": "Preoperative digital subtraction angiography with superselective embolisation of the internal maxillary artery",
+   "C": "Contrast-enhanced MRI to evaluate intracranial or cavernous sinus extension",
+   "D": "Endoscopic surgical excision 24–48 hours after preoperative arterial embolisation"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1220-03",
+  "subject": "PSM",
+  "concept": "Normal distribution – half-range from the mean to +2 SD (47.7% = half of 95.4%); traps: full ±2 SD (95.4%), mean to +1 SD (34.1%), right tail > +2 SD (2.3%)",
+  "stem": "In a community screening survey of 1,000 healthy adults, resting heart rate follows a normal distribution with a mean of 70 beats/min and a standard deviation of 6 beats/min. Referring to the shaded region in the curve above, approximately how many adults have a resting heart rate between 70 and 82 beats/min?",
+  "options": {
+   "A": "23",
+   "B": "954",
+   "C": "477",
+   "D": "341"
+  },
+  "correct": "C",
+  "image": "normal_1220"
+ },
+ {
+  "id": "D1220-04",
+  "subject": "Pharmacology",
+  "concept": "Bleomycin pulmonary toxicity – lung and skin lack bleomycin hydrolase; G2-phase free-radical DNA scission markedly worsened by high FiO2 during subsequent anaesthesia",
+  "stem": "A 26-year-old man who completed four cycles of bleomycin, etoposide, and cisplatin (BEP) for metastatic testicular germ cell tumour undergoes retroperitoneal lymph node dissection 3 months later. Intraoperatively he receives 100% inspired oxygen (FiO2 1.0) for 4 hours. Five days postoperatively he develops progressive dyspnoea, non-productive cough, bibasilar fine end-inspiratory crackles, and bilateral interstitial infiltrates with normal echocardiography and negative infectious workup. Which mechanism best explains this organ-specific toxicity?",
+  "options": {
+   "A": "IgE-mediated anaphylactoid bronchospasm triggered by volatile anaesthetic cross-reactivity",
+   "B": "Deficiency of the inactivating enzyme bleomycin hydrolase in lung tissue, with iron-dependent free-radical DNA strand scission accelerated by high inspired oxygen",
+   "C": "Cumulative topoisomerase II inhibition causing irreversible myocardial-to-pulmonary capillary leak",
+   "D": "Direct covalent DNA cross-linking of type I pneumocytes prevented by administering mesna before anaesthesia"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1220-05",
+  "subject": "Radiology",
+  "concept": "Acute subarachnoid haemorrhage (real non-contrast head CT) – hyperdense blood in basal cisterns ('star sign'); oral nimodipine is the proven drug to reduce delayed cerebral ischaemia and improve outcome",
+  "stem": "A 48-year-old woman is brought to the emergency department 3 hours after the abrupt onset of the worst headache of her life while lifting groceries, accompanied by vomiting and neck stiffness. She is drowsy (GCS 14) with no focal limb weakness. Her non-contrast axial head CT is shown above. In addition to securing the airway/blood pressure and arranging urgent aneurysm obliteration, which pharmacological intervention is specifically indicated to reduce delayed cerebral ischaemia and improve neurological outcome?",
+  "options": {
+   "A": "Therapeutic low-molecular-weight heparin started immediately to prevent cerebral venous thrombosis",
+   "B": "Intravenous alteplase within the 4.5-hour window to restore basal cistern perfusion",
+   "C": "Oral nimodipine 60 mg every 4 hours for 21 days",
+   "D": "Prophylactic hypervolaemic haemodilution ('triple-H' therapy) before aneurysm securing"
+  },
+  "correct": "C",
+  "image": "sah_ct"
+ },
+ {
+  "id": "D1220-06",
+  "subject": "Pharmacology",
+  "concept": "Acute idiopathic pericarditis – first-line therapy is high-dose NSAID/aspirin + colchicine (3 months); systemic glucocorticoids are AVOIDED first-line because they increase recurrence risk",
+  "stem": "A 32-year-old previously healthy man presents with sharp retrosternal chest pain that worsens on lying supine and improves on leaning forward, 10 days after a mild viral upper respiratory illness. ECG shows diffuse concave ST-segment elevation with PR-segment depression in lead II and PR elevation in aVR; troponin I is normal and echocardiography shows a trivial pericardial effusion without tamponade. Which treatment strategy should be AVOIDED as first-line therapy?",
+  "options": {
+   "A": "High-dose ibuprofen with gastroprotection tapered over 1–2 weeks once symptoms and CRP resolve",
+   "B": "High-dose aspirin combined with colchicine if the patient has a concurrent indication for antiplatelet therapy",
+   "C": "Oral prednisolone 1 mg/kg/day as initial monotherapy to rapidly suppress pericardial inflammation",
+   "D": "Adding weight-adjusted oral colchicine from day 1 for 3 months alongside an NSAID"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1220-07",
+  "subject": "Anaesthesia",
+  "concept": "Malignant hyperthermia (RyR1) – earliest sensitive and specific physiological sign is a rapid unexplained rise in EtCO2 refractory to increased minute ventilation; hyperthermia is a late sign",
+  "stem": "A 19-year-old man undergoing open reduction of a femur fracture under general anaesthesia induced with succinylcholine and maintained on sevoflurane develops sudden unexplained sinus tachycardia (138/min) and jaw stiffness 25 minutes into the procedure. His core temperature is currently 37.3 °C. Which intraoperative finding is the EARLIEST sensitive and specific indicator of the underlying crisis?",
+  "options": {
+   "A": "Rapidly rising end-tidal CO2 (EtCO2) despite increased minute ventilation",
+   "B": "Core body temperature exceeding 40 °C",
+   "C": "Peaked T waves on ECG from severe hyperkalaemia",
+   "D": "Dark tea-coloured urine indicating acute myoglobinuria"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1220-08",
+  "subject": "Medicine",
+  "concept": "CMS-style (T026): Miliary tuberculosis (real chest radiograph) – NTEP India first-line regimen for uncomplicated drug-sensitive disease is 2HRZE + 4HRE daily weight-band FDC (total 6 months)",
+  "stem": "A 38-year-old HIV-negative man from Delhi presents with 6 weeks of evening-rise fever, drenching night sweats, 9 kg weight loss, and mild hepatosplenomegaly. Fundoscopy shows bilateral yellowish choroidal tubercles; CSF examination is completely normal and there is no bone or joint involvement. His PA chest radiograph is shown above. Sputum/BAL CBNAAT detects Mycobacterium tuberculosis with NO rifampicin resistance. Under India's National Tuberculosis Elimination Programme (NTEP), what is the standard first-line treatment regimen?",
+  "options": {
+   "A": "2 months of daily HRZE followed by 4 months of daily HR without ethambutol",
+   "B": "2 months of daily HRZE followed by 4 months of daily HRE (total 6 months) as weight-band fixed-dose combinations",
+   "C": "2 months of daily HRZES, 1 month of HRZE, and 5 months of HRE (total 8 months)",
+   "D": "2 months of daily HRZE followed by 10 months of daily HRE (total 12 months)"
+  },
+  "correct": "B",
+  "image": "miliary_cxr"
+ },
+ {
+  "id": "D1220-09",
+  "subject": "Psychiatry",
+  "concept": "Lithium pharmacokinetics and drug interactions – thiazides, NSAIDs, and ACEi/ARBs raise serum lithium; acetazolamide INCREASES renal lithium excretion and does NOT cause lithium toxicity",
+  "stem": "A 44-year-old man with Bipolar I disorder who has been stable for 5 years on lithium carbonate (baseline trough level 0.7 mEq/L) presents with coarse hand tremor, slurred speech, gait ataxia, and a serum lithium level of 2.1 mEq/L two weeks after a new prescription was added by an outside clinic. Which of the following drugs is LEAST likely to have caused this rise in serum lithium?",
+  "options": {
+   "A": "Enalapril",
+   "B": "Acetazolamide",
+   "C": "Hydrochlorothiazide",
+   "D": "Ibuprofen"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1220-10",
+  "subject": "Medicine",
+  "concept": "Hungry bone syndrome vs surgical hypoparathyroidism – post-parathyroidectomy hypocalcaemia with HYPOPHOSPHATAEMIA and hypomagnesaemia (high bone uptake), vs hyperphosphataemia in hypoparathyroidism",
+  "stem": "A 52-year-old woman with severe primary hyperparathyroidism, osteitis fibrosa cystica, and a preoperative serum alkaline phosphatase of 620 U/L undergoes successful parathyroidectomy for a single adenoma. Forty-eight hours postoperatively she develops perioral paraesthesias, carpopedal spasm, and a positive Chvostek sign. Labs show corrected serum calcium 6.8 mg/dL, serum phosphate 1.9 mg/dL (normal 2.5–4.5), serum magnesium 1.2 mg/dL, and serum PTH 48 pg/mL (normal 15–65). Which diagnosis best explains this biochemical profile?",
+  "options": {
+   "A": "Hungry bone syndrome due to abrupt cessation of PTH-driven osteoclastic resorption with unopposed osteoblastic uptake of calcium, phosphate, and magnesium into bone",
+   "B": "Postoperative surgical hypoparathyroidism due to inadvertent devascularisation of the remaining parathyroid glands",
+   "C": "Acute vitamin D toxicity precipitating metastatic soft-tissue calcification and secondary hypocalcaemia",
+   "D": "Pseudohypoparathyroidism with end-organ Gs-alpha resistance at the renal proximal tubule"
+  },
+  "correct": "A",
+  "image": null
+ }
+]
