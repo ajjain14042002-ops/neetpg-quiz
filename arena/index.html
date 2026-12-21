@@ -29,7 +29,7 @@ h1,h2,h3{margin:.2em 0 .4em}h2{font-size:1.25rem}h3{font-size:1.05rem}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a0f22ee;border-top:1px solid var(--line);backdrop-filter:blur(6px);padding-bottom:env(safe-area-inset-bottom);z-index:30}
 nav.tabs button{flex:1;background:none;border:0;color:var(--mut);padding:10px 2px 12px;font-size:.75rem;min-height:58px}
 nav.tabs button.on{color:var(--gold)}nav.tabs button span{display:block;font-size:1.3rem}
-.lane{position:relative;height:84px;border-radius:14px;background:linear-gradient(90deg,#10306a 0,#16224a 45%,#3a1630 100%);border:1px solid var(--line);overflow:hidden}
+.lane{position:relative;height:94px;border-radius:14px;background:linear-gradient(90deg,#10306a 0,#16224a 45%,#3a1630 100%);border:1px solid var(--line);overflow:hidden}
 .lane .path{position:absolute;left:52px;right:52px;top:40px;height:4px;background:#ffffff22;border-radius:2px}
 .tower{position:absolute;top:10px;width:44px;text-align:center;font-size:1.7rem}.tower.me{left:6px}.tower.en{right:6px}
 .hp{height:6px;border-radius:3px;background:#0008;margin-top:2px;overflow:hidden}.hp i{display:block;height:100%}
@@ -92,6 +92,23 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 #gcopybox{margin-top:6px}
 #gcopybox[hidden]{display:none}
 #gcopytext{display:block;width:100%;height:120px;min-height:0;font-size:16px;background:var(--dta-bg)!important;color:var(--dta-fg)!important;-webkit-text-fill-color:var(--dta-fg)!important;border:1px solid var(--line);border-radius:8px;padding:8px}
+/* ===== UI fix 2 2026-12-21: end-screen send/copy/download panel, Back to lobby clearance, tower HP labels ===== */
+#endsend{border:2px solid var(--gold)}
+#endsend h3{margin-top:0}
+#endsend .escore{margin:2px 0 8px}
+.esbtn{display:block;width:100%;min-height:56px;border-radius:14px;border:1px solid #3a4c8f;background:linear-gradient(180deg,#2a3a75,#1e2a57);color:var(--txt);font-weight:800;font-size:1.05rem;padding:12px 14px;margin:8px 0;cursor:pointer;text-align:center;line-height:1.2}
+.esbtn .sub{display:block;font-weight:500;font-size:.8rem;opacity:.85;margin-top:2px}
+.esbtn.pri{background:linear-gradient(180deg,#ffd978,#e9a92a);color:#0b1020;border-color:#e9a92a}
+.esbtn:disabled{opacity:.55}
+.esrow{display:flex;gap:8px}.esrow .esbtn{flex:1 1 0}
+#endstat{min-height:1.4em;font-size:.95rem;font-weight:700;text-align:center;margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:#0e1530;border:1px solid var(--line);color:var(--mut)}
+#endstat.ok{color:var(--green);border-color:#2f8f6a}#endstat.bad{color:#ff8a95;border-color:#a8455d}#endstat.wait{color:var(--txt)}
+#endcopybox{margin-top:8px}
+#endcopybox[hidden]{display:none}
+#endcopytext{display:block;width:100%;height:180px;min-height:0;font-size:16px;background:var(--dta-bg)!important;color:var(--dta-fg)!important;-webkit-text-fill-color:var(--dta-fg)!important;border:2px solid var(--dta-bd);border-radius:10px;padding:10px;-webkit-user-select:text;user-select:text}
+#tolobby,#again{position:relative;z-index:1}
+.hpct{font-size:.62rem;font-weight:800;line-height:1;margin-top:2px;color:#fff;text-shadow:0 1px 2px #000}
+@media (prefers-color-scheme: light){.esbtn{background:#e3e9ff;color:#141a33;border-color:#c7d0ee}.esbtn.pri{background:linear-gradient(180deg,#ffd978,#e9a92a);color:#0b1020}#endstat{background:#f2f5ff}.hpct{color:#141a33;text-shadow:0 1px 2px #fff}}
 @media (prefers-color-scheme: light){#gbar{background:#fffffff2}.gbtn{background:#e3e9ff;color:#141a33;border-color:#c7d0ee}.gbtn.pri{background:linear-gradient(180deg,#ffd978,#e9a92a);color:#0b1020}}
 </style></head><body>
 <div id="app"></div>
@@ -99,7 +116,7 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 <div id="gbar" hidden>
  <div class="in">
   <div id="gcounts"></div>
-  <div class="gbtns"><button type="button" class="gbtn pri" data-gact="send-all">📤 Send results &amp; doubts</button><button type="button" class="gbtn" data-gact="send-doubts">💬 Send doubts only</button><button type="button" class="gbtn" data-gact="copy-all">📋 Copy all</button></div>
+  <div class="gbtns"><button type="button" class="gbtn pri" data-gact="send-all">📤 Send results &amp; doubts</button><button type="button" class="gbtn" data-gact="send-doubts">💬 Send doubts only</button><button type="button" class="gbtn" data-gact="copy-all">📋 Copy results &amp; doubts</button></div>
   <div id="gstat" aria-live="polite"></div>
   <div id="gcopybox" hidden><textarea id="gcopytext" readonly aria-label="All results and doubts"></textarea><div class="gbtns" style="margin-top:6px"><button type="button" class="gbtn sm" data-gact="download">⬇ Download .txt</button><button type="button" class="gbtn sm" data-gact="hide-copy">Close</button></div></div>
  </div>
@@ -243,7 +260,9 @@ function lobby(){const r=rankOf(S.stars);const pt=passTier();const lv=level(S.xp
  h+='<p class="mut small">No timer. MCQs only. Matches are 5 questions – stop any time; your place is saved on this device.</p>';
  return h}
 function lane(m){const n=m.ids.length;const c=m.ans.filter(a=>a&&a.ok).length;const w=m.ans.filter(a=>a&&!a.ok).length;const pos=50+(c-w)*(40/Math.max(3,Math.ceil(n/2)+1));
- return'<div class="lane"><div class="path"></div><div class="tower me">🏰<div class="hp"><i style="width:'+Math.max(0,100-w*34)+'%"></i></div></div><div class="tower en">🗼<div class="hp"><i style="width:'+Math.max(0,100-c*34)+'%"></i></div></div><div class="front" style="left:'+Math.max(14,Math.min(86,pos))+'%">⚔️</div></div>'+
+ // UI fix 2: tower HP scales with the number of questions, so a tower only reaches 0 if every question went against it
+ const N=Math.max(1,n),meHP=Math.max(0,Math.round(100*(N-w)/N)),enHP=Math.max(0,Math.round(100*(N-c)/N));
+ return'<div class="lane"><div class="path"></div><div class="tower me" aria-label="Your tower '+meHP+'% HP">🏰<div class="hp"><i style="width:'+meHP+'%"></i></div><div class="hpct">'+meHP+'%</div></div><div class="tower en" aria-label="Enemy tower '+enHP+'% HP">🗼<div class="hp"><i style="width:'+enHP+'%"></i></div><div class="hpct">'+enHP+'%</div></div><div class="front" style="left:'+Math.max(14,Math.min(86,pos))+'%">⚔️</div></div>'+
  '<div class="dots">'+m.ids.map((id,i)=>'<i class="'+(m.ans[i]?(m.ans[i].ok?'r':'w'):'')+(i===m.idx?' c':'')+'"></i>').join('')+'</div>'}
 function match(){const m=S.current;if(!m)return lobby();if(m.done)return result();const q=QM[m.ids[m.idx]];const a=m.ans[m.idx];
  let h='<div class="row sp"><button class="btn alt" style="width:auto;min-height:44px" id="back">◀ Lobby</button><span class="mut">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span></div>'+lane(m);
@@ -267,8 +286,14 @@ function result(){const m=S.current,r=m.result;const ach=r.newAch.map(id=>ACH.fi
  (ach.length?'<div>'+ach.map(a=>'<div class="pill g">'+a[1]+' '+a[2]+' unlocked (+25 🪙)</div>').join('')+'</div>':'')+
  (m.mode!=='ranked'?'<p class="mut small">Stars move only in Ranked (MVP in Revenge/CMS/INI also earns +1 ★).</p>':'')+'</div>';
  h+='<div class="card"><h3>Match review</h3>'+m.ids.map((id,i)=>{const q=QM[id],a=m.ans[i];return'<div class="lb"><span class="n">'+(a&&a.ok?'✔':'✖')+'</span><span class="nm small">'+esc(q.s)+' – '+esc((q.t||q.q).slice(0,90))+'</span></div>'}).join('')+'</div>';
- {const dn=m.ids.filter(id=>(S.notes[id]||'').trim());if(dn.length)h+='<div class="card"><h3>💬 Your doubts ('+dn.length+')</h3>'+dn.map(id=>'<p class="small"><b>Q'+(m.ids.indexOf(id)+1)+'</b> '+esc(S.notes[id])+'</p>').join('')+'<p class="mut small">Send them with the buttons in the bar above the tabs.</p></div>'}
- h+='<button class="btn" id="again">⚔️ Play again ('+MODES[m.mode].n+')</button><button class="btn alt" id="tolobby">Back to lobby</button>';return h}
+ {const dn=m.ids.filter(id=>(S.notes[id]||'').trim());if(dn.length)h+='<div class="card"><h3>💬 Your doubts ('+dn.length+')</h3>'+dn.map(id=>'<p class="small"><b>Q'+(m.ids.indexOf(id)+1)+'</b> '+esc(S.notes[id])+'</p>').join('')+'<p class="mut small">Send them with the buttons below.</p></div>'}
+  h+='<div class="card" id="endsend"><h3>📤 Send your results &amp; doubts to Grok Bot</h3><p class="mut small escore">'+r.c+'/'+r.n+' correct · '+m.ids.filter(id=>(S.notes[id]||'').trim()).length+' doubt(s) saved. Tap a button; the status line underneath tells you what happened.</p>'+
+   '<button type="button" class="esbtn pri" data-gact="send-all">📤 Send results &amp; doubts<span class="sub">Sends your score, every answer and all doubts straight to Grok Bot</span></button>'+
+   '<div id="endstat" aria-live="polite"></div>'+
+   '<div class="esrow"><button type="button" class="esbtn" data-gact="copy-all">📋 Copy results &amp; doubts<span class="sub">Copies everything in one tap</span></button><button type="button" class="esbtn" data-gact="download">⬇ Download .txt<span class="sub">Saves a file to attach in chat</span></button></div>'+
+   '<button type="button" class="esbtn" data-gact="send-doubts">💬 Send doubts only</button>'+
+   '<div id="endcopybox" hidden><p class="small" style="margin:4px 0"><b>Your results &amp; doubts text:</b> long-press inside the box, tap Select All, then Copy.</p><textarea id="endcopytext" readonly aria-label="All results and doubts"></textarea></div></div>';
+  h+='<button type="button" class="btn" id="again">⚔️ Play again ('+MODES[m.mode].n+')</button><button type="button" class="btn alt" id="tolobby">◀ Back to lobby</button>';return h}
 function board(){const me={n:'You'+(S.title?' · '+S.title:''),s:S.trophies,me:1};const all=RIVALS.map((r,i)=>({n:r[0],s:rivalScore(r[1],i)})).concat([me]).sort((a,b)=>b.s-a.s);
  return'<div class="card"><h2>Practice rivals</h2><p class="mut small">These are simulated practice rivals, not real people. Their trophies tick up slowly each day – climb past them with wins.</p>'+all.map((p,i)=>'<div class="lb '+(p.me?'me':'')+'"><span class="n">'+(i+1)+'</span><span class="nm">'+esc(p.n)+'</span><b>🏆 '+p.s+'</b></div>').join('')+'</div>'}
 function pass(){const t=passTier();let h='<div class="card"><h2>Season pass</h2><p class="mut small">Earn XP from every match (20 per question, +40 for a win, +40 for MVP). Rewards are titles, badges, coins and star shields – no real money.</p><p>Tier <b class="gold">'+t+'</b> / '+PASS.length+' · XP '+S.xp+'</p>'+(t>S.claimed?'<button class="btn" id="claim">Claim '+(t-S.claimed)+' reward(s)</button>':'')+PASS.map(p=>'<div class="tier '+(S.xp>=p.xp?'got':'')+'"><b style="width:44px">T'+p.tier+'</b><span style="flex:1">'+esc(p.r)+'</span><span class="small">'+(p.tier<=S.claimed?'✔ claimed':S.xp>=p.xp?'ready':p.xp+' XP')+'</span></div>').join('')+'</div>';
@@ -291,7 +316,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,img');if
  if(el.dataset.mode){startMatch(el.dataset.mode,el.dataset.mode==='drill'?$('#subj').value:null);return}
  if(el.dataset.opt!=null){answer(+el.dataset.opt);return}
  if(el.dataset.zoom){$('#zoomimg').src=el.src;$('#zoom').style.display='flex';return}
- switch(el.id){case'resume':S.tab='match';save();render();break;case'next':nextQ();break;case'back':case'tolobby':S.tab='lobby';save();render();break;
+ switch(el.id){case'resume':S.tab='match';save();render();break;case'next':nextQ();break;case'back':case'tolobby':S.tab='lobby';save();render();window.scrollTo(0,0);break;
   case'again':startMatch(S.current.mode,S.current.subject);break;case'claim':claimPass();break;
   case'reset':if(confirm('Reset ALL progress, stats and notes?')){S=fresh();save();render()}break}});
 document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save()}});
@@ -335,11 +360,23 @@ function buildDoubts(){const m=curMatch();const out=[];let n=0;if(!m)return {n:0
 function bundleText(mode){const R=buildResults(),D=buildDoubts();const head=[mode==='doubts'?'NEET PG quiz doubts to answer':'NEET PG quiz results to analyse','','Quiz: '+quizName()];
  if(mode==='doubts')return head.concat(['Answered so far: '+((R.r||0)+(R.w||0))+' of '+(curMatch()?curMatch().ids.length:0),'',D.text]).join('\n');
  return head.concat([R.text,'','==============================','',D.text]).join('\n')}
-function setStatus(msg,cls){$('#gstat').textContent=msg;$('#gstat').className=cls||'';chrome()}
-function setBusy(on){GB.querySelectorAll('[data-gact="send-all"],[data-gact="send-doubts"]').forEach(b=>b.disabled=on)}
-function showCopyBox(text){$('#gcopytext').value=text;$('#gcopybox').hidden=false;chrome()}
-function copyText(text){function fb(){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}let ok=false;try{ok=document.execCommand('copy')}catch(x){}document.body.removeChild(ta);return ok}
- if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>true).catch(()=>fb());return Promise.resolve(fb())}
+let lastStatus=['',''];
+function setStatus(msg,cls){lastStatus=[msg,cls||''];$('#gstat').textContent=msg;$('#gstat').className=cls||'';const es=$('#endstat');if(es){es.textContent=msg||'Not sent yet.';es.className=cls||''}chrome()}
+function setBusy(on){document.querySelectorAll('[data-gact="send-all"],[data-gact="send-doubts"]').forEach(b=>b.disabled=on)}
+function showCopyBox(text){$('#gcopytext').value=text;const onEnd=!!$('#endcopybox');$('#gcopybox').hidden=onEnd;/* UI fix 2: on the end screen show the fallback box in the page, not in the sticky bar (which would grow and cover Back to lobby) */const eb=$('#endcopybox');if(eb){const t=$('#endcopytext');t.value=text;eb.hidden=false;try{t.focus({preventScroll:true})}catch(x){}try{t.setSelectionRange(0,t.value.length)}catch(x){}}chrome()}
+function legacyCopy(text){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.contentEditable='true';ta.style.cssText='position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;box-shadow:none;background:transparent;opacity:0;font-size:16px';document.body.appendChild(ta);
+ const sel=window.getSelection();const saved=sel&&sel.rangeCount?sel.getRangeAt(0):null;
+ try{const rg=document.createRange();rg.selectNodeContents(ta);sel.removeAllRanges();sel.addRange(rg)}catch(x){}
+ ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}
+ let ok=false;try{ok=document.execCommand('copy')}catch(x){}
+ try{if(sel){sel.removeAllRanges();if(saved)sel.addRange(saved)}}catch(x){}
+ document.body.removeChild(ta);return ok}
+function copyText(text){
+ // iOS Safari: execCommand inside the tap's own call stack keeps the user-gesture; try it first on iOS, otherwise the async clipboard API
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ios){if(legacyCopy(text))return Promise.resolve(true)}
+ if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>true).catch(()=>legacyCopy(text));
+ return Promise.resolve(legacyCopy(text))}
 let sending=false;
 function fillForm(mode){const f=$('#gform');f.innerHTML='';const qn=quizName(),R=buildResults(),D=buildDoubts();const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};
  const sendName=mode==='doubts'?qn+' – doubts only':qn;add('_subject','NEET PG '+sendName+(mode==='doubts'?'':' – results'));add('_template','table');add('_captcha','false');
@@ -350,29 +387,37 @@ function fillForm(mode){const f=$('#gform');f.innerHTML='';const qn=quizName(),R
  else add('results_text','(doubts only) answered so far: '+((R.r||0)+(R.w||0))+' of '+(curMatch()?curMatch().ids.length:0));
  add('doubts',D.text);add('doubts_text',D.text);return f}
 function iframeSubmit(text){try{const f=$('#gform');f.setAttribute('target','fs_hidden_iframe');HTMLFormElement.prototype.submit.call(f);setTimeout(()=>f.removeAttribute('target'),1500);
-  setStatus('Sent by the backup method. If Grok Bot does not see it, tap Copy all and paste it in Grok Bot.','wait')}catch(x){setStatus("Couldn't send. Tap Copy all and paste it in Grok Bot.",'bad');showCopyBox(text)}}
+  setStatus('Tried the backup send, but the server did not confirm it. To be safe, tap “Copy results & doubts” and paste it in Grok Bot chat, or use “Download .txt”.','bad');showCopyBox(text)}catch(x){setStatus("Couldn't send. Tap “Copy results & doubts” and paste it in Grok Bot chat, or use “Download .txt”.",'bad');showCopyBox(text)}}
 function sendBundle(mode){if(sending)return;if(!curMatch()){setStatus('Start or resume a match first.','bad');return}
  const D=buildDoubts();if(mode==='doubts'&&!D.n){setStatus('No doubts typed yet. Answer a question, then type a doubt under it.','bad');return}
  const text=bundleText(mode);const f=fillForm(mode);
  if(!window.fetch||!window.FormData){iframeSubmit(text);return}
  sending=true;setBusy(true);setStatus('Sending… the server can be slow (up to 2 min). You can keep playing.','wait');
  const ac=typeof AbortController!=='undefined'?new AbortController():null;let finished=false;
- const slow=setTimeout(()=>{if(!finished)setStatus('Still sending… the server is slow. Keep this page open, or tap Copy all and paste it in Grok Bot.','wait')},8000);
- const to=setTimeout(()=>{if(finished)return;finished=true;try{if(ac)ac.abort()}catch(x){}sending=false;setBusy(false);setStatus('Not confirmed after 2 minutes. It may still have arrived. To be safe, tap Copy all and paste it in Grok Bot.','bad');showCopyBox(text)},120000);
+ const slow=setTimeout(()=>{if(!finished)setStatus('Still sending… the server is slow. Keep this page open, or tap “Copy results & doubts” and paste it in Grok Bot.','wait')},8000);
+ const to=setTimeout(()=>{if(finished)return;finished=true;try{if(ac)ac.abort()}catch(x){}sending=false;setBusy(false);setStatus('Not confirmed after 2 minutes. It may still have arrived. To be safe, tap “Copy results & doubts” and paste it in Grok Bot chat, or use “Download .txt”.','bad');showCopyBox(text)},120000);
  const o={};new FormData(f).forEach((v,k)=>o[k]=v);
  const opts={method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)};if(ac)opts.signal=ac.signal;
  fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),opts).then(r=>r.text().then(t=>{let j=null;try{j=JSON.parse(t)}catch(x){}return {ok:r.ok,j}})).then(res=>{
   if(finished)return;finished=true;clearTimeout(to);clearTimeout(slow);sending=false;setBusy(false);
   const good=res.j&&(res.j.success===true||String(res.j.success).toLowerCase()==='true');
-  if(good)setStatus(mode==='doubts'?'✓ Doubts sent to Grok Bot.':'✓ Results and doubts sent to Grok Bot.','ok');else{setStatus('The server did not confirm. Trying once more another way…','wait');iframeSubmit(text)}
+  if(good)setStatus(mode==='doubts'?'Sent ✓ — Grok Bot received your doubts.':'Sent ✓ — Grok Bot received your results & doubts.','ok');else{setStatus('The server did not confirm. Trying once more another way…','wait');iframeSubmit(text)}
  }).catch(()=>{if(finished)return;finished=true;clearTimeout(to);clearTimeout(slow);sending=false;setBusy(false);iframeSubmit(text)})}
-function copyAll(){const text=bundleText('all');copyText(text).then(ok=>{if(ok!==false)setStatus('✓ Copied results + all doubts. Paste it in Grok Bot chat.','ok');else{showCopyBox(text);setStatus("Couldn't copy automatically. Long-press the text below, Select All, then Copy.",'bad')}})}
-function downloadAll(){try{const blob=new Blob([bundleText('all')],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=quizName().replace(/[^A-Za-z0-9]+/g,'_')+'_results_doubts.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(x){}}
-GB.addEventListener('click',e=>{const b=e.target.closest('[data-gact]');if(!b)return;const act=b.dataset.gact;
- if(act==='send-all')sendBundle('all');else if(act==='send-doubts')sendBundle('doubts');else if(act==='copy-all')copyAll();else if(act==='download')downloadAll();else if(act==='hide-copy'){$('#gcopybox').hidden=true;chrome()}});
+function flashCopied(b){if(!b)return;const old=b.innerHTML;b.innerHTML='Copied ✓';setTimeout(()=>{b.innerHTML=old},2200)}
+function copyAll(btn){if(!curMatch()){setStatus('Start or resume a match first.','bad');return}const text=bundleText('all');
+ const done=ok=>{if(ok){setStatus('Copied ✓ — results + all doubts are on your clipboard. Paste it in Grok Bot chat.','ok');flashCopied(btn);const eb=$('#endcopybox');if(eb)eb.hidden=true}
+  else{showCopyBox(text);setStatus("Couldn't copy automatically. Long-press the text in the box, tap Select All, then Copy.",'bad')}};
+ let pr;try{pr=copyText(text)}catch(x){pr=Promise.resolve(false)}
+ Promise.resolve(pr).then(done,()=>done(false))}
+function downloadAll(){if(!curMatch()){setStatus('Start or resume a match first.','bad');return}try{const blob=new Blob([bundleText('all')],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=quizName().replace(/[^A-Za-z0-9]+/g,'_')+'_results_doubts.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);setStatus('⬇ Download started: '+a.download+'. If no file appeared, tap “Copy results & doubts” instead.','ok')}catch(x){showCopyBox(bundleText('all'));setStatus("Couldn't download. Long-press the text in the box, tap Select All, then Copy.",'bad')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gact]');if(!b)return;const act=b.dataset.gact;
+ if(act==='send-all')sendBundle('all');else if(act==='send-doubts')sendBundle('doubts');else if(act==='copy-all')copyAll(b);else if(act==='download')downloadAll();else if(act==='hide-copy'){$('#gcopybox').hidden=true;chrome()}});
+function clearOfBar(){const tl=$('#tolobby');if(!tl||GB.hidden)return;const top=GB.getBoundingClientRect().top;const r=tl.getBoundingClientRect();if(r.top<top&&r.bottom>top-8&&r.bottom>0)window.scrollBy(0,r.bottom-top+16)}
+const _ub=updateBar;updateBar=function(){_ub();setTimeout(clearOfBar,0);const es=$('#endstat');if(es&&!es.textContent){es.textContent=lastStatus[0]||'Not sent yet.';es.className=lastStatus[1]}};
+
 window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 window.__arenaSend={bundleText,buildDoubts,buildResults,updateBar};
-updateBar();
+
 })();
 if(S.current&&!S.current.done)S.tab="match";else if(S.tab==="match")S.tab="lobby";
 render();
