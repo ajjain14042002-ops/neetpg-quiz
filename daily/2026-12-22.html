@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NEET PG Daily 10 – 22 Dec 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2233;--muted:#667085;--border:#e3e7ef;--accent:#4f46e5;--accent2:#eef0ff;
+--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--chip:#f0f2f7;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--live-h:calc(44px + var(--sab));--hd-h:calc(88px + var(--sat));--qnav-h:62px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171d2b;--text:#e7eaf2;--muted:#98a2b3;--border:#2a3245;--accent:#818cf8;--accent2:#232a45;
+--ok:#22c55e;--okbg:#10291b;--bad:#f87171;--badbg:#341618;--chip:#202838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;scroll-padding-top:var(--hd-h);scroll-padding-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+html,body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+body{margin:0}
+form{max-width:720px;margin:0 auto;padding:0 max(14px,var(--sal)) calc(var(--live-h) + var(--qnav-h) + 12px) max(14px,var(--sar))}
+/* Visually hide radios/toggles WITHOUT position:fixed at the top of the screen.
+   Fixed 1px radios at top:0 made iOS Safari focus-scroll, leaving the header
+   visible but untappable, and Prev/Next jumped out of the visual viewport. */
+input.pg,input.ans,input.tg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + var(--sat)) 0 8px;border-bottom:1px solid var(--border)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-weight:700;font-size:15px}
+.score{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-align:center;user-select:none;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:13px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.dis{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.hy{background:var(--chip);color:var(--muted);font-weight:600}
+.qno{font-size:13px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;font-weight:600;margin:12px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:relative}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer;min-height:56px;touch-action:manipulation}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt .t{flex:1;padding-top:3px}
+.opt .m{font-weight:800;padding-top:3px}
+.opt:active{transform:scale(.99)}
+/* answer feedback (works with scripts OFF) */
+input.c:checked+.opt,.opts:has(input.ans:checked) input.c+.opt{border-color:var(--ok);background:var(--okbg)}
+input.c:checked+.opt .l,.opts:has(input.ans:checked) input.c+.opt .l{background:var(--ok);border-color:var(--ok);color:#fff}
+input.c:checked+.opt .m::after,.opts:has(input.ans:checked) input.c+.opt .m::after{content:"✓"}
+input.w:checked+.opt{border-color:var(--bad);background:var(--badbg)}
+input.w:checked+.opt .l{background:var(--bad);border-color:var(--bad);color:#fff}
+input.w:checked+.opt .m::after{content:"✗"}
+.opts:has(input.ans:checked) .opt{pointer-events:none;cursor:default}
+input.ans:checked~.opt{pointer-events:none}
+.res{display:none;scroll-margin-top:calc(var(--hd-h) + 8px);scroll-margin-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+input.ans:checked~.res{display:block}
+.verdict{margin-top:14px;font-weight:800;font-size:16px;display:none}
+.okv{color:var(--ok)}.badv{color:var(--bad)}
+input.c:checked~.res .okv,input.w:checked~.res .badv{display:block}
+.expl{margin-top:8px;border-top:1px dashed var(--border);padding-top:10px}
+.expl h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.expl p{margin:0 0 10px}
+.one{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}
+/* Sticky Prev/Next stay above the fixed score bar and never slide under it
+   when an explanation expands or iOS resizes the visual viewport. */
+.qnav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:var(--live-h);z-index:4;background:var(--bg);padding:8px 0;border-top:1px solid var(--border)}
+.qnav>*{flex:1}
+.doubt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.doubt-title{font-weight:700;font-size:14px;margin:0 0 8px}
+.doubt-ta{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;min-height:84px;resize:vertical;margin:0 0 8px}
+.doubt-ta:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.doubt .doubt-copy{width:100%}
+.doubt-fb{display:none;font-weight:700;font-size:13px;margin-top:8px}
+.doubt-fb.ok{color:var(--ok);display:block}
+.doubt-fb.err{color:var(--bad);display:block}
+/* paging: keep inactive pages in the DOM for CSS counters, but do NOT park
+   them far off-screen (iOS Safari expands the scrollable overflow). */
+main{position:relative}
+main>section{position:absolute;visibility:hidden;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);left:0;top:0;margin:0;pointer-events:none}
+/* palette */
+.palwrap{display:none}
+#tp:checked~.ph .palwrap{display:block}
+#tp:checked~.ph .palbtn-open{display:none}
+#tp:not(:checked)~.ph .palbtn-close{display:none}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.pal label{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;min-height:38px;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--border)}
+/* live score via CSS counters (no JS needed) — fixed at the bottom, above the home indicator */
+.live{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 14px calc(8px + var(--sab));font-size:14px;text-align:center;z-index:5}
+.live b.r::after{content:counter(r)}
+.live b.w::after{content:counter(w)}
+.sum-r::after{content:counter(r)}.sum-w::after{content:counter(w)}
+.big{font-size:36px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* review-wrong mode: show every wrongly answered question as a list */
+.rvbar{display:none;position:sticky;top:0;z-index:6;background:var(--card);padding:12px 16px;margin-top:10px;padding-top:calc(12px + var(--sat))}
+#rv:checked~.rvbar{display:block}
+#rv:checked~main>section{position:absolute!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;left:0!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#rv:checked~main>section.q:has(input.w:checked){position:static!important;visibility:visible!important;height:auto!important;width:auto!important;overflow:visible!important;left:auto!important;clip:auto!important;clip-path:none!important;pointer-events:auto!important}
+#rv:checked~main .qnav{display:none}
+#rv:checked~.ph{display:none}
+/* in-page reset confirm */
+.rcbox{display:none}
+#rc:checked~main .rcbox{display:block}
+#rc:checked~main .rcopen{display:none}
+.qimg{margin:10px 0 2px}.qimg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--border);background:#000}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.send{margin-top:14px}.send .btn{width:100%}
+.sent-ok{display:none;color:var(--ok);font-weight:700;margin-top:8px}
+.sent-err{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.copy-res-wrap{margin-top:10px}
+.copy-res-wrap.is-fallback #copyResBtn{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+
+/* ===== UI fix 2026-12-20: readable auto-growing doubt box + bottom send bar ===== */
+:root{--dta-bg:#ffffff;--dta-fg:#111827;--dta-bd:#6366f1;--dta-ph:#6b7280}
+@media (prefers-color-scheme:dark){:root{--dta-bg:#0b1020;--dta-fg:#f8fafc;--dta-bd:#818cf8;--dta-ph:#9ca3af}}
+.doubt-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.doubt-saved{font-size:12px;font-weight:700;color:var(--ok);opacity:0;transition:opacity .2s}
+.doubt-saved.on{opacity:1}
+textarea.doubt-ta{background:var(--dta-bg)!important;color:var(--dta-fg)!important;-webkit-text-fill-color:var(--dta-fg)!important;caret-color:var(--dta-bd);border:2px solid var(--dta-bd);font-size:17px!important;line-height:1.45;min-height:110px;padding:12px;resize:none;overflow-y:auto;opacity:1;-webkit-appearance:none;appearance:none;color-scheme:light dark}
+textarea.doubt-ta::placeholder{color:var(--dta-ph);-webkit-text-fill-color:var(--dta-ph);opacity:1}
+textarea.doubt-ta:focus{outline:3px solid var(--accent2);border-color:var(--accent)}
+.doubt .doubt-copy{display:none!important}
+.live.gbar{padding:6px 10px calc(6px + var(--sab));text-align:left;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.gbar .gbar-in{max-width:720px;margin:0 auto}
+.gbar-counts{font-size:12.5px;color:var(--muted);font-weight:600;text-align:center;margin-bottom:5px}
+.gbar-counts b{color:var(--text)}
+.gbar-btns{display:flex;gap:6px}
+.gbar .btn{flex:1 1 0;min-height:42px;padding:8px 6px;font-size:13.5px;border-radius:10px;white-space:normal}
+.gbar .btn.primary{flex:1.5 1 0}
+.gbar .btn[disabled]{opacity:.6}
+.gstat{font-size:12.5px;font-weight:600;margin-top:5px;text-align:center;color:var(--muted)}
+.gstat.ok{color:var(--ok)}.gstat.bad{color:var(--bad)}.gstat.wait{color:var(--text)}
+.gcopybox{margin-top:6px}
+.gcopybox textarea{display:block;width:100%;height:120px;font-size:16px;background:var(--dta-bg);color:var(--dta-fg);-webkit-text-fill-color:var(--dta-fg);border:1.5px solid var(--border);border-radius:8px;padding:8px}
+.live.gbar .btn.small{min-height:36px}
+form{counter-reset:r 0 w 0 s0r 0 s0w 0 s1r 0 s1w 0 s2r 0 s2w 0 s3r 0 s3w 0 s4r 0 s4w 0 s5r 0 s5w 0 s6r 0 s6w 0 s7r 0 s7w 0 s8r 0 s8w 0 s9r 0 s9w 0}
+.s0.c:checked{counter-increment:r s0r}
+.s0.w:checked{counter-increment:w s0w}
+.s1.c:checked{counter-increment:r s1r}
+.s1.w:checked{counter-increment:w s1w}
+.s2.c:checked{counter-increment:r s2r}
+.s2.w:checked{counter-increment:w s2w}
+.s3.c:checked{counter-increment:r s3r}
+.s3.w:checked{counter-increment:w s3w}
+.s4.c:checked{counter-increment:r s4r}
+.s4.w:checked{counter-increment:w s4w}
+.s5.c:checked{counter-increment:r s5r}
+.s5.w:checked{counter-increment:w s5w}
+.s6.c:checked{counter-increment:r s6r}
+.s6.w:checked{counter-increment:w s6w}
+.s7.c:checked{counter-increment:r s7r}
+.s7.w:checked{counter-increment:w s7w}
+.s8.c:checked{counter-increment:r s8r}
+.s8.w:checked{counter-increment:w s8w}
+.s9.c:checked{counter-increment:r s9r}
+.s9.w:checked{counter-increment:w s9w}
+#p1:checked~main #q1,#p2:checked~main #q2,#p3:checked~main #q3,#p4:checked~main #q4,#p5:checked~main #q5,#p6:checked~main #q6,#p7:checked~main #q7,#p8:checked~main #q8,#p9:checked~main #q9,#p10:checked~main #q10,#p11:checked~main #q11{position:static;visibility:visible;height:auto;overflow:visible;width:auto;left:auto;clip:auto;clip-path:none;pointer-events:auto}
+form:has(input[name="D1222-01"].c:checked) .pal label[for="p1"],form:has(input[name="D1222-02"].c:checked) .pal label[for="p2"],form:has(input[name="D1222-03"].c:checked) .pal label[for="p3"],form:has(input[name="D1222-04"].c:checked) .pal label[for="p4"],form:has(input[name="D1222-05"].c:checked) .pal label[for="p5"],form:has(input[name="D1222-06"].c:checked) .pal label[for="p6"],form:has(input[name="D1222-07"].c:checked) .pal label[for="p7"],form:has(input[name="D1222-08"].c:checked) .pal label[for="p8"],form:has(input[name="D1222-09"].c:checked) .pal label[for="p9"],form:has(input[name="D1222-10"].c:checked) .pal label[for="p10"]{background:var(--ok);border-color:var(--ok);color:#fff}
+form:has(input[name="D1222-01"].w:checked) .pal label[for="p1"],form:has(input[name="D1222-02"].w:checked) .pal label[for="p2"],form:has(input[name="D1222-03"].w:checked) .pal label[for="p3"],form:has(input[name="D1222-04"].w:checked) .pal label[for="p4"],form:has(input[name="D1222-05"].w:checked) .pal label[for="p5"],form:has(input[name="D1222-06"].w:checked) .pal label[for="p6"],form:has(input[name="D1222-07"].w:checked) .pal label[for="p7"],form:has(input[name="D1222-08"].w:checked) .pal label[for="p8"],form:has(input[name="D1222-09"].w:checked) .pal label[for="p9"],form:has(input[name="D1222-10"].w:checked) .pal label[for="p10"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#p1:checked~.ph .pal label[for="p1"],#p2:checked~.ph .pal label[for="p2"],#p3:checked~.ph .pal label[for="p3"],#p4:checked~.ph .pal label[for="p4"],#p5:checked~.ph .pal label[for="p5"],#p6:checked~.ph .pal label[for="p6"],#p7:checked~.ph .pal label[for="p7"],#p8:checked~.ph .pal label[for="p8"],#p9:checked~.ph .pal label[for="p9"],#p10:checked~.ph .pal label[for="p10"]{outline:3px solid var(--accent);outline-offset:1px}
+.c-s0r::after{content:counter(s0r)}.c-s0w::after{content:counter(s0w)}
+.c-s1r::after{content:counter(s1r)}.c-s1w::after{content:counter(s1w)}
+.c-s2r::after{content:counter(s2r)}.c-s2w::after{content:counter(s2w)}
+.c-s3r::after{content:counter(s3r)}.c-s3w::after{content:counter(s3w)}
+.c-s4r::after{content:counter(s4r)}.c-s4w::after{content:counter(s4w)}
+.c-s5r::after{content:counter(s5r)}.c-s5w::after{content:counter(s5w)}
+.c-s6r::after{content:counter(s6r)}.c-s6w::after{content:counter(s6w)}
+.c-s7r::after{content:counter(s7r)}.c-s7w::after{content:counter(s7w)}
+.c-s8r::after{content:counter(s8r)}.c-s8w::after{content:counter(s8w)}
+.c-s9r::after{content:counter(s9r)}.c-s9w::after{content:counter(s9w)}
+.stem{white-space:pre-line}</style>
+</head>
+<body>
+<form id="quiz" autocomplete="off" action="https://formsubmit.co/ad00935d28258f1287be438f3a666fd7" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="NEET PG Daily – 2026-12-22 – results">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://ajjain14042002-ops.github.io/neetpg-quiz/daily/2026-12-22.html?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
+<input type="hidden" name="quiz" value="Daily 10 – 2026-12-22">
+<input type="hidden" name="submitted_at" id="f_ts" value="(no-JS submit – see email timestamp)">
+<input type="hidden" name="score" id="f_score" value="see answers below">
+<input type="hidden" name="not_attempted" id="f_na" value="">
+<input type="hidden" name="wrong_concepts" id="f_wc" value="">
+<input type="hidden" name="doubts" id="f_doubts" value="">
+<input type="hidden" name="submission_type" id="f_type" value="results_and_doubts">
+<input type="hidden" name="results_text" id="f_rtext" value="">
+<input type="hidden" name="doubts_text" id="f_dtext" value="">
+<iframe name="fs_hidden_iframe" id="fsHiddenIframe" title="send target" style="display:none" aria-hidden="true"></iframe>
+<input type="radio" name="pg" class="pg" id="p1" value="last viewed page 1" checked><input type="radio" name="pg" class="pg" id="p2" value="last viewed page 2"><input type="radio" name="pg" class="pg" id="p3" value="last viewed page 3"><input type="radio" name="pg" class="pg" id="p4" value="last viewed page 4"><input type="radio" name="pg" class="pg" id="p5" value="last viewed page 5"><input type="radio" name="pg" class="pg" id="p6" value="last viewed page 6"><input type="radio" name="pg" class="pg" id="p7" value="last viewed page 7"><input type="radio" name="pg" class="pg" id="p8" value="last viewed page 8"><input type="radio" name="pg" class="pg" id="p9" value="last viewed page 9"><input type="radio" name="pg" class="pg" id="p10" value="last viewed page 10"><input type="radio" name="pg" class="pg" id="p11" value="last viewed page 11">
+<input type="checkbox" class="tg" id="tp"><input type="checkbox" class="tg" id="rv"><input type="checkbox" class="tg" id="rc">
+<div class="hd ph">
+ <div class="top"><div class="title"><a href="./" style="color:inherit;text-decoration:none">‹ Menu</a> · NEET PG Daily 10 – 22 Dec 2026</div><div class="score">Not timed · 10 questions</div></div>
+ <div class="row">
+  <label class="btn small palbtn-open" for="tp">▦ Question palette</label>
+  <label class="btn small palbtn-close" for="tp">✕ Close palette</label>
+  <label class="btn small" for="p11">📊 Summary</label>
+ </div>
+ <div class="palwrap card">
+  <b>Jump to question</b>
+  <div class="pal"><label for="p1">1</label><label for="p2">2</label><label for="p3">3</label><label for="p4">4</label><label for="p5">5</label><label for="p6">6</label><label for="p7">7</label><label for="p8">8</label><label for="p9">9</label><label for="p10">10</label></div>
+  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Wrong</span><span><i></i>Not attempted</span></div>
+ </div>
+</div>
+<div class="rvbar card"><b>Reviewing your wrong answers</b> (scroll down)<div class="row"><label class="btn primary" for="rv">✕ Exit review</label></div></div>
+<main>
+<section class="q card" id="q1" data-s="Community Medicine (PSM)">
+<div class="meta"><span class="qno">Question 1 of 10</span><span><span class="tag">Community Medicine (PSM)</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">In a community survey of 1,000 healthy adults, fasting serum uric acid follows a normal distribution with a mean of 5.4 mg/dL and a standard deviation (SD) of 0.8 mg/dL. Using standard empirical normal-distribution values (±1 SD = 68.3%, ±2 SD = 95.4%, ±3 SD = 99.7%), approximately how many adults fall in the shaded region shown below (either below 3.8 mg/dL or above 6.2 mg/dL)?</div><div class="qimg"><a href="../img/2026-12-22/normal_1222.png" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-22/normal_1222.png" alt="Image for question 1" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans c s2" name="D1222-01" id="a1_0" value="D1222-01 | Community Medicine (PSM) | Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style) | chose A: 182 | correct A: 182 | RIGHT" data-tag="D1222-01 Community Medicine (PSM): Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style)"><label class="opt" for="a1_0"><span class="l">A</span><span class="t">182</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1222-01" id="a1_1" value="D1222-01 | Community Medicine (PSM) | Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style) | chose B: 364 | correct A: 182 | WRONG" data-tag="D1222-01 Community Medicine (PSM): Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style)"><label class="opt" for="a1_1"><span class="l">B</span><span class="t">364</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1222-01" id="a1_2" value="D1222-01 | Community Medicine (PSM) | Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style) | chose C: 818 | correct A: 182 | WRONG" data-tag="D1222-01 Community Medicine (PSM): Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style)"><label class="opt" for="a1_2"><span class="l">C</span><span class="t">818</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1222-01" id="a1_3" value="D1222-01 | Community Medicine (PSM) | Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style) | chose D: 136 | correct A: 182 | WRONG" data-tag="D1222-01 Community Medicine (PSM): Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style)"><label class="opt" for="a1_3"><span class="l">D</span><span class="t">136</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. 182</div>
+<div class="expl"><h4>Explanation</h4><p>Convert the cutoffs to z-scores: 3.8 mg/dL = 5.4 − 2(0.8) = −2 SD, and 6.2 mg/dL = 5.4 + 1(0.8) = +1 SD. The shaded region is the sum of TWO separate asymmetric tails: (1) Left tail below −2 SD = (100% − 95.4%) / 2 = 2.3%; (2) Right tail above +1 SD = (100% − 68.3%) / 2 = 15.85% (standard textbook tail = 15.9%). Adding both tails: 2.3% + 15.9% = 18.2% (or 18.15%), which out of 1,000 adults is 182 adults.
+
+Why the other options are wrong:
+• 818: This is the UNSHADED middle region between −2 SD and +1 SD (47.7% + 34.15% = 81.85% ≈ 818) — always check whether the question asks for inside or outside the cutoffs.
+• 136: This subtracts the two tails (15.9% − 2.3% = 13.6%), which corresponds to the band between +1 SD and +2 SD on one side, not the sum of the two outer tails.
+• 364: This forgets to halve the two-sided percentages (using 31.7% + 4.6% = 36.3% ≈ 364) — each single tail is HALF of the area outside ±z SD.
+
+Image: Standard normal distribution (shaded tails below −2 SD and above +1 SD) – matplotlib diagram.</p><div class="one"><b>One-liner to remember: Asymmetric outer tails: sum each individual tail separately — below −2 SD (2.3%) + above +1 SD (15.9%) = 18.2% → 182 of 1,000.</b></div><div class="credit">Concept: Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style)</div><div class="credit">Image: Standard normal distribution (shaded tails: below −2 SD and above +1 SD) – matplotlib diagram (<a href="../img/2026-12-22/normal_1222.png" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q1" aria-label="Doubt about question 1"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><span class="btn dis">‹ Prev</span><label class="btn primary" for="p2">Next ›</label></div>
+</section>
+<section class="q card" id="q2" data-s="ENT">
+<div class="meta"><span class="qno">Question 2 of 10</span><span><span class="tag">ENT</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 15-year-old boy presents with recurrent, profuse, unprovoked right-sided epistaxis and progressive right nasal obstruction over 8 months. Diagnostic nasal endoscopy reveals a smooth, lobulated, reddish-pink vascular mass emerging behind the right middle turbinate. Contrast-enhanced CT of the paranasal sinuses shows a strongly enhancing mass centred at the sphenopalatine foramen with anterior bowing of the posterior wall of the right maxillary sinus (Holman–Miller sign). Which of the following steps is CONTRAINDICATED in his workup or management?</div>
+<div class="opts"><input type="radio" class="ans w s4" name="D1222-02" id="a2_0" value="D1222-02 | ENT | Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM) | chose A: Contrast-enhanced MRI of the nasopharynx and skull base to assess intracranial or cavernous sinus extension | correct D: Office-based punch or incisional biopsy of the nasal mass to confirm the histological diagnosis | WRONG" data-tag="D1222-02 ENT: Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM)"><label class="opt" for="a2_0"><span class="l">A</span><span class="t">Contrast-enhanced MRI of the nasopharynx and skull base to assess intracranial or cavernous sinus extension</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1222-02" id="a2_1" value="D1222-02 | ENT | Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM) | chose B: Pre-operative digital subtraction angiography with superselective embolisation of the internal maxillary artery feeding vessels | correct D: Office-based punch or incisional biopsy of the nasal mass to confirm the histological diagnosis | WRONG" data-tag="D1222-02 ENT: Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM)"><label class="opt" for="a2_1"><span class="l">B</span><span class="t">Pre-operative digital subtraction angiography with superselective embolisation of the internal maxillary artery feeding vessels</span><span class="m"></span></label>
+<input type="radio" class="ans w s4" name="D1222-02" id="a2_2" value="D1222-02 | ENT | Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM) | chose C: Endoscopic surgical excision of the tumour after vascular mapping | correct D: Office-based punch or incisional biopsy of the nasal mass to confirm the histological diagnosis | WRONG" data-tag="D1222-02 ENT: Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM)"><label class="opt" for="a2_2"><span class="l">C</span><span class="t">Endoscopic surgical excision of the tumour after vascular mapping</span><span class="m"></span></label>
+<input type="radio" class="ans c s4" name="D1222-02" id="a2_3" value="D1222-02 | ENT | Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM) | chose D: Office-based punch or incisional biopsy of the nasal mass to confirm the histological diagnosis | correct D: Office-based punch or incisional biopsy of the nasal mass to confirm the histological diagnosis | RIGHT" data-tag="D1222-02 ENT: Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM)"><label class="opt" for="a2_3"><span class="l">D</span><span class="t">Office-based punch or incisional biopsy of the nasal mass to confirm the histological diagnosis</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Office-based punch or incisional biopsy of the nasal mass to confirm the histological diagnosis</div>
+<div class="expl"><h4>Explanation</h4><p>Adolescent male + recurrent profuse unilateral epistaxis + vascular nasopharyngeal mass at the sphenopalatine foramen + anterior bowing of the posterior maxillary sinus wall (Holman–Miller / antral sign) = Juvenile Nasopharyngeal Angiofibroma (JNA). JNA is histologically benign (endothelium-lined vascular channels lacking a muscular coat in fibrous stroma) but locally aggressive. Because the vessels lack contractile smooth muscle, an office punch or incisional biopsy is strictly CONTRAINDICATED — it can provoke catastrophic, life-threatening haemorrhage. Diagnosis is made clinically and radiologically (CECT/MRI/angiography).
+
+Why the other options are wrong (i.e. appropriate, NOT contraindicated):
+• Contrast-enhanced MRI: Essential to define soft-tissue, orbital, cavernous sinus, and intracranial extension for staging.
+• Pre-operative DSA + embolisation: Performed 24–48 hours before surgery (usually targeting branches of the internal maxillary artery) to dramatically reduce intraoperative blood loss.
+• Endoscopic surgical excision: Treatment of choice for most stages of JNA.</p><div class="one"><b>One-liner to remember: JNA (adolescent male, profuse epistaxis, Holman–Miller sign): NEVER biopsy (catastrophic bleeding) — diagnose on CECT/MRI, embolise internal maxillary artery, then excise.</b></div><div class="credit">Concept: Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q2" aria-label="Doubt about question 2"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p1">‹ Prev</label><label class="btn primary" for="p3">Next ›</label></div>
+</section>
+<section class="q card" id="q3" data-s="Ophthalmology">
+<div class="meta"><span class="qno">Question 3 of 10</span><span><span class="tag">Ophthalmology</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 67-year-old man with hypertension and atrial fibrillation develops sudden, painless, profound loss of vision in his left eye (hand movements only) 3 hours ago. Pupil examination reveals a left relative afferent pupillary defect (RAPD), and his left fundus photograph is shown below. What is the anatomical basis for the prominent red spot at the centre of the macula?</div><div class="qimg"><a href="../img/2026-12-22/crao_fundus.jpg" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-22/crao_fundus.jpg" alt="Image for question 3" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans c s7" name="D1222-03" id="a3_0" value="D1222-03 | Ophthalmology | Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot | chose A: The foveola lacks inner retinal layers (nerve fibre and ganglion cell layers), allowing the intact underlying choroidal circulation (choriocapillaris) to show through against the pale, oedematous surrounding retina | correct A: The foveola lacks inner retinal layers (nerve fibre and ganglion cell layers), allowing the intact underlying choroidal circulation (choriocapillaris) to show through against the pale, oedematous surrounding retina | RIGHT" data-tag="D1222-03 Ophthalmology: Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot"><label class="opt" for="a3_0"><span class="l">A</span><span class="t">The foveola lacks inner retinal layers (nerve fibre and ganglion cell layers), allowing the intact underlying choroidal circulation (choriocapillaris) to show through against the pale, oedematous surrounding retina</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1222-03" id="a3_1" value="D1222-03 | Ophthalmology | Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot | chose B: Focal intraretinal haemorrhage at the fovea secondary to acute arterial rupture | correct A: The foveola lacks inner retinal layers (nerve fibre and ganglion cell layers), allowing the intact underlying choroidal circulation (choriocapillaris) to show through against the pale, oedematous surrounding retina | WRONG" data-tag="D1222-03 Ophthalmology: Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot"><label class="opt" for="a3_1"><span class="l">B</span><span class="t">Focal intraretinal haemorrhage at the fovea secondary to acute arterial rupture</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1222-03" id="a3_2" value="D1222-03 | Ophthalmology | Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot | chose C: Selective sparing of the central retinal vein at the macula while the surrounding arterioles collapse | correct A: The foveola lacks inner retinal layers (nerve fibre and ganglion cell layers), allowing the intact underlying choroidal circulation (choriocapillaris) to show through against the pale, oedematous surrounding retina | WRONG" data-tag="D1222-03 Ophthalmology: Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot"><label class="opt" for="a3_2"><span class="l">C</span><span class="t">Selective sparing of the central retinal vein at the macula while the surrounding arterioles collapse</span><span class="m"></span></label>
+<input type="radio" class="ans w s7" name="D1222-03" id="a3_3" value="D1222-03 | Ophthalmology | Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot | chose D: A full-thickness macular hole exposing the retinal pigment epithelium due to acute ischaemic necrosis | correct A: The foveola lacks inner retinal layers (nerve fibre and ganglion cell layers), allowing the intact underlying choroidal circulation (choriocapillaris) to show through against the pale, oedematous surrounding retina | WRONG" data-tag="D1222-03 Ophthalmology: Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot"><label class="opt" for="a3_3"><span class="l">D</span><span class="t">A full-thickness macular hole exposing the retinal pigment epithelium due to acute ischaemic necrosis</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. The foveola lacks inner retinal layers (nerve fibre and ganglion cell layers), allowing the intact underlying choroidal circulation (choriocapillaris) to show through against the pale, oedematous surrounding retina</div>
+<div class="expl"><h4>Explanation</h4><p>The fundus shows classic central retinal artery occlusion (CRAO): diffuse milky-white pallor of the ischaemic posterior pole (coagulative oedema/cloudy swelling of the inner retinal layers supplied by the central retinal artery), narrowed arterioles, and a striking central &#x27;cherry-red spot&#x27; at the fovea. At the foveola, the nerve fibre and ganglion cell layers are anatomically absent (pushed aside); because the outer retina and foveola are nourished by the intact choroidal circulation (choriocapillaris from the posterior ciliary arteries), the normal red choroidal glow shines through the thin transparent foveola, contrasting sharply with the opaque white surrounding macula.
+
+Why the other options are wrong:
+• Sparing of the central retinal vein: CRAO is an arterial occlusion, and the red spot is choroidal circulation, not a spared retinal vein.
+• Focal intraretinal haemorrhage: There is no blood pooling at the fovea in CRAO; extensive flame-shaped haemorrhages (&#x27;blood-and-thunder&#x27; fundus) belong to central retinal VEIN occlusion (CRVO).
+• Full-thickness macular hole: Acute CRAO causes inner retinal intracellular oedema, not a physical tissue defect or macular hole.
+
+Image: Fundus photograph in central retinal artery occlusion – Wikimedia Commons (File:Cherry red spot in patient with central retinal artery occlusion (CRAO).jpg), Dr. Gopal Bisht, CC BY-SA 4.0.</p><div class="one"><b>One-liner to remember: CRAO cherry-red spot = thin foveola (no ganglion/nerve fibre layers) transmitting intact red choroidal circulation against opaque white ischaemic inner retina.</b></div><div class="credit">Concept: Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot</div><div class="credit">Image: Left fundus photograph – Wikimedia Commons (File:Cherry red spot in patient with central retinal artery occlusion (CRAO).jpg), Dr. Gopal Bisht, CC BY-SA 4.0 (<a href="../img/2026-12-22/crao_fundus.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q3" aria-label="Doubt about question 3"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p2">‹ Prev</label><label class="btn primary" for="p4">Next ›</label></div>
+</section>
+<section class="q card" id="q4" data-s="Biochemistry">
+<div class="meta"><span class="qno">Question 4 of 10</span><span><span class="tag">Biochemistry</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 4-day-old full-term male neonate develops lethargy, refusal to feed, vomiting, and tachypnoea. Arterial blood gas shows primary respiratory alkalosis (pH 7.51, PaCO₂ 24 mmHg). Serum ammonia is 720 µmol/L, plasma citrulline is markedly low, and urine organic acid analysis reveals markedly elevated orotic acid. Peripheral smear and MCV are normal (no megaloblastic anaemia). Deficiency of which enzyme explains this presentation?</div>
+<div class="opts"><input type="radio" class="ans w s1" name="D1222-04" id="a4_0" value="D1222-04 | Biochemistry | Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria | chose A: UMP synthase (hereditary orotic aciduria) | correct B: Ornithine transcarbamylase (OTC) | WRONG" data-tag="D1222-04 Biochemistry: Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria"><label class="opt" for="a4_0"><span class="l">A</span><span class="t">UMP synthase (hereditary orotic aciduria)</span><span class="m"></span></label>
+<input type="radio" class="ans c s1" name="D1222-04" id="a4_1" value="D1222-04 | Biochemistry | Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria | chose B: Ornithine transcarbamylase (OTC) | correct B: Ornithine transcarbamylase (OTC) | RIGHT" data-tag="D1222-04 Biochemistry: Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria"><label class="opt" for="a4_1"><span class="l">B</span><span class="t">Ornithine transcarbamylase (OTC)</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1222-04" id="a4_2" value="D1222-04 | Biochemistry | Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria | chose C: Argininosuccinate synthetase (citrullinaemia type I) | correct B: Ornithine transcarbamylase (OTC) | WRONG" data-tag="D1222-04 Biochemistry: Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria"><label class="opt" for="a4_2"><span class="l">C</span><span class="t">Argininosuccinate synthetase (citrullinaemia type I)</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1222-04" id="a4_3" value="D1222-04 | Biochemistry | Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria | chose D: Carbamoyl phosphate synthetase I (CPS-I) | correct B: Ornithine transcarbamylase (OTC) | WRONG" data-tag="D1222-04 Biochemistry: Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria"><label class="opt" for="a4_3"><span class="l">D</span><span class="t">Carbamoyl phosphate synthetase I (CPS-I)</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. Ornithine transcarbamylase (OTC)</div>
+<div class="expl"><h4>Explanation</h4><p>Ornithine transcarbamylase (OTC) deficiency is the most common urea cycle disorder and the ONLY X-linked recessive one (hence severe neonatal presentation in a male). Hyperammonaemia stimulates the medullary respiratory centre → early primary respiratory alkalosis. Because OTC converts ornithine + carbamoyl phosphate → citrulline inside mitochondria, OTC deficiency causes: (1) severe hyperammonaemia, (2) LOW plasma citrulline, and (3) accumulation of mitochondrial carbamoyl phosphate, which leaks into the cytosol and enters the pyrimidine synthesis pathway → marked OROTIC ACIDURIA without megaloblastic anaemia.
+
+Why the other options are wrong:
+• CPS-I deficiency: Also causes neonatal hyperammonaemia with low citrulline, BUT because carbamoyl phosphate is never synthesised, urinary orotic acid is LOW/ABSENT (key differentiator from OTC deficiency!).
+• UMP synthase deficiency (hereditary orotic aciduria): Causes high urinary orotic acid AND megaloblastic anaemia unresponsive to B12/folate (responds to oral uridine), with NORMAL serum ammonia (no urea cycle block).
+• Argininosuccinate synthetase deficiency (citrullinaemia): Causes hyperammonaemia, but plasma citrulline is markedly ELEVATED, not low.</p><div class="one"><b>One-liner to remember: Hyperammonaemia + ↑ urinary orotic acid + NO megaloblastic anaemia = OTC deficiency (X-linked); CPS-I has NO orotic aciduria; UMP synthase has megaloblastic anaemia &amp; normal NH₃.</b></div><div class="credit">Concept: Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency &amp; hereditary orotic aciduria</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q4" aria-label="Doubt about question 4"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p3">‹ Prev</label><label class="btn primary" for="p5">Next ›</label></div>
+</section>
+<section class="q card" id="q5" data-s="Physiology">
+<div class="meta"><span class="qno">Question 5 of 10</span><span><span class="tag">Physiology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A renal physiology study evaluates clearance of four substances in a healthy adult with a true GFR of 125 mL/min and an effective renal plasma flow (ERPF) of 625 mL/min: inulin, para-aminohippurate (PAH), glucose (at a normal fasting plasma level of 90 mg/dL), and endogenous creatinine. All of the following statements are true EXCEPT:</div>
+<div class="opts"><input type="radio" class="ans c s8" name="D1222-05" id="a5_0" value="D1222-05 | Physiology | Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM) | chose A: At very high plasma concentrations well above its tubular transport maximum (Tm), PAH clearance still accurately equals effective renal plasma flow | correct A: At very high plasma concentrations well above its tubular transport maximum (Tm), PAH clearance still accurately equals effective renal plasma flow | RIGHT" data-tag="D1222-05 Physiology: Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM)"><label class="opt" for="a5_0"><span class="l">A</span><span class="t">At very high plasma concentrations well above its tubular transport maximum (Tm), PAH clearance still accurately equals effective renal plasma flow</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1222-05" id="a5_1" value="D1222-05 | Physiology | Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM) | chose B: Glucose clearance is zero at a plasma concentration of 90 mg/dL because all filtered glucose is completely reabsorbed in the proximal tubule | correct A: At very high plasma concentrations well above its tubular transport maximum (Tm), PAH clearance still accurately equals effective renal plasma flow | WRONG" data-tag="D1222-05 Physiology: Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM)"><label class="opt" for="a5_1"><span class="l">B</span><span class="t">Glucose clearance is zero at a plasma concentration of 90 mg/dL because all filtered glucose is completely reabsorbed in the proximal tubule</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1222-05" id="a5_2" value="D1222-05 | Physiology | Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM) | chose C: Endogenous creatinine clearance slightly overestimates true GFR because a small fraction of creatinine is secreted by the proximal renal tubule | correct A: At very high plasma concentrations well above its tubular transport maximum (Tm), PAH clearance still accurately equals effective renal plasma flow | WRONG" data-tag="D1222-05 Physiology: Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM)"><label class="opt" for="a5_2"><span class="l">C</span><span class="t">Endogenous creatinine clearance slightly overestimates true GFR because a small fraction of creatinine is secreted by the proximal renal tubule</span><span class="m"></span></label>
+<input type="radio" class="ans w s8" name="D1222-05" id="a5_3" value="D1222-05 | Physiology | Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM) | chose D: Inulin clearance equals true GFR because inulin is freely filtered at the glomerulus and is neither reabsorbed nor secreted by the renal tubules | correct A: At very high plasma concentrations well above its tubular transport maximum (Tm), PAH clearance still accurately equals effective renal plasma flow | WRONG" data-tag="D1222-05 Physiology: Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM)"><label class="opt" for="a5_3"><span class="l">D</span><span class="t">Inulin clearance equals true GFR because inulin is freely filtered at the glomerulus and is neither reabsorbed nor secreted by the renal tubules</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. At very high plasma concentrations well above its tubular transport maximum (Tm), PAH clearance still accurately equals effective renal plasma flow</div>
+<div class="expl"><h4>Explanation</h4><p>PAH measures effective renal plasma flow (ERPF) ONLY at LOW plasma concentrations (below its tubular secretory transport maximum, Tm), where virtually 100% (~90%) of PAH entering the kidney is cleared in a single pass by combined glomerular filtration plus proximal tubular secretion. Once plasma PAH rises well ABOVE Tm, the proximal tubular secretory carriers saturate; extraction drops sharply, and PAH clearance falls progressively downward toward the GFR (125 mL/min) — so it GROSSLY UNDERESTIMATES ERPF at high concentrations. Therefore that statement is FALSE (the correct EXCEPT choice).
+
+Why the other options are TRUE:
+• Inulin clearance = GFR: Inulin is freely filtered and neither reabsorbed, secreted, nor metabolised by the kidney.
+• Glucose clearance = 0 at 90 mg/dL: Normal plasma glucose is far below the renal threshold (~180–200 mg/dL), so SGLT2/SGLT1 reabsorb 100% of filtered glucose and urine glucose is zero.
+• Creatinine clearance slightly overestimates GFR: ~10–15% of urinary creatinine comes from proximal tubular secretion (OCT2/MATE), so C_Cr &gt; true GFR (this overestimation becomes even larger in advanced CKD).</p><div class="one"><b>One-liner to remember: PAH clearance equals ERPF ONLY at LOW plasma concentration (below Tm); above Tm, tubular secretion saturates and PAH clearance drops toward GFR.</b></div><div class="credit">Concept: Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q5" aria-label="Doubt about question 5"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p4">‹ Prev</label><label class="btn primary" for="p6">Next ›</label></div>
+</section>
+<section class="q card" id="q6" data-s="Obstetrics &amp; Gynaecology (OBG)">
+<div class="meta"><span class="qno">Question 6 of 10</span><span><span class="tag">Obstetrics &amp; Gynaecology (OBG)</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 25-year-old primigravida at 37 weeks&#x27; gestation with antepartum eclampsia is receiving maintenance intramuscular magnesium sulphate (Pritchard regimen: 5 g deep IM every 4 hours in alternate buttocks). Two hours after her third maintenance dose, she becomes drowsy; her patellar reflexes are absent, her respiratory rate has dropped to 8 breaths/min, her SpO₂ is 90% on room air, and her urine output over the past 4 hours was 85 mL. What is the most appropriate immediate step?</div>
+<div class="opts"><input type="radio" class="ans w s6" name="D1222-06" id="a6_0" value="D1222-06 | Obstetrics &amp; Gynaecology (OBG) | Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style) | chose A: Administer 10 mL of 10% calcium chloride as a rapid IV push over 10 seconds while continuing MgSO₄ at half dose | correct D: Stop magnesium sulphate immediately, support airway/oxygenation, and administer 10 mL of 10% calcium gluconate intravenously slowly over 3 minutes | WRONG" data-tag="D1222-06 Obstetrics &amp; Gynaecology (OBG): Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style)"><label class="opt" for="a6_0"><span class="l">A</span><span class="t">Administer 10 mL of 10% calcium chloride as a rapid IV push over 10 seconds while continuing MgSO₄ at half dose</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1222-06" id="a6_1" value="D1222-06 | Obstetrics &amp; Gynaecology (OBG) | Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style) | chose B: Administer intravenous naloxone 0.4 mg bolus and halve the next magnesium sulphate dose | correct D: Stop magnesium sulphate immediately, support airway/oxygenation, and administer 10 mL of 10% calcium gluconate intravenously slowly over 3 minutes | WRONG" data-tag="D1222-06 Obstetrics &amp; Gynaecology (OBG): Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style)"><label class="opt" for="a6_1"><span class="l">B</span><span class="t">Administer intravenous naloxone 0.4 mg bolus and halve the next magnesium sulphate dose</span><span class="m"></span></label>
+<input type="radio" class="ans w s6" name="D1222-06" id="a6_2" value="D1222-06 | Obstetrics &amp; Gynaecology (OBG) | Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style) | chose C: Withhold only the next scheduled MgSO₄ dose and observe without giving an antidote, because her urine output is still above 20 mL/hr | correct D: Stop magnesium sulphate immediately, support airway/oxygenation, and administer 10 mL of 10% calcium gluconate intravenously slowly over 3 minutes | WRONG" data-tag="D1222-06 Obstetrics &amp; Gynaecology (OBG): Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style)"><label class="opt" for="a6_2"><span class="l">C</span><span class="t">Withhold only the next scheduled MgSO₄ dose and observe without giving an antidote, because her urine output is still above 20 mL/hr</span><span class="m"></span></label>
+<input type="radio" class="ans c s6" name="D1222-06" id="a6_3" value="D1222-06 | Obstetrics &amp; Gynaecology (OBG) | Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style) | chose D: Stop magnesium sulphate immediately, support airway/oxygenation, and administer 10 mL of 10% calcium gluconate intravenously slowly over 3 minutes | correct D: Stop magnesium sulphate immediately, support airway/oxygenation, and administer 10 mL of 10% calcium gluconate intravenously slowly over 3 minutes | RIGHT" data-tag="D1222-06 Obstetrics &amp; Gynaecology (OBG): Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style)"><label class="opt" for="a6_3"><span class="l">D</span><span class="t">Stop magnesium sulphate immediately, support airway/oxygenation, and administer 10 mL of 10% calcium gluconate intravenously slowly over 3 minutes</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Stop magnesium sulphate immediately, support airway/oxygenation, and administer 10 mL of 10% calcium gluconate intravenously slowly over 3 minutes</div>
+<div class="expl"><h4>Explanation</h4><p>Therapeutic serum magnesium for eclampsia is 4–7 mEq/L (4.8–8.4 mg/dL). Toxicity progresses in a classic order: (1) loss of deep tendon (patellar) reflexes at 8–10 mEq/L, (2) respiratory depression (&lt;12–16/min) at 10–12 mEq/L, (3) respiratory arrest at ~15 mEq/L, and (4) cardiac arrest at &gt;25–30 mEq/L. Before every maintenance dose of the Pritchard regimen, check three prerequisites: patellar reflex present, RR ≥ 16/min (some guidelines ≥ 12–14/min), and urine output ≥ 30 mL/hr (≥ 100–120 mL over 4 hours — notice hers is ALSO oliguric at 85 mL/4 hr!). Because she already has overt respiratory depression (RR 8/min, SpO₂ 90%), immediate management is to STOP MgSO₄, secure oxygenation/airway, and give the physiological antagonist: 10 mL of 10% calcium gluconate (1 g) IV slowly over 3 minutes.
+
+Why the other options are wrong:
+• Observe without antidote: Mere withholding + observation applies ONLY when patellar reflex is lost with NORMAL respiration; RR 8/min is life-threatening toxicity requiring immediate IV calcium gluconate (and urine output threshold is ≥30 mL/hr = ≥120 mL/4 hr, not 20 mL/hr).
+• Naloxone: Reverses opioid toxicity, not hypermagnesaemia.
+• Rapid IV push calcium chloride + continuing MgSO₄: Never continue MgSO₄ during toxicity, and rapid IV calcium risks severe bradycardia/arrhythmia (calcium chloride also causes severe tissue necrosis on extravasation).</p><div class="one"><b>One-liner to remember: MgSO₄ toxicity order: patellar reflex lost first (8–10 mEq/L) → respiratory depression (10–12 mEq/L) → cardiac arrest. With RR &lt;12/min: STOP MgSO₄ + 10 mL 10% calcium gluconate IV slowly over 3 min.</b></div><div class="credit">Concept: Eclampsia – Pritchard MgSO₄ regimen toxicity &amp; immediate antidote (UPSC CMS-style)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q6" aria-label="Doubt about question 6"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p5">‹ Prev</label><label class="btn primary" for="p7">Next ›</label></div>
+</section>
+<section class="q card" id="q7" data-s="General Medicine">
+<div class="meta"><span class="qno">Question 7 of 10</span><span><span class="tag">General Medicine</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 32-year-old man sustains a penetrating stab wound to the back causing a pure right-sided hemisection of the spinal cord at the T8 spinal segment. On neurological examination 4 weeks later (after spinal shock resolves), which combination of deficits is expected below the lesion?</div>
+<div class="opts"><input type="radio" class="ans c s5" name="D1222-07" id="a7_0" value="D1222-07 | General Medicine | Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract | chose A: Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting 1–2 dermatomes below T8 (around T9–T10) | correct A: Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting 1–2 dermatomes below T8 (around T9–T10) | RIGHT" data-tag="D1222-07 General Medicine: Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract"><label class="opt" for="a7_0"><span class="l">A</span><span class="t">Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting 1–2 dermatomes below T8 (around T9–T10)</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1222-07" id="a7_1" value="D1222-07 | General Medicine | Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract | chose B: Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting strictly at T8 with no sensory sparing | correct A: Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting 1–2 dermatomes below T8 (around T9–T10) | WRONG" data-tag="D1222-07 General Medicine: Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract"><label class="opt" for="a7_1"><span class="l">B</span><span class="t">Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting strictly at T8 with no sensory sparing</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1222-07" id="a7_2" value="D1222-07 | General Medicine | Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract | chose C: Ipsilateral (right) spastic weakness and loss of pain/temperature below T8, with contralateral (left) loss of vibration and proprioception | correct A: Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting 1–2 dermatomes below T8 (around T9–T10) | WRONG" data-tag="D1222-07 General Medicine: Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract"><label class="opt" for="a7_2"><span class="l">C</span><span class="t">Ipsilateral (right) spastic weakness and loss of pain/temperature below T8, with contralateral (left) loss of vibration and proprioception</span><span class="m"></span></label>
+<input type="radio" class="ans w s5" name="D1222-07" id="a7_3" value="D1222-07 | General Medicine | Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract | chose D: Contralateral (left) spastic weakness and loss of vibration/proprioception below T8, with ipsilateral (right) loss of pain and temperature starting at T8 | correct A: Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting 1–2 dermatomes below T8 (around T9–T10) | WRONG" data-tag="D1222-07 General Medicine: Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract"><label class="opt" for="a7_3"><span class="l">D</span><span class="t">Contralateral (left) spastic weakness and loss of vibration/proprioception below T8, with ipsilateral (right) loss of pain and temperature starting at T8</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting 1–2 dermatomes below T8 (around T9–T10)</div>
+<div class="expl"><h4>Explanation</h4><p>In a pure right T8 spinal cord hemisection (Brown-Séquard syndrome), track where each pathway decussates:
+1. Lateral corticospinal tract (UMN motor): already crossed at the pyramidal decussation in the lower medulla → IPSILATERAL (right) spastic paresis, hyperreflexia, Babinski sign below T8.
+2. Dorsal column–medial lemniscus (vibration, proprioception, fine touch): ascends ipsilaterally in the cord and crosses in the lower medulla → IPSILATERAL (right) loss below T8.
+3. Lateral spinothalamic tract (pain &amp; temperature): first-order fibres enter via the dorsal root, ascend 1–2 segments in Lissauer&#x27;s dorsolateral tract before synapsing in the dorsal horn, and second-order fibres decussate via the anterior white commissure → CONTRALATERAL (left) loss starting 1–2 segments BELOW the lesion (around T9–T10). At the exact T8 level on the right, there is also a narrow ipsilateral band of LMN weakness and loss of all sensation.
+
+Why the other options are wrong:
+• Contralateral motor/vibration + ipsilateral pain: Completely reverses the decussation levels.
+• Ipsilateral pain + contralateral vibration: Swaps dorsal columns (ipsilateral in cord) with spinothalamic tract (already crossed in cord).
+• Contralateral pain loss starting strictly at T8: Forgets the 1–2 segment ascent in Lissauer&#x27;s tract before decussation.</p><div class="one"><b>One-liner to remember: Brown-Séquard: IPSILATERAL UMN weakness + dorsal columns (vibration/proprioception); CONTRALATERAL pain &amp; temp starting 1–2 levels below (Lissauer&#x27;s tract).</b></div><div class="credit">Concept: Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts &amp; Lissauer&#x27;s tract</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q7" aria-label="Doubt about question 7"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p6">‹ Prev</label><label class="btn primary" for="p8">Next ›</label></div>
+</section>
+<section class="q card" id="q8" data-s="Radiology">
+<div class="meta"><span class="qno">Question 8 of 10</span><span><span class="tag">Radiology</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 39-year-old man presents with an 18-month history of slowly progressive dysphagia to both solids and liquids from the outset, accompanied by effortless regurgitation of undigested food and occasional nocturnal coughing. Upper GI endoscopy shows a dilated oesophageal lumen with retained food residue and no mucosal mass or stricture, and the contrast study obtained is shown below. Which investigation and finding establish the definitive diagnosis?</div><div class="qimg"><a href="../img/2026-12-22/achalasia_barium.jpg" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-22/achalasia_barium.jpg" alt="Image for question 8" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans w s9" name="D1222-08" id="a8_0" value="D1222-08 | Radiology | Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry | chose A: 24-hour ambulatory pH impedance monitoring showing excessive distal acid exposure | correct C: High-resolution oesophageal manometry showing impaired lower oesophageal sphincter (LES) relaxation (elevated integrated relaxation pressure) and aperistalsis of the oesophageal body | WRONG" data-tag="D1222-08 Radiology: Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry"><label class="opt" for="a8_0"><span class="l">A</span><span class="t">24-hour ambulatory pH impedance monitoring showing excessive distal acid exposure</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1222-08" id="a8_1" value="D1222-08 | Radiology | Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry | chose B: High-resolution oesophageal manometry showing normal LES relaxation with premature spastic contractions (reduced distal latency) | correct C: High-resolution oesophageal manometry showing impaired lower oesophageal sphincter (LES) relaxation (elevated integrated relaxation pressure) and aperistalsis of the oesophageal body | WRONG" data-tag="D1222-08 Radiology: Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry"><label class="opt" for="a8_1"><span class="l">B</span><span class="t">High-resolution oesophageal manometry showing normal LES relaxation with premature spastic contractions (reduced distal latency)</span><span class="m"></span></label>
+<input type="radio" class="ans c s9" name="D1222-08" id="a8_2" value="D1222-08 | Radiology | Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry | chose C: High-resolution oesophageal manometry showing impaired lower oesophageal sphincter (LES) relaxation (elevated integrated relaxation pressure) and aperistalsis of the oesophageal body | correct C: High-resolution oesophageal manometry showing impaired lower oesophageal sphincter (LES) relaxation (elevated integrated relaxation pressure) and aperistalsis of the oesophageal body | RIGHT" data-tag="D1222-08 Radiology: Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry"><label class="opt" for="a8_2"><span class="l">C</span><span class="t">High-resolution oesophageal manometry showing impaired lower oesophageal sphincter (LES) relaxation (elevated integrated relaxation pressure) and aperistalsis of the oesophageal body</span><span class="m"></span></label>
+<input type="radio" class="ans w s9" name="D1222-08" id="a8_3" value="D1222-08 | Radiology | Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry | chose D: Barium swallow demonstrating smooth distal tapering alone, which is sufficient to exclude malignancy without endoscopy or manometry | correct C: High-resolution oesophageal manometry showing impaired lower oesophageal sphincter (LES) relaxation (elevated integrated relaxation pressure) and aperistalsis of the oesophageal body | WRONG" data-tag="D1222-08 Radiology: Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry"><label class="opt" for="a8_3"><span class="l">D</span><span class="t">Barium swallow demonstrating smooth distal tapering alone, which is sufficient to exclude malignancy without endoscopy or manometry</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. High-resolution oesophageal manometry showing impaired lower oesophageal sphincter (LES) relaxation (elevated integrated relaxation pressure) and aperistalsis of the oesophageal body</div>
+<div class="expl"><h4>Explanation</h4><p>The barium swallow shows a massively dilated thoracic oesophagus with smooth, concentric distal tapering (&#x27;bird-beak&#x27; or &#x27;rat-tail&#x27; sign) — classic for achalasia cardia, caused by degeneration of inhibitory (nitric oxide / VIP) ganglion cells in Auerbach&#x27;s myenteric plexus. High-resolution oesophageal manometry (HRM) is the gold-standard diagnostic test; its two hallmark criteria are (1) incomplete/impaired LES relaxation (elevated integrated relaxation pressure, IRP) and (2) absent peristalsis (aperistalsis) of the oesophageal body.
+
+Why the other options are wrong:
+• 24-hour pH monitoring: Diagnoses GERD. Retained fermented food in achalasia can produce lactic acid and give a false-positive pH drop, so pH testing does not diagnose achalasia.
+• Normal LES relaxation with premature spastic contractions: That is distal oesophageal spasm (DES), which produces a &#x27;corkscrew&#x27; or &#x27;rosary-bead&#x27; appearance on barium swallow, not smooth bird-beak tapering with a dilated aperistaltic body.
+• Barium swallow alone: Never sufficient to exclude malignancy — infiltrating adenocarcinoma at the gastro-oesophageal junction causes &#x27;pseudoachalasia&#x27; with an identical bird-beak radiograph; endoscopy (to rule out mass) and manometry (to confirm motility criteria) are mandatory.
+
+Image: Barium swallow in achalasia – Wikimedia Commons (File:Acha.JPG), Farnoosh Farrokhi &amp; Michael F. Vaezi, CC BY 2.0.</p><div class="one"><b>One-liner to remember: Achalasia: bird-beak barium swallow is classic, endoscopy rules out pseudoachalasia, and high-resolution manometry (impaired LES relaxation + aperistalsis) is the gold standard.</b></div><div class="credit">Concept: Achalasia cardia – barium swallow (&#x27;bird-beak&#x27; tapering) &amp; gold-standard manometry</div><div class="credit">Image: Oesophageal barium swallow – Wikimedia Commons (File:Acha.JPG), Farnoosh Farrokhi &amp; Michael F. Vaezi, CC BY 2.0 (<a href="../img/2026-12-22/achalasia_barium.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q8" aria-label="Doubt about question 8"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p7">‹ Prev</label><label class="btn primary" for="p9">Next ›</label></div>
+</section>
+<section class="q card" id="q9" data-s="Anatomy">
+<div class="meta"><span class="qno">Question 9 of 10</span><span><span class="tag">Anatomy</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 54-year-old multiparous woman presents to the emergency department with an irreducible, tender 3 cm groin swelling situated inferior and lateral to the pubic tubercle, with bilious vomiting and abdominal distension. During emergency surgical exploration to relieve the strangulated neck of the sac, the surgeon contemplates dividing the medial boundary of the femoral ring. Which structure forms that medial boundary, and what major vascular hazard lies closely related to it?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1222-09" id="a9_0" value="D1222-09 | Anatomy | Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery) | chose A: Pectineal ligament (Cooper&#x27;s ligament); risk of injuring the inferior epigastric artery | correct B: Lacunar ligament (Gimbernat&#x27;s ligament); risk of injuring an aberrant obturator artery (&#x27;corona mortis&#x27;) | WRONG" data-tag="D1222-09 Anatomy: Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery)"><label class="opt" for="a9_0"><span class="l">A</span><span class="t">Pectineal ligament (Cooper&#x27;s ligament); risk of injuring the inferior epigastric artery</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1222-09" id="a9_1" value="D1222-09 | Anatomy | Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery) | chose B: Lacunar ligament (Gimbernat&#x27;s ligament); risk of injuring an aberrant obturator artery (&#x27;corona mortis&#x27;) | correct B: Lacunar ligament (Gimbernat&#x27;s ligament); risk of injuring an aberrant obturator artery (&#x27;corona mortis&#x27;) | RIGHT" data-tag="D1222-09 Anatomy: Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery)"><label class="opt" for="a9_1"><span class="l">B</span><span class="t">Lacunar ligament (Gimbernat&#x27;s ligament); risk of injuring an aberrant obturator artery (&#x27;corona mortis&#x27;)</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1222-09" id="a9_2" value="D1222-09 | Anatomy | Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery) | chose C: Conjoint tendon; risk of injuring the testicular or round ligament vessels | correct B: Lacunar ligament (Gimbernat&#x27;s ligament); risk of injuring an aberrant obturator artery (&#x27;corona mortis&#x27;) | WRONG" data-tag="D1222-09 Anatomy: Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery)"><label class="opt" for="a9_2"><span class="l">C</span><span class="t">Conjoint tendon; risk of injuring the testicular or round ligament vessels</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1222-09" id="a9_3" value="D1222-09 | Anatomy | Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery) | chose D: Inguinal ligament (Poupart&#x27;s ligament); risk of injuring the femoral vein | correct B: Lacunar ligament (Gimbernat&#x27;s ligament); risk of injuring an aberrant obturator artery (&#x27;corona mortis&#x27;) | WRONG" data-tag="D1222-09 Anatomy: Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery)"><label class="opt" for="a9_3"><span class="l">D</span><span class="t">Inguinal ligament (Poupart&#x27;s ligament); risk of injuring the femoral vein</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. Lacunar ligament (Gimbernat&#x27;s ligament); risk of injuring an aberrant obturator artery (&#x27;corona mortis&#x27;)</div>
+<div class="expl"><h4>Explanation</h4><p>A swelling below and lateral to the pubic tubercle is a femoral hernia passing through the femoral ring into the femoral canal (most common in older multiparous women, high risk of strangulation because of rigid margins). Boundaries of the femoral ring: Anterior = inguinal ligament; Posterior = pectineal (Cooper&#x27;s) ligament and pectineus; Lateral = femoral vein (separated by a fibrous septum); Medial = sharp, free concave margin of the lacunar ligament (Gimbernat&#x27;s ligament). In ~20–30% of people, an aberrant (abnormal) obturator artery arises from the inferior epigastric artery and courses along the free medial edge of the lacunar ligament (&#x27;corona mortis&#x27; — crown of death); blindly incising the lacunar ligament medially can cause severe, hard-to-control haemorrhage.
+
+Why the other options are wrong:
+• Inguinal ligament / femoral vein: The inguinal ligament is the ANTERIOR boundary and the femoral vein is the LATERAL boundary of the femoral ring, not the medial boundary.
+• Pectineal ligament / inferior epigastric artery: Cooper&#x27;s ligament is the POSTERIOR boundary; the inferior epigastric artery runs medial to the deep inguinal ring (defining direct vs indirect inguinal hernias), not along the medial femoral ring border.
+• Conjoint tendon: Reinforces the medial posterior wall of the inguinal canal; it does not border the femoral ring.</p><div class="one"><b>One-liner to remember: Femoral ring medial border = lacunar ligament (Gimbernat&#x27;s); beware the aberrant obturator artery (&#x27;corona mortis&#x27;) running along its free edge.</b></div><div class="credit">Concept: Femoral hernia – boundaries of the femoral ring &amp; corona mortis (aberrant obturator artery)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q9" aria-label="Doubt about question 9"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p8">‹ Prev</label><label class="btn primary" for="p10">Next ›</label></div>
+</section>
+<section class="q card" id="q10" data-s="Dermatology">
+<div class="meta"><span class="qno">Question 10 of 10</span><span><span class="tag">Dermatology</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 44-year-old woman with chronic hepatitis C virus infection presents with intensely pruritic, flat-topped, polygonal violaceous papules over the flexor aspects of both wrists and ankles, along with lacy white reticular plaques on the buccal mucosa. A punch biopsy of a wrist papule is performed. Which histopathological picture is most characteristic?</div>
+<div class="opts"><input type="radio" class="ans w s3" name="D1222-10" id="a10_0" value="D1222-10 | Dermatology | Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link | chose A: Suprabasal intraepidermal acantholysis with a &#x27;row of tombstones&#x27; basal layer and intercellular IgG deposition | correct C: Saw-tooth elongation of rete ridges, band-like lymphocytic infiltrate at the dermoepidermal junction, basal cell liquefactive degeneration, and Civatte (colloid) bodies | WRONG" data-tag="D1222-10 Dermatology: Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link"><label class="opt" for="a10_0"><span class="l">A</span><span class="t">Suprabasal intraepidermal acantholysis with a &#x27;row of tombstones&#x27; basal layer and intercellular IgG deposition</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1222-10" id="a10_1" value="D1222-10 | Dermatology | Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link | chose B: Subepidermal blister packed with eosinophils and linear IgG/C3 along the basement membrane zone | correct C: Saw-tooth elongation of rete ridges, band-like lymphocytic infiltrate at the dermoepidermal junction, basal cell liquefactive degeneration, and Civatte (colloid) bodies | WRONG" data-tag="D1222-10 Dermatology: Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link"><label class="opt" for="a10_1"><span class="l">B</span><span class="t">Subepidermal blister packed with eosinophils and linear IgG/C3 along the basement membrane zone</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="D1222-10" id="a10_2" value="D1222-10 | Dermatology | Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link | chose C: Saw-tooth elongation of rete ridges, band-like lymphocytic infiltrate at the dermoepidermal junction, basal cell liquefactive degeneration, and Civatte (colloid) bodies | correct C: Saw-tooth elongation of rete ridges, band-like lymphocytic infiltrate at the dermoepidermal junction, basal cell liquefactive degeneration, and Civatte (colloid) bodies | RIGHT" data-tag="D1222-10 Dermatology: Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link"><label class="opt" for="a10_2"><span class="l">C</span><span class="t">Saw-tooth elongation of rete ridges, band-like lymphocytic infiltrate at the dermoepidermal junction, basal cell liquefactive degeneration, and Civatte (colloid) bodies</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1222-10" id="a10_3" value="D1222-10 | Dermatology | Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link | chose D: Regular club-shaped elongation of rete ridges, parakeratosis, absent granular layer, and neutrophilic Munro microabscesses in the stratum corneum | correct C: Saw-tooth elongation of rete ridges, band-like lymphocytic infiltrate at the dermoepidermal junction, basal cell liquefactive degeneration, and Civatte (colloid) bodies | WRONG" data-tag="D1222-10 Dermatology: Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link"><label class="opt" for="a10_3"><span class="l">D</span><span class="t">Regular club-shaped elongation of rete ridges, parakeratosis, absent granular layer, and neutrophilic Munro microabscesses in the stratum corneum</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Saw-tooth elongation of rete ridges, band-like lymphocytic infiltrate at the dermoepidermal junction, basal cell liquefactive degeneration, and Civatte (colloid) bodies</div>
+<div class="expl"><h4>Explanation</h4><p>The clinical triad — 5 Ps (pruritic, purple, polygonal, planar papules) on flexor wrists/ankles + lacy white mucosal Wickham striae + hepatitis C association — is classic lichen planus. Its hallmark interface dermatitis histology shows: (1) hyperkeratosis (orthokeratosis, NOT parakeratosis), (2) wedge-shaped hypergranulosis (producing the clinical Wickham striae), (3) &#x27;saw-tooth&#x27; (pointed) rete ridges, (4) a dense band-like (&#x27;lichenoid&#x27;) T-lymphocytic infiltrate hugging the dermoepidermal junction, (5) liquefactive degeneration of the basal layer (forming Max-Joseph clefts), and (6) apoptotic keratinocytes called Civatte (colloid/hyaline) bodies.
+
+Why the other options are wrong:
+• Club-shaped rete ridges, parakeratosis, absent granular layer, Munro microabscesses: Classic histology of psoriasis (opposite of lichen planus&#x27;s orthokeratosis and hypergranulosis).
+• Suprabasal acantholysis, &#x27;row of tombstones&#x27;, intercellular IgG: Classic pemphigus vulgaris.
+• Subepidermal blister with eosinophils, linear IgG/C3: Classic bullous pemphigoid.</p><div class="one"><b>One-liner to remember: Lichen planus histology: saw-tooth rete ridges, wedge-shaped hypergranulosis (Wickham striae), band-like DEJ lymphocytic infiltrate, basal vacuolar degeneration, Civatte bodies.</b></div><div class="credit">Concept: Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) &amp; HCV link</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q10" aria-label="Doubt about question 10"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p9">‹ Prev</label><label class="btn primary" for="p11">Finish › Summary</label></div>
+</section>
+<section class="card" id="q11">
+ <div class="qno">Your result</div>
+ <div class="big"><span class="sum-r"></span> / 10 correct</div>
+ <div style="color:var(--muted)">Wrong: <b class="sum-w"></b> · Questions you haven't answered are not counted.</div>
+ <div class="row">
+  <label class="btn primary" for="rv">Review wrong answers</label>
+  <label class="btn" for="p1">Back to Q1</label>
+  <label class="btn rcopen" for="rc">Reset quiz</label>
+ </div>
+ <div class="rcbox card"><b>Reset all answers and start again?</b>
+  <div class="row"><button type="reset" class="btn danger" id="resetYes">Yes, reset</button><label class="btn" for="rc">Cancel</label></div></div>
+ <div class="send card"><b>Send results &amp; doubts to Grok Bot</b><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">The bar at the bottom of every page sends your results and all the doubts you typed, in one tap, straight to Grok Bot. You can send any time, even mid-quiz.</div>
+  <div class="row"><button type="button" class="btn primary" data-gact="send-all">📤 Send results &amp; doubts</button><button type="button" class="btn" data-gact="send-doubts">💬 Send doubts only</button><button type="button" class="btn" data-gact="copy-all">📋 Copy all</button></div>
+  <div class="gstat" data-gstat aria-live="polite"></div></div>
+ <table><thead><tr><th>Subject</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Total</th></tr></thead><tbody><tr><td>Anatomy</td><td class="n ok"><span class="c-s0r"></span></td><td class="n bad"><span class="c-s0w"></span></td><td class="n">1</td></tr><tr><td>Biochemistry</td><td class="n ok"><span class="c-s1r"></span></td><td class="n bad"><span class="c-s1w"></span></td><td class="n">1</td></tr><tr><td>Community Medicine (PSM)</td><td class="n ok"><span class="c-s2r"></span></td><td class="n bad"><span class="c-s2w"></span></td><td class="n">1</td></tr><tr><td>Dermatology</td><td class="n ok"><span class="c-s3r"></span></td><td class="n bad"><span class="c-s3w"></span></td><td class="n">1</td></tr><tr><td>ENT</td><td class="n ok"><span class="c-s4r"></span></td><td class="n bad"><span class="c-s4w"></span></td><td class="n">1</td></tr><tr><td>General Medicine</td><td class="n ok"><span class="c-s5r"></span></td><td class="n bad"><span class="c-s5w"></span></td><td class="n">1</td></tr><tr><td>Obstetrics &amp; Gynaecology (OBG)</td><td class="n ok"><span class="c-s6r"></span></td><td class="n bad"><span class="c-s6w"></span></td><td class="n">1</td></tr><tr><td>Ophthalmology</td><td class="n ok"><span class="c-s7r"></span></td><td class="n bad"><span class="c-s7w"></span></td><td class="n">1</td></tr><tr><td>Physiology</td><td class="n ok"><span class="c-s8r"></span></td><td class="n bad"><span class="c-s8w"></span></td><td class="n">1</td></tr><tr><td>Radiology</td><td class="n ok"><span class="c-s9r"></span></td><td class="n bad"><span class="c-s9w"></span></td><td class="n">1</td></tr></tbody></table>
+ <p class="note">If "Review wrong answers" shows nothing, you have no wrong answers yet. Questions are on high-yield, frequently tested NEET PG topics (2020–2026 trends), not verbatim previous-year questions. Facts follow standard textbooks (Harrison, Robbins, KDT, Park, Bailey &amp; Love, Williams/DC Dutta, Nelson/Ghai, Khurana, Dhingra).</p><p class="note">Image credits: Q1: Standard normal distribution (shaded tails: below −2 SD and above +1 SD) – matplotlib diagram; Q3: Left fundus photograph – Wikimedia Commons (File:Cherry red spot in patient with central retinal artery occlusion (CRAO).jpg), Dr. Gopal Bisht, CC BY-SA 4.0; Q8: Oesophageal barium swallow – Wikimedia Commons (File:Acha.JPG), Farnoosh Farrokhi &amp; Michael F. Vaezi, CC BY 2.0. Images are used under their stated licences.</p>
+</section>
+</main>
+<div class="live gbar" id="gbar">
+ <div class="gbar-in">
+  <div class="gbar-counts" id="gcounts"><span class="gcount-a"></span> · Score <b class="r"></b> correct · <b class="w"></b> wrong · <span class="gcount-d"></span></div>
+  <div class="gbar-btns"><button type="button" class="btn primary" data-gact="send-all">📤 Send results &amp; doubts</button><button type="button" class="btn" data-gact="send-doubts">💬 Send doubts only</button><button type="button" class="btn" data-gact="copy-all">📋 Copy all</button></div>
+  <div class="gstat" data-gstat aria-live="polite"></div>
+  <div class="gcopybox" id="gcopybox" hidden><textarea id="gcopytext" readonly aria-label="All results and doubts"></textarea><div class="row"><button type="button" class="btn small" data-gact="download">⬇ Download .txt</button><button type="button" class="btn small" data-gact="hide-copy">Close</button></div></div>
+ </div>
+</div>
+</form>
+<script>
+/* Optional enhancement. The quiz works without this script (pure HTML/CSS).
+   Saves answers + current question + review/palette state on every action and restores them on load.
+   Doubts are stored in a sibling localStorage key (resume key is never wiped). */
+(function(){try{
+ var f=document.getElementById("quiz"),K="neetpg_daily_20261222_v1",DK=K+"_doubts",S=null;
+ try{S=window.localStorage;S.setItem(K+"_t","1");S.removeItem(K+"_t")}catch(e){S=null}
+ var ORIG_QUIZ=(function(){var el=f.querySelector('input[name="quiz"]');return el&&el.value?el.value:document.title})();
+ function quizName(){return ORIG_QUIZ}
+ function measureChrome(){
+  var live=document.querySelector(".live"),hd=document.querySelector(".hd");
+  if(live) document.documentElement.style.setProperty("--live-h",live.offsetHeight+"px");
+  if(hd) document.documentElement.style.setProperty("--hd-h",hd.offsetHeight+"px");
+ }
+ measureChrome();
+ window.addEventListener("resize",measureChrome);
+ window.addEventListener("resize",function(){var t=document.activeElement;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},80)}});
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",measureChrome);window.visualViewport.addEventListener("scroll",measureChrome)}
+ /* iOS Safari scrolls a focused hidden radio into view and desyncs the visual
+    viewport, so the header/nav can be seen but not tapped. Blur those controls. */
+ document.addEventListener("focusin",function(e){
+  var t=e.target;
+  if(t&&(t.classList.contains("pg")||t.classList.contains("tg")||t.classList.contains("ans"))){try{t.blur()}catch(x){}}
+ },true);
+ function state(){var a={};f.querySelectorAll("input.ans:checked").forEach(function(i){var s=i.id.split("_");a[s[0]]=s[1]});
+  var p=f.querySelector("input.pg:checked");return {a:a,p:p?p.id:"p1",rv:document.getElementById("rv").checked,y:window.scrollY||0,ts:Date.now()}}
+ function save(){if(!S)return;try{S.setItem(K,JSON.stringify(state()))}catch(e){}}
+ function loadDoubts(){if(!S)return {};try{return JSON.parse(S.getItem(DK)||"{}")||{}}catch(e){return {}}}
+ function saveDoubts(d){if(!S)return;try{S.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function collectDoubts(){var d=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(!id)return;var v=(ta.value||"").trim();if(v)d[id]=v;else delete d[id]});return d}
+ function persistDoubts(){saveDoubts(collectDoubts())}
+ var d=null;if(S){try{d=JSON.parse(S.getItem(K)||"null")}catch(e){d=null}}
+ if(d&&d.a){for(var n in d.a){var el=document.getElementById(n+"_"+d.a[n]);if(el)el.checked=true}
+  var pg=document.getElementById(d.p);if(pg)pg.checked=true;
+  var rvEl=document.getElementById("rv");if(rvEl)rvEl.checked=!!d.rv;
+  var y=d.y||0;requestAnimationFrame(function(){window.scrollTo(0,y);measureChrome()})}
+ window.__resume={key:K,storage:!!S,restored:!!(d&&d.a)};
+ (function(){var db=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(id&&db[id])ta.value=db[id]})})();
+ function scrollTopSafe(){
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(x){}
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);measureChrome()});
+ }
+ function scrollResIntoView(r){
+  if(!r)return;
+  var hd=document.querySelector(".hd");
+  var topPad=(hd?hd.getBoundingClientRect().bottom:0)+8;
+  var sec=r.closest("section");
+  var qnav=sec?sec.querySelector(".qnav"):null;
+  var live=document.querySelector(".live");
+  var botPad=(live?live.getBoundingClientRect().height:50)+(qnav?qnav.getBoundingClientRect().height:60)+8;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var rect=r.getBoundingClientRect();
+  if(rect.top<topPad||rect.bottom>vh-botPad){
+   var y=window.scrollY+rect.top-topPad;
+   try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}
+  }
+ }
+ f.addEventListener("change",function(e){var t=e.target;
+  if(t.classList.contains("pg")){var tp=document.getElementById("tp");if(tp)tp.checked=false;scrollTopSafe()}
+  if(t.id==="tp"){requestAnimationFrame(function(){measureChrome();if(t.checked){var hd=document.querySelector(".hd");if(hd)hd.scrollIntoView({block:"start"})}})}
+  save();
+  if(t.classList.contains("ans")){var r=t.parentNode.querySelector(".res");setTimeout(function(){scrollResIntoView(r)},60)}});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){ta.value=""});if(S)try{S.removeItem(DK)}catch(e){}scrollTopSafe();save()},0)});
+ var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(save,300)},{passive:true});
+ var dtm=null;f.addEventListener("input",function(e){if(e.target&&e.target.classList.contains("doubt-ta")){clearTimeout(dtm);dtm=setTimeout(persistDoubts,200)}});
+ function textOf(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+ function qMeta(sec){
+  var chosen=sec.querySelector("input.ans:checked"),correct=sec.querySelector("input.ans.c");
+  function optLine(inp){if(!inp)return "(not answered)";var lab=inp.nextElementSibling;return (textOf(lab&&lab.querySelector(".l"))+". "+textOf(lab&&lab.querySelector(".t"))).replace(/^\. /,"")}
+  var cred=sec.querySelector(".expl .credit");
+  var concept=cred?textOf(cred).replace(/^Concept:\s*/,""):"";
+  return {id:sec.id,qno:textOf(sec.querySelector(".qno"))||sec.id,subject:sec.getAttribute("data-s")||textOf(sec.querySelector(".tag")),concept:concept,stem:textOf(sec.querySelector(".stem")),chose:optLine(chosen),correct:optLine(correct),right:!!(chosen&&chosen.classList.contains("c")),answered:!!chosen};
+ }
+ function doubtPrompt(sec,doubtText){
+  var m=qMeta(sec);
+  return ["I have a doubt from my NEET PG quiz. Please explain it clearly.","","Quiz: "+quizName(),"Question: "+m.qno,"Subject / concept: "+m.subject+(m.concept?" — "+m.concept:""),"","Question:",m.stem,"","I chose: "+m.chose,"Correct answer: "+m.correct,"","My doubt:",(doubtText||"").trim()||"(no text typed)","","Please answer this doubt in the context of this question."].join("\n");
+ }
+ function resultsText(){
+  var r=0,w=0,na=0,body=[];
+  f.querySelectorAll("section.q").forEach(function(sec){
+   var m=qMeta(sec),dv=((sec.querySelector(".doubt-ta")||{}).value||"").trim();
+   if(!m.answered){na++;body.push("","— "+m.qno+" ["+m.subject+"] NOT ATTEMPTED")}
+   else{if(m.right)r++;else w++;body.push("","— "+m.qno+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(m.right?"RIGHT":"WRONG"));body.push("  Stem: "+m.stem);body.push("  I chose: "+m.chose);body.push("  Correct: "+m.correct)}
+   if(dv)body.push("  Doubt: "+dv);
+  });
+  return ["NEET PG quiz results to analyse","","Quiz: "+quizName(),"Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n");
+ }
+ function copyText(text){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+ }
+ function flash(el,msg,ok){if(!el)return;el.textContent=msg;el.className="doubt-fb "+(ok?"ok":"err");el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none"},2500)}
+ function fill(){
+  var all=f.querySelectorAll("section.q"),r=0,w=0,na=[],wc=[];
+  persistDoubts();
+  all.forEach(function(s){var c=s.querySelector("input.ans:checked");if(!c){na.push(s.id.replace("q","Q"));return}if(c.classList.contains("c"))r++;else{w++;wc.push(c.getAttribute("data-tag"))}});
+  var dt=new Date(),ist="";try{ist=dt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST | "}catch(x){}
+  var ts=document.getElementById("f_ts"),sc=document.getElementById("f_score"),fn=document.getElementById("f_na"),fw=document.getElementById("f_wc");
+  if(ts)ts.value=ist+dt.toISOString();
+  if(sc)sc.value=r+" correct, "+w+" wrong, "+na.length+" not attempted (of "+all.length+")";
+  if(fn)fn.value=na.join(", ")||"none";
+  if(fw)fw.value=wc.join(" || ")||"none";
+ }
+ /* ===== UI fix 2026-12-20: doubts auto-save badge, auto-grow, keep visible above keyboard; one-tap send ===== */
+ function allSecs(){return Array.prototype.slice.call(f.querySelectorAll("section.q"))}
+ function doubtOf(sec){var ta=sec.querySelector(".doubt-ta");return ta?(ta.value||"").trim():""}
+ function answeredCount(){return f.querySelectorAll("section.q input.ans:checked").length}
+ function doubtCount(){var n=0;allSecs().forEach(function(s){if(doubtOf(s))n++});return n}
+ function updateCounts(){
+  var N=allSecs().length,a=answeredCount(),d=doubtCount();
+  var ea=document.querySelector(".gcount-a"),ed=document.querySelector(".gcount-d");
+  if(ea)ea.innerHTML="<b>"+a+"/"+N+"</b> answered";
+  if(ed)ed.innerHTML="<b>"+d+"</b> doubt"+(d===1?"":"s")+" saved";
+ }
+ function growTa(ta){if(!ta)return;ta.style.height="auto";
+  var vv=window.visualViewport,vTop=vv?vv.offsetTop:0,vH=vv?vv.height:window.innerHeight;
+  var max=Math.max(110,Math.round(vH*0.42));
+  if(document.activeElement===ta){
+   var hd=document.querySelector(".hd"),top=(hd?Math.max(vTop,hd.getBoundingClientRect().bottom):vTop)+8;
+   var gb=document.getElementById("gbar"),bot=vTop+vH;
+   if(gb){var gr=gb.getBoundingClientRect();if(gr.top<bot)bot=gr.top}
+   var sec=ta.closest("section"),nav=sec?sec.querySelector(".qnav"):null;
+   if(nav&&getComputedStyle(nav).display!=="none")bot-=nav.getBoundingClientRect().height;
+   var avail=Math.floor(bot-top-18);
+   if(avail>60)max=Math.min(max,Math.max(avail,72));
+  }
+  ta.style.height=Math.min(Math.max(ta.scrollHeight+2,Math.min(110,max)),max)+"px";ta.style.overflowY=(ta.scrollHeight+2>max)?"auto":"hidden";if(document.activeElement===ta&&ta.selectionEnd===ta.value.length)ta.scrollTop=ta.scrollHeight}
+ function keepVisible(ta){
+  if(!ta)return;
+  var vv=window.visualViewport;
+  var vTop=vv?vv.offsetTop:0, vH=vv?vv.height:window.innerHeight;
+  var hd=document.querySelector(".hd");
+  var topLimit=Math.max(vTop, hd?hd.getBoundingClientRect().bottom:0)+8;
+  var bars=0;[document.getElementById("gbar")].forEach(function(b){if(b){var r=b.getBoundingClientRect();if(r.top<vTop+vH)bars=Math.max(bars,(vTop+vH)-r.top)}});
+  var sec=ta.closest("section"),nav=sec?sec.querySelector(".qnav"):null;
+  if(nav&&getComputedStyle(nav).display!=="none")bars+=nav.getBoundingClientRect().height;
+  var botLimit=vTop+vH-bars-10;
+  var r=ta.getBoundingClientRect();
+  var dy=0;
+  if(r.bottom>botLimit)dy=r.bottom-botLimit;
+  if(r.top-dy<topLimit)dy=r.top-topLimit;
+  if(Math.abs(dy)>2){try{window.scrollBy(0,dy)}catch(x){window.scrollTo(0,(window.scrollY||0)+dy)}}
+ }
+ function badge(ta,on){var box=ta.closest(".doubt");var b=box&&box.querySelector(".doubt-saved");if(!b)return;if(on){b.textContent="Saved ✓";b.classList.add("on")}else{b.classList.remove("on")}}
+ f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){
+  var head=ta.parentNode.querySelector(".doubt-title");
+  if(head&&!ta.parentNode.querySelector(".doubt-saved")){var w=document.createElement("div");w.className="doubt-head";head.parentNode.insertBefore(w,head);w.appendChild(head);var s=document.createElement("span");s.className="doubt-saved";s.setAttribute("aria-live","polite");w.appendChild(s)}
+  if((ta.value||"").trim())badge(ta,true);
+  growTa(ta);
+ });
+ var growT=null;
+ f.addEventListener("input",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("doubt-ta")){persistDoubts();badge(t,true);growTa(t);updateCounts();setTimeout(function(){keepVisible(t)},30)}});
+ f.addEventListener("focusin",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},350);setTimeout(function(){keepVisible(t)},800)}});
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",function(){var t=document.activeElement;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},60)}})}
+ f.addEventListener("change",function(e){if(e.target.classList.contains("ans"))setTimeout(function(){var sec=e.target.closest("section");if(sec)growTa(sec.querySelector(".doubt-ta"));updateCounts()},80)});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){badge(ta,false);growTa(ta)});updateCounts()},10)});
+
+ function letterOf(line){var m=/^([A-D])\./.exec(line||"");return m?m[1]:""}
+ function buildResults(){
+  var r=0,w=0,na=0,body=[];
+  allSecs().forEach(function(sec,k){
+   var m=qMeta(sec);
+   body.push("", "— Question "+(k+1)+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(!m.answered?"NOT ATTEMPTED":(m.right?"RIGHT":"WRONG")));
+   body.push("  Stem: "+m.stem);
+   if(m.answered){if(m.right)r++;else w++;body.push("  I chose: "+m.chose)}else{na++}
+   body.push("  Correct: "+m.correct);
+  });
+  return {r:r,w:w,na:na,text:["Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n")};
+ }
+ function buildDoubts(){
+  var out=[],n=0;
+  allSecs().forEach(function(sec,k){
+   var dv=doubtOf(sec);if(!dv)return;n++;
+   var m=qMeta(sec);
+   out.push("", "— Doubt on Question "+(k+1)+" ["+m.subject+(m.concept?" / "+m.concept:"")+"]");
+   out.push("  Question: "+m.stem);
+   out.push("  I chose: "+m.chose);
+   out.push("  Correct answer: "+m.correct);
+   out.push("  My doubt:", dv.split(/\n/).map(function(l){return "    "+l}).join("\n"));
+  });
+  return {n:n,text:n?("DOUBTS ("+n+") — please answer each one in the context of its question:"+out.join("\n")):"DOUBTS: none typed"};
+ }
+ function bundleText(mode){
+  var R=buildResults(),D=buildDoubts();
+  var head=[mode==="doubts"?"NEET PG quiz doubts to answer":"NEET PG quiz results to analyse","","Quiz: "+quizName()];
+  if(mode==="doubts")return head.concat(["Answered so far: "+(R.r+R.w)+" of "+(R.r+R.w+R.na),"",D.text]).join("\n");
+  return head.concat([R.text,"","==============================","",D.text]).join("\n");
+ }
+ function setStatus(msg,cls){document.querySelectorAll("[data-gstat]").forEach(function(el){el.textContent=msg;el.className="gstat "+(cls||"")});try{measureChrome()}catch(x){}}
+ function setBusy(on){document.querySelectorAll('[data-gact="send-all"],[data-gact="send-doubts"]').forEach(function(b){b.disabled=on})}
+ function showCopyBox(text){var box=document.getElementById("gcopybox"),t=document.getElementById("gcopytext");if(!box||!t)return;t.value=text;box.hidden=false;try{measureChrome()}catch(x){}}
+ var sending=false;
+ function sendBundle(mode){
+  if(sending)return;
+  var D=buildDoubts();
+  if(mode==="doubts"&&!D.n){setStatus("No doubts typed yet. Type a doubt under any question first.","bad");return}
+  try{fill()}catch(x){}
+  var text=bundleText(mode);
+  var R=buildResults();
+  var qn=quizName();
+  var typeF=document.getElementById("f_type"),rt=document.getElementById("f_rtext"),dt=document.getElementById("f_dtext"),fdv=document.getElementById("f_doubts"),subj=f.querySelector('input[name="quiz"]'),sj=f.querySelector('input[name="_subject"]');
+  if(typeF)typeF.value=mode==="doubts"?"doubts_only":"results_and_doubts";
+  if(rt)rt.value=mode==="doubts"?("(doubts only) answered so far: "+(R.r+R.w)+" of "+(R.r+R.w+R.na)):R.text;
+  if(dt)dt.value=D.text;
+  if(fdv)fdv.value=D.text;
+  var sendName=mode==="doubts"?(qn+" – doubts only"):qn;
+  if(subj)subj.value=sendName;
+  if(sj)sj.value="NEET PG "+sendName+(mode==="doubts"?"":" – results");
+  if(!window.fetch||!window.FormData){iframeSubmit(text);return}
+  sending=true;setBusy(true);
+  setStatus("Sending… the server can be slow (up to 2 min). You can keep using the quiz.","wait");
+  var ac=typeof AbortController!=="undefined"?new AbortController():null;
+  var finished=false;
+  var slow=setTimeout(function(){if(!finished)setStatus("Still sending… the server is slow. Keep this page open, or tap Copy all and paste it in Grok Bot.","wait")},8000);
+  var to=setTimeout(function(){if(finished)return;finished=true;try{if(ac)ac.abort()}catch(x){};sending=false;setBusy(false);setStatus("Not confirmed after 2 minutes. It may still have arrived. To be safe, tap Copy all and paste it in Grok Bot.","bad");showCopyBox(text)},120000);
+  var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
+  if(mode==="doubts"){Object.keys(o).forEach(function(k){if(/-\d\d$/.test(k))delete o[k]});delete o.score;delete o.wrong_concepts;delete o.not_attempted}
+  var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
+  var opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)};
+  if(ac)opts.signal=ac.signal;
+  fetch(url,opts).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}return {ok:r.ok,j:j}})}).then(function(res){
+   if(finished)return;
+   var good=res.j&&(res.j.success===true||String(res.j.success).toLowerCase()==="true");
+   finished=true;clearTimeout(to);clearTimeout(slow);sending=false;setBusy(false);
+   if(good){setStatus(mode==="doubts"?"✓ Doubts sent to Grok Bot.":"✓ Results and doubts sent to Grok Bot.","ok")}
+   else{setStatus("The server did not confirm. Trying once more another way…","wait");iframeSubmit(text)}
+  }).catch(function(){
+   if(finished)return;
+   finished=true;clearTimeout(to);clearTimeout(slow);sending=false;setBusy(false);
+   iframeSubmit(text);
+  });
+ }
+ function iframeSubmit(text){
+  try{
+   var ifr=document.getElementById("fsHiddenIframe");
+   f.setAttribute("target","fs_hidden_iframe");
+   HTMLFormElement.prototype.submit.call(f);
+   setTimeout(function(){f.removeAttribute("target")},1500);
+   setStatus("Sent by the backup method. If Grok Bot does not see it, tap Copy all and paste it in Grok Bot.","wait");
+  }catch(x){setStatus("Couldn't send. Tap Copy all and paste it in Grok Bot.","bad");showCopyBox(text)}
+ }
+ function copyAll(){
+  var text=bundleText("all");
+  copyText(text).then(function(ok){
+   if(ok!==false){setStatus("✓ Copied results + all doubts. Paste it in Grok Bot chat.","ok")}
+   else{showCopyBox(text);setStatus("Couldn't copy automatically. Long-press the text below, Select All, then Copy.","bad")}
+  });
+ }
+ function downloadAll(){
+  try{var text=bundleText("all");var blob=new Blob([text],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(quizName().replace(/[^A-Za-z0-9]+/g,"_")+"_results_doubts.txt");document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}catch(x){}
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-gact]"):null;if(!b)return;e.preventDefault();
+  var act=b.getAttribute("data-gact");
+  if(act==="send-all")sendBundle("all");
+  else if(act==="send-doubts")sendBundle("doubts");
+  else if(act==="copy-all")copyAll();
+  else if(act==="download")downloadAll();
+  else if(act==="hide-copy"){var box=document.getElementById("gcopybox");if(box)box.hidden=true;measureChrome()}
+ });
+ f.addEventListener("submit",function(e){e.preventDefault();sendBundle("all")});
+ updateCounts();f.querySelectorAll("textarea.doubt-ta").forEach(growTa);
+ window.addEventListener("pagehide",function(){save();persistDoubts()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();persistDoubts()}});
+}catch(e){}})();
+</script>
+</body>
+</html>

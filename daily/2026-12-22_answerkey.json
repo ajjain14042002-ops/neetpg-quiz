@@ -1,0 +1,142 @@
+[
+ {
+  "id": "D1222-01",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Normal distribution – two asymmetric tails outside −2 SD to +1 SD (UPSC CMS-style)",
+  "stem": "In a community survey of 1,000 healthy adults, fasting serum uric acid follows a normal distribution with a mean of 5.4 mg/dL and a standard deviation (SD) of 0.8 mg/dL. Using standard empirical normal-distribution values (±1 SD = 68.3%, ±2 SD = 95.4%, ±3 SD = 99.7%), approximately how many adults fall in the shaded region shown below (either below 3.8 mg/dL or above 6.2 mg/dL)?",
+  "options": {
+   "A": "182",
+   "B": "364",
+   "C": "818",
+   "D": "136"
+  },
+  "correct": "A",
+  "image": "normal_1222"
+ },
+ {
+  "id": "D1222-02",
+  "subject": "ENT",
+  "concept": "Juvenile nasopharyngeal angiofibroma (JNA) – biopsy contraindicated (INVERTED STEM)",
+  "stem": "A 15-year-old boy presents with recurrent, profuse, unprovoked right-sided epistaxis and progressive right nasal obstruction over 8 months. Diagnostic nasal endoscopy reveals a smooth, lobulated, reddish-pink vascular mass emerging behind the right middle turbinate. Contrast-enhanced CT of the paranasal sinuses shows a strongly enhancing mass centred at the sphenopalatine foramen with anterior bowing of the posterior wall of the right maxillary sinus (Holman–Miller sign). Which of the following steps is CONTRAINDICATED in his workup or management?",
+  "options": {
+   "A": "Contrast-enhanced MRI of the nasopharynx and skull base to assess intracranial or cavernous sinus extension",
+   "B": "Pre-operative digital subtraction angiography with superselective embolisation of the internal maxillary artery feeding vessels",
+   "C": "Endoscopic surgical excision of the tumour after vascular mapping",
+   "D": "Office-based punch or incisional biopsy of the nasal mass to confirm the histological diagnosis"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1222-03",
+  "subject": "Ophthalmology",
+  "concept": "Central retinal artery occlusion (CRAO) – anatomical basis of the cherry-red spot",
+  "stem": "A 67-year-old man with hypertension and atrial fibrillation develops sudden, painless, profound loss of vision in his left eye (hand movements only) 3 hours ago. Pupil examination reveals a left relative afferent pupillary defect (RAPD), and his left fundus photograph is shown below. What is the anatomical basis for the prominent red spot at the centre of the macula?",
+  "options": {
+   "A": "The foveola lacks inner retinal layers (nerve fibre and ganglion cell layers), allowing the intact underlying choroidal circulation (choriocapillaris) to show through against the pale, oedematous surrounding retina",
+   "B": "Focal intraretinal haemorrhage at the fovea secondary to acute arterial rupture",
+   "C": "Selective sparing of the central retinal vein at the macula while the surrounding arterioles collapse",
+   "D": "A full-thickness macular hole exposing the retinal pigment epithelium due to acute ischaemic necrosis"
+  },
+  "correct": "A",
+  "image": "crao_fundus"
+ },
+ {
+  "id": "D1222-04",
+  "subject": "Biochemistry",
+  "concept": "Ornithine transcarbamylase (OTC) deficiency vs CPS-I deficiency & hereditary orotic aciduria",
+  "stem": "A 4-day-old full-term male neonate develops lethargy, refusal to feed, vomiting, and tachypnoea. Arterial blood gas shows primary respiratory alkalosis (pH 7.51, PaCO₂ 24 mmHg). Serum ammonia is 720 µmol/L, plasma citrulline is markedly low, and urine organic acid analysis reveals markedly elevated orotic acid. Peripheral smear and MCV are normal (no megaloblastic anaemia). Deficiency of which enzyme explains this presentation?",
+  "options": {
+   "A": "UMP synthase (hereditary orotic aciduria)",
+   "B": "Ornithine transcarbamylase (OTC)",
+   "C": "Argininosuccinate synthetase (citrullinaemia type I)",
+   "D": "Carbamoyl phosphate synthetase I (CPS-I)"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1222-05",
+  "subject": "Physiology",
+  "concept": "Renal clearance – inulin, PAH above Tm, glucose, and creatinine (INVERTED STEM)",
+  "stem": "A renal physiology study evaluates clearance of four substances in a healthy adult with a true GFR of 125 mL/min and an effective renal plasma flow (ERPF) of 625 mL/min: inulin, para-aminohippurate (PAH), glucose (at a normal fasting plasma level of 90 mg/dL), and endogenous creatinine. All of the following statements are true EXCEPT:",
+  "options": {
+   "A": "At very high plasma concentrations well above its tubular transport maximum (Tm), PAH clearance still accurately equals effective renal plasma flow",
+   "B": "Glucose clearance is zero at a plasma concentration of 90 mg/dL because all filtered glucose is completely reabsorbed in the proximal tubule",
+   "C": "Endogenous creatinine clearance slightly overestimates true GFR because a small fraction of creatinine is secreted by the proximal renal tubule",
+   "D": "Inulin clearance equals true GFR because inulin is freely filtered at the glomerulus and is neither reabsorbed nor secreted by the renal tubules"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1222-06",
+  "subject": "Obstetrics & Gynaecology (OBG)",
+  "concept": "Eclampsia – Pritchard MgSO₄ regimen toxicity & immediate antidote (UPSC CMS-style)",
+  "stem": "A 25-year-old primigravida at 37 weeks' gestation with antepartum eclampsia is receiving maintenance intramuscular magnesium sulphate (Pritchard regimen: 5 g deep IM every 4 hours in alternate buttocks). Two hours after her third maintenance dose, she becomes drowsy; her patellar reflexes are absent, her respiratory rate has dropped to 8 breaths/min, her SpO₂ is 90% on room air, and her urine output over the past 4 hours was 85 mL. What is the most appropriate immediate step?",
+  "options": {
+   "A": "Administer 10 mL of 10% calcium chloride as a rapid IV push over 10 seconds while continuing MgSO₄ at half dose",
+   "B": "Administer intravenous naloxone 0.4 mg bolus and halve the next magnesium sulphate dose",
+   "C": "Withhold only the next scheduled MgSO₄ dose and observe without giving an antidote, because her urine output is still above 20 mL/hr",
+   "D": "Stop magnesium sulphate immediately, support airway/oxygenation, and administer 10 mL of 10% calcium gluconate intravenously slowly over 3 minutes"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1222-07",
+  "subject": "General Medicine",
+  "concept": "Brown-Séquard syndrome (spinal cord hemisection) – ipsilateral vs contralateral tracts & Lissauer's tract",
+  "stem": "A 32-year-old man sustains a penetrating stab wound to the back causing a pure right-sided hemisection of the spinal cord at the T8 spinal segment. On neurological examination 4 weeks later (after spinal shock resolves), which combination of deficits is expected below the lesion?",
+  "options": {
+   "A": "Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting 1–2 dermatomes below T8 (around T9–T10)",
+   "B": "Ipsilateral (right) spastic weakness and loss of vibration/proprioception below T8, with contralateral (left) loss of pain and temperature starting strictly at T8 with no sensory sparing",
+   "C": "Ipsilateral (right) spastic weakness and loss of pain/temperature below T8, with contralateral (left) loss of vibration and proprioception",
+   "D": "Contralateral (left) spastic weakness and loss of vibration/proprioception below T8, with ipsilateral (right) loss of pain and temperature starting at T8"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1222-08",
+  "subject": "Radiology",
+  "concept": "Achalasia cardia – barium swallow ('bird-beak' tapering) & gold-standard manometry",
+  "stem": "A 39-year-old man presents with an 18-month history of slowly progressive dysphagia to both solids and liquids from the outset, accompanied by effortless regurgitation of undigested food and occasional nocturnal coughing. Upper GI endoscopy shows a dilated oesophageal lumen with retained food residue and no mucosal mass or stricture, and the contrast study obtained is shown below. Which investigation and finding establish the definitive diagnosis?",
+  "options": {
+   "A": "24-hour ambulatory pH impedance monitoring showing excessive distal acid exposure",
+   "B": "High-resolution oesophageal manometry showing normal LES relaxation with premature spastic contractions (reduced distal latency)",
+   "C": "High-resolution oesophageal manometry showing impaired lower oesophageal sphincter (LES) relaxation (elevated integrated relaxation pressure) and aperistalsis of the oesophageal body",
+   "D": "Barium swallow demonstrating smooth distal tapering alone, which is sufficient to exclude malignancy without endoscopy or manometry"
+  },
+  "correct": "C",
+  "image": "achalasia_barium"
+ },
+ {
+  "id": "D1222-09",
+  "subject": "Anatomy",
+  "concept": "Femoral hernia – boundaries of the femoral ring & corona mortis (aberrant obturator artery)",
+  "stem": "A 54-year-old multiparous woman presents to the emergency department with an irreducible, tender 3 cm groin swelling situated inferior and lateral to the pubic tubercle, with bilious vomiting and abdominal distension. During emergency surgical exploration to relieve the strangulated neck of the sac, the surgeon contemplates dividing the medial boundary of the femoral ring. Which structure forms that medial boundary, and what major vascular hazard lies closely related to it?",
+  "options": {
+   "A": "Pectineal ligament (Cooper's ligament); risk of injuring the inferior epigastric artery",
+   "B": "Lacunar ligament (Gimbernat's ligament); risk of injuring an aberrant obturator artery ('corona mortis')",
+   "C": "Conjoint tendon; risk of injuring the testicular or round ligament vessels",
+   "D": "Inguinal ligament (Poupart's ligament); risk of injuring the femoral vein"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1222-10",
+  "subject": "Dermatology",
+  "concept": "Lichen planus – characteristic histopathology (saw-tooth rete ridges, Civatte bodies) & HCV link",
+  "stem": "A 44-year-old woman with chronic hepatitis C virus infection presents with intensely pruritic, flat-topped, polygonal violaceous papules over the flexor aspects of both wrists and ankles, along with lacy white reticular plaques on the buccal mucosa. A punch biopsy of a wrist papule is performed. Which histopathological picture is most characteristic?",
+  "options": {
+   "A": "Suprabasal intraepidermal acantholysis with a 'row of tombstones' basal layer and intercellular IgG deposition",
+   "B": "Subepidermal blister packed with eosinophils and linear IgG/C3 along the basement membrane zone",
+   "C": "Saw-tooth elongation of rete ridges, band-like lymphocytic infiltrate at the dermoepidermal junction, basal cell liquefactive degeneration, and Civatte (colloid) bodies",
+   "D": "Regular club-shaped elongation of rete ridges, parakeratosis, absent granular layer, and neutrophilic Munro microabscesses in the stratum corneum"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
