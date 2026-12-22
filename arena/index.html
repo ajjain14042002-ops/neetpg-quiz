@@ -120,6 +120,12 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 #gbar.endmode .gbtns,#gbar.endmode #gstat,#gbar.endmode #gcopybox{display:none!important}
 #gbar.endmode #gcounts{margin-bottom:0}
 @media (prefers-color-scheme: light){#gcounts .tok{color:#0f8a55}#gcounts .tbad{color:#c6283f}#gcounts .tdoubt{color:#8a6208}}
+/* ===== Previous button 2026-12-22 ===== */
+.qnav{display:flex;gap:8px;margin-top:12px}
+.qnav .btn{flex:1 1 0;min-height:50px;margin:0}
+.qnav #prevBtn{flex:0 0 38%}
+.qnav.solo{margin:10px 0 0}
+.qnav.solo #prevBtn{flex:1 1 0}
 </style></head><body>
 <div id="app"></div>
 <div id="zoom" onclick="this.style.display='none'"><img id="zoomimg" alt="enlarged question image"></div>
@@ -226,7 +232,8 @@ function answer(i){const m=S.current;if(!m||m.ans[m.idx]!=null)return;const q=QM
  const sg=S.subjGame[q.s]||[0,0];sg[1]++;if(ok)sg[0]++;S.subjGame[q.s]=sg;
  S.recent=[q.id].concat(S.recent.filter(x=>x!==q.id)).slice(0,60);
  save();render();const v=document.querySelector('.verdict');if(v)v.scrollIntoView({behavior:'smooth',block:'start'})}
-function nextQ(){const m=S.current;if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else finish()}
+function prevQ(){const m=S.current;if(!m||m.done||m.idx<=0)return;m.idx--;save();render();window.scrollTo(0,0)}/* Previous button 2026-12-22 */
+function nextQ(){const m=S.current;if(!m||m.done)return;if(m.ans[m.idx]==null)return;if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else finish()}
 function finish(){const m=S.current;const n=m.ids.length;const c=m.ans.filter(a=>a&&a.ok).length;const win=c*2>n;const mvp=c===n&&n>=5;
  const before=S.stars,rb=rankOf(before);let ds=0,shield=false;const ranked=m.mode==='ranked';
  if(ranked){if(win)ds=mvp?2:1;else{if(tierIndex(S.stars)===0)ds=0;else if(S.shields>0&&c>=2){S.shields--;shield=true}else ds=-1}}
@@ -281,13 +288,14 @@ function match(){const m=S.current;if(!m)return lobby();if(m.done)return result(
  if(q.img&&IMGS[q.img])h+='<div class="qimg"><img src="'+IMGS[q.img]+'" alt="question image" data-zoom="1"><div class="mut small">Tap image to enlarge</div></div>';
  q.o.forEach((o,i)=>{let cls='';if(a){if(i===q.a)cls='ok';else if(i===a.c)cls='bad'}h+='<button class="opt '+cls+'" data-opt="'+i+'" '+(a?'disabled':'')+'><b>'+'ABCD'[i]+'</b><span>'+esc(o)+'</span></button>'});
  h+='</div>';
+ if(!a&&m.idx>0)h+='<div class="qnav solo"><button type="button" class="btn alt" id="prevBtn">◀ Previous</button></div>';
  if(a){h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[q.a]+'. '+esc(q.o[q.a])+'</b></div>';
   if(q.k==='U'){h+='<h3 style="margin-top:10px">Explanation</h3><div class="expl">'+esc(q.e)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
    if(q.t)h+='<p class="mut small">Concept: '+esc(q.t)+'</p>';
    if(q.fa!=='u')h+='<p class="mut small">Your first attempt ('+esc(q.d)+', '+esc(q.src)+'): '+(q.fa==='r'?'right':'wrong'+(q.uc!=null?' – chose '+'ABCD'[q.uc]+'. '+esc(q.o[q.uc]):''))+'</p>'}
   else h+='<p class="mut">No explanation was recorded for this official question. The answer shown is from the official UPSC answer key.</p>'+(q.t?'<p class="mut small">Topic bank: '+esc(q.t)+'</p>':'');
   h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar above the tabs.</div></div>';
-  h+='<button class="btn" id="next">'+(m.idx<m.ids.length-1?'Next question ▶':'Finish match 🏁')+'</button></div>'}
+  h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+'<button type="button" class="btn" id="next">'+(m.idx<m.ids.length-1?'Next question ▶':'Finish match 🏁')+'</button></div></div>'}
  return h}
 function result(){const m=S.current,r=m.result;const ach=r.newAch.map(id=>ACH.find(a=>a[0]===id));
  let h=lane(m)+'<div class="card" style="text-align:center"><div class="big '+(r.win?'victory':'defeat')+'">'+(r.mvp?'MVP · VICTORY':r.win?'VICTORY':'DEFEAT')+'</div><div class="mut">'+MODES[m.mode].n+' · '+r.c+'/'+r.n+' correct</div>'+
@@ -326,7 +334,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,img');if
  if(el.dataset.mode){startMatch(el.dataset.mode,el.dataset.mode==='drill'?$('#subj').value:null);return}
  if(el.dataset.opt!=null){answer(+el.dataset.opt);return}
  if(el.dataset.zoom){$('#zoomimg').src=el.src;$('#zoom').style.display='flex';return}
- switch(el.id){case'resume':S.tab='match';save();render();break;case'next':nextQ();break;case'back':case'tolobby':S.tab='lobby';save();render();window.scrollTo(0,0);break;
+ switch(el.id){case'resume':S.tab='match';save();render();break;case'next':nextQ();break;case'prevBtn':prevQ();break;case'back':case'tolobby':S.tab='lobby';save();render();window.scrollTo(0,0);break;
   case'again':startMatch(S.current.mode,S.current.subject);break;case'claim':claimPass();break;
   case'reset':if(confirm('Reset ALL progress, stats and notes?')){S=fresh();save();render()}break}});
 document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save()}});
