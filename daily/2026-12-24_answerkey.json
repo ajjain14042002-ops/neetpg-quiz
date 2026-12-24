@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1224-01",
+  "subject": "Forensic Medicine & Toxicology (FMT)",
+  "concept": "Aluminium phosphide (Celphos) poisoning – phosphine liberation & contraindicated lavage (NEET PG PYQ)",
+  "stem": "A 26-year-old farmer is brought to the emergency department 45 minutes after ingesting two fresh tablets of a grain-preservative fumigant, with persistent vomiting, epigastric burning, a strong garlicky breath odour, refractory hypotension (BP 76/44 mmHg), and severe high-anion-gap metabolic acidosis. Which of the following is CONTRAINDICATED in the acute management of this patient?",
+  "options": {
+   "A": "Intravenous magnesium sulphate for myocardial membrane stabilisation",
+   "B": "Vasopressor support (noradrenaline) and correction of severe metabolic acidosis",
+   "C": "Gastric lavage with coconut oil or liquid paraffin",
+   "D": "Gastric lavage with plain water"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1224-02",
+  "subject": "Ophthalmology",
+  "concept": "Kayser-Fleischer ring in Wilson disease – corneal layer, progression & reversibility (NEET PG PYQ)",
+  "stem": "A 19-year-old man presents with progressive dysarthria, asymmetric resting and wing-beating tremor, declining academic performance, and mild unconjugated hyperbilirubinaemia with raised transaminases. Anterior-segment examination of his eye is shown below. Which of the following statements about this ocular finding is MOST accurate?",
+  "options": {
+   "A": "It is strictly pathognomonic for Wilson disease and never occurs in chronic cholestatic liver diseases such as primary biliary cholangitis",
+   "B": "Copper granules are deposited in the peripheral Descemet's membrane, appearing first at the superior pole and detectable earliest by gonioscopy",
+   "C": "Once established, the ring is irreversible even with lifelong D-penicillamine or zinc chelation therapy and causes progressive loss of central visual acuity",
+   "D": "Copper is deposited primarily in Bowman's layer and the anterior corneal stroma, starting nasally and temporally before involving the superior pole"
+  },
+  "correct": "B",
+  "image": "kf_ring_classic"
+ },
+ {
+  "id": "D1224-03",
+  "subject": "Radiology",
+  "concept": "Pneumoperitoneum on erect chest radiograph – sensitivity, views & mimics (NEET PG PYQ)",
+  "stem": "A 52-year-old man with chronic knee osteoarthritis taking daily diclofenac presents to the emergency department with sudden-onset severe epigastric pain for 4 hours, tachycardia, and board-like abdominal rigidity. An erect chest radiograph obtained at presentation is shown below. Which of the following statements regarding the radiological evaluation of this finding is FALSE?",
+  "options": {
+   "A": "A supine abdominal radiograph is more sensitive than an erect chest radiograph for detecting small volumes of free intraperitoneal air",
+   "B": "Interposition of a gas-filled loop of colon between the liver and the right hemidiaphragm (Chilaiditi sign) can mimic this finding but is distinguished by visible haustral folds",
+   "C": "If the patient cannot stand upright, a left lateral decubitus radiograph (left side down) is the preferred alternative to demonstrate free air between the liver and the right lateral abdominal wall",
+   "D": "On a supine abdominal radiograph, free air outlining both the mucosal and serosal surfaces of the bowel wall produces Rigler's (double-wall) sign"
+  },
+  "correct": "A",
+  "image": "pneumoperitoneum_cxr"
+ },
+ {
+  "id": "D1224-04",
+  "subject": "Biochemistry",
+  "concept": "Classical homocystinuria vs Marfan syndrome – enzyme, amino acid profile & inheritance (NEET PG PYQ)",
+  "stem": "A 10-year-old boy with tall stature, long slender fingers, pectus excavatum, and intellectual disability presents with sudden-onset left hemiparesis due to right middle cerebral artery thrombosis. Slit-lamp examination reveals bilateral inferonasal (downward and inward) ectopia lentis. Which of the following statements is NOT true regarding this patient's underlying disorder?",
+  "options": {
+   "A": "Both plasma homocysteine and plasma methionine are elevated, while cysteine becomes an essential amino acid",
+   "B": "The most common enzymatic defect is cystathionine β-synthase (CBS) deficiency, which requires pyridoxal phosphate (vitamin B6) as a cofactor",
+   "C": "It is inherited as an autosomal dominant fibrillin-1 (FBN1) defect and classically presents with progressive aortic root dilatation rather than thromboembolism",
+   "D": "The urinary cyanide-nitroprusside test is positive, and pyridoxine-responsive patients are treated with high-dose vitamin B6 along with a methionine-restricted, cysteine-supplemented diet"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1224-05",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Normal distribution – asymmetric inner range from −2 SD to +3 SD (UPSC CMS-style)",
+  "stem": "In a community survey of 2,000 healthy young adults, systolic blood pressure follows a normal distribution with a mean of 120 mmHg and a standard deviation (SD) of 10 mmHg. Using standard empirical normal-distribution values (±1 SD = 68.3%, ±2 SD = 95.4%, ±3 SD = 99.7%; single-tail areas beyond ±1, ±2, ±3 SD = 15.9%, 2.3%, 0.15%), approximately how many adults fall in the shaded region shown below (between 100 mmHg and 150 mmHg)?",
+  "options": {
+   "A": "49",
+   "B": "1,908",
+   "C": "1,951",
+   "D": "1,994"
+  },
+  "correct": "C",
+  "image": "normal_1224"
+ }
+]
