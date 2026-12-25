@@ -164,13 +164,14 @@ window.__EXTRA=EXTRA;
 const IS_EXTRA=!!(EXTRA&&EXTRA.questions&&EXTRA.questions.length);
 const LOBBY_URL=IS_EXTRA?'../index.html':'./index.html';
 let DATA=JSON.parse(document.getElementById('data').textContent);
-if(!DATA.Q)DATA.Q=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
+if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
 if(IS_EXTRA){EXTRA.questions.forEach(q=>{q.src=q.src||EXTRA.name;q.d=q.d||'';if(q.fa==null)q.fa='u';if(q.cms==null)q.cms=0;q.wk=q.wk||[];q.h=1;DATA.Q.push(q)})}
 const IMGS=JSON.parse(document.getElementById('imgs').textContent);
 const QM={};
 function indexBank(){
   (DATA.Q||[]).forEach(q=>{q.k='U';QM[q.id]=q});
   (DATA.INI||[]).forEach(q=>{q.k='I';QM[q.id]=q});
+  (DATA.BYQ||[]).forEach(q=>{q.k='B';QM[q.id]=q});
   (DATA.C||[]).forEach(q=>{q.k='C';QM[q.id]=q});
 }
 indexBank();
@@ -250,7 +251,7 @@ const DAY_MS=86400000;
 function initMastery(){
   if(!S.mastery)S.mastery={};
   const now=Date.now();
-  const all=DATA.Q.concat(DATA.INI,DATA.C);
+  const all=DATA.Q.concat(DATA.BYQ,DATA.INI,DATA.C);
   all.forEach(q=>{
     if(S.mastery[q.id])return;
     const prev=S.seen[q.id];
@@ -291,7 +292,7 @@ function updateMastery(id,ok){
 }
 function dueReviewPool(){
   const now=Date.now();
-  return DATA.Q.concat(DATA.INI,DATA.C).filter(q=>{
+  return DATA.Q.concat(DATA.BYQ,DATA.INI,DATA.C).filter(q=>{
     const m=getMastery(q.id);
     return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now;
   });
@@ -299,43 +300,39 @@ function dueReviewPool(){
 function smartBattlePlan(n){
   const N=n||10;
   const now=Date.now();
-  const all=DATA.Q.concat(DATA.INI,DATA.C);
+  const npg=DATA.Q||[], byq=DATA.BYQ||[], bridge=(DATA.INI||[]).concat(DATA.C||[]);
+  const all=npg.concat(byq,bridge);
   const recentSet=new Set(S.recent||[]);
   const notRecent=q=>!recentSet.has(q.id);
   const taken=new Set();
   const picked=[];
-  let cDue=0,cMiss=0,cWeak=0,cUnseen=0;
+  const weakSet=new Set(focusSubjects().slice(0,6));
   const pushFrom=(pool,limit,wf)=>{
+    if(limit<=0)return 0;
     const cands=pool.filter(q=>!taken.has(q.id));
     const chosen=wpick(cands,wf||baseW,limit,Array.from(taken));
     chosen.forEach(q=>{taken.add(q.id);picked.push(q)});
     return chosen.length;
   };
-  // 1. Overdue spaced reviews (30%)
-  const overdue=all.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now&&notRecent(q)}).sort((a,b)=>getMastery(a.id).nextDueAt-getMastery(b.id).nextDueAt);
-  cDue=pushFrom(overdue,Math.max(1,Math.round(N*0.3)),q=>3+Math.min(5,(now-getMastery(q.id).nextDueAt)/DAY_MS));
-  // 2. Old + Recent misses (30%, 50/50 split)
-  const missedAll=all.filter(q=>getMastery(q.id).status==='missed'&&notRecent(q));
-  const mOld=missedAll.filter(q=>q.revAge!=='recent');
-  const mRec=missedAll.filter(q=>q.revAge==='recent');
-  const missTarget=Math.max(2,Math.round(N*0.3));
-  cMiss+=pushFrom(mOld,Math.ceil(missTarget/2),baseW);
-  cMiss+=pushFrom(mRec,missTarget-cMiss,baseW);
-  if(cMiss<missTarget)cMiss+=pushFrom(missedAll,missTarget-cMiss,baseW);
-  // 3. Lowest-accuracy priority subjects (20%)
-  const weakSet=new Set(focusSubjects().slice(0,5));
-  const weakPool=all.filter(q=>weakSet.has(q.s)&&notRecent(q));
-  cWeak=pushFrom(weakPool,Math.max(1,Math.round(N*0.2)),baseW);
-  // 4. Unseen high-yield PYQs (remaining)
-  const unseenPool=all.filter(q=>getMastery(q.id).status==='unseen'&&notRecent(q));
-  cUnseen=pushFrom(unseenPool,N-picked.length,q=>baseW(q)+(q.img?1.5:0));
+  const targetNpg=Math.max(1,Math.round(N*0.7));
+  let cNpg=0;
+  const overdue=npg.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now&&notRecent(q)}).sort((a,b)=>getMastery(a.id).nextDueAt-getMastery(b.id).nextDueAt);
+  cNpg+=pushFrom(overdue,Math.min(2,targetNpg),q=>3+Math.min(5,(now-getMastery(q.id).nextDueAt)/DAY_MS));
+  const missedNpg=npg.filter(q=>getMastery(q.id).status==='missed'&&notRecent(q));
+  const mOld=missedNpg.filter(q=>q.revAge!=='recent'), mRec=missedNpg.filter(q=>q.revAge==='recent');
+  const missLim=Math.min(3,targetNpg-cNpg);
+  let mGot=pushFrom(mOld,Math.ceil(missLim/2),baseW);
+  mGot+=pushFrom(mRec,missLim-mGot,baseW);
+  if(mGot<missLim)mGot+=pushFrom(missedNpg,missLim-mGot,baseW);
+  cNpg+=mGot;
+  if(cNpg<targetNpg)cNpg+=pushFrom(npg.filter(q=>weakSet.has(q.s)&&notRecent(q)),targetNpg-cNpg,q=>baseW(q)+(q.img?1.5:0));
+  if(cNpg<targetNpg)cNpg+=pushFrom(npg.filter(notRecent),targetNpg-cNpg,baseW);
+  const targetByq=byq.length?Math.max(1,Math.round(N*0.2)):0;
+  const cByq=pushFrom(byq.filter(notRecent),targetByq,q=>baseW(q)+(weakSet.has(q.s)?1.5:0));
+  const targetBridge=bridge.length?Math.max(1,N-picked.length):0;
+  const cBridge=pushFrom(bridge.filter(notRecent),targetBridge,q=>baseW(q)+(weakSet.has(q.s)?1.2:0));
   if(picked.length<N)pushFrom(all,N-picked.length,baseW);
-  const parts=[];
-  if(cDue)parts.push(cDue+' overdue review'+(cDue>1?'s':''));
-  if(cMiss)parts.push(cMiss+' miss'+(cMiss>1?'es':'')+' (old+recent)');
-  if(cWeak)parts.push(cWeak+' weak-subject');
-  if(cUnseen)parts.push(cUnseen+' unseen PYQ'+(cUnseen>1?'s':''));
-  return{ids:picked.map(q=>q.id),why:'Smart Mix: '+parts.join(' · ')};
+  return{ids:picked.map(q=>q.id),why:'70/20/10 Mix: '+cNpg+' NEET PG PYQ · '+cByq+' Beyond-PYQ · '+cBridge+' INI/CMS'};
 }
 initMastery();
 
@@ -366,9 +363,10 @@ function prioritySubjects(){
 function customPool(cf){
   let pool=[];
   if(cf.exam==='neet')pool=DATA.Q.slice();
+  else if(cf.exam==='byq')pool=DATA.BYQ.slice();
   else if(cf.exam==='ini')pool=DATA.INI.slice();
   else if(cf.exam==='cms')pool=DATA.C.slice();
-  else pool=DATA.Q.concat(DATA.INI,DATA.C);
+  else pool=DATA.Q.concat(DATA.BYQ,DATA.INI,DATA.C);
   if(cf.subject==='__focus__'){const fs=new Set(focusSubjects());const sub=pool.filter(q=>fs.has(q.s));if(sub.length)pool=sub}
   else if(cf.subject&&cf.subject!=='__all__'){pool=pool.filter(q=>q.s===cf.subject)}
   if(cf.pool==='unseen')pool=pool.filter(unseen);
@@ -380,7 +378,8 @@ function customPool(cf){
 }
 
 const MODES={
-  smart:{n:'Adaptive Smart Battle',ic:'🧠',d:'10 MCQs · overdue reviews + old/recent misses + weakest subjects + unseen PYQs'},
+  smart:{n:'Adaptive Smart Battle (70/20/10)',ic:'🧠',d:'70% NEET PG PYQ · 20% Beyond-PYQ Updates/Rotations · 10% INI-CET/UPSC CMS'},
+  byq:{n:'Beyond-PYQ NBEMS Pool',ic:'🚀',d:'10 MCQs · 2024–2026 guidelines, PYT rotations & clinical traps'},
   ranked:{n:'Ranked Battle',ic:'⚔️',d:'10 MCQs · weak topics + misses + unseen · 5 right = Tower Defeated!'},
   revenge:{n:'Revenge (Old + Recent)',ic:'🗡️',d:'10 MCQs · 50/50 mix of older + recent misses from your full history'},
   focus:{n:'Subject Focus (Auto)',ic:'🎯',d:'10 MCQs · auto-focused on your weakest priority subjects across the full bank'},
@@ -414,6 +413,8 @@ function buildMatch(mode,subject,customLen){
     ids=wpick(pool.length?pool:U,baseW,10).map(q=>q.id);
   }else if(mode==='ini'){
     ids=wpick(DATA.INI,baseW,10).map(q=>q.id);
+  }else if(mode==='byq'){
+    ids=wpick(DATA.BYQ,baseW,10).map(q=>q.id);
   }else if(mode==='cms'){
     ids=wpick(DATA.C,baseW,10).map(q=>q.id);
   }else if(mode==='drill'){
@@ -528,8 +529,9 @@ function lobby(){
     '<button class="btn alt" data-mode="ranked">⚔️ Ranked Battle (10 Qs)<span class="sub">'+DATA.Q.length+' NEET PG Qs · 5 right = Enemy Tower Defeated!</span></button>'+
     '<button class="btn alt" data-mode="revenge">🗡️ Revenge Mode ('+revCount+' misses)<span class="sub">50/50 mix of older + recent misses from your full history</span></button>'+
     '<button class="btn cy" data-mode="focus">🎯 Subject Focus — Auto-Focus Weakest<span class="sub">Targets your highest-priority subjects across all '+DATA.Q.length+' Qs</span></button>'+
-    '<button class="btn alt" data-mode="ini">🏥 INI-CET (2020–2026) · '+DATA.INI.length+' Qs<span class="sub">Verified 2024–2025 INI-CET recall questions</span></button>'+
-    '<button class="btn alt" data-mode="cms">🏛️ UPSC CMS (2020–2026) · '+DATA.C.length+' Qs<span class="sub">Verified 2023–2025 official UPSC CMS Paper I &amp; II PYQs</span></button></div>';
+    '<button class="btn alt" data-mode="byq">🚀 Beyond-PYQ NBEMS Pool · '+DATA.BYQ.length+' Qs<span class="sub">2024–2026 guidelines (NTEP/NACO/UIP/GINA/GOLD/KDIGO), PYT rotations &amp; traps</span></button>'+
+    '<button class="btn alt" data-mode="ini">🏥 INI-CET (2021–2026) · '+DATA.INI.length+' Qs<span class="sub">Verified 2021–2026 INI-CET recall questions across all 19 subjects</span></button>'+
+    '<button class="btn alt" data-mode="cms">🏛️ UPSC CMS (2020–2025) · '+DATA.C.length+' Qs<span class="sub">Verified 2020–2025 UPSC CMS Paper I &amp; II PYQs</span></button></div>';
 
   // Subject Picker (19 canonical subjects in priority order)
   const pSubs=prioritySubjects();
@@ -543,8 +545,9 @@ function lobby(){
   const cCount=customPool(CF).length;
   h+='<div class="card"><h3>🧪 Custom QBank Battle</h3><p class="mut small">Build any custom test across NEET PG, INI-CET &amp; UPSC CMS.</p><div class="fgrid">'+
     '<div><label class="flabel" for="cfExam">Exam</label><select id="cfExam">'+
-      '<option value="all"'+(CF.exam==='all'?' selected':'')+'>All Exams ('+(DATA.Q.length+DATA.INI.length+DATA.C.length)+')</option>'+
-      '<option value="neet"'+(CF.exam==='neet'?' selected':'')+'>NEET PG ('+DATA.Q.length+')</option>'+
+      '<option value="all"'+(CF.exam==='all'?' selected':'')+'>All Exams ('+(DATA.Q.length+DATA.BYQ.length+DATA.INI.length+DATA.C.length)+')</option>'+
+      '<option value="neet"'+(CF.exam==='neet'?' selected':'')+'>NEET PG PYQs ('+DATA.Q.length+')</option>'+
+      '<option value="byq"'+(CF.exam==='byq'?' selected':'')+'>Beyond-PYQ Updates &amp; Traps ('+DATA.BYQ.length+')</option>'+
       '<option value="ini"'+(CF.exam==='ini'?' selected':'')+'>INI-CET 2020–2026 ('+DATA.INI.length+')</option>'+
       '<option value="cms"'+(CF.exam==='cms'?' selected':'')+'>UPSC CMS 2020–2026 ('+DATA.C.length+')</option>'+
     '</select></div>'+
@@ -691,7 +694,7 @@ function pass(){
 }
 function stats(){
   const an=DATA.analytics||{};
-  const totalBank=DATA.Q.length+DATA.INI.length+DATA.C.length;
+  const totalBank=DATA.Q.length+DATA.BYQ.length+DATA.INI.length+DATA.C.length;
   const liveSeen=Object.keys(S.seen).length;
   const unseenCnt=Math.max(0,totalBank-liveSeen);
   const missBacklog=revengePool().length;
@@ -981,7 +984,7 @@ if(BANK_URL){
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
       const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
-      extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
+      extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=DATA.BYQ.concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
     }
     indexBank();seedSeen();initMastery();boot();
   }).catch(err=>{
