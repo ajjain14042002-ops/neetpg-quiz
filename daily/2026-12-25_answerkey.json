@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1225-01",
+  "subject": "Dermatology",
+  "concept": "Chronic plaque psoriasis – rotated angle: expected histopathological features, NOT stem (21 Dec weak area)",
+  "stem": "A 38-year-old man has a 2-year history of slowly enlarging, itchy, well-demarcated plaques on the extensor surfaces of both forearms and elbows; one forearm lesion is shown below. A biopsy is taken from the edge of a plaque. Which of the following histopathological findings is NOT expected in this lesion?",
+  "options": {
+   "A": "Parakeratosis with loss or thinning of the granular cell layer",
+   "B": "Suprabasal acantholysis with a row of tombstone-like basal keratinocytes",
+   "C": "Collections of neutrophils within the stratum corneum (Munro microabscesses)",
+   "D": "Regular elongation of the rete ridges with thinning of the suprapapillary epidermis"
+  },
+  "correct": "B",
+  "image": "psoriasis_plaque_1225"
+ },
+ {
+  "id": "D1225-02",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Breakpoint chlorination of water – chlorine demand, combined vs free residual, orthotolidine test (UPSC CMS-style, T040) – NOT stem",
+  "stem": "At a municipal waterworks, the chemist adds increasing doses of chlorine to samples of raw river water and plots the residual chlorine against the dose added. The residual first rises, then falls, and then rises again in a straight line. The treated water is then checked after a contact period of one hour. Which of the following statements about this process is NOT correct?",
+  "options": {
+   "A": "The point at which the residual chlorine begins to rise again is the breakpoint, and it marks the point at which the chlorine demand of the water has been met",
+   "B": "The residual chlorine that appears before the breakpoint is mainly combined chlorine (chloramines)",
+   "C": "The recommended level of free residual chlorine is 0.5 mg/L at the consumer end after one hour of contact",
+   "D": "The rising residual beyond the breakpoint consists mainly of combined chlorine (chloramines)"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1225-03",
+  "subject": "Ophthalmology",
+  "concept": "HSV epithelial (dendritic) keratitis – rotated angle: drug CONTRAINDICATED while the epithelial ulcer is active (21 Dec weak area)",
+  "stem": "A 27-year-old man develops a painful, watering, photophobic right eye 5 days after a febrile upper respiratory illness. Corneal sensation is reduced compared with the other eye. The cornea is examined after fluorescein staining under cobalt-blue light, as shown below. While this epithelial lesion is still active, which of the following is CONTRAINDICATED?",
+  "options": {
+   "A": "Topical aciclovir 3% ophthalmic ointment five times daily",
+   "B": "Topical prednisolone acetate 1% eye drops",
+   "C": "Topical ganciclovir 0.15% ophthalmic gel",
+   "D": "Oral aciclovir for frequently recurring epithelial disease"
+  },
+  "correct": "B",
+  "image": "dendritic_ulcer_1225"
+ },
+ {
+  "id": "D1225-04",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Normal distribution – asymmetric inner range from −3 SD to +1 SD (UPSC CMS-style)",
+  "stem": "In a health survey of 4,000 adults, serum total cholesterol follows a normal distribution with a mean of 200 mg/dL and a standard deviation (SD) of 20 mg/dL. Using standard empirical normal-distribution values (±1 SD = 68.3%, ±2 SD = 95.4%, ±3 SD = 99.7%; single-tail areas beyond ±1, ±2, ±3 SD = 15.9%, 2.3%, 0.15%), approximately how many adults have a serum cholesterol in the shaded region shown below (between 140 mg/dL and 220 mg/dL)?",
+  "options": {
+   "A": "2,732",
+   "B": "3,358",
+   "C": "3,988",
+   "D": "642"
+  },
+  "correct": "B",
+  "image": "normal_1225"
+ },
+ {
+  "id": "D1225-05",
+  "subject": "Anaesthesia",
+  "concept": "Sellick's manoeuvre (cricoid pressure) in rapid sequence induction – force and release during active vomiting",
+  "stem": "A 46-year-old man with a full stomach is anaesthetised for emergency laparotomy using rapid sequence induction. After loss of consciousness, cricoid pressure (Sellick's manoeuvre) is applied by an assistant. Before the trachea is intubated, the patient begins to vomit actively. What is the most appropriate action regarding the cricoid pressure?",
+  "options": {
+   "A": "Increase the cricoid force well above 30 N so that the vomitus cannot pass the cricoid ring",
+   "B": "Replace cricoid pressure with firm pressure on the thyroid cartilage, which occludes the oesophagus more reliably",
+   "C": "Maintain the cricoid pressure unchanged at 30 N and wait until the vomiting stops before intubating",
+   "D": "Release the cricoid pressure so that vomitus can escape, because continued pressure risks oesophageal rupture"
+  },
+  "correct": "D",
+  "image": null
+ }
+]
