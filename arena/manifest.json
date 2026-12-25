@@ -1,0 +1,25 @@
+{
+  "name": "AIR 5000 Arena \u2013 NEET PG QBank",
+  "short_name": "AIR 5000",
+  "description": "AIR 5000 Arena QBank PWA for NEET PG, INI-CET (2020\u20132026), and UPSC CMS (2020\u20132026).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
