@@ -5,6 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIR 5000">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1020%27/%3E%3Cpath d=%27M32 8l6.6 13.4 14.8 2.1-10.7 10.4 2.5 14.7L32 41.7l-13.2 6.9 2.5-14.7L10.6 23.5l14.8-2.1z%27 fill=%27%23f6c453%27/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>AIR 5000 Arena – NEET PG QBank</title>
@@ -248,6 +249,13 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
   .rt-bord{background:#fff6d6;color:#7a5a06}
   .rt-need{background:#fdeaf0;color:#a3233a}
 }
+.gmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:8px 0 6px;font-size:.78rem;line-height:1.35}
+.gmeta .gpill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #3fa3ff;background:rgba(63,163,255,.12);color:#9fd0ff;font-weight:700;white-space:nowrap}
+.gmeta .gsrc{color:var(--mut);overflow-wrap:anywhere}
+.vchip{display:inline-block;margin:2px 0 8px;padding:3px 10px;border-radius:999px;border:1px solid #3ddc97;background:rgba(61,220,151,.10);color:#3ddc97;font-size:.78rem;font-weight:700}
+.privnote{margin:8px 0 2px;font-size:.78rem;line-height:1.4;color:var(--mut)}
+.bpw{font-size:1.35rem;font-weight:800;color:var(--gold)}
+@media (prefers-color-scheme: light){.gmeta .gpill{color:#1d55b0}.vchip{color:#0f6b45}}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -1310,7 +1318,7 @@ function reviewMatch(m){
   h+='</div>';
   h+='<div class="card"><div class="verdict '+(a?(a.ok?'ok':'bad'):'')+'">'+(a?(a.ok?'✔ Correct':'✖ Wrong'):'— Not attempted')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,order.indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
   if(a&&!a.ok)h+=errChips(q);
-  h+='<h3 style="margin-top:10px">Explanation</h3><div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
+  h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
   if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
   h+=renderTwists(q);
   h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
@@ -1477,7 +1485,7 @@ function vaultView(){
   const {list,v}=vaultFiltered();
   const subs=[...new Set(vaultPool().list.map(q=>q.s))].sort();
   let h=extraTopbar()+'<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ Lobby</button><span class="mut small">⚡ Volatile Vault</span></div>';
-  h+='<div class="card"><h2>⚡ Volatile Vault</h2><p class="mut small">Auto-built last-15-days high-yield bank: repeat misses, Memory Slip tags, your manual ⚡ pins, and high-decay facts.</p>'+
+  h+='<div class="card"><h2>⚡ Volatile Vault</h2><div><span class="vchip" id="vaultReval">🛡 Revalidation Status: Bank verified '+BANK_VERIFIED+' · '+guidelineCount()+' guideline items tracked</span></div><p class="mut small">Auto-built last-15-days high-yield bank: repeat misses, Memory Slip tags, your manual ⚡ pins, and high-decay facts. Guideline-linked items show their source and "Last verified" date inside each explanation.</p>'+
     '<div class="row wrap"><div class="stat"><b>'+v.auto.length+'</b><span class="mut small">Auto-Captured</span></div><div class="stat"><b>'+v.pins.length+'</b><span class="mut small">Manual Pins</span></div><div class="stat"><b>'+v.decay.length+'</b><span class="mut small">High-Decay Bank</span></div></div>'+
     '<label class="decaytog"><input type="checkbox" id="vaultDecay"'+(VAULT_UI.decay?' checked':'')+'> Include High-Decay Volatile Topics (BNS 2023, cutoffs, drug of choice, splints/signs, stains, milestones, NTEP/NACO/UIP)</label>'+
     '<div class="fgrid"><div><label class="flabel" for="vaultSearch">Search</label><input type="search" id="vaultSearch" class="vinput" placeholder="Search vault…" value="'+esc(VAULT_UI.q)+'"></div>'+
@@ -1634,6 +1642,55 @@ function negTrapCard(){
     '<button type="button" class="btn cy" data-negdrill="1" style="text-align:center;margin-top:8px"'+(pool.length?'':' disabled')+'>🎯 Drill Negative-Marking Traps<span class="sub">Prioritises questions where you incurred a −1 penalty on a Sure or 50-50 answer</span></button></div>';
 }
 
+// ---------- Claude audit: guideline metadata pill, Wilson CI, blueprint-weighted accuracy ----------
+const BANK_VERIFIED='Dec 2026';
+function guidelineCount(){try{return allBank().filter(q=>q&&q.guideline_yr).length}catch(e){return 0}}
+function guidelinePill(q){
+  if(!q)return'';
+  const g=q.guideline_yr?String(q.guideline_yr).trim():'';
+  const r=q.ref?String(q.ref).trim():'';
+  if(!g&&!r)return'';
+  const label=g?'Guideline':'Source';
+  let src=g||r;
+  if(g&&r&&r.toLowerCase()!==g.toLowerCase()&&!g.toLowerCase().includes(r.toLowerCase()))src+=' · Ref: '+r;
+  return '<div class="gmeta" role="note"><span class="gpill">📋 '+label+' · Last verified '+BANK_VERIFIED+'</span><span class="gsrc">'+esc(src)+'</span></div>';
+}
+function wilsonCI(c,n,z){
+  z=z||1.96;
+  if(!n)return null;
+  const p=c/n,z2=z*z,den=1+z2/n;
+  const centre=(p+z2/(2*n))/den;
+  const half=z*Math.sqrt(p*(1-p)/n+z2/(4*n*n))/den;
+  return{lo:Math.max(0,centre-half),hi:Math.min(1,centre+half),half};
+}
+function blueprintWeighted(merged){
+  let wSum=0,accSum=0,n=0,c=0,covered=0,totalW=0,totalSubs=0;
+  merged.forEach(x=>{
+    const wt=NEET_WEIGHTS[x.s]||0;if(!wt)return;
+    totalW+=wt;totalSubs++;
+    if(x.att>0){wSum+=wt;accSum+=wt*(x.cor/x.att);n+=x.att;c+=x.cor;covered++}
+  });
+  if(!wSum||!n)return{n:0,covered,totalSubs,totalW};
+  const p=accSum/wSum;
+  // Effective sample size for a weighted proportion (Kish): keeps the CI honest when attempts cluster in a few subjects.
+  const w2=merged.reduce((a,x)=>{const wt=NEET_WEIGHTS[x.s]||0;return a+(x.att>0&&wt?wt*wt/x.att:0)},0);
+  const nEff=w2?Math.max(1,Math.min(n,(wSum*wSum)/w2)):n;
+  const ci=wilsonCI(p*nEff,nEff);
+  return{p,n,c,nEff,ci,covered,totalSubs,wSum,totalW};
+}
+function blueprintCard(merged){
+  const b=blueprintWeighted(merged);
+  let h='<div class="card" id="blueprintCard"><h3>📐 NEET PG Blueprint-Weighted Accuracy</h3><p class="mut small">Each attempted subject\'s accuracy is weighted by its NEET PG 200-question share (Medicine ~28, Surgery ~25, OBG ~22, PSM ~18 … short subjects proportionally), so a weak high-weightage subject counts more than a weak short subject.</p>';
+  if(!b.n){h+='<p class="mut small">Attempt questions to unlock your blueprint-weighted score and its 95% confidence interval.</p></div>';return h}
+  const pct=x=>(Math.round(1000*x)/10).toFixed(1);
+  const half=pct(b.ci.half);
+  h+='<div class="bpw" id="bpwScore">'+pct(b.p)+'% ± '+half+'% <span class="mut small" style="font-weight:600">(n='+b.n+')</span></div>';
+  h+='<p class="small" style="margin:4px 0">95% Wilson confidence interval: <b>'+pct(b.ci.lo)+'% – '+pct(b.ci.hi)+'%</b> · subjects attempted: '+b.covered+'/'+b.totalSubs+'</p>';
+  if(b.n<30)h+='<p class="small gold" id="bpwPrelim">Preliminary estimate — complete 30+ Qs for tight confidence interval.</p>';
+  if(b.covered<b.totalSubs)h+='<p class="mut small">Unattempted subjects are left out and the remaining weights renormalised, so the score reflects only subjects you have attempted.</p>';
+  h+='<p class="mut small">AIR 5000 readiness band starts at about 72%.</p></div>';
+  return h;
+}
 // ---------- Analysis cards ----------
 function errorDiagnosisCard(){
   const cnt={concept:0,memory:0,fifty:0,silly:0};let tot=0;
@@ -1656,11 +1713,13 @@ function confidenceCard(){
     if(n)any=true;
     const ev=n?(4*r-w)/n:null;
     const acc=n?Math.round(100*r/n):null;
-    const overFlag=(x[0]==='sure'&&w>=2&&acc!==null&&acc<85);
-    h+='<div class="an-row"><div class="row sp"><span class="small"><b>'+x[1]+'</b> <span class="mut">('+r+'R / '+w+'W'+(acc!=null?' · <b>'+acc+'% acc</b>':'')+')</span>'+(overFlag?' <span class="pill w">⚠ Overconfident</span>':'')+'</span><span class="an-badge '+(ev==null?'mid':ev>=2?'hi':ev>0?'mid':'lo')+'">'+(ev==null?'—':(ev>0?'+':'')+ev.toFixed(2)+' / Q')+'</span></div></div>';
-    if(n>=2&&x[0]==='sure'&&w>0&&acc<85)tips.push('Overconfidence alert: only '+acc+'% accuracy on "Sure" answers ('+w+' Sure misses). Re-read stems for EXCEPT / NOT / age traps; Sure misses now reset to 12h high-priority SRS.');
-    if(n>=3&&x[0]==='fifty')tips.push(ev>0?'Your 50-50s are calibrated ('+acc+'% acc, +' +ev.toFixed(2)+'/Q): attempt when you eliminate ≥1–2 options.':'Your 50-50s are under-calibrated ('+acc+'% acc, '+ev.toFixed(2)+'/Q): skip unless you can rule out two options.');
-    if(n>=3&&x[0]==='guess')tips.push('Guesses ('+acc+'% acc, '+(ev>0?'+':'')+ev.toFixed(2)+'/Q): never chase EV on blind guesses — leave pure guesses unattempted on exam day.');
+    const reliable=n>=10;
+    const overFlag=(x[0]==='sure'&&reliable&&w>=2&&acc!==null&&acc<85);
+    const evTxt=!reliable?('n='+n+' · need ≥10 for reliable EV'):(ev==null?'—':(ev>0?'+':'')+ev.toFixed(2)+' / Q');
+    h+='<div class="an-row"><div class="row sp"><span class="small"><b>'+x[1]+'</b> <span class="mut">('+r+'R / '+w+'W'+(reliable&&acc!=null?' · <b>'+acc+'% acc</b>':'')+')</span>'+(overFlag?' <span class="pill w">⚠ Overconfident</span>':'')+'</span><span class="an-badge '+(reliable?(ev>=2?'hi':ev>0?'mid':'lo'):'mid')+'">'+evTxt+'</span></div></div>';
+    if(n>=10&&x[0]==='sure'&&w>0&&acc<85)tips.push('Overconfidence alert: only '+acc+'% accuracy on "Sure" answers ('+w+' Sure misses). Re-read stems for EXCEPT / NOT / age traps; Sure misses now reset to 12h high-priority SRS.');
+    if(n>=10&&x[0]==='fifty')tips.push(ev>0?'Your 50-50s are calibrated ('+acc+'% acc, +' +ev.toFixed(2)+'/Q): attempt when you eliminate ≥1–2 options.':'Your 50-50s are under-calibrated ('+acc+'% acc, '+ev.toFixed(2)+'/Q): skip unless you can rule out two options.');
+    if(n>=10&&x[0]==='guess')tips.push('Guesses ('+acc+'% acc, '+(ev>0?'+':'')+ev.toFixed(2)+'/Q): never chase EV on blind guesses — leave pure guesses unattempted on exam day.');
   });
   if(!any)h+='<p class="mut small">Tag confidence (Sure · 50-50 · Guess) on questions to unlock calibration &amp; overconfidence checks.</p>';
   tips.forEach(t=>{h+='<p class="small">▶ '+esc(t)+'</p>'});
@@ -1881,7 +1940,7 @@ function match(){
   if(a){
     h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,permFor(m,q).indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
     if(!a.ok)h+=errChips(q);
-    h+='<h3 style="margin-top:10px">Explanation</h3><div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
+    h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
     h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
@@ -1942,6 +2001,7 @@ function result(){
 
   h+='<div class="card" id="endsend"><h3>📤 Send your results &amp; doubts to Grok Bot</h3><p class="mut small escore">'+r.c+'/'+r.n+' correct · '+dn.length+' doubt(s) saved.</p>'+
     '<button type="button" class="esbtn pri" data-gact="send-all">📤 Send results &amp; doubts<span class="sub">Compact send — auto-copies to clipboard if server is slow</span></button>'+
+    '<p class="privnote" id="privNote">🔒 Sends only your set score, missed question IDs, error/confidence summary, and doubts to your study email via FormSubmit; your full history stays local on this device.</p>'+
     '<div id="endstat" aria-live="polite"></div>'+
     '<div class="esrow"><button type="button" class="esbtn" data-gact="copy-all">📋 Copy results &amp; doubts<span class="sub">One-tap copy for chat</span></button><button type="button" class="esbtn" data-gact="download">⬇ Download .txt<span class="sub">Save &amp; attach in chat</span></button></div>'+
     '<button type="button" class="esbtn" data-gact="send-doubts">💬 Send doubts only</button>'+
@@ -2004,6 +2064,8 @@ function stats(){
     '<div><span class="rtier '+rt.cls+'">🎯 '+rt.label+'</span></div><p class="mut small" style="margin:6px 0 0">'+esc(rt.note)+'</p>'+
     '<div class="row wrap" style="margin-top:8px"><div class="stat"><b>'+prepPct+'%</b><span class="mut small">QBank Progress</span></div><div class="stat"><b>'+overallAcc+'%</b><span class="mut small">Overall Accuracy</span></div><div class="stat"><b>'+(totAtt||an.total_attempted||0)+'</b><span class="mut small">Total Solved</span></div></div>'+
     '<div style="margin-top:10px" class="mut small">Overall QBank Coverage ('+liveSeen+' / '+totalBank+' questions)</div><div class="an-bar"><i style="width:'+prepPct+'%;background:linear-gradient(90deg,#3fa3ff,#3ddc97)"></i></div></div>';
+
+  h+=blueprintCard(merged);
 
   h+='<div class="card"><h3>🎯 Exam Predictors: Unseen vs Repeat &amp; Timed Mocks</h3><div class="row wrap">'+
     '<div class="stat"><b>'+(unseenAcc!=null?unseenAcc+'%':'—')+'</b><span class="mut small">Unseen 1st-Try ('+us.r+'/'+us.a+')</span></div>'+
@@ -2321,10 +2383,10 @@ function boot(){
   });
 }
 if(BANK_URL){
-  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226geminifix').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
+  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226claudefix').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
-      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226geminifix').then(r=>r.ok?r.json():null).catch(()=>null)));
+      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226claudefix').then(r=>r.ok?r.json():null).catch(()=>null)));
       extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
     }
     indexBank();seedSeen();initMastery();boot();
