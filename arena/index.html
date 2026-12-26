@@ -364,6 +364,63 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 .pl-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.73rem;margin-top:8px}
 .pl-table th,.pl-table td{text-align:left;padding:5px 3px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
 .pl-table th:first-child{width:34%}
+
+.pl-source{margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:.7rem;line-height:1.35;color:var(--mut)}
+nav.tabs button{position:relative;min-width:0;font-size:.68rem;line-height:1.15}
+.db-navbadge{position:absolute;top:3px;left:calc(50% + 9px);min-width:17px;height:17px;padding:0 4px;border-radius:10px;background:#3ddc97;color:#08251a;font-size:.62rem;font-style:normal;font-weight:800;line-height:17px;text-align:center}
+.db-navbadge.pending{background:#f6c453;color:#241a00}
+.db-lobby{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px}
+.db-lobby h3{margin:0 0 3px}
+.db-btn{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:8px 10px;min-height:38px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.db-lobby .db-btn{flex-shrink:0;color:var(--blue)}
+.db-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.db-title h2{margin:0}
+.db-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.db-filter{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 11px;font:inherit;font-size:.8rem;cursor:pointer;min-height:36px}
+.db-filter.on{background:#f6c453;border-color:#f6c453;color:#17130a;font-weight:800}
+.db-card{overflow-wrap:anywhere;color:var(--txt)}
+.db-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0}
+.db-topic{font-size:1rem;margin:8px 0;line-height:1.35}
+.db-status{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 9px;border:1px solid currentColor}
+.db-status.pending{color:#f6c453}.db-status.answered{color:#4db5ff}.db-status.resolved{color:#3ddc97}
+.db-stem{font-size:.8rem;color:var(--mut);margin:6px 0 9px;line-height:1.4}
+.db-user{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.93rem;line-height:1.45}
+.db-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:800;margin-bottom:3px}
+.db-time{font-size:.72rem;color:var(--mut);margin-top:6px}
+.db-answer{margin-top:12px;border-top:1px solid var(--line);padding-top:4px;font-size:.92rem;line-height:1.5}
+.db-answer h4{margin:12px 0 6px;color:var(--txt)}
+.db-answer ul{padding-left:20px}.db-answer li{margin:5px 0}
+.db-tablewrap{width:100%;overflow-x:auto}
+.db-answer table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.79rem;line-height:1.35}
+.db-answer th,.db-answer td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.db-answer th{background:var(--bg)}
+.db-answer figure{margin:12px 0;text-align:center}.db-answer img{max-width:100%;max-height:340px;object-fit:contain;border-radius:8px}
+.db-answer figcaption{font-size:.75rem;color:var(--mut);margin-top:4px}
+.db-pending{font-size:.8rem;color:var(--mut);margin-top:10px}
+.db-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.db-actions .db-btn{flex:1 1 auto}
+@media(prefers-color-scheme:light){
+ .db-status.pending{color:#805500}.db-status.answered{color:#1256a0}.db-status.resolved{color:#126b43}
+ .db-lobby .db-btn{color:#1256a0}
+}
+
+.db-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.db-btn.db-primary{background:#f6c453;border-color:#f6c453;color:#17130a}
+.db-btn:disabled{opacity:.55;cursor:default}
+.db-set{overflow-wrap:anywhere;color:var(--txt);border-color:#4db5ff}
+.db-set>h3{margin-top:0}
+.db-setitem{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.db-liveactions{margin-top:10px}
+.db-deep{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.db-deep h4{margin:10px 0 6px}
+.db-deepstem{font-size:.92rem;margin-bottom:8px}
+.db-correct{font-size:.9rem;color:var(--green)}
+.db-offline{margin-top:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--mut);font-size:.8rem}
+.db-error{margin-top:8px;color:var(--red);font-size:.8rem}
+#liveKeyModal{position:fixed;inset:0;background:#000a;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.db-modal{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:16px}
+.db-modal h3{margin-top:0}
+.db-modal a{color:var(--blue)}
+#liveKeyInput{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font-size:16px}
+@media(prefers-color-scheme:light){.db-correct{color:#126b43}.db-error{color:#b42338}.db-modal a{color:#1256a0}}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -407,12 +464,13 @@ const CUSTOM_KEY='air5000_custom_filters_v1';
 const ERR_KEY='arena_error_tags_v1';
 const CONF_KEY='arena_conf_v1';
 const VAULT_KEY='arena_vault_v1';
+const DOUBTS_KEY='air5000_doubts_v1';
 
 // ---------- Resilient ArenaStorage (localStorage + IndexedDB mirror + corruption recovery) ----------
 const ArenaStorage=(function(){
   const DB_NAME='air5000_arena_db';
   const STORE='kv';
-  const MIRROR_KEYS=[KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY];
+  const MIRROR_KEYS=[KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY,DOUBTS_KEY];
   let dbPromise=null;
   let idbOk=false;
   function openDB(){
@@ -483,6 +541,12 @@ const ArenaStorage=(function(){
         if(!lsRaw){
           try{localStorage.setItem(k,JSON.stringify(rec.v))}catch(e){}
           restored=true;
+        }else if(k===DOUBTS_KEY){
+          const lsObj=safeParse(lsRaw,null,k);
+          if(!lsObj){
+            try{localStorage.setItem(k,JSON.stringify(rec.v))}catch(e){}
+            restored=true;
+          }
         }else if(k===KEY){
           const lsObj=safeParse(lsRaw,null,k);
           const realSeen=o=>Object.values((o&&o.seen)||{}).filter(v=>v&&!v.seed).length;
@@ -1041,6 +1105,7 @@ function toggleBookmark(id){if(!id)return;if(S.bookmarks[id])delete S.bookmarks[
 
 function finish(){
   const m=S.current;if(!m||m.done)return;
+  captureMatchDoubts();
   const n=m.ids.length,c=m.ans.filter(a=>a&&a.ok).length;
   const targetWins=Math.ceil(n*0.5);
   const win=c>=targetWins;
@@ -1576,7 +1641,7 @@ function reviewMatch(m){
   h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
   if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
   h+=renderTwists(q);
-  h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
+  h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved to My Doubts · also sent when you tap Send Results</div></div>';
   h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<m.ids.length-1?'<button type="button" class="btn" id="next">Next question ▶</button>':'<button type="button" class="btn" id="backResults">Back to results 🏁</button>')+'</div></div>';
   return h;
 }
@@ -1982,7 +2047,8 @@ function confidenceCard(){
 }
 function exportProgressJSON(){
   S.lastBackupAt=Date.now();save();
-  const payload={schema:'air5000_backup_v1',exportedAt:new Date().toISOString(),state:S,custom:CF,err:ERR,conf:CONF,vault:VAULT};
+  captureMatchDoubts();doubtRefreshLocal();
+  const payload={schema:'air5000_backup_v1',exportedAt:new Date().toISOString(),state:S,custom:CF,err:ERR,conf:CONF,vault:VAULT,doubts:DOUBTS,air5000_doubts_v1:DOUBTS};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -2024,6 +2090,18 @@ function importProgressJSON(file){
         S.current=null;S.tab='lobby';
       }
       seedSeen();initMastery();
+      if(Array.isArray(data.doubts)||Array.isArray(data.air5000_doubts_v1)){
+        DOUBTS=normalizeDoubts(Array.isArray(data.doubts)?data.doubts:data.air5000_doubts_v1);
+        DOUBTS.forEach(d=>{if(!d.feedId&&d.qid)S.notes[d.qid]=d.doubt});
+      }else{
+        // Older backups stored doubts only as question notes.
+        doubtRefreshLocal();
+        Object.keys(S.notes).forEach(id=>{
+          const v=S.notes[id];
+          if(typeof v==='string'&&v.trim())upsertDoubt(id,v,false);
+        });
+      }
+      migrateNotesToDoubts();saveDoubts();DOUBT_VIEW=null;
       if(!Array.isArray(S.prepProof))delete S.prepProof;
       prepEnsureLedger();
       save();saveCustom();lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);
@@ -2039,7 +2117,7 @@ function backupCard(compact){
     '<p class="mut small">'+idbTxt+' · Auto-recovers if iOS clears Safari storage · Last JSON backup: <b>'+esc(last)+'</b></p>'+
     '<div class="bkpbar"><button type="button" class="btn alt" id="exportBackup">⬇ Export Progress JSON</button>'+
     '<button type="button" class="btn alt" id="importBackupBtn">⬆ Import Progress JSON</button>'+
-    '<input type="file" id="importBackupFile" accept="application/json,.json" style="display:none"></div></div>';
+    '<input type="file" id="importBackupFile" accept="application/json,.json" style="display:none"></div><div class="db-toolbar">'+liveKeyButton()+'</div></div>';
 }
 function featureSummaryText(m){
   const s=neetScore(m);const cb=matchConfBreakdown(m);const eb=matchErrBreakdown(m);
@@ -2300,7 +2378,9 @@ function computeObjectivePrep(){
   const subs={};
   Object.keys(NEET_WEIGHTS).forEach(s=>{
     const w=NEET_WEIGHTS[s],b=base[s]||{},g=Array.isArray(game[s])?game[s]:[0,0];
-    subs[s]={s,w,attempted:hasBase?Math.max(0,prepNum(b.attempts))+Math.max(0,prepNum(g[1])):0,
+    subs[s]={s,w,baseN:hasBase?Math.max(0,prepNum(b.attempts)):0,
+      baseC:hasBase?Math.min(Math.max(0,prepNum(b.attempts)),Math.max(0,prepNum(b.correct))):0,
+      attempted:hasBase?Math.max(0,prepNum(b.attempts))+Math.max(0,prepNum(g[1])):0,
       correct:hasBase?Math.max(0,prepNum(b.correct))+Math.max(0,prepNum(g[0])):0,
       unique:0,target:Math.max(15,Math.round(w*12))};
   });
@@ -2317,12 +2397,24 @@ function computeObjectivePrep(){
       row.attempted+=Math.max(0,src.n);row.correct+=Math.max(0,Math.min(src.n,src.r));
     }
   });
-  const priorN=25,priorAcc=.42,benchmark=580/800;
+  const priorN=45,priorAcc=.42,benchmark=580/800;
   let shrunkNetRatio=0,p2_coverage=0,unique=0,target=0,remaining=0,attempted=0,correct=0;
   const subjects=Object.keys(subs).map(s=>{
     const x=subs[s];
     x.correct=Math.min(x.correct,x.attempted);
-    x.shrunkAcc=(x.correct+priorN*priorAcc)/(x.attempted+priorN);
+    if(hasBase){
+      // Historical practice establishes the baseline. New Arena answers update it gradually,
+      // relative to the amount of practice required across the full preparation target.
+      // Retain the historical baseline already calculated from earlier practice.
+      const historicalPriorN=25;
+      const baseAcc=(x.baseC+historicalPriorN*priorAcc)/(x.baseN+historicalPriorN);
+      const newN=Math.max(0,x.attempted-x.baseN);
+      const newC=Math.max(0,Math.min(newN,x.correct-x.baseC));
+      const stability=Math.max(x.baseN+priorN,4800*x.w/200);
+      x.shrunkAcc=(baseAcc*stability+newC)/(stability+newN);
+    }else{
+      x.shrunkAcc=(x.correct+priorN*priorAcc)/(x.attempted+priorN);
+    }
     x.netRatio=Math.max(0,1.25*x.shrunkAcc-.25);
     x.coverage=Math.min(1,x.unique/x.target);
     x.remaining=Math.max(0,x.target-x.unique);
@@ -2340,7 +2432,7 @@ function computeObjectivePrep(){
   let timedQCompleted=0,timedNet=0,timedMax=0;
   timed.forEach(x=>{timedQCompleted+=Math.max(0,prepNum(x.timedQ));timedNet+=prepNum(x.net);timedMax+=4*prepNum(x.n)});
   const timedNetRatio=timedMax?timedNet/timedMax:0;
-  const p3_timed=timed.length?prepClamp(.5*Math.min(1,timedQCompleted/360)+.5*prepClamp(timedNetRatio/benchmark)*Math.min(1,timedQCompleted/100)):0;
+  const p3_timed=timed.length?prepClamp(.5*Math.min(1,timedQCompleted/360)+.5*prepClamp(timedNetRatio/benchmark)*Math.min(1,timedQCompleted/360)):0;
 
   const grands=records.filter(x=>x.kind==='grandmock'&&prepNum(x.n)===200&&prepNum(x.att)>0);
   const grandMocksDone=grands.length;
@@ -2348,9 +2440,10 @@ function computeObjectivePrep(){
   const avgMockScore=recentGrands.length?recentGrands.reduce((a,x)=>a+prepNum(x.net),0)/recentGrands.length:0;
   const p4_mocks=grandMocksDone?prepClamp(.4*Math.min(1,grandMocksDone/3)+.6*prepClamp(avgMockScore/580)):0;
 
-  const prepPct=Math.round(100*(.35*p1_netScore+.30*p2_coverage+.20*p3_timed+.15*p4_mocks));
-  const untimedPenalty=.15*(1-.6*p3_timed-.4*p4_mocks);
-  const honestScore800=Math.round(shrunkNetRatio*800*(1-untimedPenalty));
+  const prepPct=Math.round(1000*(.35*p1_netScore+.30*p2_coverage+.20*p3_timed+.15*p4_mocks))/10;
+  const timedScoreProof=prepClamp(timedQCompleted/1440);
+  const untimedPenalty=.15*(1-.6*timedScoreProof-.4*p4_mocks);
+  const honestScore800=Math.round(shrunkNetRatio*8000*(1-untimedPenalty))/10;
   let tier,cls;
   if(prepPct<35){tier='Early Foundation';cls='rt-need'}
   else if(prepPct<55){tier='Building Base';cls='rt-bord'}
@@ -2413,35 +2506,36 @@ function prepLevelCard(analysis){
     ['p3','Timed / 36-Q',p.p3_timed,20,p.timedBlocks?p.timedBlocks+' done · '+fmt(p.timedQCompleted)+'/360 Qs':'0 done · 0/360 Qs'],
     ['p4','200-Q Mocks',p.p4_mocks,15,p.grandMocksDone?p.grandMocksDone+' done · avg '+Math.round(p.avgMockScore)+'/800':'0 done · 3 target']
   ];
-  const pillarHTML='<div class="pl-pillars">'+pillars.map(x=>'<div class="pl-pillar" data-pillar="'+x[0]+'"><div class="pl-pillarhead"><b>'+x[1]+'</b><span>'+Math.round(x[2]*100)+'%</span></div>'+
-    '<div class="pl-mini" role="progressbar" aria-label="'+x[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(x[2]*100)+'"><i style="width:'+f(x[2]*100)+'%"></i></div>'+
+  const pillarHTML='<div class="pl-pillars">'+pillars.map(x=>'<div class="pl-pillar" data-pillar="'+x[0]+'"><div class="pl-pillarhead"><b>'+x[1]+'</b><span>'+(x[2]*100).toFixed(1)+'%</span></div>'+
+    '<div class="pl-mini" role="progressbar" aria-label="'+x[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(x[2]*100).toFixed(1)+'"><i style="width:'+f(x[2]*100)+'%"></i></div>'+
     '<div class="pl-sub">'+x[4]+(analysis?' · weight '+x[3]+'%':'')+'</div></div>').join('')+'</div>';
 
   let h='<section class="card pl-card" id="'+id('prepLevelCard')+'" aria-label="AIR 5000 Prep-Level">'+
     '<div class="pl-head"><h3>📈 AIR 5000 Prep-Level</h3>'+pill+'</div>'+
-    '<div class="pl-nums"><div><div class="pl-k">Prep Level</div><div class="pl-big" id="'+id('prepPct')+'">'+pct+'%</div><div class="pl-sub">of AIR 5000 Readiness</div></div>'+
-    '<div class="pl-right"><div class="pl-k">Honest Est. NEET Score</div><div class="pl-big" id="'+id('prepScore')+'">'+p.honestScore800+'<span class="pl-den"> / 800</span></div><div class="pl-sub"><b class="pl-legend">580–600 / 800</b><br>AIR 5000 target</div></div></div>'+
-    '<div class="pl-progresswrap"><svg class="pl-progress" id="'+id('prepProgress')+'" viewBox="0 0 1000 18" preserveAspectRatio="none" role="img" aria-label="Prep progress '+pct+'% of 100% AIR 5000 Ready">'+
+    '<div class="pl-nums"><div><div class="pl-k">Prep Level</div><div class="pl-big" id="'+id('prepPct')+'">'+pct.toFixed(1)+'%</div><div class="pl-sub">of AIR 5000 Readiness</div></div>'+
+    '<div class="pl-right"><div class="pl-k">Honest Est. NEET Score</div><div class="pl-big" id="'+id('prepScore')+'">'+p.honestScore800.toFixed(1)+'<span class="pl-den"> / 800</span></div><div class="pl-sub"><b class="pl-legend">580–600 / 800</b><br>AIR 5000 target</div></div></div>'+
+    '<div class="pl-progresswrap"><svg class="pl-progress" id="'+id('prepProgress')+'" viewBox="0 0 1000 18" preserveAspectRatio="none" role="img" aria-label="Prep progress '+pct.toFixed(1)+'% of 100% AIR 5000 Ready">'+
       '<rect class="pl-track" x="0" y="4" width="1000" height="10" rx="5"/>'+
       '<rect class="pl-fill'+(pct>=90?' good':'')+'" x="0" y="4" width="'+f(pct*10)+'" height="10" rx="3"/></svg>'+
-      '<div class="pl-scale"><span class="pl-zero">0%</span><span class="pl-hundred">100% AIR 5000 Ready</span></div></div>'+
-    '<div class="pl-gap" id="'+id('prepGap')+'"><b>'+(100-pct)+'% work remaining</b><span>'+fmt(p.remaining)+' unique Qs still needed across subjects</span></div>'+
+      '<div class="pl-scale"><span class="pl-zero">'+pct.toFixed(1)+'% complete</span><span class="pl-hundred">100% AIR 5000 Ready</span></div></div>'+
+    '<div class="pl-gap" id="'+id('prepGap')+'"><b>'+(100-pct).toFixed(1)+'% work remaining</b><span>'+fmt(p.remaining)+' unique Qs still needed across subjects</span></div>'+
     penaltyPill+pillarHTML+
     '<div class="pl-trendhead"><span>'+trendLabel+'</span><span class="pl-legend">┄ 72.5% net target</span></div>'+
     '<div class="pl-chart">'+chart+overlay+'</div>'+
-    '<div class="pl-foot"><span class="pl-sub">'+(pts.length?'Min '+Math.round(minV)+'% · Max '+Math.round(maxV)+'%':'Complete a set to start your trend')+'</span>'+
+    '<div class="pl-foot"><span class="pl-sub">'+(pts.length?'Min '+minV.toFixed(1)+'% · Max '+maxV.toFixed(1)+'%':'Complete a set to start your trend')+'</span>'+
       (analysis?'':'<button type="button" class="pl-link" data-tab="stats" id="prepFullAnalysis">Full Analysis →</button>')+'</div>';
 
   if(analysis){
     h+='<details class="pl-details"><summary>How this is calculated · subject-by-subject work remaining</summary>'+
-      '<p class="pl-sub">Prep Level = 35% net score + 30% coverage + 20% timed practice + 15% Grand Mocks. Each subject starts with 25 prior attempts at 42% accuracy, so a few correct answers cannot prove mastery. Net score uses +4 for correct and −1 for wrong answers; the benchmark is 580/800 (72.5%).</p>'+
+      '<p class="pl-sub">Prep Level = 35% net score + 30% coverage + 20% timed practice + 15% Grand Mocks. Your historical baseline is retained from the previous assessment (25 prior attempts per subject at 42% accuracy). New Arena answers use stronger smoothing, with at least 45 prior attempts per subject and additional weight based on the full preparation target. Net score uses +4 for correct and −1 for wrong answers; the benchmark is 580/800 (72.5%).</p>'+
       '<p class="pl-sub">Accuracy combines your historical subject results with every answer recorded in Arena. The individually saved historical questions are mostly previous misses, so they count toward unique coverage but are not used alone to estimate accuracy.</p>'+
       '<p class="pl-sub">Coverage target = 12 unique questions per blueprint question (minimum 15 per subject), totaling '+fmt(p.target)+'. Timed proof needs 360 answered timed questions; mock proof needs 3 completed 200-question Grand Mocks. Mock score uses the average of your latest 3.</p>'+
-      '<p class="pl-sub">Estimated score = '+Math.round(p.shrunkNetRatio*800)+' before the '+penaltyTxt+'% untimed/stamina penalty. The penalty starts at 15% and falls to 0% as timed and Grand Mock proof is completed. This is a study estimate, not a guaranteed exam score.</p>'+
+      '<p class="pl-sub">Estimated score = '+(p.shrunkNetRatio*800).toFixed(1)+' before the '+penaltyTxt+'% untimed/stamina penalty. The penalty starts at 15% and falls gradually to 0% as timed practice (up to 1,440 questions) and Grand Mock proof are completed. This is a study estimate, not a guaranteed exam score.</p>'+
       '<table class="pl-table"><thead><tr><th>Subject</th><th>Unique / target</th><th>Remaining</th><th>Adjusted net</th></tr></thead><tbody>'+
-      p.subjects.map(x=>'<tr><td>'+esc(x.s)+'</td><td>'+x.unique+' / '+x.target+'</td><td>'+x.remaining+'</td><td>'+Math.round(x.netRatio*100)+'%</td></tr>').join('')+
+      p.subjects.map(x=>'<tr><td>'+esc(x.s)+'</td><td>'+x.unique+' / '+x.target+'</td><td>'+x.remaining+'</td><td>'+(x.netRatio*100).toFixed(1)+'%</td></tr>').join('')+
       '</tbody></table></details>';
   }
+  h+='<div class="pl-source">Based on your logged practice performance so far — not an old exam score</div>';
   return h+'</section>';
 }
 // ===================== end objective preparation model =====================
@@ -2473,6 +2567,7 @@ function lobby(){
   let h=extraTopbar();
   h+=modeSelector('top');
   if(!IS_EXTRA)h+=prepLevelCard()+essentialCard();
+  h+=doubtsLobbyCard();
   if(window.SHARD_ERRORS&&window.SHARD_ERRORS.length){
     h+='<div class="card" style="border-color:var(--bad);background:rgba(255,95,126,.12)"><h3 style="color:var(--bad)">⚠️ Some QBank Shards Failed to Load</h3><p class="small">Missing: <b>'+esc(window.SHARD_ERRORS.join(', '))+'</b>. Check connection and retry.</p><button type="button" class="btn alt" onclick="location.reload()">↻ Retry Loading Bank</button></div>';
   }
@@ -2631,7 +2726,7 @@ function match(){
     h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
-    h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
+    h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved to My Doubts · also sent when you tap Send Results</div></div>';
     h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+'<button type="button" class="btn" id="next">'+(m.idx<m.ids.length-1?'Next question ▶':'Finish match 🏁')+'</button></div></div>';
   }
   return h;
@@ -2672,7 +2767,7 @@ function result(){
   const rPct=r.n?Math.round(100*r.c/r.n):0;
   const overallPrep=computeObjectivePrep();
   let h=extraTopbar()+lane(m)+'<div class="card" style="text-align:center"><div class="big '+(r.win?'victory':'defeat')+'">'+(r.mvp?'MVP · VICTORY':r.win?'VICTORY · TOWER DEFEATED':'DEFEAT')+'</div><div class="mut">'+MODES[m.mode].n+' · '+r.c+'/'+r.n+' correct ('+rPct+'% · Tower Victory ≥ '+r.targetWins+'/'+r.n+')</div>'+
-  '<div><span class="rtier '+overallPrep.cls+'">🎯 Overall Prep Level: '+overallPrep.prepPct+'% · '+overallPrep.tier+'</span></div>'+
+  '<div><span class="rtier '+overallPrep.cls+'">🎯 Overall Prep Level: '+overallPrep.prepPct.toFixed(1)+'% · '+overallPrep.tier+'</span></div>'+
   (r.win&&rPct<72?'<div class="mut small" style="margin-top:4px">Tower cleared (≥50% game rule). A game win alone does not establish AIR 5000 readiness.</div>':'')+
   '<div class="row wrap" style="margin-top:10px"><div class="stat"><b>'+(r.ds>0?'+':'')+r.ds+' ★</b><span class="mut small">'+(r.shield?'Shield saved star':'Stars')+'</span></div><div class="stat"><b>'+(r.dt>=0?'+':'')+r.dt+' 🏆</b><span class="mut small">Trophies</span></div><div class="stat"><b>+'+r.coins+' 🪙</b><span class="mut small">Coins</span></div></div>'+
   '<p>'+(r.rb!==r.ra?'Rank: '+r.rb+' → <b class="gold">'+r.ra+'</b>':'Rank: '+r.ra)+' · +'+r.xp+' XP'+(r.lvUp?' · <b class="gold">Level up!</b>':'')+'</p>'+
@@ -2681,12 +2776,11 @@ function result(){
   if(m.sealed)h+=sealedResultExtras(m);
   else h+='<button type="button" class="btn cy" id="reviewSection" style="text-align:center">🔍 Review question by question<span class="sub">Re-open explanations &amp; tag why you missed each one</span></button>';
   h+=debriefCard(m);
+  h+=setDoubtsCard(m);
 
   h+='<div class="card"><h3>Match review</h3>'+m.ids.map((id,i)=>{const q=QM[id],a=m.ans[i];const et=a&&!a.ok?errTagOf(id):(!a&&m.sealed?errTagOf(id):null);return'<div class="lb"><span class="n">'+(a?(a.ok?'✔':'✖'):'—')+'</span><span class="nm small">'+esc(q.s)+' – '+esc((q.t||q.q).slice(0,90))+(et?' <span class="pill w">'+ERR_LABEL[et]+'</span>':'')+'</span><button type="button" class="bmbtn" data-review="'+i+'">Review</button></div>'}).join('')+'</div>';
 
   const dn=m.ids.filter(id=>(S.notes[id]||'').trim());
-  if(dn.length)h+='<div class="card"><h3>💬 Your doubts ('+dn.length+')</h3>'+dn.map(id=>'<p class="small"><b>Q'+(m.ids.indexOf(id)+1)+'</b> '+esc(S.notes[id])+'</p>').join('')+'</div>';
-
   h+='<div class="card" id="endsend"><h3>📤 Send your results &amp; doubts to Grok Bot</h3><p class="mut small escore">'+r.c+'/'+r.n+' correct · '+dn.length+' doubt(s) saved.</p>'+
     '<button type="button" class="esbtn pri" data-gact="send-all">📤 Send results &amp; doubts<span class="sub">Compact send — auto-copies to clipboard if server is slow</span></button>'+
     '<p class="privnote" id="privNote">🔒 Sends this set’s score, question-by-question results, error/confidence summary, and doubts to your study email via FormSubmit; your full history stays local on this device.</p>'+
@@ -2791,12 +2885,687 @@ function stats(){
   return h;
 }
 
-const TABS=[['lobby','🏟️','Lobby'],['match','⚔️','Match'],['board','🏆','Rivals'],['pass','🎖️','Pass'],['stats','📊','Analysis']];
+// ===================== My Doubts =====================
+let DOUBTS=normalizeDoubts(ArenaStorage.lsRead(DOUBTS_KEY,[]));
+let DOUBT_FEED=[];
+let DOUBT_FILTER='all';
+let DOUBT_VIEW=null;
+let DOUBT_FEED_LOADING=null;
+
+function doubtTime(v,fallback){
+  const n=typeof v==='number'?v:Date.parse(v||'');
+  return Number.isFinite(n)?new Date(n).toISOString():fallback;
+}
+function normalizeDoubts(raw){
+  const list=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.items)?raw.items:[]);
+  const out=[],seen=new Set();
+  list.forEach(d=>{
+    if(!d||typeof d!=='object'||Array.isArray(d))return;
+    const doubt=typeof d.doubt==='string'?d.doubt:'';
+    if(!doubt.trim())return;
+    const qid=d.qid==null?'':String(d.qid);
+    const id=String(d.id||('doubt-'+qid));
+    if(!id||seen.has(id))return;
+    seen.add(id);
+    const createdAt=doubtTime(d.createdAt,new Date().toISOString());
+    const item={id,qid,s:String(d.s||''),t:String(d.t||''),q:String(d.q||'').slice(0,240),doubt,
+      createdAt,updatedAt:doubtTime(d.updatedAt,createdAt),
+      status:['pending','answered','resolved'].includes(d.status)?d.status:'pending'};
+    if(d.feedId)item.feedId=String(d.feedId);
+    if(typeof d.liveAnswer==='string'&&d.liveAnswer.trim()){
+      item.liveAnswer=d.liveAnswer;
+      item.liveAnswerAt=doubtTime(d.liveAnswerAt,item.updatedAt);
+    }
+    out.push(item);
+  });
+  return out;
+}
+function doubtPlain(v){
+  const el=document.createElement('div');
+  el.innerHTML=String(v==null?'':v);
+  el.querySelectorAll('script,style').forEach(x=>x.remove());
+  return (el.textContent||'').replace(/\s+/g,' ').trim();
+}
+function doubtNorm(v){return String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function doubtHas(text,word){
+  const t=doubtNorm(text),w=doubtNorm(word);
+  return !!w&&(' '+t+' ').includes(' '+w+' ');
+}
+function doubtMatch(d){
+  if(d.feedId){const f=DOUBT_FEED.find(x=>x.id===d.feedId);if(f)return f}
+  const byId=DOUBT_FEED.find(f=>d.qid&&(f.qid===d.qid||(f.qids||[]).includes(d.qid)));
+  if(byId)return byId;
+  const topic=doubtNorm(d.t);
+  const byTopic=DOUBT_FEED.find(f=>topic&&[f.t].concat(f.topics||[]).some(t=>doubtNorm(t)===topic));
+  if(byTopic)return byTopic;
+  return DOUBT_FEED.find(f=>(f.keywords||[]).some(k=>doubtHas(d.doubt,k)))||null;
+}
+function doubtStatus(d,f){
+  if(d.status==='resolved')return 'resolved';
+  return f||d.liveAnswer?'answered':'pending';
+}
+function doubtRefreshLocal(){
+  try{
+    const raw=localStorage.getItem(DOUBTS_KEY);
+    if(raw!==null)DOUBTS=normalizeDoubts(ArenaStorage.safeParse(raw,[],DOUBTS_KEY));
+  }catch(e){}
+}
+function saveDoubts(){
+  ArenaStorage.write(DOUBTS_KEY,DOUBTS);
+  updateDoubtBadges();
+}
+function upsertDoubt(qid,value,persist=true){
+  const text=String(value==null?'':value);
+  const id='doubt-'+qid;
+  let idx=DOUBTS.findIndex(d=>d.id===id);
+  if(idx<0)idx=DOUBTS.findIndex(d=>d.qid===String(qid)&&!d.feedId);
+  if(!text.trim()){
+    if(idx<0)return false;
+    DOUBTS.splice(idx,1);
+    if(persist)saveDoubts();
+    return true;
+  }
+  const q=QM[qid]||{},now=new Date().toISOString();
+  let changed=false;
+  if(idx>=0){
+    const d=DOUBTS[idx];
+    if(d.doubt!==text){
+      d.doubt=text;d.updatedAt=now;d.status='pending';delete d.liveAnswer;delete d.liveAnswerAt;changed=true;
+    }
+    if(q.s&&!d.s){d.s=String(q.s);changed=true}
+    if(q.t&&!d.t){d.t=String(q.t);changed=true}
+    if(q.q&&!d.q){d.q=doubtPlain(q.q).slice(0,240);changed=true}
+    const st=doubtStatus(d,doubtMatch(d));
+    if(d.status!==st){d.status=st;changed=true}
+  }else{
+    const d={id,qid:String(qid),s:String(q.s||''),t:String(q.t||''),q:doubtPlain(q.q||'').slice(0,240),
+      doubt:text,createdAt:now,updatedAt:now,status:'pending'};
+    d.status=doubtStatus(d,doubtMatch(d));
+    DOUBTS.push(d);changed=true;
+  }
+  if(changed&&persist)saveDoubts();
+  return changed;
+}
+function captureMatchDoubts(){
+  if(!arenaBooted)return;
+  doubtRefreshLocal();
+  const m=S.current;let changed=false;
+  if(m&&Array.isArray(m.ids))m.ids.forEach(id=>{
+    const v=S.notes&&S.notes[id];
+    if(typeof v==='string'&&v.trim())changed=upsertDoubt(id,v,false)||changed;
+  });
+  if(changed)saveDoubts();
+}
+function migrateNotesToDoubts(){
+  let changed=false;
+  Object.keys(S.notes||{}).forEach(id=>{
+    const v=S.notes[id];
+    if(typeof v!=='string'||!v.trim())return;
+    if(!DOUBTS.some(d=>d.qid===id&&!d.feedId))changed=upsertDoubt(id,v,false)||changed;
+  });
+  DOUBTS.forEach(d=>{
+    const st=doubtStatus(d,doubtMatch(d));
+    if(d.status!==st){d.status=st;changed=true}
+    if(!d.feedId&&d.qid&&QM[d.qid]&&(!S.notes[d.qid]||!String(S.notes[d.qid]).trim())){
+      // Restore the question's text box from the dedicated doubt store.
+      S.notes[d.qid]=d.doubt;
+    }
+  });
+  if(changed)saveDoubts();
+}
+function allDoubts(){
+  const used=new Set();
+  const out=DOUBTS.map(d=>{
+    const f=doubtMatch(d);if(f)used.add(f.id);
+    return Object.assign({},d,{feed:f,status:doubtStatus(d,f)});
+  });
+  DOUBT_FEED.forEach(f=>{
+    if(used.has(f.id))return;
+    const q=QM[f.qid]||{};
+    out.push({id:f.id,qid:f.qid||'',s:f.s||q.s||'',t:f.t||q.t||'',q:doubtPlain(q.q||'').slice(0,240),
+      doubt:f.doubt||f.t||'',createdAt:f.createdAt||f.answeredAt||'',updatedAt:f.answeredAt||f.createdAt||'',
+      status:'answered',feed:f,feedId:f.id,preloaded:true});
+  });
+  return out.sort((a,b)=>(Date.parse(b.updatedAt)||0)-(Date.parse(a.updatedAt)||0));
+}
+function doubtCounts(){
+  const c={all:0,pending:0,answered:0,resolved:0};
+  allDoubts().forEach(d=>{c.all++;c[d.status]++});
+  return c;
+}
+function doubtBadge(){
+  const c=doubtCounts();
+  if(!c.all)return '';
+  const n=c.pending||c.answered;
+  return '<em class="db-navbadge'+(c.pending?' pending':'')+'" aria-label="'+c.pending+' pending, '+c.answered+' answered">'+n+'</em>';
+}
+function updateDoubtBadges(){
+  const b=document.querySelector('#tabs [data-tab="doubts"]');
+  if(b){
+    const old=b.querySelector('.db-navbadge');if(old)old.remove();
+    b.insertAdjacentHTML('beforeend',doubtBadge());
+  }
+  const l=document.getElementById('lobbyDoubtCounts');
+  if(l){const c=doubtCounts();l.textContent=c.pending+' pending · '+c.answered+' answered'+(c.resolved?' · '+c.resolved+' resolved':'')}
+}
+function doubtAsset(src){
+  if(typeof src!=='string')return '';
+  if(/^img\/[A-Za-z0-9_./-]+$/.test(src)&&!src.includes('..'))return (IS_EXTRA?'../':'')+src;
+  return '';
+}
+function doubtSafeHTML(html){
+  const tpl=document.createElement('template');
+  tpl.innerHTML=String(html||'');
+  const allowed=new Set(['P','H3','H4','H5','UL','OL','LI','B','STRONG','I','EM','U','BR','TABLE','THEAD','TBODY','TR','TH','TD','DIV','SPAN','SUB','SUP','FIGURE','FIGCAPTION','IMG']);
+  const walk=node=>{
+    [...node.childNodes].forEach(ch=>{
+      if(ch.nodeType===3)return;
+      if(ch.nodeType!==1){ch.remove();return}
+      if(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH'].includes(ch.tagName)){ch.remove();return}
+      walk(ch);
+      if(!allowed.has(ch.tagName)){ch.replaceWith(...ch.childNodes);return}
+      [...ch.attributes].forEach(a=>{
+        const keep=(ch.tagName==='IMG'&&(a.name==='src'||a.name==='alt'))||
+          (a.name==='class'&&a.value==='db-tablewrap')||
+          ((ch.tagName==='TD'||ch.tagName==='TH')&&(a.name==='colspan'||a.name==='rowspan'));
+        if(!keep)ch.removeAttribute(a.name);
+      });
+      if(ch.tagName==='IMG'){
+        const src=doubtAsset(ch.getAttribute('src'));
+        if(src)ch.setAttribute('src',src);else ch.remove();
+      }
+    });
+  };
+  walk(tpl.content);
+  return tpl.innerHTML;
+}
+function loadDoubtFeed(force){
+  if(DOUBT_FEED_LOADING)return DOUBT_FEED_LOADING;
+  const url=(IS_EXTRA?'../':'./')+'doubts_resolved.json?t='+Date.now();
+  DOUBT_FEED_LOADING=fetch(url,{cache:'no-store'}).then(r=>{
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(data=>{
+    const list=Array.isArray(data)?data:(data&&Array.isArray(data.doubts)?data.doubts:[]);
+    DOUBT_FEED=list.filter(f=>f&&typeof f==='object'&&f.id&&typeof f.answer==='string'&&f.answer.trim()).map(f=>Object.assign({},f,{
+      id:String(f.id),qid:f.qid==null?'':String(f.qid),
+      qids:Array.isArray(f.qids)?f.qids.map(String):[],
+      topics:Array.isArray(f.topics)?f.topics.map(String):[],
+      keywords:Array.isArray(f.keywords)?f.keywords.map(String):[],
+      imgs:Array.isArray(f.imgs)?f.imgs:[]
+    }));
+    if(arenaBooted){
+      doubtRefreshLocal();
+      let changed=false;
+      DOUBTS.forEach(d=>{const st=doubtStatus(d,doubtMatch(d));if(d.status!==st){d.status=st;changed=true}});
+      if(changed)saveDoubts();
+      if(S.tab==='lobby'||S.tab==='doubts'){
+        const y=window.scrollY;render();window.scrollTo(0,y);
+      }else refreshDoubtPanels();
+      scheduleAutoSolve();
+    }
+    return true;
+  }).catch(()=>{ /* Keep locally saved doubts and any previously loaded answers. */ return false; })
+    .finally(()=>{DOUBT_FEED_LOADING=null});
+  return DOUBT_FEED_LOADING;
+}
+function doubtDate(v){
+  const n=Date.parse(v||'');
+  if(!Number.isFinite(n))return '';
+  return new Date(n).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' IST';
+}
+function doubtsLobbyCard(){
+  const c=doubtCounts();
+  return '<section class="card db-lobby" id="lobbyDoubts"><div><h3>💬 My Doubts</h3><div class="mut small" id="lobbyDoubtCounts">'+
+    c.pending+' pending · '+c.answered+' answered'+(c.resolved?' · '+c.resolved+' resolved':'')+
+    '</div></div><button type="button" class="db-btn" data-tab="doubts">Open My Doubts →</button></section>';
+}
+function doubtTestLocked(){
+  const m=S.current;
+  return !!(m&&!m.done&&(m.sealed&&!m.unsealed||m.testMode));
+}
+function doubtQuestionView(){
+  const d=allDoubts().find(x=>x.id===DOUBT_VIEW);
+  const q=d&&QM[d.qid];
+  if(!q){DOUBT_VIEW=null;return null}
+  let h='<section class="card db-card" id="doubtQuestion"><button type="button" class="db-btn" data-doubt-act="back">← Back to My Doubts</button>'+
+    '<div class="db-meta"><span class="pill">'+esc(q.s)+'</span><span class="db-topic">'+esc(q.t||'')+'</span></div>'+
+    '<div class="stem" style="margin-top:10px">'+esc(q.q)+'</div>';
+  const src=imgSrc(q.img);
+  if(src)h+='<div class="qimg"><img src="'+esc(src)+'" alt="Question image"></div>';
+  else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
+  const m=S.current;
+  const activeIdx=m&&!m.done&&Array.isArray(m.ids)?m.ids.indexOf(q.id):-1;
+  const hidden=doubtTestLocked()||(activeIdx>=0&&!m.ans[activeIdx]);
+  (q.o||[]).forEach((o,i)=>{
+    h+='<button type="button" class="opt '+(!hidden&&i===q.a?'ok':'')+'" disabled><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(o)+'</span></button>';
+  });
+  if(hidden)h+='<p class="mut small">The answer is hidden until you answer this question or finish the active test.</p>';
+  else h+='<h3>Explanation</h3><div class="expl">'+explanationHTML({perm:{[q.id]:(q.o||[]).map((_,i)=>i)}},q)+'</div>';
+  return h+'<button type="button" class="db-btn" data-doubt-act="back">← Back to My Doubts</button></section>';
+}
+function doubtsView(){
+  if(DOUBT_VIEW){const v=doubtQuestionView();if(v)return v}
+  const list=allDoubts(),c=doubtCounts();
+  const locked=doubtTestLocked();
+  let h='<section class="card db-head"><div class="db-toolbar">'+liveKeyButton()+'</div><div class="db-title"><h2>💬 My Doubts</h2><button type="button" class="db-btn" data-doubt-act="refresh">↻ Refresh</button></div>'+
+    '<p class="mut small">Every doubt you type during a question is saved here automatically. Send your doubts to Grok Bot to receive an answer; published answers appear here when you are online.</p>'+
+    '<div class="db-filters" role="group" aria-label="Filter doubts">'+
+    ['all','pending','answered','resolved'].map(f=>'<button type="button" class="db-filter'+(DOUBT_FILTER===f?' on':'')+'" data-doubt-filter="'+f+'" aria-pressed="'+(DOUBT_FILTER===f)+'">'+
+      f.charAt(0).toUpperCase()+f.slice(1)+' <span>'+c[f]+'</span></button>').join('')+'</div></section>';
+  if(locked)h+='<div class="card mut small">Answers are hidden while your test is in progress. Finish the test to review them.</div>';
+  const shown=list.filter(d=>DOUBT_FILTER==='all'||d.status===DOUBT_FILTER);
+  if(!shown.length)h+='<div class="card mut small" id="doubtsEmpty">'+(DOUBT_FILTER==='all'?'No doubts saved yet. Type a doubt below a question explanation to save it here.':'No '+DOUBT_FILTER+' doubts.')+'</div>';
+  shown.forEach(d=>{
+    const f=d.feed,label=d.status.charAt(0).toUpperCase()+d.status.slice(1);
+    h+='<article class="card db-card" data-doubt-id="'+esc(d.id)+'"><div class="db-meta"><span class="pill">'+esc(d.s||'General')+'</span><span class="db-status '+d.status+'">'+label+'</span></div>'+
+      '<h3 class="db-topic">'+esc(d.t||'Question doubt')+'</h3>'+
+      (d.q&&!locked?'<div class="db-stem">'+esc(d.q)+'</div>':'')+
+      '<div class="db-user"><div class="db-label">Your doubt</div>'+esc(d.doubt)+'</div>'+
+      '<div class="db-time">'+esc(doubtDate(d.updatedAt||d.createdAt))+'</div>';
+    if(!locked){
+      if(f)h+=feedAnswerHTML(f);
+      else if(d.status==='pending'&&!d.liveAnswer)h+='<div class="db-pending">Awaiting an answer. Solve it live, or send your doubts to Grok Bot.</div>';
+      if(!liveDoubtLocked(d)){
+        h+=liveDoubtHTML(d);
+        if(!navigator.onLine&&QM[d.qid])h+=deepDiveHTML(null,QM[d.qid]);
+      }
+    }
+    h+='<div class="db-actions"><button type="button" class="db-btn" data-doubt-act="toggle" data-doubt="'+esc(d.id)+'">'+(d.status==='resolved'?'Reopen':'Mark Resolved')+'</button>'+
+      (d.qid&&Object.prototype.hasOwnProperty.call(QM,d.qid)&&!locked?'<button type="button" class="db-btn" data-doubt-act="view" data-doubt="'+esc(d.id)+'">View Question</button>':'')+
+      '<button type="button" class="db-btn" data-doubt-act="copy" data-doubt="'+esc(d.id)+'">Copy Doubt</button></div></article>';
+  });
+  return h;
+}
+function copyDoubtText(text){
+  const fallback=()=>{
+    const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let done=false;try{done=document.execCommand('copy')}catch(e){}
+    ta.remove();toast(done?'Doubt copied':'Could not copy doubt');
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('Doubt copied')).catch(fallback);
+  else fallback();
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button');if(!el)return;
+  if(el.dataset.doubtFilter){
+    DOUBT_FILTER=el.dataset.doubtFilter;DOUBT_VIEW=null;render();return;
+  }
+  const act=el.dataset.doubtAct;if(!act)return;
+  if(act==='back'){DOUBT_VIEW=null;render();window.scrollTo(0,0);return}
+  if(act==='refresh'){doubtRefreshLocal();checkDoubtAnswers(false);return}
+  doubtRefreshLocal();
+  const d=allDoubts().find(x=>x.id===el.dataset.doubt);if(!d)return;
+  if(act==='view'){DOUBT_VIEW=d.id;render();window.scrollTo(0,0);return}
+  if(act==='copy'){
+    let text='['+d.s+(d.t?' / '+d.t:'')+']'+(d.qid?' ('+d.qid+')':'')+'\n'+(d.q?'Question: '+d.q+'\n':'')+'My doubt: '+d.doubt;
+    if(d.feed&&!doubtTestLocked()){
+      const tmp=document.createElement('div');tmp.innerHTML=doubtSafeHTML(d.feed.answer);
+      tmp.querySelectorAll('p,h3,h4,li,tr,div').forEach(x=>x.appendChild(document.createTextNode('\n')));
+      tmp.querySelectorAll('th,td').forEach(x=>x.appendChild(document.createTextNode(' | ')));
+      text+='\n\nAnswer:\n'+(tmp.textContent||'').replace(/\n{3,}/g,'\n\n').trim();
+    }
+    copyDoubtText(text);return;
+  }
+  if(act==='toggle'){
+    let stored=DOUBTS.find(x=>x.id===d.id);
+    if(!stored){
+      stored={id:d.id,qid:d.qid,s:d.s,t:d.t,q:d.q,doubt:d.doubt,createdAt:d.createdAt,updatedAt:d.updatedAt,status:d.status,feedId:d.feed.id};
+      DOUBTS.push(stored);
+    }
+    stored.status=d.status==='resolved'?(d.feed||d.liveAnswer?'answered':'pending'):'resolved';
+    stored.updatedAt=new Date().toISOString();
+    saveDoubts();
+    const y=window.scrollY;render();window.scrollTo(0,y);
+  }
+});
+window.addEventListener('storage',e=>{
+  if(e.key===DOUBTS_KEY){
+    doubtRefreshLocal();
+    if(arenaBooted){if(S.tab==='doubts'||S.tab==='lobby')render();else updateDoubtBadges()}
+  }
+});
+window.addEventListener('online',()=>{if(arenaBooted)loadDoubtFeed()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&arenaBooted)loadDoubtFeed()});
+// ===================== Inline set doubts and live AI =====================
+const GEMINI_KEY_STORE='air5000_gemini_key_v1';
+const LIVE_DOUBT_BUSY=new Map();
+const LIVE_DOUBT_ERRORS=new Map();
+const LIVE_DOUBT_TRIED=new Set();
+let DOUBT_SYNC_MESSAGE='';
+let DOUBT_AUTO_SCHEDULED=false;
+
+function geminiKey(){
+  try{return (localStorage.getItem(GEMINI_KEY_STORE)||'').trim()}catch(e){return ''}
+}
+function liveKeyButton(){
+  return '<button type="button" class="db-btn" data-live-act="settings">🔑 Live AI Key (Free Gemini)'+(geminiKey()?' ✓':'')+'</button>';
+}
+function feedAnswerHTML(f){
+  if(!f)return '';
+  let h='<div class="db-answer db-synced"><div class="db-label">Ucandoit answer</div>'+doubtSafeHTML(f.answer);
+  (f.imgs||[]).forEach(im=>{
+    const src=doubtAsset(typeof im==='string'?im:im&&im.src);
+    if(src)h+='<figure><img loading="lazy" src="'+esc(src)+'" alt="'+esc((im&&im.caption)||f.t||'Explanation image')+'">'+(im&&im.caption?'<figcaption>'+esc(im.caption)+'</figcaption>':'')+'</figure>';
+  });
+  return h+'</div>';
+}
+function liveAnswerHTML(text){
+  const raw=String(text||'').trim().replace(/^\x60{3}(?:html|markdown|md)?\s*/i,'').replace(/\s*\x60{3}$/,'');
+  if(/<(?:p|h[1-5]|ul|ol|table|div|strong|b)(?:\s|>)/i.test(raw)){
+    return doubtSafeHTML(raw.replace(/<h[12](\s[^>]*)?>/gi,'<h3>').replace(/<\/h[12]>/gi,'</h3>'));
+  }
+  const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<b>$1</b>').replace(/\x60([^\x60]+)\x60/g,'$1');
+  const lines=raw.split(/\r?\n/);let out='',list='';
+  const close=()=>{if(list){out+='</'+list+'>';list=''}};
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].trim();
+    if(!line){close();continue}
+    if(line.startsWith('|')&&line.endsWith('|')){
+      close();
+      const rows=[];
+      while(i<lines.length&&lines[i].trim().startsWith('|')){
+        const cells=lines[i].trim().slice(1,-1).split('|').map(x=>x.trim());
+        if(!cells.every(c=>/^:?-{2,}:?$/.test(c)))rows.push(cells);
+        i++;
+      }
+      i--;
+      if(rows.length)out+='<div class="db-tablewrap"><table><thead><tr>'+rows[0].map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+      continue;
+    }
+    const head=line.match(/^#{1,6}\s+(.*)$/);
+    if(head){close();out+='<h4>'+inline(head[1])+'</h4>';continue}
+    const item=line.match(/^(?:[-*•]|(\d+)[.)])\s+(.*)$/);
+    if(item){
+      const kind=item[1]?'ol':'ul';
+      if(list!==kind){close();list=kind;out+='<'+kind+'>'}
+      out+='<li>'+inline(item[2])+'</li>';continue;
+    }
+    close();out+='<p>'+inline(line)+'</p>';
+  }
+  close();
+  return doubtSafeHTML(out);
+}
+function deepDiveHTML(m,q){
+  if(!q)return '';
+  let h='<div class="db-deep"><h4>Deep-Dive Theory</h4><div class="stem db-deepstem">'+esc(q.q||'')+'</div>';
+  const src=imgSrc(q.img);
+  if(src)h+='<div class="qimg"><img loading="lazy" src="'+esc(src)+'" alt="Question image"></div>';
+  else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
+  const mm=m&&Array.isArray(m.ids)&&m.ids.includes(q.id)?m:{perm:{[q.id]:(q.o||[]).map((_,i)=>i)}};
+  if(Array.isArray(q.o)&&q.o[q.a]!=null)h+='<p class="db-correct"><b>Correct answer: '+esc(dispLetter(mm,q,q.a)+'. '+cleanText(q.o[q.a]))+'</b></p>';
+  h+='<div class="expl">'+explanationHTML(mm,q)+'</div>';
+  if(q.l)h+='<div class="oneliner">⚡ '+esc(q.l)+'</div>';
+  h+=renderTwists(q);
+  return h+'</div>';
+}
+function setDoubtRecords(m){
+  if(!m||!Array.isArray(m.ids))return [];
+  const all=allDoubts(),out=[];
+  m.ids.forEach((id,i)=>{
+    const q=QM[id];if(!q)return;
+    let d=all.find(x=>x.qid===String(id)&&!x.feedId);
+    const note=S.notes&&typeof S.notes[id]==='string'?S.notes[id]:'';
+    if(!d&&note.trim()){
+      d={id:'doubt-'+id,qid:String(id),s:q.s||'',t:q.t||'',q:doubtPlain(q.q).slice(0,240),doubt:note,status:'pending'};
+      d.feed=doubtMatch(d);d.status=doubtStatus(d,d.feed);
+    }
+    if(d&&(note.trim()||d.doubt.trim())){
+      // Only include doubts belonging to this question that the user actually entered.
+      out.push(Object.assign({},d,{doubt:note.trim()?note:d.doubt,index:i}));
+    }
+  });
+  return out;
+}
+function liveDoubtHTML(d){
+  const busy=LIVE_DOUBT_BUSY.has(d.id);
+  const err=LIVE_DOUBT_ERRORS.get(d.id);
+  let h='';
+  if(d.liveAnswer){
+    h+='<div class="db-answer db-live"><div class="db-label">Live AI answer'+(d.liveAnswerAt?' · '+esc(doubtDate(d.liveAnswerAt)):'')+'</div>'+doubtSafeHTML(d.liveAnswer)+'</div>';
+  }
+  if(!navigator.onLine){
+    h+='<div class="db-offline">Offline — live AI doubt solver will run when back online (full explanation shown below)</div>';
+  }else{
+    h+='<div class="db-liveactions"><button type="button" class="db-btn db-primary" data-live-act="solve" data-live-id="'+esc(d.id)+'"'+(busy?' disabled':'')+'>'+(busy?'Solving…':d.liveAnswer?'⚡ Solve Again':'⚡ Solve Live')+'</button></div>';
+  }
+  if(err)h+='<div class="db-error" role="status">'+esc(err)+'</div>';
+  return h;
+}
+function setDoubtsCard(m){
+  if(!m||!m.done)return '';
+  const list=setDoubtRecords(m);
+  if(!list.length)return '';
+  let h='<section class="card db-set" id="setDoubts"><h3>💬 Doubts Addressed in This Set ('+list.length+')</h3>'+
+    '<div class="db-toolbar"><button type="button" class="db-btn" data-live-act="check">↻ Check for Ucandoit Answers</button>'+
+    '<button type="button" class="db-btn db-primary" data-live-act="all"'+(!navigator.onLine?' disabled':'')+'>⚡ Auto-Solve All Set Doubts</button>'+liveKeyButton()+'</div>'+
+    '<p class="mut small">All doubts are also saved in My Doubts. Answers published for newly submitted doubts appear here automatically when you check or refresh.</p>'+
+    '<div class="mut small" id="doubtSyncStatus" aria-live="polite">'+esc(DOUBT_SYNC_MESSAGE)+'</div>';
+  list.forEach(d=>{
+    const q=QM[d.qid];
+    const label=d.status.charAt(0).toUpperCase()+d.status.slice(1);
+    h+='<article class="db-setitem" data-set-doubt="'+esc(d.id)+'"><div class="db-meta"><b>Q'+(d.index+1)+' · '+esc(q.s||d.s)+'</b><span class="db-status '+d.status+'">'+label+'</span></div>'+
+      '<div class="db-topic">'+esc(q.t||d.t||'')+'</div>'+
+      '<div class="db-user"><div class="db-label">Your doubt</div>'+esc(d.doubt)+'</div>'+
+      feedAnswerHTML(d.feed)+liveDoubtHTML(d)+deepDiveHTML(m,q)+'</article>';
+  });
+  return h+'</section>';
+}
+function refreshDoubtPanels(){
+  if(!arenaBooted)return;
+  const sec=document.getElementById('setDoubts');
+  if(S.tab==='match'&&S.current&&S.current.done&&!S.current.reviewing){
+    if(sec){
+      const tmp=document.createElement('div');tmp.innerHTML=setDoubtsCard(S.current);
+      if(tmp.firstElementChild)sec.replaceWith(tmp.firstElementChild);
+    }else if(setDoubtRecords(S.current).length){
+      const y=window.scrollY;render();window.scrollTo(0,y);
+    }
+  }else if(S.tab==='doubts'&&!DOUBT_VIEW){
+    const y=window.scrollY;render();window.scrollTo(0,y);
+  }
+  updateDoubtBadges();
+}
+function liveDoubtLocked(d){
+  if(doubtTestLocked())return true;
+  const m=S.current;
+  if(m&&!m.done&&Array.isArray(m.ids)){
+    const i=m.ids.indexOf(d.qid);
+    if(i>=0&&!(m.ans&&m.ans[i]))return true;
+  }
+  return false;
+}
+async function solveDoubtLive(id){
+  if(LIVE_DOUBT_BUSY.has(id))return LIVE_DOUBT_BUSY.get(id);
+  doubtRefreshLocal();
+  let d=allDoubts().find(x=>x.id===id);
+  if(!d&&S.current)d=setDoubtRecords(S.current).find(x=>x.id===id);
+  if(!d)return;
+  if(liveDoubtLocked(d)){toast('Finish the active question or test before requesting an answer.');return}
+  if(!navigator.onLine){refreshDoubtPanels();return}
+  const key=geminiKey();
+  if(!key){openLiveKeyModal();return}
+
+  const q=QM[d.qid]||null;
+  const exact=d.doubt;
+  const question=q?{
+    subject:q.s||'',topic:q.t||'',stem:doubtPlain(q.q||''),
+    options:(q.o||[]).map((o,i)=>String.fromCharCode(65+i)+'. '+doubtPlain(o)),
+    correctAnswer:Array.isArray(q.o)&&q.o[q.a]!=null?String.fromCharCode(65+q.a)+'. '+doubtPlain(q.o[q.a]):'',
+    existingExplanation:doubtPlain(q.eh||q.e||''),
+    keyTakeaway:doubtPlain(q.l||'')
+  }:{subject:d.s,topic:d.t,stem:d.q};
+  const prompt='Act as a senior NEET PG, INI-CET and UPSC CMS faculty mentor. Answer the student\'s exact doubt with crisp, structured, accurate medical theory. Address every part of the doubt, distinguish commonly confused alternatives, and include relevant exam traps. If the existing explanation appears incorrect, point this out. Return only clean HTML using h4, p, ul, ol, li, b, table, thead, tbody, tr, th and td. Do not use Markdown, scripts, images, or external links.\n\n'+
+    JSON.stringify({question:question,studentDoubt:exact});
+
+  LIVE_DOUBT_ERRORS.delete(id);
+  LIVE_DOUBT_TRIED.add(id+'\n'+exact);
+  const task=(async()=>{
+    const models=['gemini-2.5-flash','gemini-2.0-flash','gemini-3.5-flash','gemini-flash-latest'];
+    let lastError=null;
+    try{
+      for(const model of models){
+        if(!navigator.onLine)throw new Error('You are offline. The full explanation remains available.');
+        const ac=new AbortController();
+        const timer=setTimeout(()=>ac.abort(),30000);
+        try{
+          const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
+            method:'POST',
+            headers:{'Content-Type':'application/json','x-goog-api-key':key},
+            body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.3,maxOutputTokens:4096}}),
+            signal:ac.signal,cache:'no-store'
+          });
+          if(!res.ok){
+            const e=new Error(res.status===400||res.status===401||res.status===403?'Gemini rejected the request. Check your API key and its permissions.':res.status===429?'Gemini usage limit reached. Try again later.':'Gemini could not answer (HTTP '+res.status+').');
+            e.status=res.status;
+            if(res.status===400){
+              try{const body=await res.json();const msg=String(body&&body.error&&body.error.message||'');if(/api key|api_key/i.test(msg))e.fatal=true}catch(x){}
+            }
+            if(res.status===401||res.status===403||res.status===429)e.fatal=true;
+            throw e;
+          }
+          const data=await res.json();
+          const parts=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts;
+          const text=Array.isArray(parts)?parts.filter(p=>p&&typeof p.text==='string'&&!p.thought).map(p=>p.text).join('\n').trim():'';
+          const formatted=liveAnswerHTML(text);
+          if(!formatted.trim())throw new Error('Gemini returned no answer. Try again.');
+          doubtRefreshLocal();
+          let stored=DOUBTS.find(x=>x.id===id);
+          if(!stored){
+            if(d.preloaded||!DOUBTS.some(x=>x.qid===d.qid&&!x.feedId)){
+              stored={id:d.id,qid:d.qid,s:d.s,t:d.t,q:d.q,doubt:exact,createdAt:d.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),status:d.status||'pending'};
+              if(d.feedId)stored.feedId=d.feedId;
+              DOUBTS.push(stored);
+            }else return;
+          }
+          if(stored.doubt!==exact)return;
+          stored.liveAnswer=formatted;
+          stored.liveAnswerAt=new Date().toISOString();
+          stored.status=doubtStatus(stored,doubtMatch(stored));
+          saveDoubts();
+          return;
+        }catch(e){
+          lastError=e;
+          if(e&&e.fatal)break;
+        }finally{clearTimeout(timer)}
+      }
+      throw lastError||new Error('Could not get a live answer.');
+    }catch(e){
+      const msg=e&&e.name==='AbortError'?'The live answer timed out. Try again.':e&&e.status?e.message:(e instanceof TypeError?'Could not connect to Gemini. Check your internet connection.':String(e&&e.message||'Could not get a live answer.'));
+      LIVE_DOUBT_ERRORS.set(id,msg.split(key).join(''));
+    }finally{
+      LIVE_DOUBT_BUSY.delete(id);
+      refreshDoubtPanels();
+    }
+  })();
+  LIVE_DOUBT_BUSY.set(id,task);
+  refreshDoubtPanels();
+  return task;
+}
+async function solveAllSetDoubts(auto){
+  const m=S.current;
+  if(!m||!m.done||!navigator.onLine)return;
+  if(!geminiKey()){if(!auto)openLiveKeyModal();return}
+  const list=setDoubtRecords(m).filter(d=>!d.liveAnswer&&d.status!=='resolved'&&(!auto||(!d.feed&&!LIVE_DOUBT_TRIED.has(d.id+'\n'+d.doubt))));
+  // Manual bulk solving also skips doubts that already have a published answer.
+  const todo=list.filter(d=>!d.feed);
+  for(const d of todo){
+    if(!navigator.onLine||!geminiKey())break;
+    if(S.current!==m)break;
+    await solveDoubtLive(d.id);
+  }
+  if(!auto&&!todo.length)toast('All doubts in this set already have answers.');
+}
+function scheduleAutoSolve(){
+  if(DOUBT_AUTO_SCHEDULED)return;
+  DOUBT_AUTO_SCHEDULED=true;
+  setTimeout(()=>{
+    DOUBT_AUTO_SCHEDULED=false;
+    if(arenaBooted&&S.tab==='match'&&S.current&&S.current.done&&!S.current.reviewing&&navigator.onLine&&geminiKey()&&!DOUBT_FEED_LOADING){
+      solveAllSetDoubts(true);
+    }
+  },100);
+}
+function openLiveKeyModal(){
+  const old=document.getElementById('liveKeyModal');if(old)old.remove();
+  const box=document.createElement('div');
+  box.id='liveKeyModal';
+  box.innerHTML='<div class="db-modal" role="dialog" aria-modal="true" aria-labelledby="liveKeyTitle"><h3 id="liveKeyTitle">🔑 Live AI Key (Free Gemini)</h3>'+
+    '<p class="small">Create a free API key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and paste it below.</p>'+
+    '<label class="small" for="liveKeyInput">Gemini API key</label><input id="liveKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza...">'+
+    '<p class="mut small" id="liveKeyState">'+(geminiKey()?'A key is saved on this device.':'No key is saved on this device.')+' The key stays only in this browser. It is not included in backups or sent with your results. When you solve a doubt, the question and your doubt are sent directly to Google Gemini.</p>'+
+    '<div class="db-actions"><button type="button" class="db-btn db-primary" data-live-act="save">Save Key</button><button type="button" class="db-btn" data-live-act="clear">Clear Key</button><button type="button" class="db-btn" data-live-act="close">Close</button></div></div>';
+  document.body.appendChild(box);
+  const input=box.querySelector('#liveKeyInput');if(input)input.focus();
+}
+async function checkDoubtAnswers(manual){
+  if(!navigator.onLine){
+    DOUBT_SYNC_MESSAGE='Offline — showing saved answers.';
+    refreshDoubtPanels();return false;
+  }
+  if(DOUBT_FEED_LOADING)await DOUBT_FEED_LOADING;
+  const ok=await loadDoubtFeed(true);
+  DOUBT_SYNC_MESSAGE=ok?'Checked for Ucandoit answers · '+doubtDate(new Date().toISOString()):'Could not check for new answers. Saved answers are still shown.';
+  refreshDoubtPanels();
+  if(manual)toast(ok?'Ucandoit answers checked':'Could not check for new answers');
+  return ok;
+}
+document.addEventListener('click',e=>{
+  const modal=document.getElementById('liveKeyModal');
+  if(modal&&e.target===modal){modal.remove();return}
+  const el=e.target.closest('button');if(!el||!el.dataset.liveAct)return;
+  const act=el.dataset.liveAct;
+  if(act==='settings'){openLiveKeyModal();return}
+  if(act==='close'){if(modal)modal.remove();return}
+  if(act==='save'){
+    const input=document.getElementById('liveKeyInput');
+    const value=input?input.value.trim():'';
+    if(!value){toast('Paste your Gemini API key first.');return}
+    if(!/^[A-Za-z0-9._-]{10,300}$/.test(value)){toast('This does not look like a valid API key.');return}
+    try{localStorage.setItem(GEMINI_KEY_STORE,value)}catch(err){toast('Could not save the key on this device.');return}
+    LIVE_DOUBT_TRIED.clear();LIVE_DOUBT_ERRORS.clear();
+    if(modal)modal.remove();
+    toast('Live AI key saved on this device');
+    refreshDoubtPanels();scheduleAutoSolve();return;
+  }
+  if(act==='clear'){
+    try{localStorage.removeItem(GEMINI_KEY_STORE)}catch(err){}
+    if(modal)modal.remove();
+    toast('Live AI key cleared');
+    if(S.tab==='stats'||S.tab==='lobby'){const y=window.scrollY;render();window.scrollTo(0,y)}else refreshDoubtPanels();
+    return;
+  }
+  if(act==='solve'){solveDoubtLive(el.dataset.liveId);return}
+  if(act==='all'){solveAllSetDoubts(false);return}
+  if(act==='check'){checkDoubtAnswers(true);return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('liveKeyModal');if(m)m.remove()}});
+window.addEventListener('online',()=>{if(arenaBooted){refreshDoubtPanels();scheduleAutoSolve()}});
+window.addEventListener('offline',()=>{if(arenaBooted)refreshDoubtPanels()});
+let DOUBT_SEND_TIMERS=[];
+function afterSendingDoubts(){
+  DOUBT_SEND_TIMERS.forEach(clearTimeout);
+  DOUBT_SEND_TIMERS=[];
+  checkDoubtAnswers(false);
+  [30000,120000].forEach(ms=>DOUBT_SEND_TIMERS.push(setTimeout(()=>{if(navigator.onLine&&!document.hidden)checkDoubtAnswers(false)},ms)));
+}
+setInterval(()=>{
+  if(!arenaBooted||!navigator.onLine||document.hidden)return;
+  if(S.tab==='doubts'||(S.tab==='match'&&S.current&&S.current.done&&!S.current.reviewing&&document.getElementById('setDoubts')))checkDoubtAnswers(false);
+},60000);
+// ===================== end inline set doubts and live AI =====================
+
+
+// ===================== end My Doubts =====================
+
+const TABS=[['lobby','🏟️','Lobby'],['match','⚔️','Match'],['doubts','💬','My Doubts'],['board','🏆','Rivals'],['pass','🎖️','Pass'],['stats','📊','Analysis']];
 let updateBarFn=()=>{};
 function render(){
-  const t=S.tab||'lobby';const v={lobby,match,board,pass,stats,vault:vaultView}[t]||lobby;
+  const t=S.tab||'lobby';const v={lobby,match,board,pass,stats,doubts:doubtsView,vault:vaultView}[t]||lobby;
   $('#app').innerHTML=v();
-  $('#tabs').innerHTML=TABS.map(x=>'<button type="button" class="'+(x[0]===t?'on':'')+'" data-tab="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>').join('');
+  scheduleAutoSolve();
+  $('#tabs').innerHTML=TABS.map(x=>'<button type="button" class="'+(x[0]===t?'on':'')+'" data-tab="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+(x[0]==='doubts'?doubtBadge():'')+'</button>').join('');
   updateBarFn();
 }
 
@@ -2813,6 +3582,7 @@ document.addEventListener('click',e=>{
   if(el.dataset.tab){
     if(el.dataset.tab==='lobby'){goLobby();return}
     if(el.dataset.tab==='match'&&!S.current){toast('Start a match from the lobby');return}
+    if(el.dataset.tab==='doubts'){DOUBT_VIEW=null;doubtRefreshLocal();loadDoubtFeed()}
     S.tab=el.dataset.tab;save();render();window.scrollTo(0,0);return;
   }
   if(el.dataset.smode){setSessionMode(el.dataset.smode);return}
@@ -2851,7 +3621,7 @@ document.addEventListener('click',e=>{
     case'exportBackup':exportProgressJSON();break;
     case'importBackupBtn':{const inp=$('#importBackupFile');if(inp)inp.click();break}
     case'claim':claimPass();break;
-    case'reset':if(confirm('Reset ALL local progress, stats, bookmarks and notes?')){S=fresh();seedSeen();initMastery();save();ERR={};CONF={sure:{r:0,w:0},fifty:{r:0,w:0},guess:{r:0,w:0}};VAULT={pins:{}};lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);render()}break;
+    case'reset':if(confirm('Reset ALL local progress, stats, bookmarks and notes?')){S=fresh();seedSeen();initMastery();save();ERR={};CONF={sure:{r:0,w:0},fifty:{r:0,w:0},guess:{r:0,w:0}};VAULT={pins:{}};lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);DOUBTS=[];DOUBT_VIEW=null;saveDoubts();render()}break;
   }
 });
 
@@ -2865,7 +3635,7 @@ document.addEventListener('change',e=>{
   if(id==='vaultDecay'){VAULT_UI.decay=!!e.target.checked;render()}
   if(id==='importBackupFile'&&e.target.files&&e.target.files[0]){importProgressJSON(e.target.files[0]);e.target.value=''}
 });
-document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save()}
+document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save();doubtRefreshLocal();upsertDoubt(id,e.target.value)}
   if(e.target.id==='vaultSearch'){VAULT_UI.q=e.target.value;const pos=e.target.selectionStart;render();const el=$('#vaultSearch');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
 
 // ---------- bottom bar + send / copy / download ----------
@@ -2982,7 +3752,9 @@ function sendBundle(mode){
   if(sending)return;
   if(sealedLocked()){setStatus('🔒 Section is sealed — submit & unseal it before sending results.','bad');return}
   if(!curMatch()){setStatus('Start or resume a match first.','bad');return}
+  captureMatchDoubts();
   const D=buildDoubts();if(mode==='doubts'&&!D.n){setStatus('No doubts typed yet.','bad');return}
+  afterSendingDoubts();
   const text=bundleText(mode);
   const qn=quizName(),R=buildResults();
   const payload={
@@ -3066,7 +3838,10 @@ async function boot(){
     }
   }catch(e){}
   arenaBooted=true;
+  DOUBTS=normalizeDoubts(ArenaStorage.lsRead(DOUBTS_KEY,[]));
   seedSeen();initMastery();prepEnsureLedger();
+  migrateNotesToDoubts();
+  loadDoubtFeed();
   if(S.current&&S.current.done&&(!Array.isArray(S.current.ids)||!S.current.ids.every(id=>!!QM[id])||!S.current.result)){
     S.current=null;S.tab='lobby';
   }
@@ -3079,11 +3854,11 @@ async function boot(){
   applyUrlParams();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226honestprep').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226doubts').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226honestprep';
+  const CB='v=20261226doubts';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){

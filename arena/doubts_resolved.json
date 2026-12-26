@@ -1,0 +1,194 @@
+{
+  "schema": "air5000_doubts_resolved_v1",
+  "updatedAt": "2026-12-26T11:45:00.000Z",
+  "doubts": [
+    {
+      "id": "feed-splints",
+      "qid": "X-2026-12-25-pyq11-10-09",
+      "qids": [
+        "BYQ-546"
+      ],
+      "s": "Orthopaedics",
+      "t": "Peripheral Nerve Splints & Deformities",
+      "topics": [
+        "NEET PG 2023 Recall Q67 — Dynamic cock-up splint in Radial nerve palsy",
+        "Evergreen Repeat · Classic Orthopaedic Splints & Nerve Palsies"
+      ],
+      "keywords": [
+        "splint",
+        "splints",
+        "wrist drop",
+        "knuckle bender",
+        "knuckle-bender",
+        "ape thumb",
+        "foot drop",
+        "footdrop"
+      ],
+      "doubt": "all images for all splints asked in NEET PG + deformities + nerve injury diagrams, causes & management flowchart",
+      "createdAt": "2026-12-25T23:21:00.000Z",
+      "answeredAt": "2026-12-26T11:35:00.000Z",
+      "status": "answered",
+      "answer": "<h4>Answer</h4><p>Match each splint to the movement that has been lost or the deformity that needs correction.</p><div class=\"db-tablewrap\"><table><thead><tr><th>Injury</th><th>Deformity / finding</th><th>Splint</th></tr></thead><tbody><tr><td><b>Radial nerve</b></td><td>Wrist drop</td><td>Dynamic cock-up splint</td></tr><tr><td><b>Ulnar nerve</b></td><td>Ulnar claw hand: ring and little fingers</td><td>Knuckle-bender splint</td></tr><tr><td><b>Median nerve</b></td><td>Ape thumb: loss of thumb opposition</td><td>Opponens splint</td></tr><tr><td><b>Common peroneal nerve</b></td><td>Foot drop</td><td>Ankle-foot orthosis (AFO)</td></tr><tr><td><b>Erb's palsy (C5–C6)</b></td><td>Waiter's tip posture</td><td>Aeroplane splint</td></tr><tr><td><b>Volkmann's ischaemic contracture</b></td><td>Flexion contracture of wrist and fingers</td><td>Turnbuckle splint</td></tr></tbody></table></div><h4>Causes and mechanism</h4><ul><li><b>Radial nerve:</b> commonly injured by a midshaft humeral fracture or prolonged pressure in the spiral groove. Loss of wrist and finger extension causes wrist drop. The cock-up splint holds the wrist in extension.</li><li><b>Ulnar nerve:</b> injured at the medial epicondyle or in Guyon's canal. Loss of the medial lumbricals and interossei causes metacarpophalangeal hyperextension and interphalangeal flexion of the ring and little fingers. The knuckle-bender keeps the metacarpophalangeal joints flexed.</li><li><b>Median nerve:</b> injured in supracondylar humeral fractures, wrist lacerations or carpal tunnel syndrome. Thenar weakness leaves the thumb beside the palm. The opponens splint holds the thumb in opposition.</li><li><b>Common peroneal nerve:</b> injured at the fibular neck. Loss of ankle dorsiflexion causes foot drop and a high-stepping gait; an AFO keeps the foot in a neutral position.</li><li><b>Erb's palsy:</b> traction on the upper trunk during birth or a fall onto the shoulder. The aeroplane splint supports the shoulder in abduction.</li><li><b>Volkmann's contracture:</b> follows untreated forearm compartment syndrome, classically after a supracondylar humeral fracture. A turnbuckle splint gradually corrects an established mild contracture.</li></ul><h4>Management</h4><p>Assess motor and sensory function → splint and start physiotherapy to prevent contractures → follow recovery clinically and with nerve conduction studies → explore and repair open or complete nerve injuries, or those that fail to recover. Suspected acute compartment syndrome needs emergency fasciotomy.</p>",
+      "imgs": [
+        {
+          "src": "img/b_acb86f56d2be8a.jpg",
+          "caption": "Dynamic cock-up splint used for radial nerve palsy."
+        },
+        {
+          "src": "img/b_4e7f973eb13be0.jpg",
+          "caption": "Ulnar claw hand affecting the ring and little fingers."
+        }
+      ]
+    },
+    {
+      "id": "feed-dka-hhs",
+      "qid": "NPG2025-0997",
+      "qids": [
+        "BYQ-120"
+      ],
+      "s": "General Medicine",
+      "t": "IV Fluids in DKA vs HHS",
+      "topics": [
+        "AIPGMEE / Pre-2020 Evergreen Repeat · DKA vs HHS & Potassium Replacement Thresholds"
+      ],
+      "keywords": [
+        "dka",
+        "hhs",
+        "ketoacidosis",
+        "hyperosmolar",
+        "hyperglycaemic crisis",
+        "hyperglycemic crisis"
+      ],
+      "doubt": "IV fluid composition, pathophysiology of isotonic vs hypertonic in DKA/HHS, connected vignettes",
+      "createdAt": "2026-12-26T01:14:21.000Z",
+      "answeredAt": "2026-12-26T11:35:00.000Z",
+      "status": "answered",
+      "answer": "<h4>Answer</h4><p>Start both diabetic ketoacidosis (DKA) and hyperosmolar hyperglycaemic state (HHS) with <b>0.9% normal saline, 15–20 mL/kg in the first hour</b> (adult protocol; adjust for cardiac or renal disease). Both conditions cause osmotic diuresis and a large loss of water and electrolytes, especially HHS.</p><div class=\"db-tablewrap\"><table><thead><tr><th>Fluid</th><th>Composition</th><th>Effect and use</th></tr></thead><tbody><tr><td><b>0.9% NaCl</b></td><td>154 mmol/L Na⁺ and 154 mmol/L Cl⁻; isotonic</td><td>Expands extracellular and intravascular volume. First-line fluid.</td></tr><tr><td><b>0.45% NaCl</b></td><td>77 mmol/L Na⁺ and 77 mmol/L Cl⁻; hypotonic</td><td>Replaces free water. Switch to it only if corrected Na⁺ is normal or high, after initial resuscitation.</td></tr><tr><td><b>5% dextrose (D5)</b></td><td>50 g/L glucose; supplies free water once glucose is metabolised</td><td>Add when glucose falls below 200 mg/dL in DKA or 250 mg/dL in HHS, while continuing insulin.</td></tr><tr><td><b>3% NaCl</b></td><td>About 513 mmol/L Na⁺; hypertonic</td><td>Draws water out of cells. Contraindicated for routine DKA/HHS resuscitation; reserved for severe symptomatic hyponatraemia with seizures or coma.</td></tr></tbody></table></div><h4>Pathophysiology</h4><p>Insulin deficiency raises blood glucose, causing glucosuria and osmotic loss of water and sodium. In DKA, marked insulin deficiency also increases lipolysis and ketone production, causing high anion-gap metabolic acidosis. In HHS, enough insulin remains to suppress significant ketosis, but dehydration and hyperosmolality are usually more severe.</p><p>High glucose pulls water out of cells and lowers the measured serum sodium. <b>Corrected Na⁺ = measured Na⁺ + 1.6 × (glucose − 100) / 100</b>, with glucose in mg/dL. If corrected sodium is low, continue 0.9% saline; if it is normal or high, use 0.45% saline.</p><h4>Connected clinical examples</h4><ul><li><b>DKA, glucose 500 mg/dL, Na⁺ 130 mmol/L:</b> corrected Na⁺ is 136.4 mmol/L. Give 0.9% saline first and continue it while corrected sodium remains low.</li><li><b>HHS, glucose 900 mg/dL, Na⁺ 140 mmol/L:</b> corrected Na⁺ is 152.8 mmol/L. Give 0.9% saline in the first hour, then switch to 0.45% saline if blood pressure is stable.</li><li><b>DKA, glucose now 190 mg/dL but still acidotic:</b> add dextrose and continue insulin until ketosis and acidosis resolve.</li><li><b>Severe hyponatraemia with seizures:</b> give a small bolus of 3% saline to reduce cerebral oedema, with close sodium monitoring.</li></ul><p><b>Exam trap:</b> check potassium before starting insulin. If K⁺ is below 3.3 mmol/L, replace potassium and hold insulin until it rises.</p>",
+      "imgs": []
+    },
+    {
+      "id": "feed-subluxation",
+      "qid": "NPG2020-0088",
+      "qids": [],
+      "s": "Orthopaedics",
+      "t": "Subluxation vs Dislocation",
+      "topics": [
+        "Radial head subluxation",
+        "Subluxation vs dislocation"
+      ],
+      "keywords": [
+        "subluxation",
+        "sublux",
+        "dislocation",
+        "dislocations",
+        "nursemaid",
+        "pulled elbow"
+      ],
+      "doubt": "Subluxation vs dislocation (theory + exam difference)",
+      "createdAt": "2026-12-26T01:14:21.000Z",
+      "answeredAt": "2026-12-26T11:35:00.000Z",
+      "status": "answered",
+      "answer": "<h4>Answer</h4><p><b>Dislocation</b> is complete loss of articular contact between joint surfaces. <b>Subluxation</b> is partial or incomplete loss of articular contact, with some contact still preserved.</p><div class=\"db-tablewrap\"><table><thead><tr><th>Feature</th><th>Subluxation</th><th>Dislocation</th></tr></thead><tbody><tr><td>Joint contact</td><td>Partially preserved</td><td>Completely lost</td></tr><tr><td>Clinical findings</td><td>Pain and limited use; deformity may be mild</td><td>Pain, marked deformity and loss of normal joint movement</td></tr><tr><td>X-ray</td><td>Partial misalignment of articular surfaces</td><td>Complete separation of articular surfaces</td></tr><tr><td>Classic example</td><td>Pulled elbow (nursemaid's elbow): radial head subluxation beneath the annular ligament</td><td>Anterior shoulder dislocation: humeral head completely leaves the glenoid</td></tr></tbody></table></div><h4>Examples</h4><ul><li><b>Pulled elbow:</b> a young child whose hand is pulled suddenly holds the arm extended and pronated and refuses to use it. X-rays are usually normal and unnecessary in a typical case. Reduce by hyperpronation or by supination followed by flexion.</li><li><b>Shoulder dislocation:</b> usually anterior after abduction and external rotation. The shoulder loses its contour. Check the axillary nerve, obtain X-rays, reduce, and reassess neurovascular status afterwards.</li></ul><p><b>Exam trap:</b> the distinguishing feature is whether any articular contact remains. A fracture-dislocation is a dislocation accompanied by a fracture.</p>",
+      "imgs": []
+    },
+    {
+      "id": "feed-firearm",
+      "qid": "X-2026-12-25-pyq12-10-06",
+      "qids": [
+        "BYQ-566"
+      ],
+      "s": "FMT",
+      "t": "Rifled Firearm Entry Wound Ranges",
+      "topics": [
+        "NEET PG 2024 Shift-1 Recall Q74 — Range of fire by a rifled firearm",
+        "Image-Based Rotation · Rifled Firearm Range of Fire — Contact vs Close vs Near vs Distant Shot"
+      ],
+      "keywords": [
+        "firearm",
+        "firearms",
+        "rifled",
+        "range of fire",
+        "gunshot",
+        "tattooing",
+        "stippling",
+        "entry wound"
+      ],
+      "doubt": "Labelled comparison of Contact, Close, Near, Distant rifled firearm ranges",
+      "createdAt": "2026-12-26T01:14:21.000Z",
+      "answeredAt": "2026-12-26T11:35:00.000Z",
+      "status": "answered",
+      "answer": "<h4>Answer</h4><p>As the distance between a rifled firearm and the skin increases, the effects of flame, soot and gunpowder disappear in sequence. The distances below are approximate and vary with the weapon and ammunition.</p><div class=\"db-tablewrap\"><table><thead><tr><th>Range</th><th>Entry wound findings</th></tr></thead><tbody><tr><td><b>Contact</b><br>Muzzle touches skin</td><td>Stellate or cruciate tear over bone, muzzle imprint, and blackening inside the wound track.</td></tr><tr><td><b>Close</b><br>Up to about 15 cm</td><td>Flame singeing of skin and hair, heavy soot deposition (blackening), and tattooing.</td></tr><tr><td><b>Intermediate / near</b><br>About 15–60 cm</td><td>Peppering or stippling (tattooing) from unburnt gunpowder. No flame singeing.</td></tr><tr><td><b>Distant</b><br>Beyond about 60–100 cm</td><td>Clean circular hole with an abrasion collar and grease collar only. No soot or tattooing.</td></tr></tbody></table></div><h4>How to distinguish the deposits</h4><ul><li><b>Soot (blackening or smudging):</b> lies on the surface and can be wiped away.</li><li><b>Tattooing (stippling):</b> unburnt powder particles are embedded in the skin and cannot be wiped away.</li><li><b>Abrasion collar:</b> abrasion around the entry hole caused by the bullet stretching and scraping the skin.</li><li><b>Grease collar:</b> lubricant, dirt and metal wiped off the bullet onto the wound margin.</li></ul><p><b>Exam trap:</b> an abrasion collar and grease collar can be present at any range, so their isolated presence suggests a distant shot. Soot and tattooing indicate a closer range.</p>",
+      "imgs": [
+        {
+          "src": "img/b_8bb8c3ee92694e.jpg",
+          "caption": "Rifled firearm entry wound surrounded by gunpowder tattooing."
+        }
+      ]
+    },
+    {
+      "id": "feed-osteoporosis",
+      "qid": "NPG2020-0750",
+      "qids": [],
+      "s": "General Medicine",
+      "t": "Osteoporosis — Clinical and Radiological Diagnosis",
+      "topics": [
+        "Osteoporosis"
+      ],
+      "keywords": [
+        "osteoporosis",
+        "codfish",
+        "biconcave"
+      ],
+      "doubt": "Question stem missing image/description; solved only from age 55",
+      "answer": "<h4>Answer: Osteoporosis</h4><p>Postmenopausal bone loss, reduced radiographic bone density, vertebral compression deformities, and a DEXA T-score of −2.8 establish the diagnosis of osteoporosis.</p><div class=\"db-tablewrap\"><table><thead><tr><th>Finding</th><th>Meaning</th></tr></thead><tbody><tr><td>Diffuse osteopenia</td><td>Reduced bone mass makes the vertebral bodies appear more radiolucent.</td></tr><tr><td>Codfish (biconcave) vertebrae</td><td>Weakened trabecular bone allows the intervertebral discs to press into the vertebral end plates.</td></tr><tr><td>Wedge compression fracture</td><td>A fragility fracture causes loss of anterior vertebral height, backache, and eventually kyphosis.</td></tr><tr><td>DEXA T-score</td><td>Normal ≥ −1.0; osteopenia between −1.0 and −2.5; osteoporosis ≤ −2.5.</td></tr></tbody></table></div><h4>Pathophysiology and investigations</h4><p>Osteoporosis is reduced bone mass with deterioration of bone microarchitecture. The remaining bone is normally mineralised. After menopause, loss of oestrogen increases osteoclast activity and bone resorption. Common fracture sites are the vertebrae, hip (neck of femur), and distal radius.</p><p>DEXA of the lumbar spine and hip is the standard diagnostic test. Serum calcium, phosphate, and alkaline phosphatase are usually <b>normal</b> in uncomplicated osteoporosis. Check vitamin D, renal function, and other secondary causes when indicated.</p><h4>Differential diagnosis</h4><div class=\"db-tablewrap\"><table><thead><tr><th>Condition</th><th>Distinguishing features</th></tr></thead><tbody><tr><td>Osteomalacia</td><td>Defective mineralisation of osteoid. Vitamin D deficiency typically causes low or low-normal calcium, low phosphate, and raised alkaline phosphatase; Looser zones may be seen.</td></tr><tr><td>Paget’s disease</td><td>Disordered remodelling with bone expansion, cortical thickening, and coarsened trabeculae. Alkaline phosphatase is raised.</td></tr><tr><td>Renal osteodystrophy</td><td>Occurs with chronic kidney disease; phosphate is often raised and parathyroid hormone is elevated. A rugger-jersey spine is a classic radiographic finding.</td></tr></tbody></table></div><h4>Management</h4><p>Ensure adequate calcium and vitamin D, encourage weight-bearing exercise, and prevent falls. Bisphosphonates are usually first-line drug treatment. Denosumab, teriparatide, and other agents are used for selected patients, including those at very high fracture risk.</p>",
+      "createdAt": "2026-12-26T11:32:06.513Z",
+      "answeredAt": "2026-12-26T11:45:00.000Z",
+      "status": "answered",
+      "imgs": []
+    },
+    {
+      "id": "feed-ectopic-mtx",
+      "qid": "NPG2021-0198",
+      "qids": [],
+      "s": "OBG",
+      "t": "Ectopic Pregnancy & Methotrexate",
+      "topics": [
+        "Ectopic pregnancy"
+      ],
+      "keywords": [
+        "ectopic",
+        "methotrexate",
+        "mtx"
+      ],
+      "doubt": "Requested complete theory — exact MTX dosage/timing, folinic acid rescue, surgical indications, ruptured/complicated ectopics, sites; asked to audit Arena QBank theory completeness",
+      "answer": "<h4>Sites of ectopic pregnancy</h4><p>More than 95% of ectopic pregnancies are tubal.</p><div class=\"db-tablewrap\"><table><thead><tr><th>Site</th><th>Key feature</th></tr></thead><tbody><tr><td><b>Ampulla</b></td><td>Most common site, about 70%. Often presents as tubal abortion.</td></tr><tr><td><b>Isthmus</b></td><td>Narrow site; earliest rupture, usually at 6–8 weeks.</td></tr><tr><td><b>Fimbria</b></td><td>Less common tubal site.</td></tr><tr><td><b>Interstitial / cornual</b></td><td>Rarest tubal site. The surrounding myometrium allows later rupture, at about 12–16 weeks, which can cause catastrophic haemorrhage.</td></tr><tr><td>Non-tubal</td><td>Ovary, cervix, abdomen, and caesarean scar.</td></tr></tbody></table></div><h4>When methotrexate can be used</h4><ul><li>Haemodynamically stable patient with an unruptured ectopic pregnancy.</li><li>Sac smaller than 3.5 cm by many protocols; ACOG generally uses a threshold of up to 4 cm.</li><li>No fetal cardiac activity.</li><li>β-hCG preferably below 5,000 mIU/mL; success is higher at lower levels.</li><li>Normal blood counts and liver and renal function, and the patient can attend reliable follow-up.</li></ul><p>Contraindications include breastfeeding, immunodeficiency, significant anaemia, leukopenia or thrombocytopenia, active lung disease, peptic ulcer disease, hepatic or renal dysfunction, and methotrexate sensitivity. Methotrexate inhibits dihydrofolate reductase and blocks DNA synthesis.</p><h4>Methotrexate regimens</h4><div class=\"db-tablewrap\"><table><thead><tr><th>Regimen</th><th>Dose and schedule</th></tr></thead><tbody><tr><td><b>Single-dose</b></td><td>50 mg/m² intramuscularly on Day 1. <b>No folinic acid.</b> Measure β-hCG on Days 1, 4, and 7. A fall of at least 15% from Day 4 to Day 7 is adequate. If the fall is smaller, give another dose or consider surgery.</td></tr><tr><td><b>Two-dose</b></td><td>50 mg/m² intramuscularly on Days 1 and 4. Check β-hCG on Days 4 and 7; a fall of at least 15% is expected.</td></tr><tr><td><b>Multiple-dose</b></td><td>1 mg/kg intramuscularly on Days 1, 3, 5, and 7, alternating with folinic acid (leucovorin) 0.1 mg/kg on Days 2, 4, 6, and 8. Stop when β-hCG has fallen by at least 15% between consecutive measurements.</td></tr></tbody></table></div><p>After an adequate initial fall, follow β-hCG <b>weekly until undetectable</b>. Increasing pain or instability at any time requires urgent reassessment for rupture.</p><h4>When surgery is needed</h4><ul><li>Rupture or haemodynamic instability.</li><li>Heterotopic pregnancy, because methotrexate can harm the coexisting intrauterine pregnancy.</li><li>Significant haemoperitoneum, traditionally more than 300 mL.</li><li>Failure of medical treatment, contraindications to methotrexate, fetal cardiac activity, or inability to follow up.</li></ul><p><b>Laparoscopy</b> is preferred in a stable patient. <b>Laparotomy</b> is used for haemodynamic instability or massive bleeding.</p><ul><li><b>Salpingectomy:</b> removal of the affected tube; preferred when the tube is ruptured or badly damaged and the other tube is healthy.</li><li><b>Salpingostomy:</b> opening the tube and removing the pregnancy while preserving the tube; considered when the other tube is diseased or absent. Follow β-hCG weekly until undetectable because persistent trophoblast may require methotrexate or further surgery.</li></ul><p>Give anti-D immunoglobulin to Rh-negative, unsensitised patients as indicated.</p>",
+      "createdAt": "2026-12-26T11:32:06.513Z",
+      "answeredAt": "2026-12-26T11:45:00.000Z",
+      "status": "answered",
+      "imgs": []
+    },
+    {
+      "id": "feed-bmw-bloodbags",
+      "qid": "NPG2020-0022",
+      "qids": [],
+      "s": "PSM/Community Medicine",
+      "t": "Biomedical Waste — Blood Bags",
+      "topics": [
+        "BMW Rules 2016",
+        "Biomedical waste"
+      ],
+      "keywords": [
+        "blood bag",
+        "blood bags",
+        "bmw",
+        "biomedical waste"
+      ],
+      "doubt": "Confused why blood bags go in Yellow instead of Red (contaminated recyclables)",
+      "answer": "<h4>Answer</h4><p>Under the <b>Bio-Medical Waste Management Rules, 2016</b>, blood bags go into the <b>Yellow</b> category because Schedule I specifically classifies bags containing residual or discarded blood and blood components as soiled waste. They are high-risk blood waste and are not treated as recyclable plastic.</p><div class=\"db-tablewrap\"><table><thead><tr><th>Category</th><th>What goes into it</th></tr></thead><tbody><tr><td><b>Red</b></td><td>Contaminated recyclable plastics: intravenous bottles, tubing and sets, catheters, urine bags, syringes without needles, and gloves. These are disinfected or autoclaved, then shredded and sent for recycling.</td></tr><tr><td><b>Yellow</b></td><td>Biohazardous waste that is generally not recycled: anatomical waste, dressings and cotton soiled with blood, and bags containing residual or discarded blood and blood components.</td></tr><tr><td><b>White translucent</b></td><td>Waste sharps, including needles, scalpels, and blades, in a puncture-proof container.</td></tr><tr><td><b>Blue</b></td><td>Broken or discarded glass, including medicine vials and ampoules, and metallic body implants.</td></tr></tbody></table></div><h4>Why blood bags are different</h4><p>A blood bag may contain residual blood and therefore carries a high risk of transmitting blood-borne infection. Although the bag itself is plastic, the rules classify it by its blood content rather than by its material. Blood bags should be pre-treated on-site as prescribed and discarded in the <b>Yellow</b> bag for the authorised yellow-waste treatment stream.</p><p><b>Exam trap:</b> urine bags and intravenous sets → Red; blood bags → Yellow.</p>",
+      "createdAt": "2026-12-26T11:32:06.513Z",
+      "answeredAt": "2026-12-26T11:45:00.000Z",
+      "status": "answered",
+      "imgs": []
+    }
+  ]
+}
