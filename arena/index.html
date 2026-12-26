@@ -62,7 +62,7 @@ nav.tabs button.on{color:var(--gold)}nav.tabs button span{display:block;font-siz
 .opt.ok{border-color:var(--green);background:#0f3a2c}.opt.ok b{background:var(--green);color:#062}
 .opt.bad{border-color:var(--red);background:#3d1420}.opt.bad b{background:var(--red);color:#fff}
 .opt:disabled{cursor:default}
-.qimg{margin:10px 0;text-align:center}.qimg img{max-width:100%;max-height:320px;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.qimg{margin:10px 0;text-align:center}.qimg img{max-width:100%;max-height:320px;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}.qimg svg{max-width:100%;height:auto;background:#fff;border-radius:10px}
 #zoom{position:fixed;inset:0;background:#000e;display:none;z-index:80;align-items:center;justify-content:center;padding:14px;flex-direction:column;gap:10px}
 #zoom img{max-width:100%;max-height:86vh;border-radius:8px}
 #zoom .zcap{color:#cdd6f4;font-size:.84rem}
@@ -374,6 +374,7 @@ function customPool(cf){
   else if(cf.pool==='bookmarked')pool=pool.filter(q=>isBookmarked(q.id));
   else if(cf.pool==='due'){const now=Date.now();pool=pool.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now})}
   else if(cf.pool==='image')pool=pool.filter(q=>!!q.img);
+  else if(cf.pool==='overlap')pool=pool.filter(q=>!!(q.overlap||q.triple));
   return pool;
 }
 
@@ -428,7 +429,46 @@ function buildMatch(mode,subject,customLen){
     ids=EXTRA.questions.map(q=>q.id);
   }
   if(mode!=='extra')ids.sort(()=>Math.random()-.5);
+  ids=preferRotated(ids);
   return ids;
+}
+
+
+function isRetest(q){const sn=S.seen[q.id];const m=S.mastery&&S.mastery[q.id];return !!((sn&&sn.n>0)||(m&&m.attempts>0)||q.rev)}
+function permFor(m,q){
+  if(!m.perm)m.perm={};
+  if(m.perm[q.id])return m.perm[q.id];
+  const order=q.o.map((_,i)=>i);
+  if(isRetest(q)&&order.length>1){
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=order[i];order[i]=order[j];order[j]=t}
+    if(order.every((v,i)=>v===i)){order.push(order.shift())}
+  }
+  m.perm[q.id]=order;return order;
+}
+function topicTokens(q){return String((q.t||'')+' '+(q.o&&q.o[q.a]||'')).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>4)}
+function rotatedAlternative(q,taken){
+  const base=new Set(topicTokens(q));
+  if(!base.size)return null;
+  const pool=DATA.Q.concat(DATA.BYQ||[],DATA.INI||[],DATA.C||[]);
+  let best=null,score=0;
+  for(const c of pool){
+    if(c.id===q.id||taken.has(c.id)||c.s!==q.s)continue;
+    const rot=/rotat/i.test(c.t||'')||c.byqCat==='rotation';
+    if(!rot)continue;
+    let sc=0;topicTokens(c).forEach(w=>{if(base.has(w))sc++});
+    if(sc>score){score=sc;best=c}
+  }
+  return score>=2?best:null;
+}
+function preferRotated(ids){
+  const taken=new Set(ids);
+  return ids.map(id=>{
+    const q=QM[id];
+    if(!q||!isRetest(q))return id;
+    const alt=rotatedAlternative(q,taken);
+    if(!alt)return id;
+    taken.delete(id);taken.add(alt.id);return alt.id;
+  });
 }
 
 function startMatch(mode,subject){
@@ -437,9 +477,10 @@ function startMatch(mode,subject){
     return;
   }
   if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new one?'))return}
-  let smartWhy='';let ids=[];if(mode==='smart'){const pl=smartBattlePlan(10);ids=pl.ids;smartWhy=pl.why}else{ids=buildMatch(mode,subject)}
+  let smartWhy='';let ids=[];if(mode==='smart'){const pl=smartBattlePlan(10);ids=preferRotated(pl.ids);smartWhy=pl.why}else{ids=buildMatch(mode,subject)}
   if(ids.length<1){toast(mode==='revenge'?'No Revenge targets left – all cleared! 🎉':mode==='custom'?'No questions match those filters — widen your pool!':'No questions available');return}
-  S.current={mode,subject:subject||null,why:smartWhy,ids,idx:0,ans:[],done:false,started:Date.now()};
+  S.current={mode,subject:subject||null,why:smartWhy,ids,idx:0,ans:[],done:false,started:Date.now(),perm:{}};
+  ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
   S.tab='match';save();render();window.scrollTo(0,0);
 }
 
@@ -563,6 +604,7 @@ function lobby(){
       '<option value="missed"'+(CF.pool==='missed'?' selected':'')+'>Missed (Revenge)</option>'+
       '<option value="bookmarked"'+(CF.pool==='bookmarked'?' selected':'')+'>Bookmarked (★ '+Object.keys(S.bookmarks).length+')</option>'+
       '<option value="image"'+(CF.pool==='image'?' selected':'')+'>Image-Based Only</option>'+
+      '<option value="overlap"'+(CF.pool==='overlap'?' selected':'')+'>3-Exam Overlap (NEET PG + INI-CET + UPSC CMS)</option>'+
     '</select></div>'+
     '<div><label class="flabel" for="cfLen">Length</label><select id="cfLen">'+
       [10,20,30,50].map(n=>'<option value="'+n+'"'+(+CF.len===n?' selected':'')+'>'+n+' Questions</option>').join('')+
@@ -622,13 +664,15 @@ function match(){
   h+='<div class="stem" style="margin-top:8px">'+esc(q.q)+'</div>';
   const isrc=imgSrc(q.img);
   if(isrc)h+='<div class="qimg"><img src="'+esc(isrc)+'" alt="question image" data-zoom="1"><div class="mut small">Tap image to enlarge</div></div>';
+  else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
 
-  q.o.forEach((o,i)=>{let cls='';if(a){if(i===q.a)cls='ok';else if(i===a.c)cls='bad'}h+='<button class="opt '+cls+'" data-opt="'+i+'" '+(a?'disabled':'')+'><b>'+'ABCD'[i]+'</b><span>'+esc(o)+'</span></button>'});
+  const order=permFor(m,q);
+  order.forEach((oi,di)=>{const o=q.o[oi];let cls='';if(a){if(oi===q.a)cls='ok';else if(oi===a.c)cls='bad'}h+='<button class="opt '+cls+'" data-opt="'+oi+'" '+(a?'disabled':'')+'><b>'+'ABCD'[di]+'</b><span>'+esc(o)+'</span></button>'});
   h+='</div>';
 
   if(!a&&m.idx>0)h+='<div class="qnav solo"><button type="button" class="btn alt" id="prevBtn">◀ Previous</button></div>';
   if(a){
-    h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[q.a]+'. '+esc(q.o[q.a])+'</b></div>';
+    h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,permFor(m,q).indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
     h+='<h3 style="margin-top:10px">Explanation</h3><div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
@@ -844,7 +888,7 @@ document.addEventListener('input',e=>{
 
 const L4='ABCD';
 function quizName(){const m=curMatch();if(m&&m.mode==='extra'&&IS_EXTRA)return EXTRA.name;return 'AIR 5000 Arena'+(m?' – '+(MODES[m.mode]?MODES[m.mode].n:m.mode)+(m.subject?' · '+m.subject:''):'')}
-function optLine(q,i){return i==null?'(not answered)':L4[i]+'. '+q.o[i]}
+function optLine(q,i){if(i==null)return '(not answered)';let li=i;const m=S.current;if(m&&m.perm&&m.perm[q.id]){const d=m.perm[q.id].indexOf(i);if(d>=0)li=d}return L4[li]+'. '+q.o[i]}
 function clean(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
 function buildResults(){
   const m=curMatch();if(!m)return{text:'No match played yet.',r:0,w:0,na:0};
@@ -980,10 +1024,10 @@ function boot(){
   applyUrlParams();
 }
 if(BANK_URL){
-  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=44d8147b').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
+  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226byq687').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
-      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=44d8147b').then(r=>r.ok?r.json():null).catch(()=>null)));
+      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226byq687').then(r=>r.ok?r.json():null).catch(()=>null)));
       extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
     }
     indexBank();seedSeen();initMastery();boot();
