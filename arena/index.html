@@ -138,6 +138,91 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 .twitem{font-size:.86rem;margin:5px 0;line-height:1.4}
 .twtag{display:inline-block;padding:1px 6px;border-radius:6px;font-size:.72rem;font-weight:800;margin-right:5px}
 .twtag.neet{background:#2a3a75;color:#ffd978}.twtag.ini{background:#12385c;color:#8cd4ff}.twtag.cms{background:#3a2c12;color:#ffe39a}
+
+/* AIR 5000 v2 features */
+#gbar.sealedlive .gbtns{display:none!important}
+
+.debrief{border-color:var(--gold)}
+.dbsec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0e1530;border:1px solid var(--line)}
+.dbsec.ok{border-color:#2f8f6a}.dbsec.mid{border-color:#8f7a2f}.dbsec.bad{border-color:#a8455d}
+.dbsec h4{margin:0 0 6px;font-size:.98rem}
+.dbflip{margin-top:8px}.dbli{margin-top:3px}
+.dbcard{margin-top:8px;padding:10px;border-radius:12px;background:#151c33;border:1px solid #33437c}
+.dbtopic{margin:2px 0 6px}
+.dbpick,.dbcorr,.dbtake{font-size:.92rem;line-height:1.4;margin:4px 0;padding:6px 8px;border-radius:8px}
+.dbpick{background:#3d142066;border-left:3px solid var(--red)}
+.dbcorr{background:#0f3a2c66;border-left:3px solid var(--green)}
+.dbtake{background:#2a240c66;border-left:3px solid var(--gold)}
+.dblbl{font-weight:800;margin-right:4px}
+.dbjump{min-height:42px;margin:8px 0 0;text-align:center;font-size:.9rem;padding:8px 10px}
+@media (prefers-color-scheme: light){.dbsec{background:#f0f3fb}.dbcard{background:#fff}.dbpick{background:#ffe1e6}.dbcorr{background:#dcfbe9}.dbtake{background:#fff6d6}}
+
+.toolrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bmbtn.vbtn.on{border-color:#ff9f43;color:#ffc48a;background:#3a240c88}
+.confbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.conflbl i,.errlbl i{font-style:normal;opacity:.8}
+.confpill{min-height:36px;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:#0e1530;color:var(--mut);font-weight:700;font-size:.84rem;cursor:pointer}
+.confpill.on{border-color:var(--blue);color:#0b1020;background:linear-gradient(180deg,#7fd3ff,#2f8fe0)}
+.errbox{margin-top:10px;padding:8px 10px;border-radius:12px;background:#3d142033;border:1px solid #a8455d}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.echip{min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid #a8455d;background:#0e1530;color:#ffb3bd;font-weight:700;font-size:.82rem;cursor:pointer}
+.echip.on{background:linear-gradient(180deg,#ff8a95,#e04456);color:#fff;border-color:#e04456}
+.sealedhead{margin-bottom:6px;gap:6px}
+.stimer{font-variant-numeric:tabular-nums;font-weight:900;font-size:1.25rem;padding:6px 12px;border-radius:10px;background:#0e1530;border:1px solid var(--line);color:var(--txt);white-space:nowrap}
+.stimer.amber{color:#1a1200;background:linear-gradient(180deg,#ffd978,#e9a92a);border-color:#e9a92a}
+.stimer.red{color:#fff;background:linear-gradient(180deg,#ff8a95,#e04456);border-color:#e04456;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.sealedstrip{border:1px solid #3a4c8f;border-radius:14px;padding:8px 10px;background:#0e1530aa;margin:6px 0}
+.qnum.sq.nv{background:#101834;color:var(--mut)}
+.qnum.sq.uv{background:#3d1420;border-color:#a8455d;color:#ffb3bd}
+.qnum.sq.an{background:#0f3a2c;border-color:var(--green);color:#9ff0cc}
+.qnum.sq.mk{background:#3a2a6b;border-color:#9b7bff;color:#d9ccff}
+.qnum.sq.am{background:#3a2a6b;border-color:#9b7bff;color:#d9ccff}
+.qnum.sq.am::after{content:"✓";position:absolute;bottom:-6px;right:-3px;font-size:.62rem;background:var(--green);color:#062;border-radius:50%;width:13px;height:13px;line-height:13px;text-align:center}
+.qnum.na{border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend .lg{width:12px;height:12px;border-radius:4px;display:inline-block;border:1px solid var(--line)}
+.legend .lg.nv{background:#101834}.legend .lg.uv{background:#3d1420;border-color:#a8455d}.legend .lg.an{background:#0f3a2c;border-color:var(--green)}.legend .lg.mk,.legend .lg.am{background:#3a2a6b;border-color:#9b7bff}
+.opt.sel{border-color:var(--blue);background:#12305c;box-shadow:0 0 0 2px #3fa3ff55}.opt.sel b{background:var(--blue);color:#04122a}
+.sealacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sealacts .btn{flex:1 1 40%;margin:0;text-align:center;min-height:46px;font-size:.92rem}
+.mkbtn.on{border-color:#9b7bff;color:#d9ccff}
+.seg{display:flex;gap:6px;margin:8px 0}
+.segbtn{flex:1 1 0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0e1530;color:var(--mut);font-weight:700;font-size:.82rem;cursor:pointer;padding:6px}
+.segbtn.on{border-color:var(--gold);color:var(--gold);background:#2a240c88}
+.featurecard{border-color:#3a4c8f}
+.pill.cp{border-color:#9b7bff;color:#d9ccff;font-weight:800}
+.scorecard{border-color:var(--gold)}
+.netline{font-size:1.08rem;font-weight:700}
+.ok-t{color:var(--green)}.bad-t{color:var(--red)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.subtbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.subtbl th,.subtbl td{padding:6px 6px;border-bottom:1px solid #222c52;text-align:center}
+.subtbl th:first-child,.subtbl td:first-child{text-align:left}
+.decaytog{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.86rem;color:var(--txt);cursor:pointer}
+.decaytog input{margin-top:3px;width:18px;height:18px;flex:none}
+.vinput{width:100%;min-height:46px;border-radius:12px;background:#0e1530;color:var(--txt);border:1px solid var(--line);padding:8px 10px;font-size:16px}
+.vrow{align-items:flex-start}.vtags{display:block;margin-top:3px}
+@media (max-width:420px){.stimer{font-size:1.08rem;padding:5px 8px}.toolrow .bmbtn{padding:6px 8px}}
+@media (prefers-color-scheme: light){
+  .stimer{color:#eef2ff}
+  .stimer.amber{color:#1a1200}.stimer.red{color:#fff}
+  .pill.g,.dbsec .pill.g{color:#0f6b45;border-color:#2f8f6a;background:#e3f8ee}
+  .pill.w{color:#a3233a;border-color:#c4506a;background:#fdeaf0}
+  .pill.y{color:#7a5a06;border-color:#b89a3a;background:#fff6d6}
+  .pill.b{color:#1d55b0;border-color:#2f6fe0;background:#e6f0ff}
+  .pill.cp{color:#4b2fb3;border-color:#7a5cff;background:#efeaff}
+  .confpill,.echip{background:#f0f3fb}
+  .confpill{color:#334}
+  .echip{color:#a3233a}
+  .sealedstrip{background:#e9edf9}
+  .qnum.sq.nv{background:#f0f3fb;color:#334}
+  .errbox{background:#fdeaf0}
+  .bmbtn{background:#f0f3fb;color:#334}
+  .segbtn{background:#f0f3fb;color:#334}
+  .vinput{background:#fff;color:#141a33}
+}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -388,9 +473,14 @@ const MODES={
   cms:{n:'UPSC CMS (2020–2026)',ic:'🏛️',d:'10 MCQs · verified 2023–2025 official UPSC CMS Paper I & II PYQs'},
   drill:{n:'Subject Drill',ic:'📚',d:'10 MCQs from your chosen subject across the full bank'},
   custom:{n:'Custom QBank Battle',ic:'🧪',d:'Filtered battle from your full QBank'},
-  extra:{n:(EXTRA&&EXTRA.name)||'Extra Set',ic:'🎁',d:'Pre-built 10-question NEET PG PYQ set'}
+  extra:{n:(EXTRA&&EXTRA.name)||'Extra Set',ic:'🎁',d:'Pre-built 10-question NEET PG PYQ set'},
+  sealed:{n:'NBEMS Sealed Section',ic:'🔒',d:'Timed sealed section · no feedback until unsealed'},
+  confusion:{n:'Confusion-Pair Rapid Fire',ic:'🔀',d:'5 lookalike pairs × 2 back-to-back'},
+  vault:{n:'Volatile Vault Blitz',ic:'⚡',d:'High-yield volatile questions'},
+  errdrill:{n:'Error Drill',ic:'🧭',d:'Drill questions by classified error cause'}
 };
 
+let CONF_PENDING=null;
 function buildMatch(mode,subject,customLen){
   let ids=[];const U=DATA.Q;
   if(mode==='smart'){return smartBattlePlan(10).ids}
@@ -428,6 +518,7 @@ function buildMatch(mode,subject,customLen){
   }else if(mode==='extra'&&IS_EXTRA){
     ids=EXTRA.questions.map(q=>q.id);
   }
+  if(mode==='confusion'){const cp=confusionPlan();ids=cp.ids;CONF_PENDING=cp;return ids}
   if(mode!=='extra')ids.sort(()=>Math.random()-.5);
   ids=preferRotated(ids);
   return ids;
@@ -476,10 +567,14 @@ function startMatch(mode,subject){
     window.location.href=LOBBY_URL+'?mode='+encodeURIComponent(mode)+(subject?'&subject='+encodeURIComponent(subject):'');
     return;
   }
+  if(mode==='sealed'){startSealed(subject?+subject:SEALED_LEN);return}
+  if(mode==='vault'){startVaultBlitz(subject?+subject:10);return}
+  if(mode==='errdrill'){const t=Object.keys(ERR_LABEL).find(k=>ERR_LABEL[k]===subject)||subject;startErrDrill(t);return}
   if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new one?'))return}
-  let smartWhy='';let ids=[];if(mode==='smart'){const pl=smartBattlePlan(10);ids=preferRotated(pl.ids);smartWhy=pl.why}else{ids=buildMatch(mode,subject)}
+  let smartWhy='';let ids=[];CONF_PENDING=null;if(mode==='smart'){const pl=smartBattlePlan(10);ids=preferRotated(pl.ids);smartWhy=pl.why}else{ids=buildMatch(mode,subject)}
   if(ids.length<1){toast(mode==='revenge'?'No Revenge targets left – all cleared! 🎉':mode==='custom'?'No questions match those filters — widen your pool!':'No questions available');return}
-  S.current={mode,subject:subject||null,why:smartWhy,ids,idx:0,ans:[],done:false,started:Date.now(),perm:{}};
+  S.current={mode,subject:subject||null,why:smartWhy,ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+  if(mode==='confusion'&&CONF_PENDING){S.current.pairBadge=CONF_PENDING.badge;S.current.why='Confusion pairs: '+CONF_PENDING.pairs.join(' · ')}
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
   S.tab='match';save();render();window.scrollTo(0,0);
 }
@@ -489,17 +584,19 @@ function answer(i){
   const q=QM[m.ids[m.idx]];const ok=i===q.a;
   m.ans[m.idx]={c:i,ok};
   const prev=S.seen[q.id];const wasWrong=prev&&prev.last==='w';
+  if(wasWrong||(!prev&&q.rev))m.ans[m.idx].pw=1;
   S.seen[q.id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w'};
   updateMastery(q.id,ok);
   if(ok&&wasWrong)S.revCleared++;
   if(ok&&q.img)S.imgRight++;
   const sg=S.subjGame[q.s]||[0,0];sg[0]+=ok?1:0;sg[1]++;S.subjGame[q.s]=sg;
   S.recent=[q.id].concat(S.recent.filter(x=>x!==q.id)).slice(0,40);
+  recordConf(m,m.idx,ok);
   save();render();
 }
-function nextQ(){const m=S.current;if(!m)return;if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else finish()}
-function prevQ(){const m=S.current;if(!m||m.idx<=0)return;m.idx--;save();render();window.scrollTo(0,0)}
-function jumpQ(i){const m=S.current;if(!m||i<0||i>=m.ids.length)return;m.idx=i;save();render();window.scrollTo(0,0)}
+function nextQ(){const m=S.current;if(!m)return;if(m.sealed&&!m.unsealed){sealedGo(m.idx+1);return}if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else if(m.done&&m.reviewing){m.reviewing=false;save();render();window.scrollTo(0,0)}else finish()}
+function prevQ(){const m=S.current;if(!m||m.idx<=0)return;m.idx--;if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[m.idx]=1}save();render();window.scrollTo(0,0)}
+function jumpQ(i){const m=S.current;if(!m||i<0||i>=m.ids.length)return;if(m.sealed&&!m.unsealed){sealedGo(i);return}m.idx=i;save();render();window.scrollTo(0,0)}
 function toggleBookmark(id){if(!id)return;if(S.bookmarks[id])delete S.bookmarks[id];else S.bookmarks[id]=1;save();render()}
 
 function finish(){
@@ -523,7 +620,7 @@ function finish(){
   const td=today();if(!S.days.includes(td))S.days.push(td);
   const newAch=[];for(const a of ACH){if(!S.ach[a[0]]&&a[4](S)){S.ach[a[0]]=td;newAch.push(a[0]);S.coins+=25}}
   m.done=true;m.result={c,n,targetWins,win,mvp,ds,dt,coins,xp,shield,rb,ra:rankOf(S.stars).label,lvUp:level(S.xp)>lvB,newAch};
-  S.history.unshift({d:td,mode:m.mode,c,n,win});S.history=S.history.slice(0,50);
+  S.history.unshift({d:td,mode:m.mode,c,n,win,net:(function(){let rr=0,ww=0;m.ans.forEach(a=>{if(a){if(a.ok)rr++;else ww++}});return 4*rr-ww})()});S.history=S.history.slice(0,50);
   save();render();window.scrollTo(0,0);
 }
 function level(xp){return Math.floor(xp/100)+1}
@@ -531,6 +628,600 @@ function passTier(){let t=0;for(const p of PASS)if(S.xp>=p.xp)t=p.tier;return t}
 function claimPass(){const t=passTier();let got=0;while(S.claimed<t){S.claimed++;got++;const r=PASS[S.claimed-1].r;const cm=r.match(/\+(\d+) coins/);if(cm)S.coins+=+cm[1];if(r.indexOf('Star Shield')===0)S.shields++;if(r.indexOf('Title: ')===0)S.title=r.slice(7)}save();toast('Claimed '+got+' reward(s)!');render()}
 function starRow(r){if(!r.per)return'<div class="stars gold">👑 '+r.stars+' ★</div>';let s='';for(let i=0;i<r.per;i++)s+=i<r.stars?'★':'☆';return'<div class="stars gold">'+s+'</div>'}
 function nextTarget(){const r=rankOf(S.stars);const nx=starsToNext(S.stars);const pt=passTier();if(pt>S.claimed)return'Claim '+(pt-S.claimed)+' season pass reward(s) in Pass!';if(r.per)return nx+' more ★ to rank up from '+r.label+' (50% right = Tower Defeated!).';return'You are at the top. Defend AIR 5000!'}
+
+
+// ===================== AIR 5000 v2 features: Sealed Section · Error Classifier · +4/−1 Confidence · Confusion Pairs · Volatile Vault =====================
+const ERR_KEY='arena_error_tags_v1';
+const CONF_KEY='arena_conf_v1';
+const VAULT_KEY='arena_vault_v1';
+function lsGet(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:def}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Could not save (storage full?)')}}
+let ERR=lsGet(ERR_KEY,{});
+let CONF=lsGet(CONF_KEY,{});
+let VAULT=lsGet(VAULT_KEY,{});
+['sure','fifty','guess'].forEach(k=>{if(!CONF[k]||typeof CONF[k]!=='object')CONF[k]={r:0,w:0}});
+if(!VAULT.pins||typeof VAULT.pins!=='object')VAULT.pins={};
+const ERR_TYPES=[['concept','Concept Gap'],['memory','Memory Slip'],['fifty','50-50 Trap'],['silly','Silly / Misread']];
+const ERR_LABEL={concept:'Concept Gap',memory:'Memory Slip',fifty:'50-50 Trap',silly:'Silly / Misread'};
+const CONF_LEVELS=[['sure','Sure'],['fifty','50-50'],['guess','Guess']];
+const CONF_LABEL={sure:'Sure',fifty:'50-50',guess:'Guess'};
+function errTagOf(id){const t=ERR[id];return t&&ERR_LABEL[t.tag]?t.tag:null}
+function setErrTag(id,tag){
+  if(!id||!ERR_LABEL[tag])return;
+  if(errTagOf(id)===tag)delete ERR[id];else ERR[id]={tag,at:Date.now()};
+  lsSet(ERR_KEY,ERR);render();
+}
+function confAdjust(level,ok,delta){
+  if(!CONF_LABEL[level])return;
+  const c=CONF[level];const k=ok?'r':'w';
+  c[k]=Math.max(0,(c[k]||0)+delta);
+}
+function recordConf(m,i,ok){
+  if(!m.conf||!m.conf[i])return;
+  if(!m.confRec)m.confRec={};
+  if(m.confRec[i])return;
+  confAdjust(m.conf[i],ok,1);m.confRec[i]=1;lsSet(CONF_KEY,CONF);
+}
+function setConf(level){
+  const m=S.current;if(!m||!CONF_LABEL[level])return;
+  if(!m.conf)m.conf={};
+  const i=m.idx;const sealedLive=!!(m.sealed&&!m.unsealed);
+  const prev=m.conf[i];
+  const next=prev===level?null:level;
+  if(next)m.conf[i]=next;else delete m.conf[i];
+  const a=m.ans[i];
+  if(!sealedLive&&a){
+    if(m.confRec&&m.confRec[i]&&prev){confAdjust(prev,!!a.ok,-1);delete m.confRec[i]}
+    if(next)recordConf(m,i,!!a.ok);
+    lsSet(CONF_KEY,CONF);
+  }
+  save();render();
+}
+function isVaultPinned(id){return !!(VAULT.pins&&VAULT.pins[id])}
+function toggleVaultPin(id){
+  if(!id)return;
+  if(VAULT.pins[id])delete VAULT.pins[id];else VAULT.pins[id]=Date.now();
+  lsSet(VAULT_KEY,VAULT);toast(VAULT.pins[id]?'⚡ Pinned to Volatile Vault':'Removed from Volatile Vault');render();
+}
+function missCount(id){
+  const sn=S.seen[id];
+  if(sn&&sn.n)return Math.max(0,(sn.n||0)-(sn.r||0));
+  const mm=S.mastery&&S.mastery[id];
+  if(mm&&mm.attempts)return Math.max(0,(mm.attempts||0)-(mm.correctCount||0));
+  return 0;
+}
+function allBank(){return (DATA.Q||[]).concat(DATA.BYQ||[],DATA.INI||[],DATA.C||[])}
+function qText(q){return ((q.q||'')+' '+(q.o||[]).join(' ')+' '+(q.t||'')+' '+(q.l||'')+' '+(q.e||'')).toLowerCase()}
+
+// ---------- +4 / −1 scoring ----------
+function neetScore(m){
+  let r=0,w=0,na=0;
+  m.ids.forEach((id,i)=>{const a=m.ans[i];if(!a)na++;else if(a.ok)r++;else w++});
+  const n=m.ids.length;
+  return{r,w,na,n,net:4*r-w,max:4*n,neg:w,acc:(r+w)?Math.round(1000*r/(r+w))/10:0};
+}
+function neetScoreLine(m){
+  const s=neetScore(m);
+  return s.r+'/'+s.n+' · <b>'+(s.net>0?'+':'')+s.net+' / '+s.max+'</b> NEET Score (−'+s.neg+' negative)';
+}
+function matchConfBreakdown(m){
+  const out={sure:[0,0],fifty:[0,0],guess:[0,0],none:[0,0]};
+  m.ids.forEach((id,i)=>{const a=m.ans[i];if(!a)return;const lv=(m.conf&&m.conf[i])||'none';out[lv][a.ok?0:1]++});
+  return out;
+}
+function matchErrBreakdown(m){
+  const out={concept:0,memory:0,fifty:0,silly:0,untagged:0};
+  m.ids.forEach((id,i)=>{const a=m.ans[i];if(a&&a.ok)return;if(!a&&!(m.sealed))return;const t=errTagOf(id);if(t)out[t]++;else out.untagged++});
+  return out;
+}
+function scoreCard(m){
+  const s=neetScore(m);const cb=matchConfBreakdown(m);const eb=matchErrBreakdown(m);
+  const tagged=eb.concept+eb.memory+eb.fifty+eb.silly;
+  let h='<div class="card scorecard"><h3>🎯 NEET PG +4 / −1 Score</h3><div class="netline">'+neetScoreLine(m)+'</div>'+
+    '<div class="row wrap" style="margin-top:8px"><div class="stat"><b>'+s.acc+'%</b><span class="mut small">Accuracy</span></div><div class="stat"><b class="ok-t">+'+4*s.r+'</b><span class="mut small">'+s.r+' right × 4</span></div><div class="stat"><b class="bad-t">−'+s.w+'</b><span class="mut small">'+s.w+' wrong × 1</span></div><div class="stat"><b>'+s.na+'</b><span class="mut small">Unattempted · 0 marks</span></div></div>';
+  const confBits=CONF_LEVELS.filter(x=>cb[x[0]][0]+cb[x[0]][1]>0).map(x=>'<span class="pill b">'+x[1]+': '+cb[x[0]][0]+' right / '+cb[x[0]][1]+' wrong</span>');
+  h+='<div style="margin-top:8px"><span class="mut small">Confidence:</span> '+(confBits.length?confBits.join(''):'<span class="mut small">not marked this match</span>')+'</div>';
+  if(s.w+s.na>0){
+    h+='<div style="margin-top:4px"><span class="mut small">Error tags on misses:</span> '+(tagged?ERR_TYPES.filter(x=>eb[x[0]]>0).map(x=>'<span class="pill w">'+x[1]+' '+eb[x[0]]+'</span>').join(''):'<span class="mut small">none tagged yet — tap a cause on each wrong question</span>')+(eb.untagged?'<span class="pill">Untagged '+eb.untagged+'</span>':'')+'</div>';
+  }
+  return h+'</div>';
+}
+
+// ---------- Post-Set Battle Debrief (results screen of every set) ----------
+function cleanText(s){
+  return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\*\*|__|`|~~/g,'').replace(/^\s*#+\s*/gm,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\s+/g,' ').trim();
+}
+function takeawayOf(q){
+  let t=cleanText(q.l);
+  if(!t){
+    const e=cleanText(q.eh||q.e||'');
+    const mm=e.match(/(?:Key takeaway|Takeaway|One[- ]liner|Remember)\s*[:\-\u2013]\s*([^.]{10,260}\.?)/i);
+    t=mm?mm[1].trim():(e.split(/(?<=\.)\s+/)[0]||'');
+  }
+  if(t.length>320)t=t.slice(0,317).replace(/\s+\S*$/,'')+'\u2026';
+  return t||'Review the full explanation for the distinguishing clue.';
+}
+function dispLetter(m,q,oi){const d=permFor(m,q).indexOf(oi);return 'ABCD'[d<0?Math.max(0,oi):d]}
+function rollingBaseline(){
+  const h=(S.history||[]).slice(1).filter(x=>x&&x.n>0).slice(0,10);
+  if(!h.length)return null;
+  let c=0,n=0,net=0,mx=0;
+  h.forEach(x=>{c+=x.c||0;n+=x.n;const nt=(typeof x.net==='number')?x.net:(5*(x.c||0)-x.n);net+=nt;mx+=4*x.n});
+  return{sets:h.length,acc:n?Math.round(1000*c/n)/10:0,netPct:mx?Math.round(1000*net/mx)/10:0};
+}
+function debriefCard(m){
+  const s=neetScore(m);
+  const subj={};const flips=[];const misses=[];
+  m.ids.forEach((id,i)=>{
+    const q=QM[id];if(!q)return;const a=m.ans[i];
+    const x=subj[q.s]||(subj[q.s]={r:0,w:0,na:0});
+    if(!a){x.na++;misses.push({q,i,a:null});return}
+    if(a.ok){x.r++;if(a.pw)flips.push({q,i})}else{x.w++;misses.push({q,i,a})}
+  });
+  const names=Object.keys(subj);
+  const accOf=k=>{const x=subj[k];const t=x.r+x.w+x.na;return t?x.r/t:0};
+  const rightSubs=names.filter(k=>subj[k].r>0).sort((a,b)=>accOf(b)-accOf(a)||subj[b].r-subj[a].r);
+  const ranked=names.filter(k=>subj[k].r+subj[k].w+subj[k].na>0).sort((a,b)=>accOf(b)-accOf(a)||subj[b].r-subj[a].r);
+  const strongest=ranked.length&&subj[ranked[0]].r>0?ranked[0]:null;
+  const weakSorted=ranked.slice().sort((a,b)=>accOf(a)-accOf(b)||(subj[b].w+subj[b].na)-(subj[a].w+subj[a].na));
+  const weakest=weakSorted.length&&(subj[weakSorted[0]].w+subj[weakSorted[0]].na)>0?weakSorted[0]:null;
+  const eb=matchErrBreakdown(m);
+  const topErr=ERR_TYPES.slice().sort((a,b)=>eb[b[0]]-eb[a[0]])[0];
+  const base=rollingBaseline();
+  const netPct=s.max?Math.round(1000*s.net/s.max)/10:0;
+  const setAcc=s.n?Math.round(1000*s.r/s.n)/10:0;
+
+  let h='<div class="card debrief"><h3>📋 Post-Set Battle Debrief</h3><p class="mut small">'+esc(MODES[m.mode]?MODES[m.mode].n:m.mode)+' · '+s.r+'/'+s.n+' correct · '+(s.n?Math.round(1000*s.r/s.n)/10:0)+'% accuracy · NEET +4/−1: <b>'+(s.net>0?'+':'')+s.net+' / '+s.max+'</b></p>';
+
+  h+='<div class="dbsec ok"><h4>✅ What You Nailed (Strengths)</h4>';
+  if(rightSubs.length)h+='<div>'+rightSubs.map(k=>'<span class="pill g">'+esc(k)+' · '+subj[k].r+'/'+(subj[k].r+subj[k].w+subj[k].na)+' right</span>').join('')+'</div>';
+  else h+='<p class="small">No correct answers in this set yet — every miss below is a chance to flip it next time.</p>';
+  if(s.r===s.n&&s.n>0)h+='<p class="small gold">🏆 Perfect set — every question correct!</p>';
+  h+='<div class="dbflip"><b class="small">🔁 Revenge Flips / Improvements:</b> '+(flips.length?'<span class="pill g">'+flips.length+' previously missed question'+(flips.length===1?'':'s')+' flipped to correct</span>'+flips.map(f=>'<div class="small dbli">✔ Q'+(f.i+1)+' · '+esc(f.q.s)+' — '+esc(cleanText(f.q.t||f.q.q).slice(0,110))+'</div>').join(''):'<span class="mut small">none this set</span>')+'</div></div>';
+
+  h+='<div class="dbsec mid"><h4>📈 Where You Improved vs Shortcomings</h4>';
+  if(base){
+    const dA=Math.round((setAcc-base.acc)*10)/10;const dN=Math.round((netPct-base.netPct)*10)/10;
+    h+='<div class="row wrap"><div class="stat"><b>'+setAcc+'%</b><span class="mut small">This set accuracy</span></div><div class="stat"><b>'+base.acc+'%</b><span class="mut small">Rolling avg (last '+base.sets+' set'+(base.sets===1?'':'s')+')</span></div><div class="stat"><b class="'+(dA>=0?'ok-t':'bad-t')+'">'+(dA>0?'▲ +':dA<0?'▼ ':'')+dA+' pts</b><span class="mut small">Accuracy change</span></div></div>';
+    h+='<p class="small" style="margin-top:6px">+4/−1 score rate: <b>'+netPct+'%</b> of max vs rolling <b>'+base.netPct+'%</b> → <b class="'+(dN>=0?'ok-t':'bad-t')+'">'+(dN>0?'+':'')+dN+' pts</b>. '+(dA>0?'You improved over your recent average — keep this momentum.':dA===0?'You matched your recent average.':'Below your recent average — review the corrections below before the next set.')+'</p>';
+  }else{
+    h+='<p class="small">This is your baseline set: '+setAcc+'% accuracy, NEET +4/−1 '+(s.net>0?'+':'')+s.net+' / '+s.max+'. Future debriefs will compare against your rolling history.</p>';
+  }
+  h+='<p class="small">'+(strongest?'<b class="ok-t">Strongest in this set:</b> '+esc(strongest)+' ('+subj[strongest].r+'/'+(subj[strongest].r+subj[strongest].w+subj[strongest].na)+'). ':'')+(weakest?'<b class="bad-t">Shortcoming area:</b> '+esc(weakest)+' ('+subj[weakest].r+'/'+(subj[weakest].r+subj[weakest].w+subj[weakest].na)+' right). ':'<b class="ok-t">No weak subject in this set.</b> ')+'</p>';
+  const weakList=weakSorted.filter(k=>(subj[k].w+subj[k].na)>0).slice(0,4);
+  if(weakList.length>1)h+='<div>'+weakList.map(k=>'<span class="pill w">'+esc(k)+' · '+(subj[k].w)+' wrong'+(subj[k].na?' · '+subj[k].na+' skipped':'')+'</span>').join('')+'</div>';
+  const tagged=eb.concept+eb.memory+eb.fifty+eb.silly;
+  if(misses.length)h+='<p class="small"><b>Error pattern:</b> '+(tagged?ERR_TYPES.filter(x=>eb[x[0]]>0).map(x=>x[1]+' ×'+eb[x[0]]).join(', ')+(topErr&&eb[topErr[0]]>0?' — mostly <b class="gold">'+topErr[1]+'</b>':'')+(eb.untagged?' · '+eb.untagged+' untagged':''):'not tagged yet — tap a cause (Concept Gap / Memory Slip / 50-50 Trap / Silly) on each missed question in review')+'</p>';
+  h+='</div>';
+
+  h+='<div class="dbsec bad"><h4>🛠️ Incorrect Options &amp; Crisp Corrections'+(misses.length?' ('+misses.length+')':'')+'</h4>';
+  if(!misses.length)h+='<p class="small">No missed questions in this set. 🎯</p>';
+  misses.forEach(ms=>{
+    const q=ms.q,a=ms.a;const et=errTagOf(q.id);
+    h+='<div class="dbcard"><div class="row sp wrap"><b class="small">Q'+(ms.i+1)+' · '+esc(q.s)+'</b>'+(et?'<span class="pill w">'+ERR_LABEL[et]+'</span>':'')+(a?'':'<span class="pill y">Not attempted</span>')+'</div>'+
+      '<div class="small mut dbtopic">'+esc(cleanText(q.t||q.q).slice(0,140))+'</div>'+
+      '<div class="dbpick"><span class="dblbl bad-t">You picked:</span> '+(a?esc(dispLetter(m,q,a.c)+'. '+cleanText(q.o[a.c])):'<i>nothing — left unattempted</i>')+'</div>'+
+      '<div class="dbcorr"><span class="dblbl ok-t">Correct answer:</span> '+esc(dispLetter(m,q,q.a)+'. '+cleanText(q.o[q.a]))+'</div>'+
+      '<div class="dbtake"><span class="dblbl gold">Key takeaway:</span> '+esc(takeawayOf(q))+'</div>'+
+      '<button type="button" class="btn alt dbjump" data-review="'+ms.i+'">🔍 Jump to Full Explanation &amp; Images</button></div>';
+  });
+  h+='</div></div>';
+  return h;
+}
+
+// ---------- inline widgets ----------
+function confBar(m,i,locked){
+  const cur=m.conf&&m.conf[i];
+  return'<div class="confbar" role="group" aria-label="Confidence (optional)"><span class="mut small conflbl">Confidence <i>(optional)</i></span>'+
+    CONF_LEVELS.map(x=>'<button type="button" class="confpill'+(cur===x[0]?' on':'')+'" data-conf="'+x[0]+'" aria-pressed="'+(cur===x[0]?'true':'false')+'">'+x[1]+'</button>').join('')+'</div>';
+}
+function errChips(q){
+  const cur=errTagOf(q.id);
+  return'<div class="errbox"><div class="mut small errlbl">Why did you miss this? <i>1-tap error classifier</i>'+(cur?' · saved: <b>'+ERR_LABEL[cur]+'</b>':'')+'</div><div class="chiprow">'+
+    ERR_TYPES.map(x=>'<button type="button" class="echip'+(cur===x[0]?' on':'')+'" data-etag="'+x[0]+'" data-eid="'+esc(q.id)+'">'+x[1]+'</button>').join('')+'</div></div>';
+}
+function vaultBtn(id){const on=isVaultPinned(id);return'<button type="button" class="bmbtn vbtn'+(on?' on':'')+'" data-vault="'+esc(id)+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'⚡ Vaulted':'⚡ Vault')+'</button>'}
+function toolRow(q,bmOn){
+  return'<div class="toolrow"><button type="button" class="bmbtn'+(bmOn?' on':'')+'" data-bm="'+esc(q.id)+'">'+(bmOn?'★ Saved':'☆ Save')+'</button>'+vaultBtn(q.id)+'</div>';
+}
+
+// ---------- NBEMS Sealed Section ----------
+let SEALED_LEN=36;
+function sealedPlan(n){
+  const now=Date.now();
+  const npg=DATA.Q||[],byq=DATA.BYQ||[],bridge=(DATA.INI||[]).concat(DATA.C||[]);
+  const all=npg.concat(byq,bridge);
+  const recentSet=new Set(S.recent||[]);
+  const isDue=q=>{const mm=getMastery(q.id);return (mm.status==='learning'||mm.status==='review')&&mm.nextDueAt>0&&mm.nextDueAt<=now};
+  const wf=q=>{let w=baseW(q);if(unseen(q))w+=2.5;if(isDue(q))w+=3;if(recentSet.has(q.id))w*=0.2;return w};
+  const subjCount={};all.forEach(q=>{subjCount[q.s]=(subjCount[q.s]||0)+1});
+  const tot=Math.max(1,all.length);
+  const cap=s=>Math.max(1,Math.ceil(n*(subjCount[s]||0)/tot*1.6));
+  const taken=new Set();const picked=[];const per={};
+  const take=(pool,limit)=>{
+    let got=0;let guard=0;
+    while(got<limit&&guard<6){
+      guard++;
+      const cands=pool.filter(q=>!taken.has(q.id)&&(per[q.s]||0)<cap(q.s));
+      if(!cands.length)break;
+      const ch=wpick(cands,wf,Math.min(limit-got,cands.length));
+      if(!ch.length)break;
+      ch.forEach(q=>{taken.add(q.id);per[q.s]=(per[q.s]||0)+1;picked.push(q)});
+      got+=ch.length;
+    }
+    return got;
+  };
+  const tN=Math.round(n*0.7),tB=byq.length?Math.round(n*0.2):0,tR=Math.max(0,n-tN-tB);
+  const cN=take(npg,tN);
+  const cB=take(byq,tB);
+  const cR=take(bridge,tR);
+  if(picked.length<n)take(all,n-picked.length);
+  if(picked.length<n){wpick(all.filter(q=>!taken.has(q.id)),wf,n-picked.length).forEach(q=>{taken.add(q.id);picked.push(q)})}
+  return{ids:picked.map(q=>q.id),why:'Sealed blueprint: '+cN+' NEET PG PYQ · '+cB+' Beyond-PYQ · '+cR+' INI/CMS · unseen & due prioritised'};
+}
+function startSealed(n){
+  n=n===18?18:36;
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new sealed section?'))return}
+  const pl=sealedPlan(n);
+  const ids=preferRotated(pl.ids);
+  if(!ids.length){toast('No questions available');return}
+  const mins=n===18?21:42;
+  const now=Date.now();
+  S.current={mode:'sealed',subject:String(n),why:pl.why,ids,idx:0,ans:[],done:false,started:now,perm:{},sealed:true,unsealed:false,reviewing:false,
+    picks:ids.map(()=>null),marked:{},visited:{0:1},conf:{},confRec:{},endsAt:now+mins*60000,limitSec:mins*60,autoSubmitted:false};
+  ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  S.tab='match';save();render();window.scrollTo(0,0);
+}
+function sealedPick(i){
+  const m=S.current;if(!m||!m.sealed||m.unsealed)return;
+  if(sealedLeft(m)<=0){unsealSection(true);return}
+  if(!m.picks)m.picks=m.ids.map(()=>null);
+  m.picks[m.idx]=i;m.visited[m.idx]=1;
+  save();render();
+}
+function sealedLeft(m){return Math.max(0,(m.endsAt||0)-Date.now())}
+function fmtClock(ms){const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function toggleMark(){
+  const m=S.current;if(!m||!m.sealed||m.unsealed)return;
+  if(!m.marked)m.marked={};
+  if(m.marked[m.idx])delete m.marked[m.idx];else m.marked[m.idx]=1;
+  save();render();
+}
+function clearSealedPick(){const m=S.current;if(!m||!m.sealed||m.unsealed||!m.picks)return;m.picks[m.idx]=null;save();render()}
+function sealedGo(i){const m=S.current;if(!m||i<0||i>=m.ids.length)return;m.idx=i;if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[i]=1}save();render();window.scrollTo(0,0)}
+function sealedCounts(m){
+  const p=m.picks||[];let ans=0,mk=0,am=0,un=0,nv=0;
+  m.ids.forEach((id,i)=>{const a=p[i]!=null,k=!!(m.marked&&m.marked[i]);if(a&&k)am++;else if(k)mk++;else if(a)ans++;else if(m.visited&&m.visited[i])un++;else nv++});
+  return{ans,mk,am,un,nv,attempted:ans+am,left:m.ids.length-ans-am};
+}
+function unsealSection(auto){
+  const m=S.current;if(!m||!m.sealed||m.unsealed)return;
+  if(!auto){
+    const c=sealedCounts(m);
+    if(c.left>0&&!confirm(c.left+' question'+(c.left===1?' is':'s are')+' unattempted. Submit & unseal the section now?'))return;
+  }
+  m.unsealed=true;m.autoSubmitted=!!auto;m.submittedAt=Date.now();
+  if(!m.picks)m.picks=m.ids.map(()=>null);
+  m.ans=m.ids.map((id,i)=>{
+    const q=QM[id];const p=m.picks[i];
+    if(p==null||!q)return null;
+    const ok=p===q.a;
+    const prev=S.seen[id];const wasWrong=prev&&prev.last==='w';
+    S.seen[id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w'};
+    updateMastery(id,ok);
+    if(ok&&wasWrong)S.revCleared++;
+    if(ok&&q.img)S.imgRight++;
+    const sg=S.subjGame[q.s]||[0,0];sg[0]+=ok?1:0;sg[1]++;S.subjGame[q.s]=sg;
+    S.recent=[id].concat(S.recent.filter(x=>x!==id)).slice(0,40);
+    recordConf(m,i,ok);
+    const rec={c:p,ok};if(wasWrong||(!prev&&q.rev))rec.pw=1;return rec;
+  });
+  m.reviewing=false;
+  finish();
+  if(auto)toast('⏰ Time up — section auto-submitted & unsealed');
+}
+function sealedTimerTick(){
+  const m=S.current;if(!m||!m.sealed||m.unsealed)return;
+  const left=sealedLeft(m);
+  const el=document.getElementById('sealedTimer');
+  if(el){el.textContent='⏱ '+fmtClock(left);el.className='stimer'+(left<300000?' red':left<600000?' amber':'')}
+  if(left<=0)unsealSection(true);
+}
+setInterval(sealedTimerTick,1000);
+function sealedStrip(m){
+  const c=sealedCounts(m);
+  return'<div class="sealedstrip"><div class="row sp"><b>🔒 Sealed Section</b><span class="mut small">'+c.attempted+'/'+m.ids.length+' answered · no feedback until you unseal</span></div>'+
+    '<div class="qstrip" aria-label="Question navigator">'+m.ids.map((id,i)=>{
+      const a=m.picks&&m.picks[i]!=null,k=!!(m.marked&&m.marked[i]);
+      let cls='qnum sq ';
+      if(a&&k)cls+='am';else if(k)cls+='mk';else if(a)cls+='an';else if(m.visited&&m.visited[i])cls+='uv';else cls+='nv';
+      if(i===m.idx)cls+=' c';
+      return'<button type="button" class="'+cls+'" data-sjump="'+i+'">'+(i+1)+'</button>';
+    }).join('')+'</div>'+
+    '<div class="legend small"><span><i class="lg nv"></i>Unvisited '+c.nv+'</span><span><i class="lg uv"></i>Not answered '+c.un+'</span><span><i class="lg an"></i>Answered '+c.ans+'</span><span><i class="lg mk"></i>Marked '+c.mk+'</span><span><i class="lg am"></i>Answered &amp; marked '+c.am+'</span></div></div>';
+}
+function sealedMatch(m){
+  const q=QM[m.ids[m.idx]];if(!q){S.current=null;save();return lobby()}
+  if(!m.picks)m.picks=m.ids.map(()=>null);
+  if(!m.visited)m.visited={};
+  m.visited[m.idx]=1;
+  const left=sealedLeft(m);
+  const pick=m.picks[m.idx];
+  const bmOn=isBookmarked(q.id);
+  let h='<div class="row sp sealedhead"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ Lobby</button>'+
+    '<span class="stimer'+(left<300000?' red':left<600000?' amber':'')+'" id="sealedTimer" aria-live="off">⏱ '+fmtClock(left)+'</span>'+
+    '<span class="mut small">Q'+(m.idx+1)+'/'+m.ids.length+'</span></div>';
+  h+=sealedStrip(m);
+  if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">🔒 '+esc(m.why)+'</div>';
+  h+='<div class="card"><div class="row sp wrap"><div><span class="pill">'+esc(q.s)+'</span>'+
+    (q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':q.k==='B'?'<span class="pill g">Beyond-PYQ</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
+    '</div>'+toolRow(q,bmOn)+'</div>';
+  h+='<div class="stem" style="margin-top:8px">'+esc(q.q)+'</div>';
+  const isrc=imgSrc(q.img);
+  if(isrc)h+='<div class="qimg"><img src="'+esc(isrc)+'" alt="question image" data-zoom="1"><div class="mut small">Tap image to enlarge</div></div>';
+  else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
+  const order=permFor(m,q);
+  order.forEach((oi,di)=>{h+='<button class="opt'+(pick===oi?' sel':'')+'" data-spick="'+oi+'"><b>'+'ABCD'[di]+'</b><span>'+esc(o2(q,oi))+'</span></button>'});
+  h+=confBar(m,m.idx);
+  h+='<div class="sealacts"><button type="button" class="btn alt mkbtn'+(m.marked&&m.marked[m.idx]?' on':'')+'" id="markReview">'+(m.marked&&m.marked[m.idx]?'🔖 Marked for Review ✓':'🔖 Mark for Review')+'</button>'+(pick!=null?'<button type="button" class="btn alt" id="clearPick">Clear response</button>':'')+'</div>';
+  h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<m.ids.length-1?'<button type="button" class="btn alt" id="sealedNext">Save &amp; Next ▶</button>':'')+'</div>';
+  h+='<button type="button" class="btn red" id="unsealBtn" style="text-align:center">📨 Submit &amp; Unseal Section</button>';
+  h+='<p class="mut small" style="text-align:center">Answers can be changed until you submit. The section auto-submits at 00:00.</p>';
+  return h;
+}
+function o2(q,oi){return q.o[oi]}
+function reviewMatch(m){
+  const q=QM[m.ids[m.idx]];if(!q){m.reviewing=false;return result()}
+  const a=m.ans[m.idx];
+  const bmOn=isBookmarked(q.id);
+  let h='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="backResults">◀ Results</button><span class="mut small">🔓 '+(m.sealed?'Unsealed review':'Match review')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>';
+  h+='<div class="qstrip" aria-label="Question navigator">'+m.ids.map((id,i)=>{const x=m.ans[i];return'<button type="button" class="qnum'+(x?(x.ok?' r':' w'):' na')+(i===m.idx?' c':'')+(isBookmarked(id)?' bm':'')+'" data-jump="'+i+'">'+(i+1)+'</button>'}).join('')+'</div>';
+  h+='<div class="card"><div><span class="pill">'+esc(q.s)+'</span>'+
+    (q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
+    (m.pairBadge&&m.pairBadge[q.id]?'<span class="pill cp">'+esc(m.pairBadge[q.id])+'</span>':'')+
+    (m.conf&&m.conf[m.idx]?'<span class="pill b">Confidence: '+CONF_LABEL[m.conf[m.idx]]+'</span>':'')+'</div>';
+  h+='<div class="stem" style="margin-top:8px">'+esc(q.q)+'</div>';
+  const isrc=imgSrc(q.img);
+  if(isrc)h+='<div class="qimg"><img src="'+esc(isrc)+'" alt="question image" data-zoom="1"><div class="mut small">Tap image to enlarge</div></div>';
+  else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
+  const order=permFor(m,q);
+  order.forEach((oi,di)=>{let cls='';if(oi===q.a)cls='ok';else if(a&&oi===a.c)cls='bad';h+='<button class="opt '+cls+'" disabled><b>'+'ABCD'[di]+'</b><span>'+esc(q.o[oi])+'</span></button>'});
+  h+='</div>';
+  h+='<div class="card"><div class="verdict '+(a?(a.ok?'ok':'bad'):'')+'">'+(a?(a.ok?'✔ Correct':'✖ Wrong'):'— Not attempted')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,order.indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
+  if(a&&!a.ok)h+=errChips(q);
+  h+='<h3 style="margin-top:10px">Explanation</h3><div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
+  if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
+  h+=renderTwists(q);
+  h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
+  h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<m.ids.length-1?'<button type="button" class="btn" id="next">Next question ▶</button>':'<button type="button" class="btn" id="backResults">Back to results 🏁</button>')+'</div></div>';
+  return h;
+}
+function sealedResultExtras(m){
+  const s=neetScore(m);
+  const usedMs=Math.max(0,(m.submittedAt||Date.now())-(m.started||Date.now()));
+  const usedSec=Math.min(Math.round(usedMs/1000),m.limitSec||1e9);
+  const att=s.r+s.w;
+  const subj={};
+  m.ids.forEach((id,i)=>{const q=QM[id];if(!q)return;const r=subj[q.s]||(subj[q.s]={r:0,w:0,na:0});const a=m.ans[i];if(!a)r.na++;else if(a.ok)r.r++;else r.w++});
+  const rows=Object.keys(subj).sort((a,b)=>a.localeCompare(b)).map(k=>{const x=subj[k];const t=x.r+x.w;return'<tr><td>'+esc(k)+'</td><td>'+x.r+'</td><td>'+x.w+'</td><td>'+x.na+'</td><td>'+(4*x.r-x.w)+'</td><td>'+(t?Math.round(100*x.r/t)+'%':'—')+'</td></tr>'}).join('');
+  return'<div class="card"><h3>🔓 Section Unsealed'+(m.autoSubmitted?' · ⏰ auto-submitted at 00:00':'')+'</h3>'+
+    '<div class="row wrap"><div class="stat"><b>'+Math.floor(usedSec/60)+'m '+String(usedSec%60).padStart(2,'0')+'s</b><span class="mut small">Time used of '+Math.round((m.limitSec||0)/60)+' min</span></div>'+
+    '<div class="stat"><b>'+(Math.round(10*usedSec/Math.max(1,m.ids.length))/10)+' s</b><span class="mut small">Average sec / Q</span></div>'+
+    '<div class="stat"><b>'+s.acc+'%</b><span class="mut small">Accuracy (attempted)</span></div></div>'+
+    '<h3 style="margin-top:12px">Subject-wise breakdown</h3><div class="tblwrap"><table class="subtbl"><thead><tr><th>Subject</th><th>✔</th><th>✖</th><th>—</th><th>+4/−1</th><th>Acc</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<button type="button" class="btn cy" id="reviewSection" style="text-align:center">🔍 Review question by question<span class="sub">Full explanations, images, twist maps &amp; 1-tap error classifier</span></button></div>';
+}
+
+// ---------- Confusion-Pair Rapid Fire ----------
+const CONFUSION_PAIRS=[
+ {label:'CAH Subtypes',sides:[/21.?hydroxylase/,/11.?(beta|β).?hydroxylase/,/17.?(alpha|α).?hydroxylase/]},
+ {label:'Glanzmann vs Bernard-Soulier vs vWD',sides:[/glanzmann/,/bernard.?soulier/,/von willebrand|\bvwd\b/]},
+ {label:'SAH vs EDH vs SDH',sides:[/subarachnoid h[ae]morrhage|\bsah\b/,/epidural h[ae]matoma|extradural h[ae]matoma|\bedh\b/,/subdural h[ae]matoma|\bsdh\b/]},
+ {label:'Radial vs Ulnar vs Median Nerve',sides:[/radial nerve/,/ulnar nerve/,/median nerve/]},
+ {label:'Crohn vs Ulcerative Colitis',sides:[/crohn/,/ulcerative colitis/]},
+ {label:'Delirium vs Dementia',sides:[/delirium/,/dementia/]},
+ {label:'Firearm Range of Entry Wounds',sides:[/contact (wound|shot|entry)|hard contact|loose contact/,/close.?range|near.?discharge/,/intermediate.?range/]},
+ {label:'Hanging vs Strangulation',sides:[/hanging/,/strangulation|throttling/]},
+ {label:'HBV Window vs Carrier vs Vaccine',sides:[/window period/,/hbsag (positive|carrier)|chronic carrier|inactive carrier/,/anti.?hbs (positive|alone)|vaccinated|hbv vaccin/]},
+ {label:'DKA vs HHS',sides:[/\bdka\b|diabetic ketoacidosis|ketoacidosis/,/\bhhs\b|hyperosmolar/]},
+ {label:'Cholinergic vs Anticholinergic',sides:[/organophosph|cholinergic (crisis|toxidrome|poisoning)|physostigmine/,/anticholinergic|datura|atropine poisoning/]},
+ {label:'Placenta Previa vs Abruption',sides:[/placenta pr[ae]via/,/abruption|abruptio/]},
+ {label:'Nephritic vs Nephrotic',sides:[/nephritic/,/nephrotic/]},
+ {label:'Primary vs Secondary Hyperparathyroidism',sides:[/primary hyperparathyroid/,/secondary hyperparathyroid/]},
+ {label:'Hodgkin vs Non-Hodgkin Lymphoma',sides:[/hodgkin/,/non.?hodgkin|\bnhl\b/]},
+ {label:'AML vs ALL',sides:[/\baml\b|acute myeloid|acute myeloblastic/,/\bALL\b(?! (OF|THE))|acute lymphoblastic|lymphoblastic leuk/]},
+ {label:'Nephrotic Syndrome Subtypes',sides:[/minimal change/,/membranous/,/fsgs|focal segmental/]},
+ {label:'Transudate vs Exudate',sides:[/transudat/,/exudat/]},
+ {label:'Upper vs Lower Motor Neuron',sides:[/upper motor neuron|\bumn\b/,/lower motor neuron|\blmn\b/]},
+ {label:'Central vs Peripheral Vertigo',sides:[/central vertigo/,/peripheral vertigo|bppv|benign paroxysmal/]},
+ {label:'Iron Deficiency vs Thalassemia vs ACD',sides:[/iron deficiency/,/thalass[ae]mia/,/an[ae]mia of chronic disease/]},
+ {label:'Graves vs Hashimoto vs De Quervain',sides:[/graves/,/hashimoto/,/de ?quervain|subacute thyroiditis/]},
+ {label:'Cushing vs Addison',sides:[/cushing/,/addison/]},
+ {label:'Pre-renal vs ATN',sides:[/pre.?renal/,/acute tubular necrosis|\batn\b/]},
+ {label:'Osteoporosis vs Osteomalacia vs Osteopetrosis',sides:[/osteoporosis/,/osteomalacia|rickets/,/osteopetrosis/]},
+ {label:'Necrosis Types',sides:[/caseous/,/coagulative/,/liquefactive|fat necrosis/]},
+ {label:'Type I–IV Hypersensitivity',sides:[/type (i|1) hypersensitiv|anaphyla/,/type (ii|2) hypersensitiv/,/type (iii|3) hypersensitiv/,/type (iv|4) hypersensitiv/]},
+ {label:'Kwashiorkor vs Marasmus',sides:[/kwashiorkor/,/marasmus/]},
+ {label:'Conductive vs Sensorineural Hearing Loss',sides:[/conductive (hearing|deafness|hearing loss)/,/sensorineural/]},
+ {label:'Open vs Closed Angle Glaucoma',sides:[/angle.?closure|closed.?angle|narrow.?angle/,/open.?angle/]},
+ {label:'Schizophrenia vs Mood Disorders',sides:[/schizophren/,/bipolar|mania|manic/]},
+ {label:'Molar Pregnancy Types',sides:[/complete (hydatidiform )?mole/,/partial (hydatidiform )?mole/]},
+ {label:'Meniere vs Vestibular Neuritis vs BPPV',sides:[/meniere|ménière/,/vestibular neuritis|labyrinthitis/,/bppv|benign paroxysmal/]},
+ {label:'Obstructive vs Restrictive Lung Disease',sides:[/obstructive (lung|airway|pattern|disease)/,/restrictive (lung|pattern|disease)/]},
+ {label:'SIADH vs Diabetes Insipidus',sides:[/\bsiadh\b/,/diabetes insipidus/]}
+];
+let PAIR_INDEX=null;
+function pairIndex(){
+  if(PAIR_INDEX)return PAIR_INDEX;
+  const all=allBank();
+  PAIR_INDEX=CONFUSION_PAIRS.map(p=>{
+    const sides=p.sides.map(()=>[]);
+    all.forEach(q=>{
+      const t=qText(q);let best=-1,bestPos=1e9;
+      p.sides.forEach((re,si)=>{const mm=t.match(re);if(mm&&mm.index<bestPos){bestPos=mm.index;best=si}});
+      if(best>=0)sides[best].push(q);
+    });
+    return{label:p.label,sides:sides.filter(s=>s.length)};
+  });
+  return PAIR_INDEX;
+}
+function pairPriority(pi){
+  let sc=0;
+  pi.sides.forEach(s=>s.forEach(q=>{if(isWrongNow(q)||missCount(q.id)>0)sc+=2;if(errTagOf(q.id)==='fifty')sc+=3;else if(errTagOf(q.id))sc+=1}));
+  return sc;
+}
+function confusionPlan(){
+  const idx=pairIndex().filter(p=>p.sides.length>=2);
+  const scored=idx.map(p=>({p,w:1+pairPriority(p)})).sort(()=>Math.random()-.5);
+  const chosen=[];const pool=scored.slice();
+  while(chosen.length<5&&pool.length){
+    let tot=pool.reduce((a,x)=>a+x.w,0),r=Math.random()*tot,i=0;
+    for(;i<pool.length;i++){r-=pool[i].w;if(r<=0)break}
+    chosen.push(pool.splice(Math.min(i,pool.length-1),1)[0].p);
+  }
+  const ids=[];const badge={};
+  const recentSet=new Set(S.recent||[]);
+  const wf=q=>baseW(q)*(recentSet.has(q.id)?0.3:1);
+  chosen.forEach((p,pi)=>{
+    const order=p.sides.map((s,i)=>i).sort(()=>Math.random()-.5);
+    const picks=[];
+    for(const si of order){if(picks.length>=2)break;const c=wpick(p.sides[si].filter(q=>!ids.includes(q.id)&&!picks.some(x=>x.id===q.id)),wf,1);if(c.length)picks.push(c[0])}
+    if(picks.length<2){const flat=p.sides.flat().filter(q=>!ids.includes(q.id)&&!picks.some(x=>x.id===q.id));wpick(flat,wf,2-picks.length).forEach(q=>picks.push(q))}
+    picks.forEach((q,k)=>{ids.push(q.id);badge[q.id]='CONFUSION PAIR · '+p.label+' ('+(k+1)+'/'+picks.length+')'});
+  });
+  return{ids,badge,pairs:chosen.map(p=>p.label)};
+}
+function confusionPairCount(){return pairIndex().filter(p=>p.sides.length>=2).length}
+
+// ---------- Volatile Vault ----------
+const HIGH_DECAY=[
+ {k:'BNS / BNSS / BSA 2023',re:/\bbns\b|\bbnss\b|\bbsa\b|bharatiya nyaya/},
+ {k:'Numerical cutoffs',re:/\bcut.?offs?\b|\bthreshold\b|\bdiagnostic criteri|\bnormal (value|range|level)s?\b/},
+ {k:'Drug of choice',re:/drug of choice|\bdoc\b|first.?line (drug|treatment|therapy)|treatment of choice/},
+ {k:'Eponymous splints & signs',re:/\bsplints?\b|\b[a-z]+(?:'s|s') sign\b|\bsign of\b/},
+ {k:'Stains',re:/\bstains?\b|staining|ziehl|gram stain|pas\b|congo red|prussian|silver stain|giemsa|india ink/},
+ {k:'Developmental milestones',re:/milestone/},
+ {k:'NTEP / NACO / UIP regimens',re:/\bntep\b|\brntcp\b|\bnaco\b|\buip\b|dots\b|immuni[sz]ation schedule|pentavalent|\bakt\b|anti.?tubercular regimen/}
+];
+let VAULT_UI={q:'',subject:'__all__',decay:true};
+function vaultSets(){
+  const all=allBank();
+  const auto=[],pins=[],decay=[];const decayCat={};
+  all.forEach(q=>{
+    if(missCount(q.id)>=2||errTagOf(q.id)==='memory')auto.push(q);
+    if(isVaultPinned(q.id))pins.push(q);
+    const t=qText(q);
+    const hit=HIGH_DECAY.find(d=>d.re.test(t));
+    if(hit){decay.push(q);decayCat[q.id]=hit.k}
+  });
+  return{auto,pins,decay,decayCat};
+}
+function vaultPool(){
+  const v=vaultSets();const seen=new Set();const out=[];
+  v.auto.concat(v.pins,VAULT_UI.decay?v.decay:[]).forEach(q=>{if(!seen.has(q.id)){seen.add(q.id);out.push(q)}});
+  return{list:out,v};
+}
+function vaultFiltered(){
+  const {list,v}=vaultPool();
+  const qq=VAULT_UI.q.trim().toLowerCase();
+  const out=list.filter(q=>(VAULT_UI.subject==='__all__'||q.s===VAULT_UI.subject)&&(!qq||qText(q).includes(qq)||String(q.s).toLowerCase().includes(qq)));
+  return{list:out,v};
+}
+function vaultReason(q,v){
+  const r=[];
+  if(missCount(q.id)>=2)r.push('Missed '+missCount(q.id)+'×');
+  if(errTagOf(q.id)==='memory')r.push('Memory Slip');
+  if(isVaultPinned(q.id))r.push('⚡ Pinned');
+  if(v.decayCat[q.id])r.push(v.decayCat[q.id]);
+  return r;
+}
+function vaultView(){
+  const {list,v}=vaultFiltered();
+  const subs=[...new Set(vaultPool().list.map(q=>q.s))].sort();
+  let h=extraTopbar()+'<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ Lobby</button><span class="mut small">⚡ Volatile Vault</span></div>';
+  h+='<div class="card"><h2>⚡ Volatile Vault</h2><p class="mut small">Auto-built last-15-days high-yield bank: repeat misses, Memory Slip tags, your manual ⚡ pins, and high-decay facts.</p>'+
+    '<div class="row wrap"><div class="stat"><b>'+v.auto.length+'</b><span class="mut small">Auto-Captured</span></div><div class="stat"><b>'+v.pins.length+'</b><span class="mut small">Manual Pins</span></div><div class="stat"><b>'+v.decay.length+'</b><span class="mut small">High-Decay Bank</span></div></div>'+
+    '<label class="decaytog"><input type="checkbox" id="vaultDecay"'+(VAULT_UI.decay?' checked':'')+'> Include High-Decay Volatile Topics (BNS 2023, cutoffs, drug of choice, splints/signs, stains, milestones, NTEP/NACO/UIP)</label>'+
+    '<div class="fgrid"><div><label class="flabel" for="vaultSearch">Search</label><input type="search" id="vaultSearch" class="vinput" placeholder="Search vault…" value="'+esc(VAULT_UI.q)+'"></div>'+
+    '<div><label class="flabel" for="vaultSubj">Subject</label><select id="vaultSubj"><option value="__all__">All subjects</option>'+subs.map(s=>'<option value="'+esc(s)+'"'+(VAULT_UI.subject===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div></div>'+
+    '<p class="mut small" style="margin-top:8px">'+list.length+' question'+(list.length===1?'':'s')+' in the current vault filter.</p>'+
+    '<div class="esrow"><button type="button" class="btn" style="text-align:center" data-vaultblitz="10"'+(list.length?'':' disabled')+'>⚡ Launch 10-Q Vault Blitz</button><button type="button" class="btn cy" style="text-align:center" data-vaultblitz="20"'+(list.length?'':' disabled')+'>⚡ Launch 20-Q Vault Blitz</button></div></div>';
+  h+='<div class="card"><h3>Vault questions</h3>'+(list.length?list.slice(0,60).map(q=>'<div class="lb vrow"><span class="nm small"><b>'+esc(q.s)+'</b> — '+esc(String(q.t||q.q).slice(0,110))+'<span class="vtags">'+vaultReason(q,v).map(x=>'<span class="pill y">'+esc(x)+'</span>').join('')+'</span></span>'+vaultBtn(q.id)+'</div>').join(''):'<p class="mut small">No vault questions match this filter.</p>')+(list.length>60?'<p class="mut small">Showing first 60 of '+list.length+'. Narrow with search or subject.</p>':'')+'</div>';
+  return h;
+}
+function startVaultBlitz(n){
+  const {list}=vaultFiltered();
+  if(!list.length){toast('Vault is empty for this filter');return}
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a Vault Blitz?'))return}
+  const wf=q=>{let w=baseW(q);w+=missCount(q.id)*1.5;if(isVaultPinned(q.id))w+=2;if(errTagOf(q.id)==='memory')w+=2;return w};
+  let ids=wpick(list,wf,Math.min(n,list.length)).map(q=>q.id);
+  ids=preferRotated(ids);
+  S.current={mode:'vault',subject:String(n),why:'Volatile Vault Blitz · '+ids.length+' high-yield volatile questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+  ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  S.tab='match';save();render();window.scrollTo(0,0);
+}
+function startErrDrill(tag){
+  const ids0=Object.keys(ERR).filter(id=>errTagOf(id)===tag&&QM[id]);
+  if(!ids0.length){toast('No questions tagged '+ERR_LABEL[tag]+' yet');return}
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start this drill?'))return}
+  let ids=wpick(ids0.map(id=>QM[id]),q=>1+missCount(q.id),Math.min(10,ids0.length)).map(q=>q.id);
+  ids=preferRotated(ids);
+  S.current={mode:'errdrill',subject:ERR_LABEL[tag],why:'Error drill · '+ERR_LABEL[tag]+' · '+ids.length+' tagged questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+  ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  S.tab='match';save();render();window.scrollTo(0,0);
+}
+
+// ---------- Analysis cards ----------
+function errorDiagnosisCard(){
+  const cnt={concept:0,memory:0,fifty:0,silly:0};let tot=0;
+  Object.keys(ERR).forEach(id=>{const t=errTagOf(id);if(t){cnt[t]++;tot++}});
+  let h='<div class="card"><h3>🧭 Error Diagnosis Breakdown</h3>';
+  if(!tot)h+='<p class="mut small">No errors classified yet. After a wrong answer, tap Concept Gap, Memory Slip, 50-50 Trap or Silly / Misread to build your diagnosis.</p>';
+  else{
+    h+='<p class="mut small">'+tot+' classified miss'+(tot===1?'':'es')+'.</p>'+ERR_TYPES.map(x=>{const p=Math.round(100*cnt[x[0]]/tot);return'<div class="an-row"><div class="row sp"><span class="small"><b>'+x[1]+'</b></span><span class="an-badge mid">'+cnt[x[0]]+' · '+p+'%</span></div><div class="an-bar"><i style="width:'+p+'%;background:#f6c453"></i></div></div>'}).join('');
+    const top=ERR_TYPES.slice().sort((a,b)=>cnt[b[0]]-cnt[a[0]])[0];
+    if(cnt[top[0]]>0)h+='<p class="small" style="margin-top:8px">Most common cause: <b class="gold">'+top[1]+'</b>. '+(top[0]==='concept'?'Re-read the core concept and its twist map before retesting.':top[0]==='memory'?'These are pinned into your Volatile Vault for rapid revision.':top[0]==='fifty'?'Drill the lookalike pair until the distinguishing clue is automatic.':'Slow down on the last line of the stem and underline qualifiers (EXCEPT, not, most).')+'</p>';
+  }
+  h+='<div class="esrow"><button type="button" class="btn cy" style="text-align:center;margin:4px 0" data-errdrill="concept"'+(cnt.concept?'':' disabled')+'>Drill Concept Gaps</button><button type="button" class="btn alt" style="text-align:center;margin:4px 0" data-errdrill="fifty"'+(cnt.fifty?'':' disabled')+'>Drill 50-50 Traps</button></div></div>';
+  return h;
+}
+function confidenceCard(){
+  let h='<div class="card"><h3>🎲 Negative-Marking &amp; Confidence EV</h3><p class="mut small">Expected NEET PG points per attempted question = (4 × right − 1 × wrong) ÷ attempted, by your confidence tag.</p>';
+  const tips=[];let any=false;
+  CONF_LEVELS.forEach(x=>{
+    const c=CONF[x[0]];const r=c.r||0,w=c.w||0,n=r+w;
+    if(n)any=true;
+    const ev=n?(4*r-w)/n:null;
+    h+='<div class="an-row"><div class="row sp"><span class="small"><b>'+x[1]+'</b> <span class="mut">('+r+' right / '+w+' wrong)</span></span><span class="an-badge '+(ev==null?'mid':ev>=2?'hi':ev>0?'mid':'lo')+'">'+(ev==null?'—':(ev>0?'+':'')+ev.toFixed(2)+' / Q')+'</span></div></div>';
+    if(n>=3&&x[0]==='fifty')tips.push(ev>0?'Your 50-50s are net-positive ('+(ev>0?'+':'')+ev.toFixed(2)+' per question): attempt them after eliminating at least one option.':'Your 50-50s are net-negative: skip a 50-50 unless you can eliminate two options.');
+    if(n>=3&&x[0]==='guess')tips.push(ev<0?'Wild Guesses are costing marks ('+ev.toFixed(2)+' per question): leave pure guesses unattempted on exam day.':'Your Guesses are not losing marks so far, but blind guesses average −0.25 to +0.25 — skip them unless one option is eliminated.');
+    if(n>=3&&x[0]==='sure'&&w>0&&w/n>0.15)tips.push('You miss '+Math.round(100*w/n)+'% of questions marked Sure — re-check "Sure" answers for EXCEPT / false-statement traps.');
+  });
+  if(!any)h+='<p class="mut small">Tag confidence (Sure · 50-50 · Guess) on questions to unlock exam-day guidance.</p>';
+  tips.forEach(t=>{h+='<p class="small">▶ '+esc(t)+'</p>'});
+  return h+'</div>';
+}
+function featureSummaryText(m){
+  const s=neetScore(m);const cb=matchConfBreakdown(m);const eb=matchErrBreakdown(m);
+  const lines=['','NEET PG +4/-1 net score: '+(s.net>0?'+':'')+s.net+' / '+s.max+' ('+s.r+' right, '+s.w+' wrong, '+s.na+' unattempted; -'+s.neg+' negative)'];
+  lines.push('Confidence: '+CONF_LEVELS.map(x=>x[1]+' '+cb[x[0]][0]+'R/'+cb[x[0]][1]+'W').join(', ')+(cb.none[0]+cb.none[1]?' , unmarked '+(cb.none[0]+cb.none[1]):''));
+  lines.push('Error tags: '+ERR_TYPES.map(x=>x[1]+' '+eb[x[0]]).join(', ')+', untagged '+eb.untagged);
+  const tags=[];m.ids.forEach((id,i)=>{const a=m.ans[i];if(a&&a.ok)return;if(!a&&!m.sealed)return;const t=errTagOf(id);if(t)tags.push('Q'+(i+1)+'='+ERR_LABEL[t])});
+  if(tags.length)lines.push('Tagged misses: '+tags.join(', '));
+  if(m.sealed)lines.push('Sealed section: '+m.ids.length+' Qs'+(m.autoSubmitted?' (auto-submitted at 00:00)':''));
+  return lines.join('\n');
+}
+function lobbyFeatureCards(){
+  const vc=vaultPool().list.length;
+  let pc=0;try{pc=confusionPairCount()}catch(e){}
+  return '<div class="card featurecard"><h3>🔒 NBEMS Sealed Section (36 Qs · 42 min)</h3><p class="mut small">Real exam pacing: countdown timer, changeable answers, Mark for Review, no feedback until you Submit &amp; Unseal. Scored with +4 / −1.</p>'+
+    '<div class="seg" role="group" aria-label="Sealed section length"><button type="button" class="segbtn'+(SEALED_LEN===36?' on':'')+'" data-sealedlen="36">1 Sealed Section · 36 Qs / 42 min</button><button type="button" class="segbtn'+(SEALED_LEN===18?' on':'')+'" data-sealedlen="18">Quick Sealed · 18 Qs / 21 min</button></div>'+
+    '<button type="button" class="btn" data-sealed="'+SEALED_LEN+'" style="text-align:center">🔒 Start '+(SEALED_LEN===18?'Quick Sealed (18 Qs · 21 min)':'NBEMS Sealed Section (36 Qs · 42 min)')+'<span class="sub">70% NEET PG PYQ · 20% Beyond-PYQ · 10% INI-CET/UPSC CMS · unseen &amp; due first</span></button></div>'+
+    '<div class="card featurecard"><h3>🔀 Confusion-Pair &amp; ⚡ Volatile Vault</h3>'+
+    '<button type="button" class="btn cy" data-mode="confusion" style="text-align:center">🔀 Confusion-Pair Rapid Fire (10 Qs)<span class="sub">5 lookalike pairs × 2 back-to-back · '+pc+' curated NEET PG / INI-CET / CMS pairs · prior misses &amp; 50-50 traps first</span></button>'+
+    '<button type="button" class="btn alt" id="openVault" style="text-align:center">⚡ Volatile Vault · '+vc+' Qs<span class="sub">Repeat misses · Memory Slips · manual pins · high-decay topics · 10-Q / 20-Q Vault Blitz</span></button></div>';
+}
+// ===================== end AIR 5000 v2 features =====================
 
 // ---------- views ----------
 function extraTopbar(){
@@ -561,7 +1252,7 @@ function lobby(){
     return h;
   }
 
-  if(cur){h+='<button class="btn" id="resume">▶ Resume match<span class="sub">'+MODES[S.current.mode].n+(S.current.subject?' · '+esc(S.current.subject):'')+' · question '+(S.current.idx+1)+' of '+S.current.ids.length+'</span></button>'}
+  if(cur){h+='<button class="btn" id="resume">▶ Resume match<span class="sub">'+MODES[S.current.mode].n+(S.current.subject&&S.current.mode!=='sealed'&&S.current.mode!=='vault'?' · '+esc(S.current.subject):'')+(S.current.sealed&&!S.current.unsealed?' · ⏱ '+fmtClock(sealedLeft(S.current))+' left':'')+' · question '+(S.current.idx+1)+' of '+S.current.ids.length+'</span></button>'}
 
   const revCount=revengePool().length;
   const spPreview=smartBattlePlan(10).why;
@@ -617,7 +1308,8 @@ function lobby(){
       DATA.SETS.map(st=>'<a class="setrow" href="'+esc(st.href)+'"><div>'+esc(st.name)+'<span class="sub">'+(st.date?esc(st.date)+' · ':'')+st.count+' MCQs</span></div><span>▶</span></a>').join('')+
       '</div></div>';
   }
-  h+='<p class="mut small">No timer. MCQs only. 50% right defeats the Enemy Tower. Tip: on iPhone Safari, tap Share → Add to Home Screen for full-screen app mode.</p>';
+  h+=lobbyFeatureCards();
+  h+='<p class="mut small">No timer in battle modes (the Sealed Section is timed). MCQs only. 50% right defeats the Enemy Tower. Tip: on iPhone Safari, tap Share → Add to Home Screen for full-screen app mode.</p>';
   return h;
 }
 
@@ -648,18 +1340,22 @@ function lane(m){
 }
 
 function match(){
-  const m=S.current;if(!m)return lobby();if(m.done)return result();
+  const m=S.current;if(!m)return lobby();
+  if(m.sealed&&!m.unsealed){if(sealedLeft(m)<=0){unsealSection(true);return result()}return sealedMatch(m)}
+  if(m.done&&m.reviewing)return reviewMatch(m);
+  if(m.done)return result();
   const q=QM[m.ids[m.idx]];if(!q){S.current=null;save();return lobby()}
   const a=m.ans[m.idx];
   const bmOn=isBookmarked(q.id);
   let h=extraTopbar();
-  h+='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ '+(IS_EXTRA?'Arena Lobby':'Lobby')+'</button><span class="mut small">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span><button type="button" class="bmbtn'+(bmOn?' on':'')+'" data-bm="'+esc(q.id)+'">'+(bmOn?'★ Saved':'☆ Save')+'</button></div>'+lane(m);
+  h+='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ '+(IS_EXTRA?'Arena Lobby':'Lobby')+'</button><span class="mut small">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>'+lane(m);
 
   if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">🧠 '+esc(m.why)+'</div>';
   h+='<div class="card"><div><span class="pill">'+esc(q.s)+'</span>'+
     (q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
     ((q.wk&&q.wk.length)?'<span class="pill w">Weak topic</span>':'')+
-    (isWrongNow(q)&&!a?'<span class="pill w">Revenge target</span>':'')+'</div>';
+    (isWrongNow(q)&&!a?'<span class="pill w">Revenge target</span>':'')+
+    (m.pairBadge&&m.pairBadge[q.id]?'<span class="pill cp">'+esc(m.pairBadge[q.id])+'</span>':'')+'</div>';
 
   h+='<div class="stem" style="margin-top:8px">'+esc(q.q)+'</div>';
   const isrc=imgSrc(q.img);
@@ -668,11 +1364,13 @@ function match(){
 
   const order=permFor(m,q);
   order.forEach((oi,di)=>{const o=q.o[oi];let cls='';if(a){if(oi===q.a)cls='ok';else if(oi===a.c)cls='bad'}h+='<button class="opt '+cls+'" data-opt="'+oi+'" '+(a?'disabled':'')+'><b>'+'ABCD'[di]+'</b><span>'+esc(o)+'</span></button>'});
+  h+=confBar(m,m.idx);
   h+='</div>';
 
   if(!a&&m.idx>0)h+='<div class="qnav solo"><button type="button" class="btn alt" id="prevBtn">◀ Previous</button></div>';
   if(a){
     h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,permFor(m,q).indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
+    if(!a.ok)h+=errChips(q);
     h+='<h3 style="margin-top:10px">Explanation</h3><div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
@@ -707,8 +1405,12 @@ function result(){
   '<div class="row wrap" style="margin-top:10px"><div class="stat"><b>'+(r.ds>0?'+':'')+r.ds+' ★</b><span class="mut small">'+(r.shield?'Shield saved star':'Stars')+'</span></div><div class="stat"><b>'+(r.dt>=0?'+':'')+r.dt+' 🏆</b><span class="mut small">Trophies</span></div><div class="stat"><b>+'+r.coins+' 🪙</b><span class="mut small">Coins</span></div></div>'+
   '<p>'+(r.rb!==r.ra?'Rank: '+r.rb+' → <b class="gold">'+r.ra+'</b>':'Rank: '+r.ra)+' · +'+r.xp+' XP'+(r.lvUp?' · <b class="gold">Level up!</b>':'')+'</p>'+
   (ach.length?'<div>'+ach.map(a=>'<div class="pill g">'+a[1]+' '+a[2]+' unlocked (+25 🪙)</div>').join('')+'</div>':'')+'</div>';
+  h+=scoreCard(m);
+  if(m.sealed)h+=sealedResultExtras(m);
+  else h+='<button type="button" class="btn cy" id="reviewSection" style="text-align:center">🔍 Review question by question<span class="sub">Re-open explanations &amp; tag why you missed each one</span></button>';
+  h+=debriefCard(m);
 
-  h+='<div class="card"><h3>Match review</h3>'+m.ids.map((id,i)=>{const q=QM[id],a=m.ans[i];return'<div class="lb"><span class="n">'+(a&&a.ok?'✔':'✖')+'</span><span class="nm small">'+esc(q.s)+' – '+esc((q.t||q.q).slice(0,90))+'</span></div>'}).join('')+'</div>';
+  h+='<div class="card"><h3>Match review</h3>'+m.ids.map((id,i)=>{const q=QM[id],a=m.ans[i];const et=a&&!a.ok?errTagOf(id):(!a&&m.sealed?errTagOf(id):null);return'<div class="lb"><span class="n">'+(a?(a.ok?'✔':'✖'):'—')+'</span><span class="nm small">'+esc(q.s)+' – '+esc((q.t||q.q).slice(0,90))+(et?' <span class="pill w">'+ERR_LABEL[et]+'</span>':'')+'</span><button type="button" class="bmbtn" data-review="'+i+'">Review</button></div>'}).join('')+'</div>';
 
   const dn=m.ids.filter(id=>(S.notes[id]||'').trim());
   if(dn.length)h+='<div class="card"><h3>💬 Your doubts ('+dn.length+')</h3>'+dn.map(id=>'<p class="small"><b>Q'+(m.ids.indexOf(id)+1)+'</b> '+esc(S.notes[id])+'</p>').join('')+'</div>';
@@ -791,6 +1493,8 @@ function stats(){
     h+='<div class="card"><h3>⚠️ Priority Weak Concepts</h3>'+
       an.weak_topics.slice(0,10).map(w=>'<div class="lb"><span class="nm small"><b>'+esc(w.subject)+'</b> — '+esc(w.concept)+'</span><span class="an-badge lo">'+w.misses+'×</span></div>').join('')+'</div>';
   }
+  h+=errorDiagnosisCard();
+  h+=confidenceCard();
   h+='<div class="card"><button type="button" class="btn red" id="reset" style="text-align:center">Reset local progress</button></div>';
   return h;
 }
@@ -798,7 +1502,7 @@ function stats(){
 const TABS=[['lobby','🏟️','Lobby'],['match','⚔️','Match'],['board','🏆','Rivals'],['pass','🎖️','Pass'],['stats','📊','Analysis']];
 let updateBarFn=()=>{};
 function render(){
-  const t=S.tab||'lobby';const v={lobby,match,board,pass,stats}[t]||lobby;
+  const t=S.tab||'lobby';const v={lobby,match,board,pass,stats,vault:vaultView}[t]||lobby;
   $('#app').innerHTML=v();
   $('#tabs').innerHTML=TABS.map(x=>'<button type="button" class="'+(x[0]===t?'on':'')+'" data-tab="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>').join('');
   updateBarFn();
@@ -820,16 +1524,33 @@ document.addEventListener('click',e=>{
   }
   if(el.dataset.mode){startMatch(el.dataset.mode,el.dataset.mode==='drill'?($('#subj')?$('#subj').value:null):null);return}
   if(el.dataset.opt!=null){answer(+el.dataset.opt);return}
+  if(el.dataset.spick!=null){sealedPick(+el.dataset.spick);return}
+  if(el.dataset.sjump!=null){sealedGo(+el.dataset.sjump);return}
+  if(el.dataset.conf){setConf(el.dataset.conf);return}
+  if(el.dataset.etag){setErrTag(el.dataset.eid,el.dataset.etag);return}
+  if(el.dataset.vault){toggleVaultPin(el.dataset.vault);return}
+  if(el.dataset.sealedlen){SEALED_LEN=+el.dataset.sealedlen===18?18:36;render();return}
+  if(el.dataset.sealed){startSealed(+el.dataset.sealed);return}
+  if(el.dataset.vaultblitz){startVaultBlitz(+el.dataset.vaultblitz);return}
+  if(el.dataset.errdrill){startErrDrill(el.dataset.errdrill);return}
+  if(el.dataset.review!=null){const m=S.current;if(m&&m.done){m.reviewing=true;m.idx=+el.dataset.review;S.tab='match';save();render();window.scrollTo(0,0)}return}
   if(el.dataset.jump!=null){jumpQ(+el.dataset.jump);return}
   if(el.dataset.bm){toggleBookmark(el.dataset.bm);return}
   switch(el.id){
     case'resume':S.tab='match';save();render();break;
     case'next':nextQ();break;
+    case'sealedNext':{const m=S.current;if(m)sealedGo(m.idx+1);break}
+    case'markReview':toggleMark();break;
+    case'clearPick':clearSealedPick();break;
+    case'unsealBtn':unsealSection(false);break;
+    case'reviewSection':{const m=S.current;if(m){m.reviewing=true;m.idx=0;save();render();window.scrollTo(0,0)}break}
+    case'backResults':{const m=S.current;if(m){m.reviewing=false;save();render();window.scrollTo(0,0)}break}
+    case'openVault':S.tab='vault';save();render();window.scrollTo(0,0);break;
     case'prevBtn':prevQ();break;
     case'back':case'tolobby':goLobby();break;
-    case'again':startMatch(S.current.mode,S.current.subject);break;
+    case'again':{const m=S.current;if(m.sealed)startSealed(m.ids.length===18?18:36);else startMatch(m.mode,m.subject);break}
     case'claim':claimPass();break;
-    case'reset':if(confirm('Reset ALL local progress, stats, bookmarks and notes?')){S=fresh();seedSeen();initMastery();save();render()}break;
+    case'reset':if(confirm('Reset ALL local progress, stats, bookmarks and notes?')){S=fresh();seedSeen();initMastery();save();ERR={};CONF={sure:{r:0,w:0},fifty:{r:0,w:0},guess:{r:0,w:0}};VAULT={pins:{}};lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);render()}break;
   }
 });
 
@@ -839,8 +1560,11 @@ document.addEventListener('change',e=>{
     CF.exam=$('#cfExam').value;CF.subject=$('#cfSubj').value;CF.pool=$('#cfPool').value;CF.len=+$('#cfLen').value;
     saveCustom();render();
   }
+  if(id==='vaultSubj'){VAULT_UI.subject=e.target.value;render()}
+  if(id==='vaultDecay'){VAULT_UI.decay=!!e.target.checked;render()}
 });
-document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save()}});
+document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save()}
+  if(e.target.id==='vaultSearch'){VAULT_UI.q=e.target.value;const pos=e.target.selectionStart;render();const el=$('#vaultSearch');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
 
 // ---------- bottom bar + send / copy / download ----------
 (function(){
@@ -865,10 +1589,16 @@ function updateBar(){
   const show=!!(m&&S.tab==='match');
   GB.hidden=!show;
   GB.classList.toggle('endmode',!!(m&&m.done));
+  GB.classList.toggle('sealedlive',!!(m&&m.sealed&&!m.unsealed));
   if(show){
     const n=m.ids.length;let rt=0,wr=0;
     m.ans.forEach(x=>{if(!x)return;if(x.ok)rt++;else wr++});
     const a=rt+wr,d=m.ids.filter(id=>noteOf(id)).length;
+    if(m.sealed&&!m.unsealed){
+      const sc=sealedCounts(m);
+      $('#gcounts').innerHTML='<span class="tt">🔒 <b>'+sc.attempted+'/'+n+'</b> answered</span> · <span class="tt tdoubt">🔖 <b>'+(sc.mk+sc.am)+'</b> marked</span> · <span class="tt"><b>'+sc.left+'</b> left</span>';
+      const ta0=$('#note');if(ta0)growTa(ta0);requestAnimationFrame(chrome);return;
+    }
     $('#gcounts').innerHTML='<span class="tt"><b>'+a+'/'+n+'</b> attempted</span> · <span class="tt tok">✔ <b>'+rt+'</b> right</span> · <span class="tt tbad">✖ <b>'+wr+'</b> wrong</span>'+(d>0?' · <span class="tt tdoubt">💬 <b>'+d+'</b> doubt'+(d===1?'':'s')+'</span>':'');
   }
   const ta=$('#note');if(ta)growTa(ta);
@@ -914,7 +1644,8 @@ function bundleText(mode){
   const R=buildResults(),D=buildDoubts();
   const head=[mode==='doubts'?'NEET PG quiz doubts to answer':'NEET PG quiz results to analyse','','Quiz: '+quizName()];
   if(mode==='doubts')return head.concat(['Answered: '+((R.r||0)+(R.w||0))+'/'+curMatch().ids.length,'',D.text]).join('\n');
-  return head.concat([R.text,'','==============================','',D.text]).join('\n');
+  const m=curMatch();
+  return head.concat([R.text,m?featureSummaryText(m):'','','==============================','',D.text]).join('\n');
 }
 function showCopyBox(text){
   const onEnd=!!$('#endcopybox');
@@ -944,8 +1675,10 @@ function fallbackAutoCopy(text,reason){
     else setStatus(reason+' — Tap “Copy results & doubts” or “Download .txt” below to send in Grok Bot chat.','bad');
   });
 }
+function sealedLocked(){const m=curMatch();return !!(m&&m.sealed&&!m.unsealed)}
 function sendBundle(mode){
   if(sending)return;
+  if(sealedLocked()){setStatus('🔒 Section is sealed — submit & unseal it before sending results.','bad');return}
   if(!curMatch()){setStatus('Start or resume a match first.','bad');return}
   const D=buildDoubts();if(mode==='doubts'&&!D.n){setStatus('No doubts typed yet.','bad');return}
   const text=bundleText(mode);
@@ -956,6 +1689,9 @@ function sendBundle(mode){
     quiz:qn,
     submitted_at:new Date().toISOString(),
     score:(R.r||0)+'/'+(curMatch().ids.length)+' ('+(R.w||0)+' wrong)',
+    neet_score:(function(){const s=neetScore(curMatch());return (s.net>0?'+':'')+s.net+' / '+s.max+' (+4/-1, -'+s.neg+' negative)'})(),
+    confidence:(function(){const cb=matchConfBreakdown(curMatch());return CONF_LEVELS.map(x=>x[1]+': '+cb[x[0]][0]+' right / '+cb[x[0]][1]+' wrong').join('; ')})(),
+    error_tags:(function(){const eb=matchErrBreakdown(curMatch());return ERR_TYPES.map(x=>x[1]+': '+eb[x[0]]).join('; ')+'; Untagged: '+eb.untagged})(),
     summary:text.slice(0,12000)
   };
   if(!window.fetch){fallbackAutoCopy(text,'Offline browser');return}
@@ -974,6 +1710,7 @@ function sendBundle(mode){
     .catch(()=>{if(finished)return;finished=true;clearTimeout(to);sending=false;setBusy(false);fallbackAutoCopy(text,'Network/server unavailable')});
 }
 function copyAll(btn){
+  if(sealedLocked()){setStatus('🔒 Section is sealed — submit & unseal it before copying results.','bad');return}
   if(!curMatch()){setStatus('Start or resume a match first.','bad');return}
   const text=bundleText('all');
   copyText(text).then(ok=>{
@@ -982,6 +1719,7 @@ function copyAll(btn){
   });
 }
 function downloadAll(){
+  if(sealedLocked()){setStatus('🔒 Section is sealed — submit & unseal it before downloading results.','bad');return}
   if(!curMatch()){setStatus('Start or resume a match first.','bad');return}
   try{
     const blob=new Blob([bundleText('all')],{type:'text/plain'});
@@ -1018,16 +1756,16 @@ function applyUrlParams(){
 function boot(){
   if(S.current&&!S.current.done){
     const valid=S.current.ids&&S.current.ids.every(id=>!!QM[id]);
-    if(valid)S.tab='match';else{S.current=null;S.tab='lobby'}
+    if(valid){S.tab='match';if(S.current.sealed&&!S.current.unsealed&&sealedLeft(S.current)<=0)unsealSection(true)}else{S.current=null;S.tab='lobby'}
   }else if(S.tab==='match'&&!(S.current&&S.current.done))S.tab='lobby';
   render();
   applyUrlParams();
 }
 if(BANK_URL){
-  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226byq687').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
+  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226air5000v2').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
-      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226byq687').then(r=>r.ok?r.json():null).catch(()=>null)));
+      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226air5000v2').then(r=>r.ok?r.json():null).catch(()=>null)));
       extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
     }
     indexBank();seedSeen();initMastery();boot();
