@@ -421,6 +421,40 @@ nav.tabs button{position:relative;min-width:0;font-size:.68rem;line-height:1.15}
 .db-modal a{color:var(--blue)}
 #liveKeyInput{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font-size:16px}
 @media(prefers-color-scheme:light){.db-correct{color:#126b43}.db-error{color:#b42338}.db-modal a{color:#1256a0}}
+
+/* UCA-74 */
+.simbtn{display:block;width:100%;margin:10px 0 4px;padding:10px 12px;min-height:42px;border:1px solid #3fa3ff;border-radius:11px;background:var(--card2);color:var(--txt);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.simbtn:hover{background:var(--bg)}
+.simsub{display:block;font-size:.73rem;font-weight:500;color:var(--mut);margin-top:2px}
+.simbtn.compact{width:auto;flex:0 0 auto;margin:0;padding:7px 9px;min-height:38px;font-size:.76rem}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.result-actions .btn{margin:0;text-align:center;min-width:0;overflow-wrap:anywhere}
+.followup-return{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--txt)}
+.followup-return button{flex:0 0 auto;border-color:var(--blue)}
+.followup-return>span{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
+.allset summary{cursor:pointer;font-weight:700;line-height:1.4;color:var(--txt)}
+.allset-list{max-height:440px;overflow-y:auto;margin-top:10px;overscroll-behavior:contain}
+.allset-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.allset-row:last-child{border-bottom:0}
+.allset-status{width:18px;flex:0 0 18px;text-align:center;font-weight:800}
+.allset-text{flex:1;min-width:0;font-size:.82rem;overflow-wrap:anywhere}
+.allset-text span{display:block;margin-top:2px}
+.db-inlinekey{display:flex;align-items:center;gap:5px;margin:10px 0 5px;width:100%;min-width:0}
+.db-inlinekey input{flex:1 1 0;min-width:0;width:30%;height:40px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--txt);font-size:16px}
+.db-inlinekey button{flex:0 0 auto;padding:5px 7px;font-size:.7rem;line-height:1.15;min-height:40px;max-width:112px}
+.db-inlinekey a{flex:0 0 auto;color:var(--blue);font-size:.72rem;line-height:1.15;white-space:nowrap;text-decoration:underline}
+.db-keyhint{margin-bottom:6px}
+.db-solving{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--txt);font-size:.88rem}
+.db-spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:dbspin .8s linear infinite;flex:0 0 auto}
+@keyframes dbspin{to{transform:rotate(360deg)}}
+.db-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0;text-align:center}
+.db-gallery figure{margin:0;min-width:0;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.db-gallery img{display:block;width:100%;height:170px;object-fit:contain;border:0;cursor:zoom-in}
+.db-gallery figcaption{font-size:.73rem;line-height:1.35;color:var(--mut);margin-top:5px;overflow-wrap:anywhere}
+.db-lobby-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+@media(max-width:480px){.result-actions{grid-template-columns:1fr}}
+@media(prefers-color-scheme:light){.simbtn{color:#1256a0;border-color:#5b9bd5}.db-inlinekey a{color:#1256a0}}
+@media(prefers-reduced-motion:reduce){.db-spinner{animation:none}}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -885,6 +919,8 @@ const MODES={
   errdrill:{n:'Error Drill',ic:'🧭',d:'Drill questions by classified error cause'},
   postcall:{n:'Post-Call Catch-Up',ic:'🌙',d:'10 Qs · ~10 min · negative-marking misses, overdue high-yield repeats & concise stems'},
   negdrill:{n:'Negative-Marking Trap Drill',ic:'🎯',d:'Questions where a Sure / 50-50 answer cost you −1'},
+  retry:{n:'Retry Incorrect',ic:'🔁',d:'Missed and skipped questions with shuffled options'},
+  similar:{n:'Fresh-Angle Drill',ic:'🎯',d:'Different questions on the same topic'},
   essential:{n:'Essential for Prep',ic:'⭐',d:'Must-do high-ROI daily core · 10 / 20 / 30 Qs'},
   spotter:{n:'Image / Visual Spotter Blitz',ic:'🖼️',d:'10 Qs with real clinical, radiology, pathology & forensic images'}
 };
@@ -971,6 +1007,474 @@ function preferRotated(ids){
   });
 }
 
+
+// ===================== UCA-74: Retry incorrect and fresh-angle drills =====================
+let SIM_INDEX=null;
+const SIM_STOP=new Set(('a an the and or of to in on at by for from with without into onto as is are was were be been being '+
+'this that these those it its their his her they he she him them which what when where who whom why how '+
+'following follow most likely least correct correctly incorrect true false all none any both either other '+
+'question questions answer answers option options statement statements regarding consider select choose code codes '+
+'given below above shown show shows showing image images photograph figure patient patients presents present presented presenting '+
+'year years old man woman male female child children boy girl adult history day days week weeks month months hour hours '+
+'has have had having does did do done can could will would should may might must not no nor only also than then '+
+'after before during between among through under over due cause causes caused causing associated association '+
+'common commonly most-common characteristic characteristics typical typically diagnosis diagnosed diagnostic '+
+'finding findings feature features sign signs symptom symptoms clinical clinically condition disease diseases disorder '+
+'management treatment treated treating therapy drug drugs used use using uses type types form forms '+
+'examination test tests investigation investigations result results normal abnormal increased increased-level decreased '+
+'high low level levels see seen occurs occur occurring known called describe described describes '+
+'neet pg ini cet inicet upsc cms aiims aipgmee recall oncourse pyq pyqs fresh evergreen repeat repeated rotation rotated '+
+'clinical-trap trap traps beyond topic topics general medicine surgery psm community fmt obg paediatrics pediatrics '+
+'pharmacology pathology microbiology physiology biochemistry anatomy orthopaedics psychiatry radiology ophthalmology dermatology anaesthesia '+
+'one two three four five first second third next best initial step steps immediate appropriate preferred choice '+
+'about more less very same different each every such there here their-own within per via vs versus '+
+'key point points important high yield syndrome syndromes case cases people person individual '+
+'left right side upper lower anterior posterior acute chronic severe mild moderate '+
+'because therefore however thus hence while whereas leads lead leading makes make made '+
+'list lists match matching assertion reason explain explains explanation '+
+'mm hg mg kg dl ml min day-old year-old years-old').split(/\s+/));
+
+const SIM_ALIAS={tb:'tuberculosis',dka:'diabetic-ketoacidosis',hhs:'hyperosmolar',mtx:'methotrexate',
+ hb:'haemoglobin',hgb:'haemoglobin',hemoglobin:'haemoglobin',hemorrhage:'haemorrhage',hemorrhagic:'haemorrhagic',
+ edema:'oedema',anemia:'anaemia',anemic:'anaemic',pediatric:'paediatric',pediatrics:'paediatrics',
+ tumor:'tumour',tumors:'tumour',tumours:'tumour',estrogen:'oestrogen',esophagus:'oesophagus',
+ fetal:'foetal',fetus:'foetus',leukemia:'leukaemia',leukocyte:'leucocyte',diarrhea:'diarrhoea',
+ co:'carbon-monoxide',mi:'myocardial-infarction',copd:'copd',sle:'lupus',ra:'rheumatoid',
+ uti:'urinary-infection',csf:'cerebrospinal',ecg:'ecg',ekg:'ecg',ct:'ct',mri:'mri',
+ bmw:'biomedical',iv:'',im:'',sc:''};
+
+function simPlain(v){
+ return String(v==null?'':v).replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ')
+  .replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&#?\w+;/g,' ');
+}
+function simNorm(v){return simPlain(v).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function simTokens(v){
+ const raw=simPlain(v).toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9]+/);
+ const out=new Set();
+ for(let w of raw){
+  if(!w||/^\d+$/.test(w))continue;
+  if(Object.prototype.hasOwnProperty.call(SIM_ALIAS,w)){w=SIM_ALIAS[w];if(!w)continue}
+  if(w.length<3&&!['ct','tb'].includes(w))continue;
+  if(SIM_STOP.has(w))continue;
+  if(w.length>5&&w.endsWith('ies'))w=w.slice(0,-3)+'y';
+  else if(w.length>4&&w.endsWith('s')&&!/(ss|us|is|ous)$/.test(w))w=w.slice(0,-1);
+  if(w.length>7&&w.endsWith('ical'))w=w.slice(0,-2);
+  if(!SIM_STOP.has(w))out.add(w);
+ }
+ return out;
+}
+function simVector(q){
+ const v=new Map();
+ const add=(text,weight,limit)=>{
+  let n=0;
+  for(const t of simTokens(text)){
+   if(limit&&n++>=limit)break;
+   v.set(t,(v.get(t)||0)+weight);
+  }
+ };
+ add(q.t,3,45);
+ add(q.l,2.2,60);
+ add(q.q,1.5,100);
+ if(Array.isArray(q.o)&&q.o[q.a]!=null)add(q.o[q.a],1.8,18);
+ return v;
+}
+function simFormat(q){
+ const s=simPlain(q.q).toLowerCase();
+ if(q.img)return 'image';
+ if(/assertion/.test(s)&&/reason/.test(s))return 'assertion';
+ if(/match/.test(s)&&/list/.test(s))return 'match';
+ if(/(^|\n)\s*(1|i)[.)]\s/.test(String(q.q||'').toLowerCase())||/consider the following/.test(s))return 'multi';
+ if(q.fmt)return String(q.fmt);
+ return s.length>220?'vignette':'direct';
+}
+function simBank(){
+ const shards=[[DATA.Q,'U'],[DATA.BYQ,'B'],[DATA.INI,'I'],[DATA.C,'C'],[DATA.CMS,'C']];
+ const out=[],seen=new Set();
+ shards.forEach(([arr,k])=>{(Array.isArray(arr)?arr:[]).forEach(q=>{
+  if(q&&q.id!=null&&!seen.has(q.id)){seen.add(q.id);out.push({q,k:q.k||k})}
+ })});
+ return out;
+}
+function simIndex(){
+ const arrays=[DATA.Q,DATA.BYQ,DATA.INI,DATA.C,DATA.CMS];
+ const sig=arrays.map(a=>Array.isArray(a)?a.length:0).join(',');
+ if(SIM_INDEX&&SIM_INDEX.data===DATA&&SIM_INDEX.sig===sig)return SIM_INDEX;
+ const subjects=new Map(),entries=new Map();
+ simBank().forEach(({q,k})=>{
+  if(!Array.isArray(q.o)||!q.o.length||q.a==null)return;
+  let sub=subjects.get(q.s);
+  if(!sub){sub={entries:[],postings:new Map(),df:new Map()};subjects.set(q.s,sub)}
+  const v=simVector(q),e={q,k,v,stem:simNorm(q.q),format:simFormat(q),norm:0};
+  sub.entries.push(e);entries.set(q.id,e);
+  for(const t of v.keys()){
+   let p=sub.postings.get(t);if(!p){p=[];sub.postings.set(t,p)}
+   p.push(e);
+  }
+ });
+ subjects.forEach(sub=>{
+  const n=sub.entries.length;
+  sub.idf=t=>Math.log(1+(n+1)/(1+(sub.postings.get(t)||[]).length));
+  sub.entries.forEach(e=>{
+   let sum=0;e.v.forEach((w,t)=>{const x=Math.sqrt(w)*sub.idf(t);sum+=x*x});
+   e.norm=Math.sqrt(sum)||1;
+  });
+ });
+ SIM_INDEX={data:DATA,sig,subjects,entries,cache:new Map()};
+ return SIM_INDEX;
+}
+function simRank(q){
+ const idx=simIndex();
+ if(idx.cache.has(q.id)&&idx.cache.get(q.id).q===q)return idx.cache.get(q.id);
+ const sub=idx.subjects.get(q.s);
+ const empty={q,ranked:[],fallback:[]};
+ if(!sub)return empty;
+ const v=simVector(q),stem=simNorm(q.q),format=simFormat(q);
+ const own=idx.entries.get(q.id),k=own?own.k:q.k;
+ let norm=0;v.forEach((w,t)=>{const x=Math.sqrt(w)*sub.idf(t);norm+=x*x});norm=Math.sqrt(norm)||1;
+ const scores=new Map();
+ v.forEach((w,t)=>{
+  const p=sub.postings.get(t);if(!p)return;
+  const idf=sub.idf(t);
+  p.forEach(e=>{
+   if(e.q.id===q.id||e.stem===stem)return;
+   let s=scores.get(e);
+   if(!s){s={e,dot:0,count:0,strong:0};scores.set(e,s)}
+   const weight=Math.sqrt(w*e.v.get(t))*idf*idf;
+   s.dot+=weight;s.count++;
+   if(idf>=3.2)s.strong++;
+  });
+ });
+ const ranked=[];
+ scores.forEach(s=>{
+  const e=s.e,c=e.q;
+  const cosine=s.dot/(norm*e.norm);
+  // Require more than a single generic shared word unless that word is highly distinctive.
+  if(cosine<0.085)return;
+  if(s.count<2&&!(s.strong&&cosine>=0.16))return;
+  let score=cosine;
+  if(e.k!==k)score*=1.10;
+  if(e.format!==format)score*=1.06;
+  if(c.byqCat==='rotation'||/rotat/i.test(c.t||''))score*=1.03;
+  ranked.push({q:c,score,base:cosine,stem:e.stem});
+ });
+ ranked.sort((a,b)=>b.score-a.score||String(a.q.id).localeCompare(String(b.q.id)));
+ const fallback=sub.entries.filter(e=>e.q.id!==q.id&&e.stem!==stem)
+  .map(e=>({q:e.q,score:(e.q.h?2:0)+(e.q.triple||e.q.overlap?2:0)+(e.q.img?1:0)+(e.k!==k?0.5:0)+(e.q.wk&&e.q.wk.length?0.5:0),stem:e.stem}))
+  .sort((a,b)=>b.score-a.score||String(a.q.id).localeCompare(String(b.q.id))).slice(0,12);
+ const res={q,ranked:ranked.slice(0,30),fallback};
+ idx.cache.set(q.id,res);
+ return res;
+}
+function findSimilarQuestions(q,maxCount=3,exclude=null){
+ if(!q)return [];
+ const limit=Math.max(0,Math.min(3,Number.isFinite(+maxCount)?Math.floor(+maxCount):3));
+ if(!limit)return [];
+ const r=simRank(q),out=[],stems=new Set([simNorm(q.q)]);
+ const best=r.ranked.length?r.ranked[0].score:0;
+ for(const c of r.ranked){
+  if(out.length>=limit)break;
+  if(c.q.id===q.id||stems.has(c.stem)||(exclude&&exclude.has(c.q.id)))continue;
+  if(out.length&&c.score<Math.max(0.12,best*0.48))continue;
+  out.push(c.q);stems.add(c.stem);
+ }
+ if(!r.ranked.length){
+  for(const c of r.fallback){
+   if(out.length>=Math.min(limit,2))break;
+   if(stems.has(c.stem)||(exclude&&exclude.has(c.q.id)))continue;
+   out.push(c.q);stems.add(c.stem);
+  }
+  if(out.length)out.fallback=true;
+ }
+ return out;
+}
+function simTopic(q){
+ let t=cleanText(q&&q.t||'');
+ t=t.replace(/^(FRESH|Evergreen Repeat|Clinical Trap)\s*[–—·:-]\s*/i,'');
+ if(!t||/^(NEET\s*PG|INI[- ]?CET|UPSC\s*CMS|AIIMS|AIPGMEE)\b[^·]{0,35}(·.*)?$/i.test(t)&&t.length<65){
+  const ans=q&&Array.isArray(q.o)?cleanText(q.o[q.a]||''):'';
+  t=ans&&ans.length<=65&&!/^\d|all of|none of/i.test(ans)?ans:cleanText(q&&q.l||q&&q.s||'Topic');
+ }
+ t=t.split(/\.\s/)[0];
+ return t.length>72?t.slice(0,69).replace(/\s+\S*$/,'')+'…':t;
+}
+function similarButton(q,compact=false){
+ if(!q)return '';
+ const m=S.current;
+ if(m&&!m.done){
+  if(m.sealed&&!m.unsealed||m.testMode)return '';
+  const i=m.ids.indexOf(q.id);
+  if(i>=0&&!m.ans[i])return '';
+ }
+ const list=findSimilarQuestions(q,3);
+ if(!list.length)return '';
+ const n=list.length;
+ const label=list.fallback?(compact?'🎯 Same Subject':'🎯 Same-Subject Practice ('+n+' Q'+(n===1?'':'s')+')'):
+  (compact?'🎯 Similar ('+n+')':'🎯 Solve Similar ('+n+' Q'+(n===1?'':'s')+')');
+ const title=list.fallback?'No close topic match found. Practice high-yield questions from the same subject.':'Fresh-angle questions on the same topic';
+ return '<button type="button" class="simbtn'+(compact?' compact':'')+'" data-similar="'+esc(q.id)+'" title="'+esc(title)+'">'+label+
+  (list.fallback&&!compact?'<span class="simsub">No close topic match · same-subject fallback</span>':'')+'</button>';
+}
+function missedInMatch(m){
+ if(!m||!Array.isArray(m.ids))return [];
+ return Array.from(new Set(m.ids.filter((id,i)=>QM[id]&&!(m.ans&&m.ans[i]&&m.ans[i].ok))));
+}
+function freshAnglePlan(m){
+ const missed=missedInMatch(m);
+ const exclude=new Set(m.ids),out=[],stems=new Set(m.ids.map(id=>QM[id]?simNorm(QM[id].q):''));
+ const per=missed.length<=5?2:1;
+ let fallbackCount=0;
+ const rounds=per===2?[0,1]:[0];
+ const plans=missed.map(id=>({id,list:findSimilarQuestions(QM[id],3,exclude)}));
+ for(const round of rounds){
+  for(const p of plans){
+   if(out.length>=36)break;
+   const list=findSimilarQuestions(QM[p.id],3,exclude);
+   if(list.fallback&&missed.length>1)continue;
+   const c=list.find(x=>!exclude.has(x.id)&&!stems.has(simNorm(x.q)));
+   if(!c)continue;
+   if(round>0&&list.fallback)continue;
+   exclude.add(c.id);stems.add(simNorm(c.q));out.push(c.id);
+   if(list.fallback)fallbackCount++;
+  }
+ }
+ if(!out.length){
+  for(const p of plans){
+   for(const c of p.list){
+    if(out.length>=2)break;
+    if(!exclude.has(c.id)){exclude.add(c.id);out.push(c.id);if(p.list.fallback)fallbackCount++}
+   }
+  }
+ }
+ return {ids:out,fallbackCount};
+}
+function followupMode(m){
+ if(m){
+  if(m.testMode)return 'test';
+  if(isOfficialSealed(m))return SESSION_MODE!=='review'?SESSION_MODE:'test';
+  if(m.smode&&SMODE_INFO[m.smode])return m.timed?(m.smode==='test'?'test':'timed'):'review';
+ }
+ return SESSION_MODE;
+}
+function followupPermutation(q,parent){
+ const prev=parent&&parent.perm&&Array.isArray(parent.perm[q.id])?parent.perm[q.id]:q.o.map((_,i)=>i);
+ const order=q.o.map((_,i)=>i);
+ if(order.length<2)return order;
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=order[i];order[i]=order[j];order[j]=t}
+ // Always move the correct answer away from its previous displayed position.
+ if(order.indexOf(q.a)===prev.indexOf(q.a)){
+  const at=order.indexOf(q.a),to=(at+1+Math.floor(Math.random()*(order.length-1)))%order.length;
+  const t=order[at];order[at]=order[to];order[to]=t;
+ }
+ return order;
+}
+function launchFollowup(kind,ids,title,why){
+ const parent=S.current;
+ if(!parent||!ids.length)return;
+ ids=Array.from(new Set(ids)).filter(id=>QM[id]);
+ if(!ids.length){toast('No questions available');return}
+ if(parent.timed&&!parent.done){
+  const left=parent.sealed?sealedLeft(parent):timedLeft(parent);
+  if(left<=0){if(parent.sealed)unsealSection(true);else timedExpire(parent);return}
+ }
+ captureMatchDoubts();
+ const mode=followupMode(parent);
+ const now=Date.now();
+ const saved={match:parent,scroll:window.scrollY||0,pausedAt:now};
+ if(!parent.done&&parent.timed&&parent.endsAt)saved.remaining=Math.max(0,parent.endsAt-now);
+ // Bound nested history while retaining the original set.
+ let depth=0,p=parent;
+ while(p&&p.returnTo){depth++;p=p.returnTo.match}
+ if(depth>=4){
+  let cur=parent,chain=[];
+  while(cur&&cur.returnTo){chain.push(cur);cur=cur.returnTo.match}
+  // Keep the immediate parent and the original root.
+  const rootLink=chain[chain.length-1].returnTo;
+  parent.returnTo=rootLink;
+ }
+ const child={mode:kind,subject:null,drillTitle:title,why:why||'',ids:ids.slice(),idx:0,ans:[],done:false,
+  started:now,perm:{},conf:{},confRec:{},returnTo:saved};
+ child.ids.forEach(id=>{child.perm[id]=followupPermutation(QM[id],parent)});
+ const previousMode=SESSION_MODE;
+ SESSION_MODE=mode;
+ try{applySessionMode(child)}finally{SESSION_MODE=previousMode}
+ S.current=child;S.tab='match';save();render();window.scrollTo(0,0);
+}
+function retryIncorrect(){
+ const m=S.current;if(!m||!m.done)return;
+ const ids=missedInMatch(m);
+ if(!ids.length){toast('No incorrect or skipped questions in this set.');return}
+ launchFollowup('retry',ids,'Retry Incorrect','Retry only the questions you missed or skipped · options shuffled');
+}
+function startSimilar(id){
+ const m=S.current,q=QM[id];if(!m||!q)return;
+ if(!m.done){
+  if(m.sealed&&!m.unsealed||m.testMode)return;
+  const i=m.ids.indexOf(id);if(i>=0&&!m.ans[i])return;
+ }
+ const list=findSimilarQuestions(q,3);
+ if(!list.length){toast('No similar questions available');return}
+ const topic=simTopic(q);
+ launchFollowup('similar',list.map(x=>x.id),'Similar · '+topic,
+  list.fallback?'Same-subject fallback: no close match was found for '+topic+'. These are high-yield questions from '+q.s+'.':
+  'Fresh angles on '+topic+' · '+list.length+' different question'+(list.length===1?'':'s'));
+}
+function startFreshAngleDrill(){
+ const m=S.current;if(!m||!m.done)return;
+ const p=freshAnglePlan(m);
+ if(!p.ids.length){toast('No fresh-angle questions available');return}
+ launchFollowup('similar',p.ids,'Fresh-Angle Drill · Missed Topics',
+  p.fallbackCount?'Fresh-angle practice on missed topics · includes '+p.fallbackCount+' same-subject fallback question'+(p.fallbackCount===1?'':'s'):
+  'Fresh-angle practice on the topics you missed or skipped');
+}
+function returnFromFollowup(){
+ const child=S.current;
+ if(!child||!child.returnTo||!child.returnTo.match){goLobby();return}
+ captureMatchDoubts();
+ const saved=child.returnTo,parent=saved.match;
+ if(!Array.isArray(parent.ids)||!parent.ids.every(id=>QM[id])||!MODES[parent.mode]){goLobby();return}
+ if(!parent.done&&parent.timed&&Number.isFinite(saved.remaining)){
+  const elapsed=Math.max(0,Date.now()-(saved.pausedAt||Date.now()));
+  parent.endsAt=Date.now()+saved.remaining;
+  if(parent.secStartedAt)parent.secStartedAt+=elapsed;
+ }
+ S.current=parent;S.tab='match';save();render();
+ window.scrollTo(0,saved.scroll||0);
+}
+function followupReturnBar(m){
+ if(!m||!m.returnTo||!m.returnTo.match)return '';
+ const p=m.returnTo.match;
+ const label=p.done?(p.reviewing?'Return to Previous Question':'Return to Previous Results'):'Return to Previous Set';
+ return '<div class="followup-return"><button type="button" class="db-btn" data-followup="return">◀ '+label+'</button>'+
+  '<span class="small"><b>'+esc(m.drillTitle||MODES[m.mode].n)+'</b></span></div>';
+}
+function resultPracticeActions(m){
+ const missed=missedInMatch(m);
+ if(!missed.length)return '';
+ const p=freshAnglePlan(m);
+ return '<div class="result-actions" id="resultActions"><button type="button" class="btn" id="retryIncorrect">🔁 Retry Incorrect ('+missed.length+' Q'+(missed.length===1?'':'s')+')'+
+  '<span class="sub">Missed and skipped questions · shuffled options · '+esc(SMODE_INFO[followupMode(m)].n)+' mode</span></button>'+
+  (p.ids.length?'<button type="button" class="btn cy" id="freshAngleDrill">🎯 Fresh-Angle Drill (Missed Topics)'+
+  '<span class="sub">'+p.ids.length+' different question'+(p.ids.length===1?'':'s')+(p.fallbackCount?' · includes same-subject fallback':'')+'</span></button>':'')+'</div>';
+}
+function allSetQuestions(m){
+ return '<details class="card allset" id="allSetQuestions"'+(ALLSET_OPEN_FOR&&ALLSET_OPEN_FOR===prepMatchId(m)?' open':'')+'><summary>🎯 All Questions in This Set ('+m.ids.length+') · Solve Similar</summary>'+
+ '<div class="allset-list">'+m.ids.map((id,i)=>{
+  const q=QM[id],a=m.ans[i];if(!q)return '';
+  return '<div class="allset-row" data-allset-q="'+esc(id)+'"><span class="allset-status '+(a?(a.ok?'ok-t':'bad-t'):'mut')+'">'+(a?(a.ok?'✔':'✖'):'—')+'</span>'+
+   '<div class="allset-text"><b>Q'+(i+1)+' · '+esc(q.s)+'</b><span class="mut small">'+esc(simTopic(q))+'</span></div>'+
+   similarButton(q,true)+'</div>';
+ }).join('')+'</div></details>';
+}
+
+// Extra sets are standalone pages. Load the full bank separately so their own set stays unchanged.
+let EXTRA_SIM_LOADING=null;
+function extraNeedsFullBank(){
+ const valid=m=>!m||(Array.isArray(m.ids)&&m.ids.every(id=>!!QM[id])&&(!m.returnTo||valid(m.returnTo.match)));
+ return !valid(S.current)||DOUBTS.some(d=>d.qid&&!QM[d.qid]);
+}
+function loadExtraSimilarBank(){
+ if(!IS_EXTRA)return Promise.resolve(true);
+ if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
+ const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C']];
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261226similar').then(r=>{
+   if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+ }).then(d=>({d,key,k})))).then(parts=>{
+   parts.forEach(({d,key,k})=>{
+    if(!Array.isArray(DATA[key]))DATA[key]=[];
+    (d[key]||[]).forEach(q=>{
+     if(!q||QM[q.id])return;
+     q.k=k;
+     if(typeof q.img==='string'&&q.img.startsWith('img/'))q.img='../'+q.img;
+     if(typeof q.eh==='string')q.eh=q.eh.replace(/(src\s*=\s*["'])img\//gi,'$1../img/');
+     DATA[key].push(q);QM[q.id]=q;
+    });
+   });
+   SIM_INDEX=null;
+   return true;
+ }).catch(()=>{EXTRA_SIM_LOADING=null;return false});
+ return EXTRA_SIM_LOADING;
+}
+// ===================== end retry and fresh-angle drills =====================
+
+// ===================== Real images for inline doubts =====================
+const DOUBT_REAL_IMAGES={"img/b_035df2ce8787d8.jpg":"Night blindness + tunnel vision + bone-spicule pigmentation, attenuated arterioles and waxy pale disc = retinitis pigmentosa (rods first; ERG extinguished). RP + deafness =…","img/b_03674c4a88ea9f.jpg":"Scald: blister from moist heat","img/b_045269a71ef426.jpg":"Older adult + sun-exposed nose + slow-growing pearly nodule with rolled edge and arborising telangiectasia (± central ulcer, 'rodent ulcer') = nodular BCC → excision;…","img/b_0920f2700fdb2f.jpg":"Elderly + displaced intracapsular NOF (Garden III/IV) → arthroplasty. Undisplaced, or a young patient → consider internal fixation.","img/b_098a11d4f9ed49.jpg":"B. malayi: sheathed, two separate tail nuclei. W. bancrofti: sheathed, tail tip free of nuclei.","img/b_0b5508a713f4d2.jpg":"Related medical image","img/b_0cbd7c413418fe.jpg":"Branching ulcer with terminal bulbs + reduced corneal sensation = HSV dendritic keratitis → topical aciclovir; NO topical steroids while active. Feathery margins + vegetative…","img/b_0d06110e469fe9.jpg":"Polycystic kidneys (NEET PG 2024 recall)","img/b_1191614b038f8e.jpg":"Child + fever ≥5 days + non-purulent conjunctivitis, strawberry tongue/cracked lips, rash, red swollen hands/feet, cervical node (4 of 5) = Kawasaki disease → IVIG 2 g/kg +…","img/b_12668b0ab46198.jpg":"Dextrocardia + gastric bubble on the right (situs inversus) + sinusitis + bronchiectasis + infertility with normal sperm count = Kartagener (PCD): defective DYNEIN arms. CF =…","img/b_1272fe344e65e8.jpg":"Adolescent + atopy/eye rubbing + progressive irregular astigmatism + V-shaped lower lid on downgaze (Munson's sign) = keratoconus. Also Fleischer ring, Vogt striae, scissors…","img/b_156aad8f0f080c.jpg":"Sudden severe pain + board-like rigidity + crescent of free gas under the right hemidiaphragm on an erect film = perforated peptic ulcer (pneumoperitoneum) → resuscitate, IV…","img/b_1604e512b5ae3e.jpg":"Midfoot twisting injury + plantar ecchymosis + disruption at the tarsometatarsal joints = Lisfranc injury. Jones = 5th metatarsal base; Köhler = navicular (child); Kienböck =…","img/b_17d289cf1e84e0.jpg":"Bilateral enlarged kidneys packed with cysts = polycystic kidneys. A single cyst, a solid mass, or a fat-containing mass is a different diagnosis.","img/b_1a2bb2d7c08f2d.jpg":"Complete mole = 46,XX paternal, no fetus, p57 negative, GTN 15–20%; partial = triploid, fetal parts, GTN <5%.","img/b_1f7e0547da4752.jpg":"Young adult + DIC (raised PT/aPTT) + abnormal promyelocytes/faggot cells = APL t(15;17) PML-RARA -> ATRA + ATO; HLA-DR negative.","img/b_20432a23ce516b.jpg":"Older woman + FOOSH + dinner-fork deformity + extra-articular distal radius fracture with DORSAL displacement = Colles. Smith = VOLAR displacement (garden spade). Barton =…","img/b_20dcbef096c287.jpg":"Spondylolysis: pars defect, no slip. Spondylolisthesis: forward slip of the vertebral body.","img/b_219d80a341e7d0.jpg":"Scaphoid blood supply enters DISTALLY and runs PROXIMALLY (retrograde) → waist / proximal-pole fracture → AVN of the PROXIMAL pole. Distal-pole fractures heal well.","img/b_21f127657b7e15.jpg":"Fibrous dysplasia: shepherd-crook proximal femur (NEET PG 2023 recall)","img/b_22d4b14ccdbb9e.jpg":"Spondylolisthesis, lateral view","img/b_2551988285b364.jpg":"Distractor comparison: frontal mucocele versus orbital pseudotumour","img/b_28227b0bc53b15.jpg":"SCFE: Klein's line cuts less of the epiphysis; pin in situ; never force a reduction (AVN).","img/b_2a55d8b7d67b87.jpg":"Gonadotropin (hMG) ovulation induction + acute pain, vomiting, breathlessness + enlarged multicystic ovaries = OHSS (hCG → VEGF → capillary leak).","img/b_2bbaaa2a2fbd90.jpg":"Crypto: India ink shows capsule, but CrAg is the most sensitive test; treat with amphotericin B + flucytosine.","img/b_2c11abe715f310.jpg":"Related medical image","img/b_300395750ae102.jpg":"Single circular entrance + abrasion collar + tattooing = rifled weapon, near shot. Shotgun wounds are pellet patterns.","img/b_3195ed9c4f693c.jpg":"Rickets: bowed legs and metaphyseal cupping/fraying","img/b_31b90b69019dee.jpg":"Small pneumoperitoneum: erect CXR beats supine abdominal film. If the patient cannot stand, left lateral decubitus. Chilaiditi has haustra.","img/b_3259a0d0f7cd46.jpg":"Cobb angle: scoliosis endplate measurement (NEET PG 2020 recall)","img/b_350437648130d5.jpg":"Endemic area (Rajasthan) + mottled brown enamel + dense bones with HIGH DEXA score = skeletal fluorosis.","img/b_358c2d159bfe6f.jpg":"Drug (penicillin) a few days earlier + sheets of tiny sterile non-follicular pustules on erythema + fever/neutrophilia = AGEP → stop the drug.","img/b_365f015abb799d.jpg":"Nonaxial proptosis years after trauma + expansile frontal sinus = frontal mucocele. Pseudotumour is a painful orbital inflammation.","img/b_3a6feb0e32ebbf.jpg":"Annotated NEET PG 2024 recall: solid pale nodule straddling the limbus","img/b_3b25eae6df25df.jpg":"Endplate lines on a scoliosis radiograph = Cobb angle.","img/b_3bbfb8d7f4daf8.jpg":"Distractor comparison: malakoplakia histology versus a Hunner lesion of interstitial cystitis","img/b_3ffa5b25d4a72a.jpg":"Medial winging worse on pushing the wall + axillary dissection = long thoracic nerve (serratus anterior, C5–C7). Lateral winging worse on abduction + posterior triangle biopsy…","img/b_4372aeb5b86c1c.jpg":"NEET PG 2021 Internal Medicine Q7 recall spine radiograph: syndesmophytes / bamboo-spine appearance","img/b_4384a34649bd02.jpg":"Hymenolepis nana: egg with polar filaments","img/b_44adbc47ce0df4.jpg":"Lag screw in the neck joined to a side plate = dynamic hip screw.","img/b_45969cc525fc6b.jpg":"Axillary dissection + medial winging on pushing the wall = long thoracic nerve / serratus anterior. Posterior triangle + cannot shrug = spinal accessory / trapezius.","img/b_4635641bbe283e.jpg":"Related medical image","img/b_464f19d2fac09e.jpg":"Infant + intermittent colicky pain + red-currant-jelly stool + target sign on ultrasound = intussusception → air/contrast enema reduction if stable; surgery if peritonitis,…","img/b_4c8c45f10b482c.jpg":"Mesenteric lymph-node calcification","img/b_4d49c41fa37587.jpg":"Related medical image","img/b_4dd6865fd7e1fa.jpg":"Bohler","img/b_4e7f973eb13be0.jpg":"Ulnar claw hand affecting the ring and little fingers.","img/b_4f07db567f5a5b.jpg":"Elderly, tense, itchy, Nikolsky negative = BP: subepidermal, linear BMZ IgG/C3 (BP180/BP230). Flaccid + mouth + Nikolsky = PV: fishnet Dsg3.","img/b_518e4e4df5f5a5.jpg":"Annotated original NEET PG 2022 recall HSG: acute angle between the horns and a single lower segment","img/b_5198551bdc571a.jpg":"Spondylolysis: pars defect (NEET PG 2024 recall)","img/b_522ee5e7f3a976.jpg":"Neonate + bilious vomiting + double bubble with NO distal gas (+ Down syndrome) = duodenal atresia → duodenoduodenostomy. Double bubble WITH distal gas / corkscrew = midgut…","img/b_52333bee505d8e.jpg":"Extension-type supracondylar fracture → AIN (OK sign lost, sensation normal). Radial is with posteromedial displacement; ulnar with flexion type or a medial pin.","img/b_542c785ebe09f1.jpg":"Linear forehead wound with abraded/bruised margins over bone = Incised-looking (split) laceration — blunt trauma, tissue bridges present.","img/b_57ee5425f35e7e.jpg":"Annotated original NEET PG 2022 recall biopsy: tubules lined only by Sertoli cells","img/b_595f8932c9590d.jpg":"Pancreatic calcification (NEET PG 2024 recall)","img/b_5b38d53de82d11.jpg":"Needle cricothyroidotomy = temporary rescue oxygenation only (about 30–45 min); it must be followed by a definitive airway (formal tracheostomy).","img/b_5d2f24402e799a.png":"NEET PG 2023 Q62 recall CT: crescentic subdural collection along the convexity","img/b_5fe9f0f335e836.jpg":"Sterile pyuria + lobulated cast-like calcification of the whole kidney = putty kidney (end-stage renal TB, autonephrectomy). Nephrocalcinosis = pyramidal stippling; staghorn =…","img/b_600ec08273b862.jpg":"SJS: painful oral erosions and crusting","img/b_60750b440ab5c9.jpg":"Close-range rifled entrance: central defect with powder tattooing (NEET PG 2024 recall)","img/b_60a54e9e4ef644.jpg":"Ischaemic CRVO → VEGF → rubeosis → neovascular glaucoma at ~3 months. Treat with PRP + anti-VEGF; no iridotomy, no pilocarpine.","img/b_60e15405ba3883.jpg":"Mee lines + raindrop pigmentation = chronic arsenic poisoning.","img/b_61bf619d2d7fa6.jpg":"Takayama test: pink feathery crystals (NEET PG 2024 recall)","img/b_643e0ba13d960c.jpg":"Arsenic: Mee line and raindrop pigmentation (NEET PG 2024 recall)","img/b_68c769ba1f7c5e.jpg":"W. bancrofti: sheathed microfilaria","img/b_6b4d1bab2bc235.jpg":"Child + palpable purpura on legs/buttocks + arthritis + colicky abdominal pain + haematuria + NORMAL platelets = IgA vasculitis (HSP).","img/b_6baa4b09d257e4.jpg":"Crypto: India ink shows the capsule but misses cases; CrAg is the most sensitive rapid test.","img/b_6c314d725cf096.jpg":"Paget disease: mixed sclerosis, deformity and cortical thickening in older bone","img/b_6f0cdb5b4198b2.jpg":"Paget disease: mixed sclerosis and deformity in older bone","img/b_70f91b9225a2e2.jpg":"B. malayi: sheathed microfilaria (NEET PG 2024 recall)","img/b_72332cfd8149dc.jpg":"New vessels on the disc/retina = proliferative diabetic retinopathy → pan-retinal photocoagulation ± anti-VEGF. Focal/grid laser = macular oedema.","img/b_72569c3068b987.jpg":"Koplik spots precede rash; infectious 4 days before → 4 days after rash; death = pneumonia; vitamin A to ALL measles cases.","img/b_729739d21074e4.jpg":"Osteogenesis imperfecta: osteopenic deformed bones","img/b_777f93eb05cbc7.jpg":"Steroids/alcohol/sickle/NOF fracture + collapsed sclerotic femoral head = AVN. Key vessel: medial femoral circumflex.","img/b_7a001a8bdf12e1.jpg":"Non-ossifying fibroma: eccentric metaphyseal lucency","img/b_7bf4bf3970d728.jpg":"TOF: boot-shaped heart (NEET PG 2020 recall)","img/b_7e4753b2066b46.jpg":"Renal calculus / staghorn pattern","img/b_7fdae59abac716.jpg":"Pneumothorax: visceral pleural line with absent peripheral lung markings","img/b_80bf92b2e78384.jpg":"Apple core sign: annular colonic carcinoma","img/b_8114fad1f56943.jpg":"Thumbprinting: rounded mural indentations, ischaemic or inflammatory colitis. Apple core: annular carcinoma. String sign: narrowed terminal ileum in Crohn disease. Lead pipe:…","img/b_82c5b812ac851e.jpg":"Scaphoid: blood enters distally and flows retrograde. Waist/proximal fractures → AVN of the proximal pole. Snuffbox tenderness = treat as scaphoid until proven otherwise.","img/b_8360abcc7e3262.jpg":"AP neck X-ray 'Steeple sign' (subglottic narrowing) + stridor = Acute laryngotracheobronchitis (Croup, Parainfluenza 1).","img/b_851aaff7f74916.jpg":"Foot drop + weak INVERSION or HIP ABDUCTION = L5 root. Both spared = common peroneal nerve.","img/b_85df8d191e2863.jpg":"NEET PG 2020 Forensic Medicine Q6 recall image: high-voltage burn with dry, charred, cracked crocodile-skin eschar","img/b_8891f329d8c4cf.jpg":"Osteopetrosis: diffusely dense bones","img/b_899f393889c72d.jpg":"Right-sided mass + barium enema claw / coiled-spring sign = intussusception. Bilious vomiting + upper GI corkscrew = midgut volvulus (Ladd).","img/b_8b8f1a5a787ccd.jpg":"Steroid patient + nocturnal cough + chronic urticaria + mucosal larvae = Strongyloides stercoralis hyperinfection -> TOC is Ivermectin.","img/b_8bb8c3ee92694e.jpg":"Entrance wound with surrounding powder tattooing = close-range rifled firearm wound.","img/b_8c1d596d98e8bd.jpg":"Lead pipe sign: ahaustral colon","img/b_8ced706b054279.jpg":"Annotated original NEET PG 2022 recall histology: von Hansemann histiocytes and Michaelis-Gutmann bodies","img/b_8fce2aa962c50f.jpg":"Solid pale nodule straddling the limbus = limbal dermoid. Dermolipoma is a soft fatty mass in the fornix.","img/b_93a2390d36d2fa.jpg":"Scurvy: Pelkan spur and ringed epiphysis (NEET PG 2021 recall)","img/b_944580b099f4f0.jpg":"Erythema multiforme: fixed targets on the hand","img/b_94c217dc9bca3f.jpg":"Frankel line + Trümmerfeld zone + Pelkan spur + Wimberger ring = scurvy (vitamin C), not rickets.","img/b_96af7b5d1048b3.jpg":"Reed–Sternberg cell (binucleate owl-eye) in classical Hodgkin lymphoma = CD15+ CD30+ , CD20−/weak, CD45−. Popcorn LP cells (NLPHL) = CD20+ CD45+ CD15− CD30−.","img/b_97f12cabf0ea43.jpg":"Related medical image","img/b_992d0d98e4ebad.jpg":"Spondylolisthesis: forward vertebral slip","img/b_9930663e0d6214.jpg":"Fixed three-zone target lesions on the hands after a cold sore, no drug history = erythema multiforme, most often triggered by HSV. Drug-induced widespread atypical targets…","img/b_9c3bdc64af02d2.jpg":"Young adult + SYMMETRICAL bilateral hilar lymphadenopathy (+ erythema nodosum, hypercalcaemia, raised ACE) = sarcoidosis stage I. TB = unilateral hilar nodes. Lymphoma =…","img/b_9f73ac08b38880.jpg":"Expanding smooth NON-scaly, non-itchy bull's-eye after a tick bite + negative KOH = erythema migrans (Lyme) → oral doxycycline. Itchy scaly advancing border + KOH hyphae =…","img/b_9fd126ee9ee41b.jpg":"Epiphysis + fused physis (20–40 y) = GCT. Epiphysis + open physis (10–20 y) = chondroblastoma.","img/b_a0b58cf6db92cc.jpg":"Annotated original NEET PG 2023 recall scan: expansile frontal sinus lesion displacing the globe","img/b_a34e639d363787.jpg":"Boot-shaped heart with concave pulmonary bay = tetralogy of Fallot.","img/b_a40bd546ac322f.jpg":"Shepherd's crook femur + ground-glass matrix + café-au-lait spots = Fibrous dysplasia (McCune-Albright, GNAS1, 'Chinese letters' histology).","img/b_a5099802ea15d0.jpg":"Presternal raised scar that crosses the original wound margins and does not regress = keloid. A hypertrophic scar stays within the wound margins and tends to regress.","img/b_a67314480c2828.jpg":"Barberio test: yellow needle-shaped spermine crystals","img/b_a71b4dd0dc25db.jpg":"Pancreatic calcification lies transversely across the upper abdomen. Renal calculi follow the renal outline. Mesenteric nodes are often mobile and lower.","img/b_ab1ae916a51498.jpg":"Tension pneumothorax: decompress immediately (5th ICS, just anterior to the mid-axillary line), then chest drain. Do not wait for CT.","img/b_ac38eb8b167a59.png":"Distractor comparison using NEET PG recall CTs only: subdural (2023), epidural / subdural / subarachnoid / parenchymal panel (2024 Physiology), subarachnoid (2024 Radiology)","img/b_ac490e3b617be9.jpg":"HSG with two horns, acute angle and one cervix = septate uterus. Bicornuate has an external fundal cleft; didelphys has two cervices.","img/b_acf7ef86118735.jpg":"Biconvex/lentiform + limited by sutures + MMA + lucid interval = EPIDURAL. Crescentic + crosses sutures + limited by falx + bridging veins = SUBDURAL.","img/b_b02324ad82cd86.jpg":"Bladder plaques + histiocytes with Michaelis-Gutmann bodies = malakoplakia. Interstitial cystitis shows Hunner lesions, not those bodies.","img/b_b06159600090fb.jpg":"Tet spell: knee-chest, O₂, morphine, fluids, propranolol, phenylephrine — NO inotropes (dobutamine, isoprenaline, digoxin).","img/b_b39598a3d9f285.jpg":"Older adult + CRAB (hyperCalcemia, Renal failure, Anaemia, Bone lytic lesions) + very high ESR + rouleaux on smear = multiple myeloma → serum protein…","img/b_b73142fefe230f.jpg":"Extension-type supracondylar fracture + cannot make the 'OK' sign (thumb IP and index DIP flexion lost) + normal sensation = anterior interosseous nerve, the most commonly…","img/b_b7b15ad509bfcd.jpg":"Strongyloides: larvae (not eggs) in stool; autoinfection → decades-long persistence; steroids → hyperinfection with Gram-negative sepsis. Treat with ivermectin.","img/b_b96c7907468d67.jpg":"NEET PG 2024 Orthopaedics Q3 recall image: dynamic hip screw, lag screw in the neck joined to a side plate on the shaft","img/b_ba31edbd2ba3d5.png":"NEET PG 2021 recall (Q165): bamboo spine with sacroiliac joint involvement in a young man with backache, morning stiffness and red eyes, ankylosing spondylitis","img/b_bf350465483c6d.jpg":"Interstitial lymphocytes + myocyte damage in a febrile child with LV dysfunction = lymphocytic (viral) myocarditis. Acute rheumatic fever = Aschoff bodies with Anitschkow…","img/b_c0d4280d29509f.jpg":"Multiple small cysts with an eccentric scolex ('hole-with-dot', 'starry sky'), little oedema, young adult from an endemic area with seizures = neurocysticercosis. Treat active…","img/b_c2bb7139dee1cd.jpg":"Steeple sign (AP) = croup → dexamethasone ± nebulised adrenaline; thumb sign (lateral) = epiglottitis.","img/b_c5b299ae91e739.jpg":"Annotated original NEET PG 2022 recall barium enema: intussusception filling defect","img/b_c7e7cbd15d39d2.jpg":"Child + coast-of-Maine café-au-lait + ground-glass shepherd crook = fibrous dysplasia (GNAS / McCune–Albright), not Paget.","img/b_c84a0a157a89c4.jpg":"Hair-dye dermatitis (scalp margin, ears, neck) = allergic contact dermatitis to p-phenylenediamine, type IV; confirm with patch test. Chromate = cement/leather; nickel = jewellery.","img/b_c8f1cb60f70700.jpg":"Related medical image","img/b_c9105a3e67f867.jpg":"Congenital smooth yellow-white dome at the (inferotemporal) limbus, often with fine hair = limbal dermoid (choristoma); think Goldenhar syndrome. Dermolipoma = soft fatty mass…","img/b_cb504160933574.jpg":"SCFE: obese adolescent boy, knee pain, obligatory external rotation, Trethowan sign; pin in situ.","img/b_cbcfd2996a61fb.jpg":"Elderly, coffee-bean / inverted-U loop from the pelvis = sigmoid volvulus. No peritonitis → endoscopic decompression, then elective resection.","img/b_cc4c06613c77e7.jpg":"Small pearly dome-shaped nodule on the nasolabial fold / upper face = nodular basal cell carcinoma (histology: basaloid nests with peripheral palisading).","img/b_ce57ee96d2973d.jpg":"Contact lens wearer + giant cobblestone papillae on upper tarsus = giant papillary conjunctivitis (VKC is seasonal, no lens link).","img/b_d10e74da8b41cc.jpg":"Comparison: Sertoli cell-only tubules versus normal spermatogenesis","img/b_d1dcadaf5b715b.jpg":"Takayama: pink feathery hemochromogen crystals. Teichmann: brown rhombic hemin crystals. Florence and Barberio are seminal-stain tests.","img/b_d3468f80ea49f9.jpg":"Sudden scrotal pain + black necrotic scrotal/perineal skin = Fournier gangrene (necrotising fasciitis); testes usually spared; urgent debridement + broad-spectrum antibiotics.","img/b_d386d4a8cdb736.jpg":"Related medical image","img/b_d5f7266872302f.jpg":"High-voltage burn: dry fissured crocodile-skin eschar","img/b_d83a958dcee20d.jpg":"Fibrous dysplasia: proximal femur shepherd-crook deformity (NEET PG 2023 recall)","img/b_d97276972d0b1c.jpg":"Free air: CT most sensitive; erect CXR can be normal; left-side-down decubitus; right subdiaphragmatic air most reliable.","img/b_da42d6d879a4d5.png":"Distractor comparison using NEET PG recall radiographs only: lung abscess (2024) vs pneumothorax (2022 Q138). Pleural effusion and pericardial effusion are explained in text,…","img/b_dacd408326f1f5.jpg":"Annotated original NEET PG 2022 recall entrance wound","img/b_db593d99a96391.jpg":"Measles: vitamin A for ALL cases; infectious day −4 to +4 of rash; death = pneumonia, not SSPE.","img/b_df17fb6fdcd6cc.jpg":"Distractor comparison: limbal dermoid, dermolipoma, pterygium and pinguecula","img/b_e14c1b6696cd76.jpg":"Distractor comparison: knee-spanning fixator versus Ilizarov circular ring fixator","img/b_e1d6cc81b92c0c.jpg":"Dry, leathery, charred cracked eschar = high-voltage burn.","img/b_e6e45d68cd221f.jpg":"Neonate in respiratory distress + bowel loops in the (left) chest + mediastinal shift = CDH (Bochdalek). CPAM: intact diaphragm.","img/b_e806d900894bfb.jpg":"Double bubble + NO distal gas on a neonatal AXR = duodenal atresia (think Down syndrome). Volvulus usually has some distal gas and needs urgent upper GI contrast; pyloric…","img/b_e866f4df2f0e86.jpg":"Related medical image","img/b_e948bd68245a3b.jpg":"BILATERAL disc swelling + headache worse on coughing + transient visual obscurations + pulsatile tinnitus + preserved acuity = papilloedema from raised ICP. Young obese woman…","img/b_ea43416ca4753c.jpg":"Related medical image","img/b_ee179eb8b164a5.jpg":"Pneumothorax + tracheal/mediastinal shift away + hypotension and raised JVP = tension pneumothorax → decompress immediately (needle, then chest tube); never delay for CT.","img/b_efb5081f88787e.jpg":"Related medical image","img/b_f1f394a6696d81.jpg":"Site 3 = Fibular neck -> Common peroneal nerve -> Foot drop with PRESERVED inversion (L5 radiculopathy loses inversion).","img/b_f3a28aa2672a2d.jpg":"Renal cell carcinoma","img/b_f4d594e6a5b6d8.jpg":"Pearly dome-shaped papules with central umbilication in a child = molluscum contagiosum (poxvirus; molluscum bodies). Extensive giant lesions in an adult → think HIV.","img/b_f60f96efca1a75.jpg":"Thumbprinting sign (NEET PG 2020 recall)","img/b_f65a3e1e80ea56.jpg":"Related medical image","img/b_f84e44a36835d0.jpg":"Young man + acute anterior uveitis + bamboo spine = Bechterew disease (ankylosing spondylitis).","img/b_fbcb02e15ee48b.jpg":"Monteggia = ulna fracture + radial-head dislocation → PIN (finger drop, no wrist drop, no sensory loss).","img/b_fcc72c68e0e4dd.jpg":"Crescentic extra-axial collection along the convexity = subdural haemorrhage from bridging veins.","img/b_0599f4f10b582c.jpg":"Multiple expansile lytic lesions in the hand bones = multiple enchondromas (Ollier disease); with haemangiomas = Maffucci syndrome. Exostoses are bony outgrowths; brown tumours…","img/b_079ee6ee3925fe.jpg":"Crescent-shaped hyperdense collection that can cross sutures = acute SDH → bridging veins (elderly, anticoagulants). Biconvex, lens-shaped, limited by sutures = EDH → middle…","img/b_0b5bb2aebbc1ae.jpg":"Parietal swelling limited to one bone, not crossing sutures = cephalhematoma (subperiosteal). Caput and subgaleal cross sutures; encephalocele is a midline neural-tube defect.","img/b_1829be3436febb.jpg":"Recurrent UTI + contrast from the bladder refluxing up dilated ureters = vesicoureteric reflux. Best test: micturating cystourethrogram.","img/b_26790dbfe405fd.jpg":"Round intrapulmonary cavity with an air-fluid level = lung abscess.","img/b_2792ca6dd402d7.jpg":"Pins in femur and tibia with rods across the knee = knee-spanning fixator for a periarticular knee fracture. Ilizarov = circular rings and wires.","img/b_2ac2a38fe603cb.jpg":"Star-shaped hyperdensity in basal cisterns & Sylvian fissures = SAH (ACom berry aneurysm; oral Nimodipine for vasospasm).","img/b_417a949eb458fc.jpg":"HIV + dimorphic mould with red diffusible pigment = Talaromyces marneffei → amphotericin B then itraconazole. Pneumocystis does not grow on routine fungal culture.","img/b_51ea8fe466c216.jpg":"Pre-excited AF: procainamide/ibutilide or DC shock. NEVER digoxin, verapamil, diltiazem, adenosine or β-blockers.","img/b_5b44533f09c16e.jpg":"Pre-excited AF: NEVER adenosine, verapamil, diltiazem, digoxin or β-blockers. Procainamide, ibutilide or DC shock are acceptable. Cardioversion is never contraindicated.","img/b_5ce2f07665f372.jpg":"Potassium ECG patterns: peaked T vs flat T and U waves","img/b_66824c71750ac5.jpg":"Newborn with an exposed red bladder plate on the lower abdominal wall = bladder exstrophy. Omphalocele is membrane-covered at the umbilicus; gastrochisis is uncovered bowel to…","img/b_8a57999d8a64aa.jpg":"Coved ≥2 mm ST elevation in V1–V2 descending into an inverted T + syncope or family sudden death = type 1 Brugada (SCN5A). Not STEMI (no pain, troponin negative, different ST…","img/b_9f321a85d9bbc8.jpg":"Lachman: ACL, knee flexed 20–30°. Anterior drawer: ACL, knee flexed 90°. Posterior drawer: PCL, knee flexed 90°.","img/b_a354d5b649bbea.jpg":"Hypertensive flash pulmonary oedema (bat-wing CXR) → IV nitroglycerin → venodilation → ↓ preload. Salbutamol is for bronchospasm.","img/b_acb86f56d2be8a.jpg":"Dynamic cock-up splint used for radial nerve palsy.","img/b_ae8fbd73652c07.jpg":"Sickle cells + target cells on smear, painful crises, dactylitis = sickle cell disease: β-globin codon 6 GAG→GTG, Glu→Val. Glu→Lys at the same codon = HbC.","img/b_cc03642bb57511.jpg":"Cherry-red spot + neuroregression + no hepatosplenomegaly = Tay-Sachs (hexosaminidase A, GM2). Cherry-red spot + hepatosplenomegaly = Niemann–Pick.","img/b_df1a0bce2e97b3.jpg":"Rows of chondrocytes between dense type I collagen bundles, no perichondrium = white fibrocartilage (IV disc, pubic symphysis, menisci).","img/b_e9210efca54511.jpg":"Azoospermia + tubules lined only by Sertoli cells = Sertoli cell-only (Del Castillo) syndrome. Normal tubules are packed with germ cells.","img/b_ee6473d263844e.jpg":"Wide-complex tachycardia / VT in a CAD patient: intravenous amiodarone, not oral amiodarone or metoprolol.","img/b_ef91f67db6a6d6.jpg":"Pre-excited AF in WPW: procainamide/ibutilide or DC shock; NEVER AV-nodal blockers (verapamil, digoxin, adenosine).","img/b_f5d86b00b9198d.jpg":"RA + painless thinned sclera with dark uvea showing through = scleromalacia perforans (necrotising scleritis without inflammation).","img/b_fcb205c1cb8720.jpg":"Peaked T waves + wide QRS = hyperkalaemia from spironolactone; first stabilise the membrane with IV calcium gluconate.","img/exp_1f69abd4aeca3c66.webp":"Osteoclastoma histology"};
+let DOUBT_IMAGE_INDEX=null;
+function doubtLocalPath(src){
+ if(typeof src!=='string')return '';
+ return src.startsWith('../img/')?src.slice(3):src;
+}
+function questionRealImages(q){
+ if(!q)return [];
+ const out=[],seen=new Set();
+ const add=(src,caption)=>{
+  const local=doubtLocalPath(src);
+  if(!local||seen.has(local)||!Object.prototype.hasOwnProperty.call(DOUBT_REAL_IMAGES,local))return;
+  seen.add(local);
+  out.push({src:local,caption:caption||DOUBT_REAL_IMAGES[local]});
+ };
+ if(q.img)add(q.img,DOUBT_REAL_IMAGES[doubtLocalPath(q.img)]);
+ const re=/<img\b[^>]*>/gi;let m;
+ while((m=re.exec(String(q.eh||'')))){
+  const src=m[0].match(/\bsrc\s*=\s*["']([^"']+)["']/i);
+  const alt=m[0].match(/\balt\s*=\s*["']([^"']*)["']/i);
+  if(src)add(src[1],alt&&alt[1]?simPlain(alt[1]):'');
+ }
+ return out;
+}
+function doubtImagesHTML(q,f){
+ const out=[],seen=new Set();
+ (f&&f.imgs||[]).forEach(im=>{
+  const src=typeof im==='string'?im:im&&im.src;
+  if(src)seen.add(doubtLocalPath(src));
+ });
+ let own='';
+ if(q&&q.img){
+  const local=doubtLocalPath(q.img),src=imgSrc(q.img);
+  if(src){
+   own=local;
+   if(!seen.has(local)){
+    // Preserve the original question image when it is a real photograph.
+    if(Object.prototype.hasOwnProperty.call(DOUBT_REAL_IMAGES,local)||(!local.startsWith('img/')&&!String(src).includes('.svg'))){
+      out.push({src,caption:DOUBT_REAL_IMAGES[local]||'Question image',own:true});
+    }
+    seen.add(local);
+   }
+  }
+ }
+ if(q){
+  const related=[];
+  const addRelated=(im,label)=>{
+   if(related.length>=2||seen.has(im.src))return;
+   seen.add(im.src);related.push({src:doubtAsset(im.src),caption:im.caption,label});
+  };
+  const similar=findSimilarQuestions(q,3);
+  const strong=!similar.fallback;
+  if(strong){
+   similar.forEach(c=>{
+    questionRealImages(c).forEach(im=>addRelated(im,'Related topic'));
+   });
+  }
+  // Prefer images from the question's own explanation before broadening the search.
+  if(related.length<2){
+   questionRealImages(q).forEach(im=>addRelated(im,'From this question'));
+  }
+  if(related.length<2){
+   const ranked=simRank(q);
+   for(const c of ranked.ranked){
+    if(related.length>=2)break;
+    if(c.score<Math.max(.16,(ranked.ranked[0]&&ranked.ranked[0].score||0)*.55))break;
+    questionRealImages(c.q).forEach(im=>addRelated(im,'Related topic'));
+   }
+  }
+  out.push(...related);
+ }
+ if(!out.length)return '';
+ return '<div class="db-gallery qimg" aria-label="Medical images for this doubt">'+out.map(im=>
+  '<figure><img loading="lazy" src="'+esc(im.src)+'" alt="'+esc(im.caption)+'"><figcaption>'+
+  (im.own?'<b>Question image:</b> ':im.label?'<b>'+esc(im.label)+':</b> ':'')+esc(im.caption)+'</figcaption></figure>'
+ ).join('')+'</div>';
+}
+// ===================== end real images for inline doubts =====================
 
 // ===================== UCA-69: Review / Timed / Test session modes =====================
 // Always starts in Review on every fresh open (never persisted), so the user is never locked into Timed/Test.
@@ -1059,6 +1563,18 @@ setInterval(timedTick,1000);
 // ===================== end session modes =====================
 
 function startMatch(mode,subject){
+  if((mode==='retry'||mode==='similar')&&S.current){
+    const old=S.current;
+    const ids=old.ids.filter(id=>QM[id]);
+    if(!ids.length)return;
+    const modeNow=followupMode(old);
+    const child={mode,subject:null,drillTitle:old.drillTitle,why:old.why||'',ids:ids.slice(),idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+    if(old.returnTo)child.returnTo=old.returnTo;
+    ids.forEach(id=>{child.perm[id]=followupPermutation(QM[id],old)});
+    const previous=SESSION_MODE;SESSION_MODE=modeNow;
+    try{applySessionMode(child)}finally{SESSION_MODE=previous}
+    S.current=child;S.tab='match';save();render();window.scrollTo(0,0);return;
+  }
   if(IS_EXTRA&&mode!=='extra'){
     window.location.href=LOBBY_URL+'?mode='+encodeURIComponent(mode)+(subject?'&subject='+encodeURIComponent(subject):'');
     return;
@@ -1291,6 +1807,7 @@ function debriefCard(m){
 
   let h='<div class="card debrief"><h3>📋 Post-Set Battle Debrief</h3><p class="mut small">'+esc(MODES[m.mode]?MODES[m.mode].n:m.mode)+' · '+s.r+'/'+s.n+' correct · '+(s.n?Math.round(1000*s.r/s.n)/10:0)+'% accuracy · NEET +4/−1: <b>'+(s.net>0?'+':'')+s.net+' / '+s.max+'</b></p>';
 
+  h+=resultPracticeActions(m);
   h+='<div class="dbsec ok"><h4>✅ What You Nailed (Strengths)</h4>';
   if(rightSubs.length)h+='<div>'+rightSubs.map(k=>'<span class="pill g">'+esc(k)+' · '+subj[k].r+'/'+(subj[k].r+subj[k].w+subj[k].na)+' right</span>').join('')+'</div>';
   else h+='<p class="small">No correct answers in this set yet — every miss below is a chance to flip it next time.</p>';
@@ -1322,7 +1839,7 @@ function debriefCard(m){
       '<div class="dbpick"><span class="dblbl bad-t">You picked:</span> '+(a?esc(dispLetter(m,q,a.c)+'. '+cleanText(q.o[a.c])):'<i>nothing — left unattempted</i>')+'</div>'+
       '<div class="dbcorr"><span class="dblbl ok-t">Correct answer:</span> '+esc(dispLetter(m,q,q.a)+'. '+cleanText(q.o[q.a]))+'</div>'+
       '<div class="dbtake"><span class="dblbl gold">Key takeaway:</span> '+esc(takeawayOf(q))+'</div>'+
-      '<button type="button" class="btn alt dbjump" data-review="'+ms.i+'">🔍 Jump to Full Explanation &amp; Images</button></div>';
+      '<button type="button" class="btn alt dbjump" data-review="'+ms.i+'">🔍 Jump to Full Explanation &amp; Images</button>'+similarButton(q)+'</div>';
   });
   h+='</div></div>';
   return h;
@@ -1641,6 +2158,7 @@ function reviewMatch(m){
   h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
   if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
   h+=renderTwists(q);
+  h+=similarButton(q);
   h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved to My Doubts · also sent when you tap Send Results</div></div>';
   h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<m.ids.length-1?'<button type="button" class="btn" id="next">Next question ▶</button>':'<button type="button" class="btn" id="backResults">Back to results 🏁</button>')+'</div></div>';
   return h;
@@ -2726,6 +3244,7 @@ function match(){
     h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
+    h+=similarButton(q);
     h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved to My Doubts · also sent when you tap Send Results</div></div>';
     h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+'<button type="button" class="btn" id="next">'+(m.idx<m.ids.length-1?'Next question ▶':'Finish match 🏁')+'</button></div></div>';
   }
@@ -2777,6 +3296,7 @@ function result(){
   else h+='<button type="button" class="btn cy" id="reviewSection" style="text-align:center">🔍 Review question by question<span class="sub">Re-open explanations &amp; tag why you missed each one</span></button>';
   h+=debriefCard(m);
   h+=setDoubtsCard(m);
+  h+=allSetQuestions(m);
 
   h+='<div class="card"><h3>Match review</h3>'+m.ids.map((id,i)=>{const q=QM[id],a=m.ans[i];const et=a&&!a.ok?errTagOf(id):(!a&&m.sealed?errTagOf(id):null);return'<div class="lb"><span class="n">'+(a?(a.ok?'✔':'✖'):'—')+'</span><span class="nm small">'+esc(q.s)+' – '+esc((q.t||q.q).slice(0,90))+(et?' <span class="pill w">'+ERR_LABEL[et]+'</span>':'')+'</span><button type="button" class="bmbtn" data-review="'+i+'">Review</button></div>'}).join('')+'</div>';
 
@@ -2789,6 +3309,7 @@ function result(){
     '<button type="button" class="esbtn" data-gact="send-doubts">💬 Send doubts only</button>'+
     '<div id="endcopybox" hidden><p class="small" style="margin:4px 0"><b>Your results &amp; doubts text:</b> long-press inside, Select All, Copy.</p><textarea id="endcopytext" readonly aria-label="All results and doubts"></textarea></div></div>';
 
+  if(m.returnTo)h+='<button type="button" class="btn alt" data-followup="return">◀ Return to Previous '+(m.returnTo.match&&m.returnTo.match.done?(m.returnTo.match.reviewing?'Question':'Results'):'Set')+'</button>';
   h+='<button type="button" class="btn" id="again">⚔️ Play again ('+MODES[m.mode].n+')</button>'+
      '<button type="button" class="btn alt" id="tolobby">◀ Back to Arena Lobby</button><div class="end-spacer"></div>';
   return h;
@@ -3118,7 +3639,7 @@ function doubtsLobbyCard(){
   const c=doubtCounts();
   return '<section class="card db-lobby" id="lobbyDoubts"><div><h3>💬 My Doubts</h3><div class="mut small" id="lobbyDoubtCounts">'+
     c.pending+' pending · '+c.answered+' answered'+(c.resolved?' · '+c.resolved+' resolved':'')+
-    '</div></div><button type="button" class="db-btn" data-tab="doubts">Open My Doubts →</button></section>';
+    '</div></div><div class="db-lobby-actions">'+liveKeyButton()+'<button type="button" class="db-btn" data-tab="doubts">Open My Doubts →</button></div></section>';
 }
 function doubtTestLocked(){
   const m=S.current;
@@ -3141,7 +3662,7 @@ function doubtQuestionView(){
     h+='<button type="button" class="opt '+(!hidden&&i===q.a?'ok':'')+'" disabled><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(o)+'</span></button>';
   });
   if(hidden)h+='<p class="mut small">The answer is hidden until you answer this question or finish the active test.</p>';
-  else h+='<h3>Explanation</h3><div class="expl">'+explanationHTML({perm:{[q.id]:(q.o||[]).map((_,i)=>i)}},q)+'</div>';
+  else h+=doubtImagesHTML(q,d.feed)+'<h3>Explanation</h3><div class="expl">'+explanationHTML({perm:{[q.id]:(q.o||[]).map((_,i)=>i)}},q)+'</div>';
   return h+'<button type="button" class="db-btn" data-doubt-act="back">← Back to My Doubts</button></section>';
 }
 function doubtsView(){
@@ -3164,6 +3685,7 @@ function doubtsView(){
       '<div class="db-user"><div class="db-label">Your doubt</div>'+esc(d.doubt)+'</div>'+
       '<div class="db-time">'+esc(doubtDate(d.updatedAt||d.createdAt))+'</div>';
     if(!locked){
+      if(!liveDoubtLocked(d))h+=doubtImagesHTML(QM[d.qid],f);
       if(f)h+=feedAnswerHTML(f);
       else if(d.status==='pending'&&!d.liveAnswer)h+='<div class="db-pending">Awaiting an answer. Solve it live, or send your doubts to Grok Bot.</div>';
       if(!liveDoubtLocked(d)){
@@ -3229,6 +3751,7 @@ window.addEventListener('storage',e=>{
 window.addEventListener('online',()=>{if(arenaBooted)loadDoubtFeed()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&arenaBooted)loadDoubtFeed()});
 // ===================== Inline set doubts and live AI =====================
+let INLINE_KEY_DRAFT='';
 const GEMINI_KEY_STORE='air5000_gemini_key_v1';
 const LIVE_DOUBT_BUSY=new Map();
 const LIVE_DOUBT_ERRORS=new Map();
@@ -3240,7 +3763,7 @@ function geminiKey(){
   try{return (localStorage.getItem(GEMINI_KEY_STORE)||'').trim()}catch(e){return ''}
 }
 function liveKeyButton(){
-  return '<button type="button" class="db-btn" data-live-act="settings">🔑 Live AI Key (Free Gemini)'+(geminiKey()?' ✓':'')+'</button>';
+  return '<button type="button" class="db-btn" data-live-act="settings">🔑 '+(geminiKey()?'Live AI Settings ✓':'Set Up Automatic Live AI')+'</button>';
 }
 function feedAnswerHTML(f){
   if(!f)return '';
@@ -3254,7 +3777,7 @@ function feedAnswerHTML(f){
 function liveAnswerHTML(text){
   const raw=String(text||'').trim().replace(/^\x60{3}(?:html|markdown|md)?\s*/i,'').replace(/\s*\x60{3}$/,'');
   if(/<(?:p|h[1-5]|ul|ol|table|div|strong|b)(?:\s|>)/i.test(raw)){
-    return doubtSafeHTML(raw.replace(/<h[12](\s[^>]*)?>/gi,'<h3>').replace(/<\/h[12]>/gi,'</h3>'));
+    return doubtSafeHTML(raw.replace(/<h[12](\s[^>]*)?>/gi,'<h3>').replace(/<\/h[12]>/gi,'</h3>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>'));
   }
   const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<b>$1</b>').replace(/\x60([^\x60]+)\x60/g,'$1');
   const lines=raw.split(/\r?\n/);let out='',list='';
@@ -3291,8 +3814,8 @@ function deepDiveHTML(m,q){
   if(!q)return '';
   let h='<div class="db-deep"><h4>Deep-Dive Theory</h4><div class="stem db-deepstem">'+esc(q.q||'')+'</div>';
   const src=imgSrc(q.img);
-  if(src)h+='<div class="qimg"><img loading="lazy" src="'+esc(src)+'" alt="Question image"></div>';
-  else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
+  if(src&&!Object.prototype.hasOwnProperty.call(DOUBT_REAL_IMAGES,doubtLocalPath(q.img)))h+='<div class="qimg"><img loading="lazy" src="'+esc(src)+'" alt="Question image"></div>';
+  else if(!src&&q.svg)h+='<div class="qimg">'+q.svg+'</div>';
   const mm=m&&Array.isArray(m.ids)&&m.ids.includes(q.id)?m:{perm:{[q.id]:(q.o||[]).map((_,i)=>i)}};
   if(Array.isArray(q.o)&&q.o[q.a]!=null)h+='<p class="db-correct"><b>Correct answer: '+esc(dispLetter(mm,q,q.a)+'. '+cleanText(q.o[q.a]))+'</b></p>';
   h+='<div class="expl">'+explanationHTML(mm,q)+'</div>';
@@ -3318,37 +3841,54 @@ function setDoubtRecords(m){
   });
   return out;
 }
-function liveDoubtHTML(d){
+function liveDoubtHTML(d,inline=false){
   const busy=LIVE_DOUBT_BUSY.has(d.id);
   const err=LIVE_DOUBT_ERRORS.get(d.id);
   let h='';
   if(d.liveAnswer){
     h+='<div class="db-answer db-live"><div class="db-label">Live AI answer'+(d.liveAnswerAt?' · '+esc(doubtDate(d.liveAnswerAt)):'')+'</div>'+doubtSafeHTML(d.liveAnswer)+'</div>';
   }
-  if(!navigator.onLine){
-    h+='<div class="db-offline">Offline — live AI doubt solver will run when back online (full explanation shown below)</div>';
+  if(busy){
+    h+='<div class="db-solving" role="status" aria-live="polite"><span class="db-spinner" aria-hidden="true"></span>Solving live…</div>';
+  }else if(!navigator.onLine){
+    if(!d.liveAnswer)h+='<div class="db-offline">Offline — live AI doubt solver will run automatically when back online (full explanation shown below)</div>';
+  }else if(inline){
+    if(err)h+='<div class="db-liveactions"><button type="button" class="db-btn" data-live-act="solve" data-live-id="'+esc(d.id)+'">↻ Try Again</button></div>';
   }else{
-    h+='<div class="db-liveactions"><button type="button" class="db-btn db-primary" data-live-act="solve" data-live-id="'+esc(d.id)+'"'+(busy?' disabled':'')+'>'+(busy?'Solving…':d.liveAnswer?'⚡ Solve Again':'⚡ Solve Live')+'</button></div>';
+    h+='<div class="db-liveactions"><button type="button" class="db-btn db-primary" data-live-act="solve" data-live-id="'+esc(d.id)+'">'+(d.liveAnswer?'⚡ Solve Again':'⚡ Solve Live')+'</button></div>';
   }
   if(err)h+='<div class="db-error" role="status">'+esc(err)+'</div>';
   return h;
+}
+function exactDoubtFeed(d){
+  if(!d)return false;
+  return DOUBT_FEED.some(f=>(f.id===d.feedId||f.qid===d.qid||(f.qids||[]).includes(d.qid))&&
+    doubtNorm(f.doubt)===doubtNorm(d.doubt));
+}
+function needsLiveDoubt(d){
+  return !!d&&!d.liveAnswer&&d.status!=='resolved'&&!exactDoubtFeed(d);
 }
 function setDoubtsCard(m){
   if(!m||!m.done)return '';
   const list=setDoubtRecords(m);
   if(!list.length)return '';
-  let h='<section class="card db-set" id="setDoubts"><h3>💬 Doubts Addressed in This Set ('+list.length+')</h3>'+
-    '<div class="db-toolbar"><button type="button" class="db-btn" data-live-act="check">↻ Check for Ucandoit Answers</button>'+
-    '<button type="button" class="db-btn db-primary" data-live-act="all"'+(!navigator.onLine?' disabled':'')+'>⚡ Auto-Solve All Set Doubts</button>'+liveKeyButton()+'</div>'+
-    '<p class="mut small">All doubts are also saved in My Doubts. Answers published for newly submitted doubts appear here automatically when you check or refresh.</p>'+
-    '<div class="mut small" id="doubtSyncStatus" aria-live="polite">'+esc(DOUBT_SYNC_MESSAGE)+'</div>';
+  let h='<section class="card db-set" id="setDoubts"><h3>💬 Doubts Addressed in This Set ('+list.length+')</h3>';
+  if(!geminiKey()){
+    h+='<div class="db-inlinekey"><input id="inlineLiveKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gemini API key" placeholder="Gemini API key">'+
+      '<button type="button" class="db-btn db-primary" data-live-act="save-inline">Save &amp; Auto-Solve Now</button>'+
+      '<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get key</a></div>'+
+      '<div class="mut small db-keyhint">Save once on this device. Every future set will solve its doubts automatically.</div>';
+  }else{
+    h+='<div class="db-toolbar"><span class="mut small">✓ Automatic live answers enabled</span>'+liveKeyButton()+'</div>';
+  }
+  h+='<div class="mut small" id="doubtSyncStatus" aria-live="polite"></div>';
   list.forEach(d=>{
     const q=QM[d.qid];
     const label=d.status.charAt(0).toUpperCase()+d.status.slice(1);
     h+='<article class="db-setitem" data-set-doubt="'+esc(d.id)+'"><div class="db-meta"><b>Q'+(d.index+1)+' · '+esc(q.s||d.s)+'</b><span class="db-status '+d.status+'">'+label+'</span></div>'+
       '<div class="db-topic">'+esc(q.t||d.t||'')+'</div>'+
       '<div class="db-user"><div class="db-label">Your doubt</div>'+esc(d.doubt)+'</div>'+
-      feedAnswerHTML(d.feed)+liveDoubtHTML(d)+deepDiveHTML(m,q)+'</article>';
+      doubtImagesHTML(q,d.feed)+feedAnswerHTML(d.feed)+liveDoubtHTML(d,true)+deepDiveHTML(m,q)+'</article>';
   });
   return h+'</section>';
 }
@@ -3357,8 +3897,17 @@ function refreshDoubtPanels(){
   const sec=document.getElementById('setDoubts');
   if(S.tab==='match'&&S.current&&S.current.done&&!S.current.reviewing){
     if(sec){
+      const input=document.getElementById('inlineLiveKey');
+      const draft=input?input.value:INLINE_KEY_DRAFT;
+      const focused=!!input&&document.activeElement===input;
+      const start=input?input.selectionStart:null,end=input?input.selectionEnd:null;
       const tmp=document.createElement('div');tmp.innerHTML=setDoubtsCard(S.current);
       if(tmp.firstElementChild)sec.replaceWith(tmp.firstElementChild);
+      const next=document.getElementById('inlineLiveKey');
+      if(next){
+        next.value=draft||'';
+        if(focused){next.focus({preventScroll:true});try{if(start!=null)next.setSelectionRange(start,end)}catch(e){}}
+      }
     }else if(setDoubtRecords(S.current).length){
       const y=window.scrollY;render();window.scrollTo(0,y);
     }
@@ -3396,7 +3945,7 @@ async function solveDoubtLive(id){
     existingExplanation:doubtPlain(q.eh||q.e||''),
     keyTakeaway:doubtPlain(q.l||'')
   }:{subject:d.s,topic:d.t,stem:d.q};
-  const prompt='Act as a senior NEET PG, INI-CET and UPSC CMS faculty mentor. Answer the student\'s exact doubt with crisp, structured, accurate medical theory. Address every part of the doubt, distinguish commonly confused alternatives, and include relevant exam traps. If the existing explanation appears incorrect, point this out. Return only clean HTML using h4, p, ul, ol, li, b, table, thead, tbody, tr, th and td. Do not use Markdown, scripts, images, or external links.\n\n'+
+  const prompt='Act as a senior NEET PG, INI-CET and UPSC CMS faculty mentor. Give complete, thorough faculty-level theory specifically addressing the student\'s exact doubt. Begin with a direct answer, then address every part of the doubt. Include, wherever relevant to this topic: pathophysiology; exact drug doses and regimens; eligibility criteria and diagnostic cutoffs; distinguishing clinical, radiology and pathology signs; management and contraindications; and option-by-option explanations of why each option is correct or incorrect. Refer to options by their text as well as the supplied letters, because displayed options may be shuffled. Include current Indian guidelines where applicable and relevant exam traps. Do not invent precise doses or criteria; state uncertainty when appropriate. If the existing explanation appears incorrect, point this out. Finish every section. Return only clean HTML using h4, p, ul, ol, li, b, table, thead, tbody, tr, th and td. Do not use Markdown, scripts, images, or external links.\n\n'+
     JSON.stringify({question:question,studentDoubt:exact});
 
   LIVE_DOUBT_ERRORS.delete(id);
@@ -3408,12 +3957,12 @@ async function solveDoubtLive(id){
       for(const model of models){
         if(!navigator.onLine)throw new Error('You are offline. The full explanation remains available.');
         const ac=new AbortController();
-        const timer=setTimeout(()=>ac.abort(),30000);
+        const timer=setTimeout(()=>ac.abort(),60000);
         try{
           const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
             method:'POST',
             headers:{'Content-Type':'application/json','x-goog-api-key':key},
-            body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.3,maxOutputTokens:4096}}),
+            body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.2,maxOutputTokens:8192}}),
             signal:ac.signal,cache:'no-store'
           });
           if(!res.ok){
@@ -3428,6 +3977,8 @@ async function solveDoubtLive(id){
           const data=await res.json();
           const parts=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts;
           const text=Array.isArray(parts)?parts.filter(p=>p&&typeof p.text==='string'&&!p.thought).map(p=>p.text).join('\n').trim():'';
+          const finishReason=data&&data.candidates&&data.candidates[0]&&data.candidates[0].finishReason;
+          if(finishReason&&finishReason!=='STOP')throw new Error(finishReason==='MAX_TOKENS'?'The live answer was incomplete. Try again.':'Gemini did not complete the answer. Try again.');
           const formatted=liveAnswerHTML(text);
           if(!formatted.trim())throw new Error('Gemini returned no answer. Try again.');
           doubtRefreshLocal();
@@ -3457,6 +4008,8 @@ async function solveDoubtLive(id){
     }finally{
       LIVE_DOUBT_BUSY.delete(id);
       refreshDoubtPanels();
+      const latest=DOUBTS.find(x=>x.id===id);
+      if(latest&&latest.doubt!==exact)scheduleAutoSolve();
     }
   })();
   LIVE_DOUBT_BUSY.set(id,task);
@@ -3467,14 +4020,12 @@ async function solveAllSetDoubts(auto){
   const m=S.current;
   if(!m||!m.done||!navigator.onLine)return;
   if(!geminiKey()){if(!auto)openLiveKeyModal();return}
-  const list=setDoubtRecords(m).filter(d=>!d.liveAnswer&&d.status!=='resolved'&&(!auto||(!d.feed&&!LIVE_DOUBT_TRIED.has(d.id+'\n'+d.doubt))));
-  // Manual bulk solving also skips doubts that already have a published answer.
-  const todo=list.filter(d=>!d.feed);
-  for(const d of todo){
-    if(!navigator.onLine||!geminiKey())break;
-    if(S.current!==m)break;
-    await solveDoubtLive(d.id);
-  }
+  captureMatchDoubts();
+  const list=setDoubtRecords(m);
+  const todo=list.filter(d=>needsLiveDoubt(d)&&!LIVE_DOUBT_BUSY.has(d.id)&&
+    (!auto||!LIVE_DOUBT_TRIED.has(d.id+'\n'+d.doubt)));
+  if(todo.length)m._autoSolvedDoubts=true;
+  await Promise.all(todo.map(d=>solveDoubtLive(d.id)));
   if(!auto&&!todo.length)toast('All doubts in this set already have answers.');
 }
 function scheduleAutoSolve(){
@@ -3482,10 +4033,10 @@ function scheduleAutoSolve(){
   DOUBT_AUTO_SCHEDULED=true;
   setTimeout(()=>{
     DOUBT_AUTO_SCHEDULED=false;
-    if(arenaBooted&&S.tab==='match'&&S.current&&S.current.done&&!S.current.reviewing&&navigator.onLine&&geminiKey()&&!DOUBT_FEED_LOADING){
+    if(arenaBooted&&S.tab==='match'&&S.current&&S.current.done&&!S.current.reviewing&&navigator.onLine&&geminiKey()){
       solveAllSetDoubts(true);
     }
-  },100);
+  },0);
 }
 function openLiveKeyModal(){
   const old=document.getElementById('liveKeyModal');if(old)old.remove();
@@ -3518,18 +4069,23 @@ document.addEventListener('click',e=>{
   const act=el.dataset.liveAct;
   if(act==='settings'){openLiveKeyModal();return}
   if(act==='close'){if(modal)modal.remove();return}
-  if(act==='save'){
-    const input=document.getElementById('liveKeyInput');
+  if(act==='save'||act==='save-inline'){
+    const input=document.getElementById(act==='save-inline'?'inlineLiveKey':'liveKeyInput');
     const value=input?input.value.trim():'';
     if(!value){toast('Paste your Gemini API key first.');return}
     if(!/^[A-Za-z0-9._-]{10,300}$/.test(value)){toast('This does not look like a valid API key.');return}
     try{localStorage.setItem(GEMINI_KEY_STORE,value)}catch(err){toast('Could not save the key on this device.');return}
+    INLINE_KEY_DRAFT='';
+    document.querySelectorAll('#inlineLiveKey,#liveKeyInput').forEach(x=>{x.value=''});
     LIVE_DOUBT_TRIED.clear();LIVE_DOUBT_ERRORS.clear();
+    if(S.current)S.current._autoSolvedDoubts=false;
     if(modal)modal.remove();
     toast('Live AI key saved on this device');
-    refreshDoubtPanels();scheduleAutoSolve();return;
+    if(S.tab==='stats'||S.tab==='lobby'){const y=window.scrollY;render();window.scrollTo(0,y)}else refreshDoubtPanels();
+    solveAllSetDoubts(true);return;
   }
   if(act==='clear'){
+    INLINE_KEY_DRAFT='';
     try{localStorage.removeItem(GEMINI_KEY_STORE)}catch(err){}
     if(modal)modal.remove();
     toast('Live AI key cleared');
@@ -3561,9 +4117,19 @@ setInterval(()=>{
 
 const TABS=[['lobby','🏟️','Lobby'],['match','⚔️','Match'],['doubts','💬','My Doubts'],['board','🏆','Rivals'],['pass','🎖️','Pass'],['stats','📊','Analysis']];
 let updateBarFn=()=>{};
+let ALLSET_OPEN_FOR=null;
+document.addEventListener('toggle',e=>{
+ if(e.target&&e.target.id==='allSetQuestions')ALLSET_OPEN_FOR=e.target.open&&S.current?prepMatchId(S.current):null;
+},true);
 function render(){
   const t=S.tab||'lobby';const v={lobby,match,board,pass,stats,doubts:doubtsView,vault:vaultView}[t]||lobby;
-  $('#app').innerHTML=v();
+  const savedKey=document.getElementById('inlineLiveKey');
+  const keyDraft=savedKey?savedKey.value:INLINE_KEY_DRAFT;
+  const keyFocused=!!savedKey&&document.activeElement===savedKey;
+  const content=v();
+  $('#app').innerHTML=(S.tab==='match'&&S.current&&S.current.returnTo?followupReturnBar(S.current):'')+content;
+  const newKey=document.getElementById('inlineLiveKey');
+  if(newKey){newKey.value=keyDraft||'';if(keyFocused)newKey.focus({preventScroll:true})}
   scheduleAutoSolve();
   $('#tabs').innerHTML=TABS.map(x=>'<button type="button" class="'+(x[0]===t?'on':'')+'" data-tab="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+(x[0]==='doubts'?doubtBadge():'')+'</button>').join('');
   updateBarFn();
@@ -3585,6 +4151,10 @@ document.addEventListener('click',e=>{
     if(el.dataset.tab==='doubts'){DOUBT_VIEW=null;doubtRefreshLocal();loadDoubtFeed()}
     S.tab=el.dataset.tab;save();render();window.scrollTo(0,0);return;
   }
+  if(el.dataset.similar){startSimilar(el.dataset.similar);return}
+  if(el.dataset.followup==='return'){returnFromFollowup();return}
+  if(el.id==='retryIncorrect'){retryIncorrect();return}
+  if(el.id==='freshAngleDrill'){startFreshAngleDrill();return}
   if(el.dataset.smode){setSessionMode(el.dataset.smode);return}
   if(el.dataset.essential){startEssential(+el.dataset.essential);return}
   if(el.dataset.mode){startMatch(el.dataset.mode,el.dataset.mode==='drill'?($('#subj')?$('#subj').value:null):null);return}
@@ -3854,11 +4424,11 @@ async function boot(){
   applyUrlParams();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js?v=20261226doubts').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js?v=20261226similar').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226doubts';
+  const CB='v=20261226similar';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
@@ -3872,6 +4442,22 @@ if(BANK_URL){
     $('#app').innerHTML='<div class="card"><h3>Could not load Arena Bank</h3><p class="mut small">'+esc(err.message||err)+'</p><button class="btn" onclick="location.reload()">↻ Retry</button></div>';
   });
 }else{
-  boot();
+  (async()=>{
+    if(IS_EXTRA){
+      const check=m=>!!m&&((m.ids||[]).some(id=>!QM[id])||(m.returnTo&&check(m.returnTo.match)));
+      if(check(S.current))await loadExtraSimilarBank();
+    }
+    await boot();
+    if(IS_EXTRA){
+      loadExtraSimilarBank().then(ok=>{
+        if(!ok||!arenaBooted)return;
+        const active=document.activeElement;
+        if(active&&(active.tagName==='TEXTAREA'||active.tagName==='INPUT'))return;
+        if(S.tab==='match'||S.tab==='doubts'){
+          const y=window.scrollY;render();window.scrollTo(0,y);
+        }
+      });
+    }
+  })();
 }
 </script></body></html>

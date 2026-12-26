@@ -37,6 +37,10 @@
         {
           "src": "img/b_4e7f973eb13be0.jpg",
           "caption": "Ulnar claw hand affecting the ring and little fingers."
+        },
+        {
+          "src": "img/b_851aaff7f74916.jpg",
+          "caption": "Clinical photograph of foot drop, a finding used to distinguish common peroneal nerve palsy from L5 radiculopathy."
         }
       ]
     },
@@ -89,7 +93,12 @@
       "answeredAt": "2026-12-26T11:35:00.000Z",
       "status": "answered",
       "answer": "<h4>Answer</h4><p><b>Dislocation</b> is complete loss of articular contact between joint surfaces. <b>Subluxation</b> is partial or incomplete loss of articular contact, with some contact still preserved.</p><div class=\"db-tablewrap\"><table><thead><tr><th>Feature</th><th>Subluxation</th><th>Dislocation</th></tr></thead><tbody><tr><td>Joint contact</td><td>Partially preserved</td><td>Completely lost</td></tr><tr><td>Clinical findings</td><td>Pain and limited use; deformity may be mild</td><td>Pain, marked deformity and loss of normal joint movement</td></tr><tr><td>X-ray</td><td>Partial misalignment of articular surfaces</td><td>Complete separation of articular surfaces</td></tr><tr><td>Classic example</td><td>Pulled elbow (nursemaid's elbow): radial head subluxation beneath the annular ligament</td><td>Anterior shoulder dislocation: humeral head completely leaves the glenoid</td></tr></tbody></table></div><h4>Examples</h4><ul><li><b>Pulled elbow:</b> a young child whose hand is pulled suddenly holds the arm extended and pronated and refuses to use it. X-rays are usually normal and unnecessary in a typical case. Reduce by hyperpronation or by supination followed by flexion.</li><li><b>Shoulder dislocation:</b> usually anterior after abduction and external rotation. The shoulder loses its contour. Check the axillary nerve, obtain X-rays, reduce, and reassess neurovascular status afterwards.</li></ul><p><b>Exam trap:</b> the distinguishing feature is whether any articular contact remains. A fracture-dislocation is a dislocation accompanied by a fracture.</p>",
-      "imgs": []
+      "imgs": [
+        {
+          "src": "img/b_fbcb02e15ee48b.jpg",
+          "caption": "Radiographs of a Monteggia injury: ulna fracture with radial-head dislocation."
+        }
+      ]
     },
     {
       "id": "feed-firearm",
@@ -122,6 +131,10 @@
         {
           "src": "img/b_8bb8c3ee92694e.jpg",
           "caption": "Rifled firearm entry wound surrounded by gunpowder tattooing."
+        },
+        {
+          "src": "img/b_300395750ae102.jpg",
+          "caption": "Close view of a firearm entrance wound with surrounding powder tattooing."
         }
       ]
     },
