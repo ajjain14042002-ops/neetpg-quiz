@@ -346,6 +346,24 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
  .segbtn.on,.modeseg .segbtn.on{background:#fff0bd;color:#704800;border-color:#b8860b}
  .segbtn.on .smdef{opacity:1}
 }
+
+.pl-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.pl-pillar{min-width:0;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+.pl-pillarhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:.75rem;line-height:1.25}
+.pl-pillarhead span{font-weight:800;color:var(--pl-blue)}
+.pl-mini{height:6px;background:var(--pl-track);border-radius:99px;overflow:hidden;margin:5px 0 4px}
+.pl-mini i{display:block;height:100%;background:var(--pl-blue);border-radius:99px}
+.pl-den{font-size:.95rem;color:var(--mut);font-weight:700}
+.pl-gap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;font-size:.75rem;color:var(--mut);margin-top:4px}
+.pl-gap b{color:var(--pl-target)}
+.pl-penalty{margin-top:7px}
+.pl-penalty .pl-pill{white-space:normal;max-width:100%;box-sizing:border-box}
+.pl-card .pl-chart{margin-bottom:9px}
+.pl-details{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
+.pl-details summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--pl-blue)}
+.pl-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.73rem;margin-top:8px}
+.pl-table th,.pl-table td{text-align:left;padding:5px 3px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+.pl-table th:first-child{width:34%}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -943,6 +961,7 @@ function inSetToggle(m){
 }
 function toggleTimerInSet(){
   const m=S.current;if(!m||m.done||m.sealed)return;
+  if(answeredAny(m))m.mixedTiming=true;
   if(m.timed){m.timed=false;m.smode='review';toast('⏱ Timer off — Review mode');}
   else{const n=m.ids.length;m.timed=true;m.smode='timed';m.limitSec=n*PACE_SEC;m.timerFrom=Date.now();m.endsAt=m.timerFrom+m.limitSec*1000;toast('⏱ Timer on — '+paceLabel(n)+' at NEET PG pace (63 s/Q)');}
   save();render();
@@ -1002,10 +1021,11 @@ function answer(i){
   const q=QM[m.ids[m.idx]];if(!q||!Number.isInteger(i)||i<0||i>=q.o.length)return;
   const ok=i===q.a;
   m.ans[m.idx]={c:i,ok};
+  if(m.timed)m.ans[m.idx].tm=1;
   const prev=S.seen[q.id];const wasWrong=prev&&prev.last==='w';
   if(wasWrong||(!prev&&q.rev))m.ans[m.idx].pw=1;
   recordAttemptStats(prev,ok);
-  S.seen[q.id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w'};
+  S.seen[q.id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w',s:q.s};
   updateMastery(q.id,ok,m.conf&&m.conf[m.idx]);
   if(ok&&wasWrong)S.revCleared++;
   if(ok&&q.img)S.imgRight++;
@@ -1041,7 +1061,8 @@ function finish(){
   recordEssentialDaily(m);
   const newAch=[];for(const a of ACH){if(!S.ach[a[0]]&&a[4](S)){S.ach[a[0]]=td;newAch.push(a[0]);S.coins+=25}}
   m.done=true;m.result={c,n,targetWins,win,mvp,ds,dt,coins,xp,shield,rb,ra:rankOf(S.stars).label,lvUp:level(S.xp)>lvB,newAch};
-  S.history.unshift({d:td,mode:m.mode,c,n,win,net:(function(){let rr=0,ww=0;m.ans.forEach(a=>{if(a){if(a.ok)rr++;else ww++}});return 4*rr-ww})()});S.history=S.history.slice(0,50);
+  const prepKind=prepRecordFinish(m);
+  S.history.unshift({d:td,mode:m.mode,c,n,win,smode:prepKind||'review',timed:!!prepKind,grand:!!m.grandMock,att:m.ans.filter(a=>a!=null).length,pt:1,net:(function(){let rr=0,ww=0;m.ans.forEach(a=>{if(a){if(a.ok)rr++;else ww++}});return 4*rr-ww})()});S.history=S.history.slice(0,50);
   save();render();window.scrollTo(0,0);
 }
 function level(xp){return Math.floor(xp/100)+1}
@@ -1412,6 +1433,7 @@ function unsealSection(auto){
     const usedSec=Math.min(42*60,Math.max(1,Math.round((Date.now()-(m.secStartedAt||m.started||Date.now()))/1000)));
     if(!m.secLogs)m.secLogs=[];
     m.secLogs.push({label:'Section '+SEC_NAMES[m.secIdx||0],r:sr,w:sw,na:sna,net:4*sr-sw,acc:(sr+sw)?Math.round(100*sr/(sr+sw)):0,usedSec,auto:!!auto});
+    prepRecordGrandSection(m,m.secIdx||0,m.secLogs[m.secLogs.length-1]);
     if((m.secIdx||0)<(m.secCount||5)-1){
       m.secIdx=(m.secIdx||0)+1;
       m.idx=m.secIdx*(m.secSize||40);
@@ -1433,7 +1455,7 @@ function unsealSection(auto){
     const ok=p===q.a;
     const prev=S.seen[id];const wasWrong=prev&&prev.last==='w';
     recordAttemptStats(prev,ok);
-    S.seen[id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w'};
+    S.seen[id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w',s:q.s};
     updateMastery(id,ok,m.conf&&m.conf[i]);
     if(ok&&wasWrong)S.revCleared++;
     if(ok&&q.img)S.imgRight++;
@@ -1442,10 +1464,11 @@ function unsealSection(auto){
     recordConf(m,i,ok);
     const rec={c:p,ok};if(wasWrong||(!prev&&q.rev))rec.pw=1;return rec;
   });
+  prepEnsureLedger();
   const ns=neetScore(m);
   if(!m.testMode){
   if(!S.mockHistory)S.mockHistory=[];
-  S.mockHistory.unshift({d:today(),n:m.ids.length,r:ns.r,w:ns.w,na:ns.na,net:ns.net,max:ns.max,acc:ns.acc,proj800:Math.round(ns.net*(800/Math.max(1,ns.max))),grand:!!m.grandMock});
+  S.mockHistory.unshift({pt:1,d:today(),n:m.ids.length,r:ns.r,w:ns.w,na:ns.na,net:ns.net,max:ns.max,acc:ns.acc,proj800:Math.round(ns.net*(800/Math.max(1,ns.max))),grand:!!m.grandMock});
   S.mockHistory=S.mockHistory.slice(0,30);
   }
   m.reviewing=false;
@@ -1563,7 +1586,7 @@ function sealedResultExtras(m){
   const usedSec=Math.min(Math.round(usedMs/1000),m.limitSec||1e9);
   const proj800=Math.round(s.net*(800/Math.max(1,s.max)));
   const gap590=proj800-590;
-  const benchTxt=proj800>=590?('🟢 AIR 5000 Zone (+'+gap590+' above 590/800 target)'):('🟠 '+(590-proj800)+' marks below AIR 5000 benchmark (580–600/800)');
+  const benchTxt=proj800>=590?('🟢 This session reached the score benchmark (+'+gap590+' above 590/800 target)'):('🟠 '+(590-proj800)+' marks below AIR 5000 benchmark (580–600/800)');
   const subj={};
   m.ids.forEach((id,i)=>{const q=QM[id];if(!q)return;const r=subj[q.s]||(subj[q.s]={r:0,w:0,na:0});const a=m.ans[i];if(!a)r.na++;else if(a.ok)r.r++;else r.w++});
   const rows=Object.keys(subj).sort((a,b)=>a.localeCompare(b)).map(k=>{const x=subj[k];const t=x.r+x.w;return'<tr><td>'+esc(k)+'</td><td>'+x.r+'</td><td>'+x.w+'</td><td>'+x.na+'</td><td>'+(4*x.r-x.w)+'</td><td>'+(t?Math.round(100*x.r/t)+'%':'—')+'</td></tr>'}).join('');
@@ -1912,7 +1935,7 @@ function blueprintWeighted(merged){
 }
 function blueprintCard(merged){
   const b=blueprintWeighted(merged);
-  let h='<div class="card" id="blueprintCard"><h3>📐 NEET PG Blueprint-Weighted Accuracy</h3><p class="mut small">Each attempted subject\'s accuracy is weighted by its NEET PG 200-question share (Medicine 26, Surgery 23, OBG 20, PSM 17 … with the remaining subjects as in the Grand Mock), so a weak high-weightage subject counts more than a weak short subject.</p>';
+  let h='<div class="card" id="blueprintCard"><h3>📐 Raw Blueprint-Weighted Accuracy</h3><p class="small" id="bpwScope"><b>Untimed accuracy on attempted Qs only</b> — this is not your overall Prep Level.</p><p class="mut small">Each attempted subject\'s accuracy is weighted by its NEET PG 200-question share (Medicine 26, Surgery 23, OBG 20, PSM 17 … with the remaining subjects as in the Grand Mock), so a weak high-weightage subject counts more than a weak short subject.</p>';
   if(!b.n){h+='<p class="mut small">Attempt questions to unlock your blueprint-weighted score and its 95% confidence interval.</p></div>';return h}
   const pct=x=>(Math.round(1000*x)/10).toFixed(1);
   const half=pct(b.ci.half);
@@ -1920,7 +1943,7 @@ function blueprintCard(merged){
   h+='<p class="small" style="margin:4px 0">95% Wilson confidence interval: <b>'+pct(b.ci.lo)+'% – '+pct(b.ci.hi)+'%</b> · subjects attempted: '+b.covered+'/'+b.totalSubs+'</p>';
   if(b.n<30)h+='<p class="small gold" id="bpwPrelim">Preliminary estimate — complete 30+ Qs for tight confidence interval.</p>';
   if(b.covered<b.totalSubs)h+='<p class="mut small">Unattempted subjects are left out and the remaining weights renormalised, so the score reflects only subjects you have attempted.</p>';
-  h+='<p class="mut small">AIR 5000 readiness band starts at about 72%.</p></div>';
+  h+='<p class="mut small">This raw figure excludes negative marking, untested knowledge, and timed-exam stamina. Use the four-pillar Prep Level above for overall readiness.</p></div>';
   return h;
 }
 // ---------- Analysis cards ----------
@@ -2001,6 +2024,8 @@ function importProgressJSON(file){
         S.current=null;S.tab='lobby';
       }
       seedSeen();initMastery();
+      if(!Array.isArray(S.prepProof))delete S.prepProof;
+      prepEnsureLedger();
       save();saveCustom();lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);
       toast('✓ Progress restored & synced to IndexedDB');render();
     }catch(e){toast('Could not read backup JSON')}
@@ -2175,75 +2200,251 @@ function startEssential(n){
   pl.ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
   applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
-function prepLevelCard(){
-  const base=(DATA.analytics&&DATA.analytics.subjects)||{};
-  const make=(subs,game)=>prioritySubjects().map(s=>{
-    const b=subs[s]||{attempts:0,correct:0};const g=(game&&game[s])||[0,0];
-    return {s,att:(+b.attempts||0)+(+g[1]||0),cor:(+b.correct||0)+(+g[0]||0)};
+// ===================== Objective AIR 5000 preparation model =====================
+function prepNum(v){const n=Number(v);return Number.isFinite(n)?n:0}
+function prepClamp(v){return Math.max(0,Math.min(1,prepNum(v)))}
+function prepMatchId(m){
+  if(!m.prepId)m.prepId=String(m.started||Date.now())+'-'+Math.random().toString(36).slice(2,9);
+  return m.prepId;
+}
+function prepLegacyRecords(){
+  const hist=Array.isArray(S.history)?S.history:[];
+  const mocks=Array.isArray(S.mockHistory)?S.mockHistory:[];
+  const out=[],available=[];
+  mocks.forEach(mk=>{
+    if(!mk||mk.pt)return;
+    const n=prepNum(mk.n),c=prepNum(mk.r),w=prepNum(mk.w);
+    if(n<=0||c+w<=0)return;
+    const kind=mk.grand&&n===200?'grandmock':'sealed';
+    const rec={d:mk.d,kind,n,c,w,att:c+w,net:4*c-w,timedQ:c+w,timed:true};
+    out.push(rec);available.push(rec);
   });
-  const b=blueprintWeighted(make(base,S.subjGame||{}));
-  const has=b.n>0;
-  const pct=has?Math.round(b.p*1000)/10:0;
-  const gap=Math.round((pct-72)*10)/10;
-  const proj=Math.round(pct*8);
-  const pill=!has?'<span class="pl-pill wait">Start practicing</span>':
-    b.n<30?'<span class="pl-pill wait" id="prepGap">Preliminary · '+b.n+'/30 Qs</span>':
-    gap>=0?'<span class="pl-pill good" id="prepGap">+'+gap.toFixed(1)+'% · AIR 5000 Zone</span>':
-    '<span class="pl-pill wait" id="prepGap">−'+Math.abs(gap).toFixed(1)+'% to AIR 5000</span>';
-
-  const hist=(S.history||[]).filter(x=>x&&+x.n>0).slice(0,12).reverse();
-  const pts=hist.map(x=>({v:Math.max(0,Math.min(100,100*(+x.c||0)/+x.n)),label:(x.d||'')+' · '+(MODES[x.mode]?MODES[x.mode].n:(x.mode||'Set'))}));
-  let baseline=false;
-  if(pts.length<2){
-    const bb=blueprintWeighted(make(base,null));
-    if(bb.n>0||has){
-      pts.unshift({v:bb.n>0?bb.p*100:pct,label:'Baseline'});
-      baseline=true;
+  hist.forEach((h,idx)=>{
+    if(!h||h.pt)return;
+    let kind=null;
+    if(h.grand||h.grandMock||h.mode==='grandmock'||(h.mode==='sealed'&&+h.n===200))kind='grandmock';
+    else if(h.mode==='sealed')kind='sealed';
+    else if(h.smode==='timed'||h.mode==='timed')kind='timed';
+    else if(h.smode==='test'||h.mode==='test')kind='test';
+    else if(h.timed)kind='timed';
+    // Older releases did not store the timer choice in history; recover the last saved match.
+    if(!kind&&idx===0&&S.current&&S.current.done){
+      const m=S.current;
+      if(m.mode===h.mode&&Array.isArray(m.ids)&&m.ids.length===+h.n&&m.result&&m.result.c===+h.c){
+        if(m.testMode)kind='test';else if(m.timed)kind='timed';
+      }
     }
+    if(!kind)return;
+    const n=prepNum(h.n),c=prepNum(h.c);
+    if(n<=0)return;
+    if(kind==='sealed'||kind==='grandmock'){
+      const j=available.findIndex(a=>a&&a.d===h.d&&a.n===n&&a.c===c&&a.kind===kind);
+      if(j>=0){available[j]=null;return}
+    }
+    let net=h.net!=null&&Number.isFinite(+h.net)?+h.net:4*c-(n-c);
+    let w=Math.max(0,Math.round(4*c-net));
+    let att=h.att!=null?prepNum(h.att):Math.min(n,c+w);
+    if(idx===0&&S.current&&S.current.done&&Array.isArray(S.current.ans)&&S.current.mode===h.mode&&S.current.ids&&S.current.ids.length===n&&S.current.result&&S.current.result.c===c){
+      const sc=neetScore(S.current);net=sc.net;w=sc.w;att=sc.r+sc.w;
+    }
+    if(att<=0)return;
+    out.push({d:h.d,kind,n,c,w,att,net,timedQ:att,timed:true});
+  });
+  return out;
+}
+function prepEnsureLedger(){
+  if(!Array.isArray(S.prepProof))S.prepProof=[];
+  const legacy=prepLegacyRecords();
+  if(legacy.length)S.prepProof=S.prepProof.concat(legacy);
+  (Array.isArray(S.history)?S.history:[]).forEach(h=>{if(h)h.pt=1});
+  (Array.isArray(S.mockHistory)?S.mockHistory:[]).forEach(h=>{if(h)h.pt=1});
+  return S.prepProof;
+}
+function prepRecordGrandSection(m,i,s){
+  const r=prepNum(s.r),w=prepNum(s.w);
+  if(r+w<=0)return;
+  const ledger=prepEnsureLedger(),id=prepMatchId(m)+':s:'+i;
+  if(ledger.some(x=>x&&x.id===id))return;
+  const size=m.secSize||40,n=Math.min(size,m.ids.length-i*size);
+  ledger.unshift({id,d:today(),kind:'grandsection',n,c:r,w,att:r+w,net:4*r-w,timedQ:r+w,timed:true});
+}
+function prepRecordFinish(m){
+  const ledger=prepEnsureLedger();
+  const sc=neetScore(m),att=sc.r+sc.w,id=prepMatchId(m);
+  let kind=null;
+  if(m.grandMock)kind='grandmock';
+  else if(m.testMode)kind='test';
+  else if(m.sealed||m.mode==='sealed')kind='sealed';
+  else if(m.timed)kind='timed';
+  if(kind==='grandmock'){
+    (m.secLogs||[]).forEach((s,i)=>prepRecordGrandSection(m,i,s));
+    if(att>0&&m.ids.length===200&&(m.secLogs||[]).length===5&&!ledger.some(x=>x&&x.id===id+':grand')){
+      ledger.unshift({id:id+':grand',d:today(),kind,n:200,c:sc.r,w:sc.w,att,net:sc.net,timedQ:0,timed:false});
+    }
+  }else if(kind&&att>0&&!ledger.some(x=>x&&x.id===id)){
+    let rec={id,d:today(),kind,n:sc.n,c:sc.r,w:sc.w,att,net:sc.net,timedQ:att,timed:true};
+    if(kind==='timed'&&m.mixedTiming){
+      // Only answers given while the timer was on count as timed proof.
+      let r=0,w=0;
+      m.ans.forEach(a=>{if(a&&a.tm){if(a.ok)r++;else w++}});
+      rec=r+w>0?{id,d:today(),kind,n:r+w,c:r,w,att:r+w,net:4*r-w,timedQ:r+w,timed:true}:null;
+    }
+    if(rec)ledger.unshift(rec);
   }
-  const vals=pts.map(p=>p.v);
+  return kind;
+}
+function computeObjectivePrep(){
+  const base=(DATA.analytics&&DATA.analytics.subjects)||{};
+  const hasBase=Object.keys(base).length>0;
+  const mastery=S.mastery||{},seen=S.seen||{},game=S.subjGame||{};
+  const subs={};
+  Object.keys(NEET_WEIGHTS).forEach(s=>{
+    const w=NEET_WEIGHTS[s],b=base[s]||{},g=Array.isArray(game[s])?game[s]:[0,0];
+    subs[s]={s,w,attempted:hasBase?Math.max(0,prepNum(b.attempts))+Math.max(0,prepNum(g[1])):0,
+      correct:hasBase?Math.max(0,prepNum(b.correct))+Math.max(0,prepNum(g[0])):0,
+      unique:0,target:Math.max(15,Math.round(w*12))};
+  });
+  const ids=new Set(Object.keys(seen).concat(Object.keys(mastery)));
+  ids.forEach(id=>{
+    const sn=seen[id],ms=mastery[id];
+    const attempted=!!((sn&&(prepNum(sn.n)>0||sn.last==='r'||sn.last==='w'))||(ms&&prepNum(ms.attempts)>0));
+    if(!attempted)return;
+    const q=QM[id],s=q?q.s:((sn&&sn.s)||(ms&&ms.s));
+    if(!s||!Object.prototype.hasOwnProperty.call(subs,s))return;
+    const row=subs[s];row.unique++;
+    if(!hasBase){
+      const src=ms&&prepNum(ms.attempts)>0?{n:prepNum(ms.attempts),r:prepNum(ms.correctCount)}:{n:prepNum(sn&&sn.n),r:prepNum(sn&&sn.r)};
+      row.attempted+=Math.max(0,src.n);row.correct+=Math.max(0,Math.min(src.n,src.r));
+    }
+  });
+  const priorN=25,priorAcc=.42,benchmark=580/800;
+  let shrunkNetRatio=0,p2_coverage=0,unique=0,target=0,remaining=0,attempted=0,correct=0;
+  const subjects=Object.keys(subs).map(s=>{
+    const x=subs[s];
+    x.correct=Math.min(x.correct,x.attempted);
+    x.shrunkAcc=(x.correct+priorN*priorAcc)/(x.attempted+priorN);
+    x.netRatio=Math.max(0,1.25*x.shrunkAcc-.25);
+    x.coverage=Math.min(1,x.unique/x.target);
+    x.remaining=Math.max(0,x.target-x.unique);
+    shrunkNetRatio+=x.w*x.netRatio/200;
+    p2_coverage+=x.w*x.coverage/200;
+    unique+=x.unique;target+=x.target;remaining+=x.remaining;
+    attempted+=x.attempted;correct+=x.correct;
+    return x;
+  });
+  const p1_netScore=prepClamp(shrunkNetRatio/benchmark);
+  p2_coverage=prepClamp(p2_coverage);
+
+  const records=(Array.isArray(S.prepProof)?S.prepProof:[]).filter(Boolean).concat(prepLegacyRecords());
+  const timed=records.filter(x=>x.timed&&prepNum(x.n)>0&&prepNum(x.att)>0);
+  let timedQCompleted=0,timedNet=0,timedMax=0;
+  timed.forEach(x=>{timedQCompleted+=Math.max(0,prepNum(x.timedQ));timedNet+=prepNum(x.net);timedMax+=4*prepNum(x.n)});
+  const timedNetRatio=timedMax?timedNet/timedMax:0;
+  const p3_timed=timed.length?prepClamp(.5*Math.min(1,timedQCompleted/360)+.5*prepClamp(timedNetRatio/benchmark)*Math.min(1,timedQCompleted/100)):0;
+
+  const grands=records.filter(x=>x.kind==='grandmock'&&prepNum(x.n)===200&&prepNum(x.att)>0);
+  const grandMocksDone=grands.length;
+  const recentGrands=grands.slice(0,3);
+  const avgMockScore=recentGrands.length?recentGrands.reduce((a,x)=>a+prepNum(x.net),0)/recentGrands.length:0;
+  const p4_mocks=grandMocksDone?prepClamp(.4*Math.min(1,grandMocksDone/3)+.6*prepClamp(avgMockScore/580)):0;
+
+  const prepPct=Math.round(100*(.35*p1_netScore+.30*p2_coverage+.20*p3_timed+.15*p4_mocks));
+  const untimedPenalty=.15*(1-.6*p3_timed-.4*p4_mocks);
+  const honestScore800=Math.round(shrunkNetRatio*800*(1-untimedPenalty));
+  let tier,cls;
+  if(prepPct<35){tier='Early Foundation';cls='rt-need'}
+  else if(prepPct<55){tier='Building Base';cls='rt-bord'}
+  else if(prepPct<75){tier='Contender';cls='rt-bord'}
+  else if(prepPct<90){tier='Approaching AIR 5000';cls='rt-comp'}
+  else{tier='AIR 5000 Ready';cls='rt-zone'}
+  return {prepPct,tier,cls,honestScore800,untimedPenalty,shrunkNetRatio,p1_netScore,p2_coverage,p3_timed,p4_mocks,
+    unique,target,remaining,attempted,correct,subjects,timedBlocks:timed.length,timedQCompleted,timedNetRatio,
+    grandMocksDone,avgMockScore,hasBase};
+}
+function prepLevelCard(analysis){
+  const p=computeObjectivePrep(),pct=p.prepPct;
+  const id=name=>analysis?'analysis'+name.charAt(0).toUpperCase()+name.slice(1):name;
+  const f=v=>Math.round(v*10)/10;
+  const fmt=v=>Number(v).toLocaleString('en-IN');
+  const pill='<span class="pl-pill '+(pct>=90?'good':'wait')+'" id="'+id('prepTier')+'">'+esc(p.tier)+'</span>';
+  const penalty=p.untimedPenalty*100;
+  const penaltyTxt=(Math.round(penalty*10)/10).toString();
+  const penaltyPill=penalty>0.05?'<div class="pl-penalty"><span class="pl-pill wait" id="'+id('prepPenalty')+'">−'+penaltyTxt+'% untimed penalty · '+
+    ((!p.timedBlocks&&!p.grandMocksDone)?'0 timed/mocks':p.timedBlocks+' timed block'+(p.timedBlocks===1?'':'s')+' / '+p.grandMocksDone+' Grand Mock'+(p.grandMocksDone===1?'':'s'))+'</span></div>':'';
+
+  const hist=(Array.isArray(S.history)?S.history:[]).filter(x=>x&&+x.n>0).slice(0,12).reverse();
+  const pts=hist.map(x=>{
+    const net=x.net!=null&&Number.isFinite(+x.net)?+x.net:(5*prepNum(x.c)-prepNum(x.n));
+    return {v:Math.max(-25,Math.min(100,100*net/(4*+x.n))),label:(x.d||'')+' · '+(MODES[x.mode]?MODES[x.mode].n:(x.mode||'Set'))};
+  });
+  let baseline=false;
+  if(pts.length<2&&p.attempted>0){
+    pts.unshift({v:Math.max(-25,Math.min(100,100*(4*p.correct-(p.attempted-p.correct))/(4*p.attempted))),label:'Baseline · attempted Qs only'});
+    baseline=true;
+  }
+  const vals=pts.map(x=>x.v);
   const minV=vals.length?Math.min(...vals):0;
   const maxV=vals.length?Math.max(...vals):100;
-  const lo=Math.max(0,Math.min(60,Math.floor((minV-5)/10)*10));
-  const hi=Math.min(100,Math.max(90,Math.ceil((maxV+5)/10)*10));
+  const lo=minV<0?Math.max(-30,Math.floor(minV/10)*10):0;
+  const hi=100;
   const W=340,H=64,L=36,R=8,T=7,B=7;
   const X=i=>pts.length<=1?(L+(W-L-R)/2):L+i*(W-L-R)/(pts.length-1);
   const Y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
-  const f=v=>Math.round(v*10)/10;
-  const ty=Y(72);
-  let chart='<svg class="pl-spark" id="prepSpark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Recent set accuracy trend compared with the 72% AIR 5000 target">';
-  chart+='<line class="pl-axis" x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" vector-effect="non-scaling-stroke"/>';
-  chart+='<line class="pl-targetline" id="prepSparkTarget" x1="'+L+'" y1="'+f(ty)+'" x2="'+(W-R)+'" y2="'+f(ty)+'" vector-effect="non-scaling-stroke"/>';
+  const ty=Y(72.5);
+  let chart='<svg class="pl-spark" id="'+id('prepSpark')+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Recent set net +4/−1 score trend compared with the 72.5% AIR 5000 net target">';
+  chart+='<line class="pl-axis" x1="'+L+'" y1="'+f(Y(0))+'" x2="'+(W-R)+'" y2="'+f(Y(0))+'" vector-effect="non-scaling-stroke"/>';
+  chart+='<line class="pl-targetline" id="'+id('prepSparkTarget')+'" x1="'+L+'" y1="'+f(ty)+'" x2="'+(W-R)+'" y2="'+f(ty)+'" vector-effect="non-scaling-stroke"/>';
   if(pts.length>1){
-    const line=pts.map((p,i)=>f(X(i))+','+f(Y(p.v))).join(' ');
-    chart+='<polygon class="pl-area" points="'+f(X(0))+','+(H-B)+' '+line+' '+f(X(pts.length-1))+','+(H-B)+'"/>';
+    const line=pts.map((x,i)=>f(X(i))+','+f(Y(x.v))).join(' ');
+    chart+='<polygon class="pl-area" points="'+f(X(0))+','+f(Y(0))+' '+line+' '+f(X(pts.length-1))+','+f(Y(0))+'"/>';
     chart+='<polyline class="pl-line" points="'+line+'" vector-effect="non-scaling-stroke"/>';
   }
   chart+='</svg>';
-  // HTML overlays keep labels and points undistorted when the chart stretches.
-  let overlay='<span class="pl-ylab" style="top:'+f(100*ty/H)+'%">72%</span>';
-  const minY=Y(lo);
-  if(Math.abs(minY-ty)>11)overlay+='<span class="pl-ylab" style="top:'+f(100*minY/H)+'%">'+lo+'%</span>';
-  pts.forEach((p,i)=>{
-    overlay+='<span class="pl-dot'+(baseline&&i===0?' base':'')+'" style="left:'+f(100*X(i)/W)+'%;top:'+f(100*Y(p.v)/H)+'%" title="'+esc(p.label+' · '+p.v.toFixed(1)+'%')+'"></span>';
+  let overlay='<span class="pl-ylab" style="top:'+f(100*ty/H)+'%">72.5%</span>';
+  overlay+='<span class="pl-ylab" style="top:'+f(100*Y(lo)/H)+'%">'+lo+'%</span>';
+  pts.forEach((x,i)=>{
+    overlay+='<span class="pl-dot'+(baseline&&i===0?' base':'')+'" style="left:'+f(100*X(i)/W)+'%;top:'+f(100*Y(x.v)/H)+'%" title="'+esc(x.label+' · net '+x.v.toFixed(1)+'%')+'"></span>';
   });
-  const trendLabel=hist.length?('Recent trend · last '+hist.length+' set'+(hist.length===1?'':'s')+(baseline?' + baseline':'')):(baseline?'Recent trend · baseline':'Recent trend · no sets yet');
+  const trendLabel=hist.length?('Recent net +4/−1 · last '+hist.length+' set'+(hist.length===1?'':'s')+(baseline?' + baseline':'')):(baseline?'Recent net +4/−1 · baseline':'Recent net +4/−1 · no sets yet');
 
-  return '<section class="card pl-card" id="prepLevelCard" aria-label="AIR 5000 Prep-Level">'+
+  const pillars=[
+    ['p1','Net +4/−1',p.p1_netScore,35,(p.shrunkNetRatio*100).toFixed(1)+'% net · 19 subjects'],
+    ['p2','19-Subj Coverage',p.p2_coverage,30,fmt(p.unique)+' / '+fmt(p.target)+' unique Qs'],
+    ['p3','Timed / 36-Q',p.p3_timed,20,p.timedBlocks?p.timedBlocks+' done · '+fmt(p.timedQCompleted)+'/360 Qs':'0 done · 0/360 Qs'],
+    ['p4','200-Q Mocks',p.p4_mocks,15,p.grandMocksDone?p.grandMocksDone+' done · avg '+Math.round(p.avgMockScore)+'/800':'0 done · 3 target']
+  ];
+  const pillarHTML='<div class="pl-pillars">'+pillars.map(x=>'<div class="pl-pillar" data-pillar="'+x[0]+'"><div class="pl-pillarhead"><b>'+x[1]+'</b><span>'+Math.round(x[2]*100)+'%</span></div>'+
+    '<div class="pl-mini" role="progressbar" aria-label="'+x[1]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(x[2]*100)+'"><i style="width:'+f(x[2]*100)+'%"></i></div>'+
+    '<div class="pl-sub">'+x[4]+(analysis?' · weight '+x[3]+'%':'')+'</div></div>').join('')+'</div>';
+
+  let h='<section class="card pl-card" id="'+id('prepLevelCard')+'" aria-label="AIR 5000 Prep-Level">'+
     '<div class="pl-head"><h3>📈 AIR 5000 Prep-Level</h3>'+pill+'</div>'+
-    '<div class="pl-nums"><div><div class="pl-k">Your Prep Level</div><div class="pl-big" id="prepPct">'+(has?pct.toFixed(1)+'%':'—')+'</div><div class="pl-sub">'+(has?'Projected ~'+proj+' / 800':'Attempt questions to see your level')+'</div></div>'+
-    '<div class="pl-right"><div class="pl-k">AIR 5000 Target</div><div class="pl-big target">72%+</div><div class="pl-sub">~580–600 / 800</div></div></div>'+
-    '<div class="pl-progresswrap"><svg class="pl-progress" id="prepProgress" viewBox="0 0 1000 18" preserveAspectRatio="none" role="img" aria-label="Prep progress '+pct.toFixed(1)+'% of 100%; AIR 5000 target 72%">'+
+    '<div class="pl-nums"><div><div class="pl-k">Prep Level</div><div class="pl-big" id="'+id('prepPct')+'">'+pct+'%</div><div class="pl-sub">of AIR 5000 Readiness</div></div>'+
+    '<div class="pl-right"><div class="pl-k">Honest Est. NEET Score</div><div class="pl-big" id="'+id('prepScore')+'">'+p.honestScore800+'<span class="pl-den"> / 800</span></div><div class="pl-sub"><b class="pl-legend">580–600 / 800</b><br>AIR 5000 target</div></div></div>'+
+    '<div class="pl-progresswrap"><svg class="pl-progress" id="'+id('prepProgress')+'" viewBox="0 0 1000 18" preserveAspectRatio="none" role="img" aria-label="Prep progress '+pct+'% of 100% AIR 5000 Ready">'+
       '<rect class="pl-track" x="0" y="4" width="1000" height="10" rx="5"/>'+
-      '<rect class="pl-fill'+(gap>=0&&has?' good':'')+'" x="0" y="4" width="'+f(Math.max(0,Math.min(100,pct))*10)+'" height="10" rx="3"/>'+
-      '<line class="pl-marker" id="prepTargetMarker" x1="720" y1="0" x2="720" y2="18" vector-effect="non-scaling-stroke"/></svg>'+
-      '<div class="pl-scale"><span class="pl-zero">0%</span><span class="pl-marklab">72% AIR 5000</span><span class="pl-hundred">100%</span></div></div>'+
-    '<div class="pl-trendhead"><span>'+trendLabel+'</span><span class="pl-legend">┄ 72% AIR 5000</span></div>'+
+      '<rect class="pl-fill'+(pct>=90?' good':'')+'" x="0" y="4" width="'+f(pct*10)+'" height="10" rx="3"/></svg>'+
+      '<div class="pl-scale"><span class="pl-zero">0%</span><span class="pl-hundred">100% AIR 5000 Ready</span></div></div>'+
+    '<div class="pl-gap" id="'+id('prepGap')+'"><b>'+(100-pct)+'% work remaining</b><span>'+fmt(p.remaining)+' unique Qs still needed across subjects</span></div>'+
+    penaltyPill+pillarHTML+
+    '<div class="pl-trendhead"><span>'+trendLabel+'</span><span class="pl-legend">┄ 72.5% net target</span></div>'+
     '<div class="pl-chart">'+chart+overlay+'</div>'+
     '<div class="pl-foot"><span class="pl-sub">'+(pts.length?'Min '+Math.round(minV)+'% · Max '+Math.round(maxV)+'%':'Complete a set to start your trend')+'</span>'+
-      '<button type="button" class="pl-link" data-tab="stats" id="prepFullAnalysis">Full Analysis →</button></div>'+
-  '</section>';
+      (analysis?'':'<button type="button" class="pl-link" data-tab="stats" id="prepFullAnalysis">Full Analysis →</button>')+'</div>';
+
+  if(analysis){
+    h+='<details class="pl-details"><summary>How this is calculated · subject-by-subject work remaining</summary>'+
+      '<p class="pl-sub">Prep Level = 35% net score + 30% coverage + 20% timed practice + 15% Grand Mocks. Each subject starts with 25 prior attempts at 42% accuracy, so a few correct answers cannot prove mastery. Net score uses +4 for correct and −1 for wrong answers; the benchmark is 580/800 (72.5%).</p>'+
+      '<p class="pl-sub">Accuracy combines your historical subject results with every answer recorded in Arena. The individually saved historical questions are mostly previous misses, so they count toward unique coverage but are not used alone to estimate accuracy.</p>'+
+      '<p class="pl-sub">Coverage target = 12 unique questions per blueprint question (minimum 15 per subject), totaling '+fmt(p.target)+'. Timed proof needs 360 answered timed questions; mock proof needs 3 completed 200-question Grand Mocks. Mock score uses the average of your latest 3.</p>'+
+      '<p class="pl-sub">Estimated score = '+Math.round(p.shrunkNetRatio*800)+' before the '+penaltyTxt+'% untimed/stamina penalty. The penalty starts at 15% and falls to 0% as timed and Grand Mock proof is completed. This is a study estimate, not a guaranteed exam score.</p>'+
+      '<table class="pl-table"><thead><tr><th>Subject</th><th>Unique / target</th><th>Remaining</th><th>Adjusted net</th></tr></thead><tbody>'+
+      p.subjects.map(x=>'<tr><td>'+esc(x.s)+'</td><td>'+x.unique+' / '+x.target+'</td><td>'+x.remaining+'</td><td>'+Math.round(x.netRatio*100)+'%</td></tr>').join('')+
+      '</tbody></table></details>';
+  }
+  return h+'</section>';
 }
+// ===================== end objective preparation model =====================
 function essentialCard(){
   const e=essentialToday();
   const done=+e.n||0;
@@ -2469,10 +2670,10 @@ function renderTwists(q){
 function result(){
   const m=S.current,r=m.result;const ach=(r.newAch||[]).map(id=>ACH.find(a=>a[0]===id)).filter(Boolean);
   const rPct=r.n?Math.round(100*r.c/r.n):0;
-  const rt=readinessTier(rPct);
+  const overallPrep=computeObjectivePrep();
   let h=extraTopbar()+lane(m)+'<div class="card" style="text-align:center"><div class="big '+(r.win?'victory':'defeat')+'">'+(r.mvp?'MVP · VICTORY':r.win?'VICTORY · TOWER DEFEATED':'DEFEAT')+'</div><div class="mut">'+MODES[m.mode].n+' · '+r.c+'/'+r.n+' correct ('+rPct+'% · Tower Victory ≥ '+r.targetWins+'/'+r.n+')</div>'+
-  '<div><span class="rtier '+rt.cls+'">🎯 AIR 5000 Readiness: '+rt.label+'</span></div>'+
-  (r.win&&rPct<72?'<div class="mut small" style="margin-top:4px">Tower cleared (≥50% game rule), but AIR 5000 exam readiness requires ≥72% accuracy.</div>':'')+
+  '<div><span class="rtier '+overallPrep.cls+'">🎯 Overall Prep Level: '+overallPrep.prepPct+'% · '+overallPrep.tier+'</span></div>'+
+  (r.win&&rPct<72?'<div class="mut small" style="margin-top:4px">Tower cleared (≥50% game rule). A game win alone does not establish AIR 5000 readiness.</div>':'')+
   '<div class="row wrap" style="margin-top:10px"><div class="stat"><b>'+(r.ds>0?'+':'')+r.ds+' ★</b><span class="mut small">'+(r.shield?'Shield saved star':'Stars')+'</span></div><div class="stat"><b>'+(r.dt>=0?'+':'')+r.dt+' 🏆</b><span class="mut small">Trophies</span></div><div class="stat"><b>+'+r.coins+' 🪙</b><span class="mut small">Coins</span></div></div>'+
   '<p>'+(r.rb!==r.ra?'Rank: '+r.rb+' → <b class="gold">'+r.ra+'</b>':'Rank: '+r.ra)+' · +'+r.xp+' XP'+(r.lvUp?' · <b class="gold">Level up!</b>':'')+'</p>'+
   (ach.length?'<div>'+ach.map(a=>'<div class="pill g">'+a[1]+' '+a[2]+' unlocked (+25 🪙)</div>').join('')+'</div>':'')+'</div>';
@@ -2544,15 +2745,8 @@ function stats(){
   const mocks=S.mockHistory||[];
   const timedR=mocks.reduce((a,x)=>a+(x.r||0),0), timedAtt=mocks.reduce((a,x)=>a+(x.r||0)+(x.w||0),0);
   const timedAcc=timedAtt?Math.round(1000*timedR/timedAtt)/10:null;
-  const bpObj=blueprintWeighted(merged);
-  const bpAcc=bpObj.totW>0?Math.round(bpObj.p*1000)/10:overallAcc;
-  const readyMetric=(us.a>=30&&unseenAcc!=null)?unseenAcc:bpAcc;
-  const readySrc=(us.a>=30&&unseenAcc!=null)?('Based on '+us.a+' unseen 1st-try attempts'):('Based on NEET PG blueprint-weighted accuracy (unseen 1st-try takes over at 30 attempts: '+us.a+'/30)');
-  const rt=readinessTier(readyMetric);
-
-  let h=extraTopbar()+'<div class="card"><h2>📊 AIR 5000 Exam-Readiness Dashboard</h2><p class="mut small">Separates 50% tower game wins from true NEET PG AIR 5000 competence (target ≥72% unseen accuracy &amp; ≥580–600/800 timed).</p>'+
-    '<div><span class="rtier '+rt.cls+'">🎯 '+rt.label+'</span></div><p class="mut small" style="margin:6px 0 0">'+esc(rt.note)+' <span style="opacity:.85">('+esc(readySrc)+')</span></p>'+
-    '<div class="row wrap" style="margin-top:8px"><div class="stat"><b>'+prepPct+'%</b><span class="mut small">QBank Progress</span></div><div class="stat"><b>'+overallAcc+'%</b><span class="mut small">Overall Accuracy</span></div><div class="stat"><b>'+(totAtt||an.total_attempted||0)+'</b><span class="mut small">Total Solved</span></div></div>'+
+  let h=extraTopbar()+prepLevelCard(true)+'<div class="card"><h2>📊 Practice &amp; QBank Overview</h2>'+
+    '<div class="row wrap" style="margin-top:8px"><div class="stat"><b>'+prepPct+'%</b><span class="mut small">QBank Progress</span></div><div class="stat"><b>'+overallAcc+'%</b><span class="mut small">Raw Accuracy · Attempted Qs Only</span></div><div class="stat"><b>'+(totAtt||an.total_attempted||0)+'</b><span class="mut small">Recorded Attempts</span></div></div>'+
     '<div style="margin-top:10px" class="mut small">Overall QBank Coverage ('+liveSeen+' / '+totalBank+' questions)</div><div class="an-bar"><i style="width:'+prepPct+'%;background:linear-gradient(90deg,#3fa3ff,#3ddc97)"></i></div></div>';
 
   h+=blueprintCard(merged);
@@ -2872,7 +3066,7 @@ async function boot(){
     }
   }catch(e){}
   arenaBooted=true;
-  seedSeen();initMastery();
+  seedSeen();initMastery();prepEnsureLedger();
   if(S.current&&S.current.done&&(!Array.isArray(S.current.ids)||!S.current.ids.every(id=>!!QM[id])||!S.current.result)){
     S.current=null;S.tab='lobby';
   }
@@ -2885,11 +3079,11 @@ async function boot(){
   applyUrlParams();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js?v=20261226fullaudit').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js?v=20261226honestprep').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226fullaudit';
+  const CB='v=20261226honestprep';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
