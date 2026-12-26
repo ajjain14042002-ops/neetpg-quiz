@@ -1,7 +1,7 @@
 // AIR 5000 Arena Offline Service Worker
 // App shell (index.html / navigations): NETWORK-FIRST so installed iPhone Home Screen PWAs get fresh updates when online,
 // falling back to cache when offline. QBank JSON shards & images: cache-first with background refresh (fast + offline).
-const CACHE_NAME = 'air5000-v20261226modes';
+const CACHE_NAME = 'air5000-v20261226essential';
 const CORE_ASSETS = [
   './',
   './index.html',

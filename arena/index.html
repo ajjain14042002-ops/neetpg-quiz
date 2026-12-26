@@ -267,6 +267,62 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 .mpill.on{border-color:var(--gold);color:var(--gold);background:#2a240c88}
 .tpill{font-size:1.05rem;padding:5px 10px}
 @media (prefers-color-scheme: light){.mpill{background:#f0f3fb;color:#334}.mpill.on{background:#fff6d6;color:#7a5a06}}
+
+/* Homepage Prep-Level + Essential for Prep */
+.pl-card,.ess-card{--pl-blue:#4db5ff;--pl-target:#ffcf5a;--pl-green:#3ddc97;--pl-track:#0a1024;padding:12px;color:var(--txt)}
+.pl-head,.ess-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pl-head h3{margin:0;font-size:1rem}
+.pl-pill,.ess-pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.74rem;font-weight:800;line-height:1.3;border:1px solid transparent;white-space:nowrap}
+.pl-pill.wait{background:#3a2d0c;color:#ffda78;border-color:#80651e}
+.pl-pill.good,.ess-pill.done{background:#0e3b2c;color:#7ff0bd;border-color:#237a59}
+.pl-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 0 8px}
+.pl-right{text-align:right}
+.pl-k{font-size:.75rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.pl-big{font-size:1.75rem;font-weight:850;line-height:1.12;color:var(--pl-blue)}
+.pl-big.target{color:var(--pl-target)}
+.pl-sub{font-size:.76rem;color:var(--mut);line-height:1.3}
+.pl-progress{display:block;width:100%;height:18px;overflow:visible}
+.pl-track{fill:var(--pl-track);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.pl-fill{fill:var(--pl-blue)}.pl-fill.good{fill:var(--pl-green)}
+.pl-marker{stroke:var(--pl-target);stroke-width:3}
+.pl-scale{position:relative;height:17px;font-size:.7rem;color:var(--mut);margin-top:1px}
+.pl-scale span{position:absolute;top:0;white-space:nowrap}
+.pl-zero{left:0}.pl-hundred{right:0}
+.pl-scale .pl-marklab{left:72%;transform:translateX(-50%);color:var(--pl-target);font-weight:800}
+.pl-trendhead{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.74rem;color:var(--mut);margin-top:5px}
+.pl-legend{color:var(--pl-target);font-weight:700}
+.pl-chart{position:relative;width:100%;height:64px;margin-top:3px}
+.pl-spark{display:block;width:100%;height:64px;overflow:visible}
+.pl-axis{stroke:var(--line);stroke-width:1}
+.pl-targetline{stroke:var(--pl-target);stroke-width:1.5;stroke-dasharray:5 4}
+.pl-line{fill:none;stroke:var(--pl-blue);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+.pl-area{fill:var(--pl-blue);opacity:.13}
+.pl-ylab{position:absolute;left:0;transform:translateY(-50%);font-size:.68rem;line-height:1;color:var(--mut);font-weight:700}
+.pl-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--pl-blue);border:1.5px solid var(--card);transform:translate(-50%,-50%);pointer-events:auto}
+.pl-dot.base{background:var(--card);border:2px solid var(--pl-blue)}
+.pl-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.pl-link{border:1px solid var(--line);background:transparent;color:var(--pl-blue);font:inherit;font-size:.8rem;font-weight:800;border-radius:10px;padding:6px 11px;min-height:36px;cursor:pointer;white-space:nowrap}
+.ess-card{border:2px solid #e9b83f;background:linear-gradient(145deg,#302a20 0%,#1c2545 48%,#151c33 100%)}
+.ess-kicker{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--pl-target)}
+.ess-head h3{margin:1px 0 0;font-size:1.02rem;letter-spacing:0;color:var(--txt)}
+.ess-pill{background:#0e1530;color:var(--txt);border-color:var(--line)}
+.ess-pill.done{background:#0e3b2c;color:#7ff0bd;border-color:#237a59}
+.ess-sub{margin:5px 0 7px;font-size:.9rem;font-weight:650;color:var(--txt)}
+.ess-mix{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.ess-mix span{font-size:.7rem;line-height:1.3;padding:2px 7px;border-radius:7px;border:1px solid var(--line);color:var(--mut);background:var(--card)}
+.ess-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ess-btns button{min-width:0;min-height:54px;border:0;border-radius:12px;padding:7px 4px;background:linear-gradient(180deg,#ffd978,#eeb02f);color:#0b1020;font:inherit;cursor:pointer;text-align:center;line-height:1.15}
+.ess-btns button b{display:block;font-size:1.12rem}.ess-btns button span{display:block;font-size:.72rem;font-weight:600;margin-top:2px}
+.ess-mode{margin-top:7px;font-size:.74rem;color:var(--mut)}
+@media (prefers-color-scheme: light){
+ .pl-card,.ess-card{--pl-blue:#125fc4;--pl-target:#925800;--pl-green:#087a4b;--pl-track:#e7ebf6}
+ .pl-pill.wait{background:#fff1c7;color:#7a4b00;border-color:#e2bf68}
+ .pl-pill.good,.ess-pill.done{background:#dcf7e9;color:#08633d;border-color:#8bd0af}
+ .ess-card{border-color:#d6a321;background:linear-gradient(145deg,#fff5d6 0%,#ffffff 55%,#ffffff 100%)}
+ .ess-pill{background:#f0f3fb;color:#141a33}
+ .ess-pill.done{background:#dcf7e9;color:#08633d;border-color:#8bd0af}
+}
+@media (max-width:340px){.pl-scale .pl-marklab{left:70%}}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -723,6 +779,7 @@ const MODES={
   errdrill:{n:'Error Drill',ic:'🧭',d:'Drill questions by classified error cause'},
   postcall:{n:'Post-Call Catch-Up',ic:'🌙',d:'10 Qs · ~10 min · negative-marking misses, overdue high-yield repeats & concise stems'},
   negdrill:{n:'Negative-Marking Trap Drill',ic:'🎯',d:'Questions where a Sure / 50-50 answer cost you −1'},
+  essential:{n:'Essential for Prep',ic:'⭐',d:'Must-do high-ROI daily core · 10 / 20 / 30 Qs'},
   spotter:{n:'Image / Visual Spotter Blitz',ic:'🖼️',d:'10 Qs with real clinical, radiology, pathology & forensic images'}
 };
 
@@ -899,6 +956,7 @@ function startMatch(mode,subject){
     window.location.href=LOBBY_URL+'?mode='+encodeURIComponent(mode)+(subject?'&subject='+encodeURIComponent(subject):'');
     return;
   }
+  if(mode==='essential'){startEssential(S.current&&S.current.mode==='essential'?S.current.ids.length:10);return}
   if(mode==='sealed'){startSealed(subject?+subject:SEALED_LEN);return}
   if(mode==='vault'){startVaultBlitz(subject?+subject:10);return}
   if(mode==='postcall'){startPostCall();return}
@@ -954,6 +1012,7 @@ function finish(){
   S.matches++;if(win)S.wins++;if(mvp)S.mvps++;
   if(m.mode==='cms')S.cmsMatches++;if(m.mode==='ini')S.iniMatches++;if(m.mode==='extra')S.extraDone=1;
   const td=today();if(!S.days.includes(td))S.days.push(td);
+  recordEssentialDaily(m);
   const newAch=[];for(const a of ACH){if(!S.ach[a[0]]&&a[4](S)){S.ach[a[0]]=td;newAch.push(a[0]);S.coins+=25}}
   m.done=true;m.result={c,n,targetWins,win,mvp,ds,dt,coins,xp,shield,rb,ra:rankOf(S.stars).label,lvUp:level(S.xp)>lvB,newAch};
   S.history.unshift({d:td,mode:m.mode,c,n,win,net:(function(){let rr=0,ww=0;m.ans.forEach(a=>{if(a){if(a.ok)rr++;else ww++}});return 4*rr-ww})()});S.history=S.history.slice(0,50);
@@ -1941,10 +2000,230 @@ function extraTopbar(){
   return'<div class="topbar"><a class="backlink" href="'+LOBBY_URL+'">← Arena Lobby</a><span class="mut small">'+esc(EXTRA.name)+'</span></div>';
 }
 
+// ===================== Homepage Prep-Level + Essential for Prep =====================
+function essentialToday(){
+  const e=S.essentialDaily;
+  return e&&typeof e==='object'&&e.d===today()?e:{d:today(),n:0,ids:[]};
+}
+function recordEssentialDaily(m){
+  if(!m||m.mode!=='essential')return;
+  const e=essentialToday();
+  const done=m.ids.filter((id,i)=>m.ans&&m.ans[i]!=null);
+  S.essentialDaily={d:e.d,n:(+e.n||0)+done.length,ids:Array.from(new Set((Array.isArray(e.ids)?e.ids:[]).concat(done))).slice(-300)};
+}
+function essentialQuotas(n){
+  const weak=Math.round(n*.30),rest=n-weak;
+  const miss=Math.ceil(rest/2);
+  return [miss,rest-miss,weak];
+}
+function essentialCorePlan(n){
+  n=[10,20,30].includes(+n)?+n:10;
+  const now=Date.now(),imp=subjectImpactMap();
+  const core=DATA.Q.concat(DATA.BYQ||[]);
+  const all=allBank();
+  const recent=new Set(S.recent||[]);
+  const doneToday=new Set(Array.isArray(essentialToday().ids)?essentialToday().ids:[]);
+  const traps=new Set(negTrapPool().map(q=>q.id));
+  const weak=Object.keys(imp).filter(s=>(NEET_WEIGHTS[s]||0)>=8&&imp[s].att>0)
+    .sort((a,b)=>imp[a].acc-imp[b].acc).slice(0,6);
+  const weakSet=new Set(weak);
+  const valid=q=>q&&q.id!=null&&Array.isArray(q.o)&&q.o.length>1;
+  const mastery=q=>(S.mastery&&S.mastery[q.id])||null;
+  const isDue=q=>{const m=mastery(q);return !!(m&&(m.status==='missed'||m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now)};
+  const isOverlap=q=>!!(q.overlap||q.triple);
+  const isGuideline=q=>!!(q.guideline_yr&&/202[456]/.test(String(q.guideline_yr)));
+
+  const common=q=>{
+    const m=mastery(q);
+    let w=1;
+    if(q.h)w+=1;
+    if(q.wk&&q.wk.length)w+=1.5;
+    if(isOverlap(q))w+=1;
+    if(unseen(q))w+=.8;
+    if(imp[q.s])w*=Math.max(.7,Math.min(2,imp[q.s].impact/20));
+    if(q.k==='I'||q.k==='C')w*=.3;
+    if(recent.has(q.id))w*=.03;
+    if(doneToday.has(q.id))w*=.01;
+    if(m&&m.lastSeenAt&&now-m.lastSeenAt<12*3600000&&!(S.seen[q.id]&&S.seen[q.id].seed))w*=.08;
+    return Math.max(.0001,w);
+  };
+  const missPool=all.filter(q=>valid(q)&&(isDue(q)||traps.has(q.id)));
+  const overPool=core.filter(q=>valid(q)&&isOverlap(q));
+  const guidePool=core.filter(q=>valid(q)&&isGuideline(q));
+  const weakPool=DATA.Q.filter(q=>valid(q)&&(weakSet.has(q.s)||isGuideline(q))).concat((DATA.BYQ||[]).filter(q=>valid(q)&&isGuideline(q)));
+  const missW=q=>{
+    const m=mastery(q);let w=common(q);
+    if(m&&m.status==='missed'&&isDue(q))w*=2.2;
+    if(traps.has(q.id))w*=2;
+    w*=1+Math.min(3,missCount(q.id))*.3;
+    // Favour older misses over questions answered today.
+    if(m&&m.lastSeenAt&&now-m.lastSeenAt>=2*DAY_MS)w*=1.35;
+    return w;
+  };
+  const overW=q=>common(q)*(q.k==='U'?3:1)*(q.triple?1.3:1);
+  const weakW=q=>common(q)*(weakSet.has(q.s)?2:1)*(q.k==='U'?1.5:1);
+
+  const picked=[],taken=new Set(),stems=new Set(),subj={},counts=[0,0,0];
+  const stemKey=q=>String(q.q||'').replace(/<[^>]*>/g,' ').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const cache=new Map();
+  const ranked=(pool,wf)=>{
+    let byPool=cache.get(pool);
+    if(!byPool){byPool=new Map();cache.set(pool,byPool)}
+    if(!byPool.has(wf)){
+      byPool.set(wf,pool.filter(valid).map(q=>({q,k:Math.log(Math.max(1e-12,Math.random()))/Math.max(.0001,wf(q))})).sort((a,b)=>b.k-a.k).map(x=>x.q));
+    }
+    return byPool.get(wf);
+  };
+  const cap=Math.max(3,Math.ceil(n*.3));
+  const add=(pool,wf,limit,bucket)=>{
+    let got=0;
+    if(limit<=0)return 0;
+    const list=ranked(pool,wf);
+    for(let pass=0;pass<2&&got<limit;pass++){
+      for(const q of list){
+        if(got>=limit||picked.length>=n)break;
+        if(taken.has(q.id))continue;
+        const sk=stemKey(q);
+        if(sk&&stems.has(sk))continue;
+        if(pass===0&&(subj[q.s]||0)>=cap)continue;
+        taken.add(q.id);if(sk)stems.add(sk);
+        subj[q.s]=(subj[q.s]||0)+1;
+        picked.push({q,bucket});counts[bucket]++;got++;
+      }
+    }
+    return got;
+  };
+  const quotas=essentialQuotas(n);
+  // Reserve guideline items within the weak-subject bucket before other buckets consume them.
+  const guideN=Math.max(1,Math.round(quotas[2]/3));
+  add(guidePool,weakW,guideN,2);
+  add(missPool,missW,quotas[0],0);
+  add(overPool,overW,quotas[1],1);
+  add(weakPool,weakW,quotas[2]-counts[2],2);
+
+  const buckets=[[overPool,overW,1],[weakPool,weakW,2],[missPool,missW,0]];
+  while(picked.length<n){
+    const before=picked.length;
+    for(const [pool,wf,b] of buckets){if(picked.length<n)add(pool,wf,1,b)}
+    if(picked.length===before)break;
+  }
+  if(picked.length<n)add(core,common,n-picked.length,2);
+  if(picked.length<n)add(all,common,n-picked.length,2);
+  // Last-resort fill: unique IDs even if only identical stems remain.
+  if(picked.length<n){
+    for(const q of all){
+      if(picked.length>=n)break;
+      if(valid(q)&&!taken.has(q.id)){taken.add(q.id);picked.push({q,bucket:2});counts[2]++}
+    }
+  }
+  for(let i=picked.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picked[i],picked[j]]=[picked[j],picked[i]]}
+  return {ids:picked.map(x=>x.q.id),counts,why:'Essential for Prep · '+counts[0]+' misses & due reviews · '+counts[1]+' evergreen 3-exam repeats · '+counts[2]+' weak high-weightage PYQs & guidelines'};
+}
+function startEssential(n){
+  n=[10,20,30].includes(+n)?+n:10;
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new Essential for Prep set?'))return}
+  const pl=essentialCorePlan(n);
+  if(!pl.ids.length){toast('No questions available');return}
+  S.current={mode:'essential',subject:null,why:pl.why,ids:pl.ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+  pl.ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
+}
+function prepLevelCard(){
+  const base=(DATA.analytics&&DATA.analytics.subjects)||{};
+  const make=(subs,game)=>prioritySubjects().map(s=>{
+    const b=subs[s]||{attempts:0,correct:0};const g=(game&&game[s])||[0,0];
+    return {s,att:(+b.attempts||0)+(+g[1]||0),cor:(+b.correct||0)+(+g[0]||0)};
+  });
+  const b=blueprintWeighted(make(base,S.subjGame||{}));
+  const has=b.n>0;
+  const pct=has?Math.round(b.p*1000)/10:0;
+  const gap=Math.round((pct-72)*10)/10;
+  const proj=Math.round(pct*8);
+  const pill=!has?'<span class="pl-pill wait">Start practicing</span>':
+    gap>=0?'<span class="pl-pill good" id="prepGap">+'+gap.toFixed(1)+'% · AIR 5000 Zone</span>':
+    '<span class="pl-pill wait" id="prepGap">−'+Math.abs(gap).toFixed(1)+'% to AIR 5000</span>';
+
+  const hist=(S.history||[]).filter(x=>x&&+x.n>0).slice(0,12).reverse();
+  const pts=hist.map(x=>({v:Math.max(0,Math.min(100,100*(+x.c||0)/+x.n)),label:(x.d||'')+' · '+(MODES[x.mode]?MODES[x.mode].n:(x.mode||'Set'))}));
+  let baseline=false;
+  if(pts.length<2){
+    const bb=blueprintWeighted(make(base,null));
+    if(bb.n>0||has){
+      pts.unshift({v:bb.n>0?bb.p*100:pct,label:'Baseline'});
+      baseline=true;
+    }
+  }
+  const vals=pts.map(p=>p.v);
+  const minV=vals.length?Math.min(...vals):0;
+  const maxV=vals.length?Math.max(...vals):100;
+  const lo=Math.max(0,Math.min(60,Math.floor((minV-5)/10)*10));
+  const hi=Math.min(100,Math.max(90,Math.ceil((maxV+5)/10)*10));
+  const W=340,H=64,L=36,R=8,T=7,B=7;
+  const X=i=>pts.length<=1?(L+(W-L-R)/2):L+i*(W-L-R)/(pts.length-1);
+  const Y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+  const f=v=>Math.round(v*10)/10;
+  const ty=Y(72);
+  let chart='<svg class="pl-spark" id="prepSpark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Recent set accuracy trend compared with the 72% AIR 5000 target">';
+  chart+='<line class="pl-axis" x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" vector-effect="non-scaling-stroke"/>';
+  chart+='<line class="pl-targetline" id="prepSparkTarget" x1="'+L+'" y1="'+f(ty)+'" x2="'+(W-R)+'" y2="'+f(ty)+'" vector-effect="non-scaling-stroke"/>';
+  if(pts.length>1){
+    const line=pts.map((p,i)=>f(X(i))+','+f(Y(p.v))).join(' ');
+    chart+='<polygon class="pl-area" points="'+f(X(0))+','+(H-B)+' '+line+' '+f(X(pts.length-1))+','+(H-B)+'"/>';
+    chart+='<polyline class="pl-line" points="'+line+'" vector-effect="non-scaling-stroke"/>';
+  }
+  chart+='</svg>';
+  // HTML overlays keep labels and points undistorted when the chart stretches.
+  let overlay='<span class="pl-ylab" style="top:'+f(100*ty/H)+'%">72%</span>';
+  const minY=Y(lo);
+  if(Math.abs(minY-ty)>11)overlay+='<span class="pl-ylab" style="top:'+f(100*minY/H)+'%">'+lo+'%</span>';
+  pts.forEach((p,i)=>{
+    overlay+='<span class="pl-dot'+(baseline&&i===0?' base':'')+'" style="left:'+f(100*X(i)/W)+'%;top:'+f(100*Y(p.v)/H)+'%" title="'+esc(p.label+' · '+p.v.toFixed(1)+'%')+'"></span>';
+  });
+  const trendLabel=hist.length?('Recent trend · last '+hist.length+' set'+(hist.length===1?'':'s')+(baseline?' + baseline':'')):(baseline?'Recent trend · baseline':'Recent trend · no sets yet');
+
+  return '<section class="card pl-card" id="prepLevelCard" aria-label="AIR 5000 Prep-Level">'+
+    '<div class="pl-head"><h3>📈 AIR 5000 Prep-Level</h3>'+pill+'</div>'+
+    '<div class="pl-nums"><div><div class="pl-k">Your Prep Level</div><div class="pl-big" id="prepPct">'+(has?pct.toFixed(1)+'%':'—')+'</div><div class="pl-sub">'+(has?'Projected ~'+proj+' / 800':'Attempt questions to see your level')+'</div></div>'+
+    '<div class="pl-right"><div class="pl-k">AIR 5000 Target</div><div class="pl-big target">72%+</div><div class="pl-sub">~580–600 / 800</div></div></div>'+
+    '<div class="pl-progresswrap"><svg class="pl-progress" id="prepProgress" viewBox="0 0 1000 18" preserveAspectRatio="none" role="img" aria-label="Prep progress '+pct.toFixed(1)+'% of 100%; AIR 5000 target 72%">'+
+      '<rect class="pl-track" x="0" y="4" width="1000" height="10" rx="5"/>'+
+      '<rect class="pl-fill'+(gap>=0&&has?' good':'')+'" x="0" y="4" width="'+f(Math.max(0,Math.min(100,pct))*10)+'" height="10" rx="3"/>'+
+      '<line class="pl-marker" id="prepTargetMarker" x1="720" y1="0" x2="720" y2="18" vector-effect="non-scaling-stroke"/></svg>'+
+      '<div class="pl-scale"><span class="pl-zero">0%</span><span class="pl-marklab">72% AIR 5000</span><span class="pl-hundred">100%</span></div></div>'+
+    '<div class="pl-trendhead"><span>'+trendLabel+'</span><span class="pl-legend">┄ 72% AIR 5000</span></div>'+
+    '<div class="pl-chart">'+chart+overlay+'</div>'+
+    '<div class="pl-foot"><span class="pl-sub">'+(pts.length?'Min '+Math.round(minV)+'% · Max '+Math.round(maxV)+'%':'Complete a set to start your trend')+'</span>'+
+      '<button type="button" class="pl-link" data-tab="stats" id="prepFullAnalysis">Full Analysis →</button></div>'+
+  '</section>';
+}
+function essentialCard(){
+  const e=essentialToday();
+  const done=+e.n||0;
+  return '<section class="card ess-card" id="essentialCard" aria-label="Essential for Prep">'+
+    '<div class="ess-head"><div><div class="ess-kicker">Must-Do Daily Core</div><h3>⭐ ESSENTIAL FOR PREP</h3></div>'+
+      '<span class="ess-pill'+(done>=10?' done':'')+'" id="essentialToday">Today: '+done+' Qs done</span></div>'+
+    '<p class="ess-sub">Must-do high-ROI core — do these no matter what</p>'+
+    '<div class="ess-mix"><span>35% Misses &amp; due reviews</span><span>35% 3-exam repeats</span><span>30% Weak subjects &amp; guidelines</span></div>'+
+    '<div class="ess-btns">'+[10,20,30].map(n=>'<button type="button" data-essential="'+n+'" aria-label="Start Essential for Prep, '+n+' questions"><b>'+n+' Qs</b><span>'+(SESSION_MODE==='review'?'~'+Math.round(n*63/60)+' min':paceLabel(n))+'</span></button>').join('')+'</div>'+
+    '<div class="ess-mode" id="essentialMode">'+SMODE_INFO[SESSION_MODE].ic+' Starts in <b>'+SMODE_INFO[SESSION_MODE].n+'</b> mode · change it in Question Mode above</div>'+
+  '</section>';
+}
+function refreshEssentialDay(){
+  const el=document.getElementById('essentialToday');
+  if(!el)return;
+  const done=+essentialToday().n||0;
+  const t='Today: '+done+' Qs done';
+  if(el.textContent!==t){el.textContent=t;el.classList.toggle('done',done>=10)}
+}
+setInterval(refreshEssentialDay,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshEssentialDay()});
+// ===================== end Homepage Prep-Level + Essential for Prep =====================
+
 function lobby(){
   const r=rankOf(S.stars);const pt=passTier();const lv=level(S.xp);const cur=S.current&&!S.current.done;
   let h=extraTopbar();
   h+=modeSelector('top');
+  if(!IS_EXTRA)h+=prepLevelCard()+essentialCard();
   if(window.SHARD_ERRORS&&window.SHARD_ERRORS.length){
     h+='<div class="card" style="border-color:var(--bad);background:rgba(255,95,126,.12)"><h3 style="color:var(--bad)">⚠️ Some QBank Shards Failed to Load</h3><p class="small">Missing: <b>'+esc(window.SHARD_ERRORS.join(', '))+'</b>. Check connection and retry.</p><button type="button" class="btn alt" onclick="location.reload()">↻ Retry Loading Bank</button></div>';
   }
@@ -2294,6 +2573,7 @@ document.addEventListener('click',e=>{
     S.tab=el.dataset.tab;save();render();window.scrollTo(0,0);return;
   }
   if(el.dataset.smode){setSessionMode(el.dataset.smode);return}
+  if(el.dataset.essential){startEssential(+el.dataset.essential);return}
   if(el.dataset.mode){startMatch(el.dataset.mode,el.dataset.mode==='drill'?($('#subj')?$('#subj').value:null):null);return}
   if(el.dataset.opt!=null){answer(+el.dataset.opt);return}
   if(el.dataset.spick!=null){sealedPick(+el.dataset.spick);return}
@@ -2552,11 +2832,11 @@ async function boot(){
   applyUrlParams();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226modes').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226essential').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226modes';
+  const CB='v=20261226essential';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
