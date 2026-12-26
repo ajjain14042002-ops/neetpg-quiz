@@ -541,6 +541,14 @@ textarea.fs-note{display:block;width:100%;min-height:88px;border-radius:12px;bac
  .sticky-timer{box-shadow:0 3px 10px #1c2b4a18}
 }
 @media(max-width:350px){.sticky-timer{gap:5px}.sticky-timer-info{gap:6px}.sticky-timer-tally{gap:5px;font-size:.76rem}}
+
+.return-set-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:44px;margin:0;padding:9px 12px;border:2px solid #ffd978;border-radius:12px;background:#ffd978;color:#0b1020;font:inherit;font-size:.94rem;font-weight:800;line-height:1.2;text-align:center;cursor:pointer}
+.return-set-btn.original{background:var(--card);color:var(--txt);border-color:var(--blue)}
+.return-set-results{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.return-set-results.bottom{margin:12px 0}
+.return-set-btn.primary{display:flex;width:100%;min-height:52px;font-size:1.02rem}
+.row:has(> .return-set-btn){flex-wrap:wrap;gap:8px}
+@media(prefers-color-scheme:light){.return-set-btn{background:#245bd6;border-color:#245bd6;color:#fff}.return-set-btn.original{background:#fff;color:#1746ad;border-color:#245bd6}}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -952,7 +960,7 @@ function loadCustom(){
 let CF=loadCustom();
 function saveCustom(){ArenaStorage.write(CUSTOM_KEY,CF)}
 let arenaBooted=false;
-function save(){if(!arenaBooted)return;ArenaStorage.write(KEY,S);if(IS_EXTRA)coachPublishExtra()}
+function save(){if(!arenaBooted)return;syncMatchStack();ArenaStorage.write(KEY,S);if(IS_EXTRA)coachPublishExtra()}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 // ---------- selection ----------
@@ -1353,12 +1361,49 @@ function followupPermutation(q,parent){
  }
  return order;
 }
+function syncMatchStack(){
+ if(!S)return [];
+ if(!Array.isArray(S.matchStack))S.matchStack=[];
+ const m=S.current;
+ // Migrate chains saved by earlier versions of the Arena.
+ if(m&&m.returnTo){
+  const chain=[],seen=new Set();
+  let cur=m;
+  while(cur&&cur.returnTo&&!seen.has(cur)){
+   seen.add(cur);
+   const old=cur.returnTo;
+   delete cur.returnTo;
+   if(!old||!old.match)break;
+   const parent=old.match;
+   chain.unshift({match:parent,tab:old.tab||'match',scrollY:old.scrollY??old.scroll??0,
+    idx:parent.idx,done:!!parent.done,reviewing:!!parent.reviewing,
+    pausedAt:old.pausedAt,remaining:old.remaining});
+   cur=parent;
+  }
+  if(chain.length){
+   S.matchStack=S.matchStack.concat(chain);
+   m.returnStack=true;
+   if(m.mode==='similar')m.isSimilar=true;
+   chain.forEach((entry,i)=>{
+    if(i>0||S.matchStack.length>chain.length)entry.match.returnStack=true;
+   });
+  }
+ }
+ if(m&&!m.returnStack&&S.matchStack.length){
+  // A separately started set does not inherit another set's return path.
+  S.matchStack=[];
+ }
+ return S.matchStack;
+}
+function hasReturnSet(){
+ return !!(S&&syncMatchStack().length);
+}
 function launchFollowup(kind,ids,title,why){
-  cancelTimedAdvance();
+ cancelTimedAdvance();
  const parent=S.current;
  if(!parent||!ids.length)return;
  ids=Array.from(new Set(ids)).filter(id=>QM[id]);
- if(!ids.length){toast('No questions available');return}
+ if(!ids.length)return;
  if(parent.timed&&!parent.done){
   const left=parent.sealed?sealedLeft(parent):timedLeft(parent);
   if(left<=0){if(parent.sealed)unsealSection(true);else timedExpire(parent);return}
@@ -1366,24 +1411,17 @@ function launchFollowup(kind,ids,title,why){
  captureMatchDoubts();
  const mode=followupMode(parent);
  const now=Date.now();
- const saved={match:parent,scroll:window.scrollY||0,pausedAt:now};
+ S.matchStack=syncMatchStack();
+ const saved={match:parent,tab:S.tab||'match',scrollY:window.scrollY||0,idx:parent.idx,
+  done:!!parent.done,reviewing:!!parent.reviewing,pausedAt:now};
  if(!parent.done&&parent.timed&&parent.endsAt)saved.remaining=Math.max(0,parent.endsAt-now);
- // Bound nested history while retaining the original set.
- let depth=0,p=parent;
- while(p&&p.returnTo){depth++;p=p.returnTo.match}
- if(depth>=4){
-  let cur=parent,chain=[];
-  while(cur&&cur.returnTo){chain.push(cur);cur=cur.returnTo.match}
-  // Keep the immediate parent and the original root.
-  const rootLink=chain[chain.length-1].returnTo;
-  parent.returnTo=rootLink;
- }
- const child={mode:kind,subject:null,drillTitle:title,why:why||'',ids:ids.slice(),idx:0,ans:[],done:false,
-  started:now,perm:{},conf:{},confRec:{},returnTo:saved};
+ const child={mode:kind,isSimilar:kind==='similar',returnStack:true,subject:null,drillTitle:title,why:why||'',ids:ids.slice(),idx:0,ans:[],done:false,
+  started:now,perm:{},conf:{},confRec:{}};
  child.ids.forEach(id=>{child.perm[id]=followupPermutation(QM[id],parent)});
  const previousMode=SESSION_MODE;
  SESSION_MODE=mode;
  try{applySessionMode(child)}finally{SESSION_MODE=previousMode}
+ S.matchStack.push(saved);
  S.current=child;S.tab='match';save();render();window.scrollTo(0,0);
 }
 function retryIncorrect(){
@@ -1413,27 +1451,75 @@ function startFreshAngleDrill(){
   p.fallbackCount?'Fresh-angle practice on missed topics · includes '+p.fallbackCount+' same-subject fallback question'+(p.fallbackCount===1?'':'s'):
   'Fresh-angle practice on the topics you missed or skipped');
 }
-function returnFromFollowup(){
-  cancelTimedAdvance();
- const child=S.current;
- if(!child||!child.returnTo||!child.returnTo.match){goLobby();return}
- captureMatchDoubts();
- const saved=child.returnTo,parent=saved.match;
- if(!Array.isArray(parent.ids)||!parent.ids.every(id=>QM[id])||!MODES[parent.mode]){goLobby();return}
- if(!parent.done&&parent.timed&&Number.isFinite(saved.remaining)){
-  const elapsed=Math.max(0,Date.now()-(saved.pausedAt||Date.now()));
-  parent.endsAt=Date.now()+saved.remaining;
-  if(parent.secStartedAt)parent.secStartedAt+=elapsed;
+function repairReturnMatch(saved){
+ const parent=saved&&saved.match;
+ if(!parent||!Array.isArray(parent.ids)||!MODES[parent.mode])return null;
+ if(!Array.isArray(parent.ans))parent.ans=[];
+ if(Number.isInteger(saved.idx))parent.idx=saved.idx;
+ if(typeof saved.done==='boolean')parent.done=saved.done;
+ if(typeof saved.reviewing==='boolean')parent.reviewing=saved.reviewing;
+ if(parent.ids.some(id=>!QM[id])){
+  const oldIdx=parent.idx||0,keep=[];
+  parent.ids.forEach((id,i)=>{if(QM[id])keep.push(i)});
+  if(!keep.length)return null;
+  parent.ids=keep.map(i=>parent.ids[i]);
+  parent.ans=keep.map(i=>parent.ans[i]??null);
+  if(Array.isArray(parent.picks))parent.picks=keep.map(i=>parent.picks[i]??null);
+  ['conf','confRec','marked','visited'].forEach(k=>{
+   if(parent[k]&&typeof parent[k]==='object'){
+    const next={};keep.forEach((old,i)=>{if(parent[k][old]!=null)next[i]=parent[k][old]});parent[k]=next;
+   }
+  });
+  const pos=keep.findIndex(i=>i>=oldIdx);
+  parent.idx=pos>=0?pos:keep.length-1;
  }
- S.current=parent;S.tab='match';save();render();
- window.scrollTo(0,saved.scroll||0);
+ if(!Number.isInteger(parent.idx)||parent.idx<0||parent.idx>=parent.ids.length)parent.idx=0;
+ if(parent.done&&!parent.result)return null;
+ return parent;
 }
-function followupReturnBar(m){
- if(!m||!m.returnTo||!m.returnTo.match)return '';
- const p=m.returnTo.match;
- const label=p.done?(p.reviewing?'Return to Previous Question':'Return to Previous Results'):'Return to Previous Set';
- return '<div class="followup-return"><button type="button" class="db-btn" data-followup="return">◀ '+label+'</button>'+
-  '<span class="small"><b>'+esc(m.drillTitle||MODES[m.mode].n)+'</b></span></div>';
+function returnFromFollowup(toOriginal=false){
+ cancelTimedAdvance();
+ const stack=syncMatchStack();
+ if(!stack.length){goLobby();return}
+ captureMatchDoubts();
+ let target=toOriginal?0:stack.length-1;
+ while(target>=0){
+  const saved=stack[target];
+  const parent=repairReturnMatch(saved);
+  if(parent){
+   stack.splice(target);
+   if(!parent.done&&parent.timed&&Number.isFinite(saved.remaining)){
+    const elapsed=Math.max(0,Date.now()-(saved.pausedAt||Date.now()));
+    parent.endsAt=Date.now()+saved.remaining;
+    if(parent.secStartedAt)parent.secStartedAt+=elapsed;
+   }
+   parent.returnStack=stack.length>0;
+   S.current=parent;S.tab='match';save();render();
+   const y=Number(saved.scrollY??saved.scroll)||0;
+   window.scrollTo(0,y);
+   return;
+  }
+  target--;
+ }
+ S.matchStack=[];
+ if(S.current){S.current.returnStack=false;S.current.isSimilar=false}
+ goLobby();
+ toast('The previous set is no longer available');
+}
+function followupReturnBar(m,where='header'){
+ if(!m)return '';
+ const stack=syncMatchStack();
+ if(!stack.length){
+  if(m.isSimilar)return '<button type="button" class="return-set-btn" data-followup="return">◀ Back to Lobby</button>';
+  return '';
+ }
+ let h='<button type="button" class="return-set-btn'+(where==='results'?' primary':'')+'" data-followup="return">◀ Back to Previous Set</button>';
+ if(stack.length>1)h+='<button type="button" class="return-set-btn original'+(where==='results'?' primary':'')+'" data-followup="original">◀ Back to Original Set</button>';
+ return h;
+}
+function followupResultActions(m,bottom=false){
+ if(!m||(!hasReturnSet()&&!m.isSimilar))return '';
+ return '<div class="return-set-results'+(bottom?' bottom':'')+'">'+followupReturnBar(m,'results')+'</div>';
 }
 function resultPracticeActions(m){
  const missed=missedInMatch(m);
@@ -1458,7 +1544,7 @@ function allSetQuestions(m){
 let EXTRA_SIM_LOADING=null;
 function extraNeedsFullBank(){
  const valid=m=>!m||(Array.isArray(m.ids)&&m.ids.every(id=>!!QM[id])&&(!m.returnTo||valid(m.returnTo.match)));
- return !valid(S.current)||DOUBTS.some(d=>d.qid&&!QM[d.qid]);
+ return !valid(S.current)||(S.matchStack||[]).some(entry=>!valid(entry&&entry.match))||DOUBTS.some(d=>d.qid&&!QM[d.qid]);
 }
 function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
@@ -1659,7 +1745,8 @@ function startMatch(mode,subject){
     if(!ids.length)return;
     const modeNow=followupMode(old);
     const child={mode,subject:null,drillTitle:old.drillTitle,why:old.why||'',ids:ids.slice(),idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
-    if(old.returnTo)child.returnTo=old.returnTo;
+    if(old.returnStack||hasReturnSet())child.returnStack=true;
+    if(old.isSimilar||mode==='similar')child.isSimilar=true;
     ids.forEach(id=>{child.perm[id]=followupPermutation(QM[id],old)});
     const previous=SESSION_MODE;SESSION_MODE=modeNow;
     try{applySessionMode(child)}finally{SESSION_MODE=previous}
@@ -2369,7 +2456,7 @@ function sealedStrip(m){
     '<div class="legend small"><span><i class="lg nv"></i>Unvisited '+c.nv+'</span><span><i class="lg uv"></i>Not answered '+c.un+'</span><span><i class="lg an"></i>Answered '+c.ans+'</span><span><i class="lg mk"></i>Marked '+c.mk+'</span><span><i class="lg am"></i>Answered &amp; marked '+c.am+'</span></div></div>';
 }
 function sealedMatch(m){
-  const q=QM[m.ids[m.idx]];if(!q){S.current=null;save();return lobby()}
+  const q=QM[m.ids[m.idx]];if(!q){if(hasReturnSet()){returnFromFollowup(false);return $('#app').innerHTML}S.current=null;save();return lobby()}
   if(!m.picks)m.picks=m.ids.map(()=>null);
   if(!m.visited)m.visited={};
   m.visited[m.idx]=1;
@@ -2377,8 +2464,7 @@ function sealedMatch(m){
   const left=sealedLeft(m);
   const pick=m.picks[m.idx];
   const bmOn=isBookmarked(q.id);
-  let h=stickyTimerBar(m)+'<div class="row sp sealedhead"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ Lobby</button>'+
-    '<span class="mut small">'+(m.grandMock?'Sec '+SEC_NAMES[m.secIdx||0]+' · ':'')+'Q'+(m.idx+1)+'/'+m.ids.length+'</span></div>';
+  let h=stickyTimerBar(m)+'<div class="row sp sealedhead"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ Lobby</button>'+followupReturnBar(m)+'<span class="mut small">'+(m.grandMock?'Sec '+SEC_NAMES[m.secIdx||0]+' · ':'')+'Q'+(m.idx+1)+'/'+m.ids.length+'</span></div>';
   h+=sealedStrip(m);
   if(m.testMode)h+=inSetToggle(m);
   if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">'+(m.testMode?'📝 Test Mode · ':'🔒 ')+esc(m.why)+'</div>';
@@ -2415,7 +2501,7 @@ function reviewMatch(m){
   const q=QM[m.ids[m.idx]];if(!q){m.reviewing=false;return result()}
   const a=m.ans[m.idx];
   const bmOn=isBookmarked(q.id);
-  let h='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="backResults">◀ Results</button><span class="mut small">🔓 '+(m.sealed?'Unsealed review':'Match review')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>';
+  let h='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="backResults">◀ Results</button>'+followupReturnBar(m)+'<span class="mut small">🔓 '+(m.sealed?'Unsealed review':'Match review')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>';
   h+='<div class="qstrip" aria-label="Question navigator">'+m.ids.map((id,i)=>{const x=m.ans[i];return'<button type="button" class="qnum'+(x?(x.ok?' r':' w'):' na')+(i===m.idx?' c':'')+(isBookmarked(id)?' bm':'')+'" data-jump="'+i+'">'+(i+1)+'</button>'}).join('')+'</div>';
   h+='<div class="card"><div><span class="pill">'+esc(q.s)+'</span>'+
     (q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
@@ -3923,11 +4009,11 @@ function match(){
   if(m.timed&&!m.sealed&&!m.done&&timedLeft(m)<=0){timedExpire(m);return result()}
   if(m.done&&m.reviewing)return reviewMatch(m);
   if(m.done)return result();
-  const q=QM[m.ids[m.idx]];if(!q){S.current=null;save();return lobby()}
+  const q=QM[m.ids[m.idx]];if(!q){if(hasReturnSet()){returnFromFollowup(false);return $('#app').innerHTML}S.current=null;save();return lobby()}
   const a=m.ans[m.idx];
   const bmOn=isBookmarked(q.id);
   let h=stickyTimerBar(m)+extraTopbar();
-  h+='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ '+(IS_EXTRA?'Arena Lobby':'Lobby')+'</button><span class="mut small">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>'+inSetToggle(m)+lane(m);
+  h+='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ '+(IS_EXTRA?'Arena Lobby':'Lobby')+'</button>'+followupReturnBar(m)+'<span class="mut small">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>'+inSetToggle(m)+lane(m);
 
   if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">🧠 '+esc(m.why)+'</div>';
   h+='<div class="card"><div><span class="pill">'+esc(q.s)+'</span>'+
@@ -4005,7 +4091,7 @@ function result(){
   const m=S.current,r=m.result;const ach=(r.newAch||[]).map(id=>ACH.find(a=>a[0]===id)).filter(Boolean);
   const rPct=r.n?Math.round(100*r.c/r.n):0;
   const overallPrep=computeObjectivePrep();
-  let h=extraTopbar()+lane(m)+'<div class="card" style="text-align:center"><div class="big '+(r.win?'victory':'defeat')+'">'+(r.mvp?'MVP · VICTORY':r.win?'VICTORY · TOWER DEFEATED':'DEFEAT')+'</div><div class="mut">'+MODES[m.mode].n+' · '+r.c+'/'+r.n+' correct ('+rPct+'% · Tower Victory ≥ '+r.targetWins+'/'+r.n+')</div>'+
+  let h=followupResultActions(m)+extraTopbar()+lane(m)+'<div class="card" style="text-align:center"><div class="big '+(r.win?'victory':'defeat')+'">'+(r.mvp?'MVP · VICTORY':r.win?'VICTORY · TOWER DEFEATED':'DEFEAT')+'</div><div class="mut">'+MODES[m.mode].n+' · '+r.c+'/'+r.n+' correct ('+rPct+'% · Tower Victory ≥ '+r.targetWins+'/'+r.n+')</div>'+
   '<div><span class="rtier '+overallPrep.cls+'">🎯 Overall Prep Level: '+overallPrep.prepPct.toFixed(1)+'% · '+overallPrep.tier+'</span></div>'+
   (r.win&&rPct<72?'<div class="mut small" style="margin-top:4px">Tower cleared (≥50% game rule). A game win alone does not establish AIR 5000 readiness.</div>':'')+
   '<div class="row wrap" style="margin-top:10px"><div class="stat"><b>'+(r.ds>0?'+':'')+r.ds+' ★</b><span class="mut small">'+(r.shield?'Shield saved star':'Stars')+'</span></div><div class="stat"><b>'+(r.dt>=0?'+':'')+r.dt+' 🏆</b><span class="mut small">Trophies</span></div><div class="stat"><b>+'+r.coins+' 🪙</b><span class="mut small">Coins</span></div></div>'+
@@ -4029,7 +4115,7 @@ function result(){
     '<button type="button" class="esbtn" data-gact="send-doubts">💬 Send doubts only</button>'+
     '<div id="endcopybox" hidden><p class="small" style="margin:4px 0"><b>Your results &amp; doubts text:</b> long-press inside, Select All, Copy.</p><textarea id="endcopytext" readonly aria-label="All results and doubts"></textarea></div></div>';
 
-  if(m.returnTo)h+='<button type="button" class="btn alt" data-followup="return">◀ Return to Previous '+(m.returnTo.match&&m.returnTo.match.done?(m.returnTo.match.reviewing?'Question':'Results'):'Set')+'</button>';
+  h+=followupResultActions(m,true);
   h+='<button type="button" class="btn" id="again">⚔️ Play again ('+MODES[m.mode].n+')</button>'+
      '<button type="button" class="btn alt" id="tolobby">◀ Back to Arena Lobby</button><div class="end-spacer"></div>';
   return h;
@@ -4846,6 +4932,19 @@ document.addEventListener('toggle',e=>{
  if(e.target&&e.target.id==='allSetQuestions')ALLSET_OPEN_FOR=e.target.open&&S.current?prepMatchId(S.current):null;
 },true);
 function render(){
+  if(S&&!S.current&&Array.isArray(S.matchStack)&&S.matchStack.length){
+    // Recover a saved parent if the active drill could not be restored.
+    while(S.matchStack.length){
+      const saved=S.matchStack.pop();
+      const parent=repairReturnMatch(saved);
+      if(parent){
+        parent.returnStack=S.matchStack.length>0;
+        S.current=parent;S.tab='match';
+        break;
+      }
+    }
+  }
+  syncMatchStack();
   const t=S.tab||'lobby';
   if(TIMED_ADVANCE){
     const p=TIMED_ADVANCE;
@@ -4858,7 +4957,7 @@ function render(){
   const keyDraft=savedKey?savedKey.value:INLINE_KEY_DRAFT;
   const keyFocused=!!savedKey&&document.activeElement===savedKey;
   const content=v();
-  $('#app').innerHTML=(S.tab==='match'&&S.current&&S.current.returnTo?followupReturnBar(S.current):'')+content;
+  $('#app').innerHTML=(S.tab==='lobby'&&S.current&&hasReturnSet()?'<div class="return-set-results">'+followupReturnBar(S.current,'results')+'</div>':'')+content;
   const newKey=document.getElementById('inlineLiveKey');
   if(newKey){newKey.value=keyDraft||'';if(keyFocused)newKey.focus({preventScroll:true})}
   if(doubtFocus&&S.current===doubtFocus.match){
@@ -4891,7 +4990,8 @@ document.addEventListener('click',e=>{
     S.tab=el.dataset.tab;save();render();window.scrollTo(0,0);return;
   }
   if(el.dataset.similar){startSimilar(el.dataset.similar);return}
-  if(el.dataset.followup==='return'){returnFromFollowup();return}
+  if(el.dataset.followup==='return'){returnFromFollowup(false);return}
+  if(el.dataset.followup==='original'){returnFromFollowup(true);return}
   if(el.id==='retryIncorrect'){retryIncorrect();return}
   if(el.id==='freshAngleDrill'){startFreshAngleDrill();return}
   if(el.dataset.smode){setSessionMode(el.dataset.smode);return}
@@ -5188,7 +5288,7 @@ if(BANK_URL){
   (async()=>{
     if(IS_EXTRA){
       const check=m=>!!m&&((m.ids||[]).some(id=>!QM[id])||(m.returnTo&&check(m.returnTo.match)));
-      if(check(S.current))await loadExtraSimilarBank();
+      if(check(S.current)||(S.matchStack||[]).some(entry=>entry&&check(entry.match)))await loadExtraSimilarBank();
     }
     await boot();
     if(IS_EXTRA){
