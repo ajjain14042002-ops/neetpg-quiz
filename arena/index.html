@@ -143,6 +143,8 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 #gbar.sealedlive .gbtns{display:none!important}
 
 .debrief{border-color:var(--gold)}
+.negb{font-weight:700}
+.negloss .stat b{font-size:1.15rem}
 .dbsec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0e1530;border:1px solid var(--line)}
 .dbsec.ok{border-color:#2f8f6a}.dbsec.mid{border-color:#8f7a2f}.dbsec.bad{border-color:#a8455d}
 .dbsec h4{margin:0 0 6px;font-size:.98rem}
@@ -677,7 +679,7 @@ function customPool(cf){
   else if(cf.pool==='missed')pool=pool.filter(isWrongNow);
   else if(cf.pool==='bookmarked')pool=pool.filter(q=>isBookmarked(q.id));
   else if(cf.pool==='due'){const now=Date.now();pool=pool.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now})}
-  else if(cf.pool==='image')pool=pool.filter(q=>!!q.img);
+  else if(cf.pool==='image')pool=pool.filter(isLocalImageQ);
   else if(cf.pool==='overlap')pool=pool.filter(q=>!!(q.overlap||q.triple));
   return pool;
 }
@@ -696,7 +698,10 @@ const MODES={
   sealed:{n:'NBEMS Sealed Section',ic:'🔒',d:'Timed sealed section · no feedback until unsealed'},
   confusion:{n:'Confusion-Pair Rapid Fire',ic:'🔀',d:'5 lookalike pairs × 2 back-to-back'},
   vault:{n:'Volatile Vault Blitz',ic:'⚡',d:'High-yield volatile questions'},
-  errdrill:{n:'Error Drill',ic:'🧭',d:'Drill questions by classified error cause'}
+  errdrill:{n:'Error Drill',ic:'🧭',d:'Drill questions by classified error cause'},
+  postcall:{n:'Post-Call Catch-Up',ic:'🌙',d:'10 Qs · ~10 min · negative-marking misses, overdue high-yield repeats & concise stems'},
+  negdrill:{n:'Negative-Marking Trap Drill',ic:'🎯',d:'Questions where a Sure / 50-50 answer cost you −1'},
+  spotter:{n:'Image / Visual Spotter Blitz',ic:'🖼️',d:'10 Qs with real clinical, radiology, pathology & forensic images'}
 };
 
 let CONF_PENDING=null;
@@ -788,6 +793,9 @@ function startMatch(mode,subject){
   }
   if(mode==='sealed'){startSealed(subject?+subject:SEALED_LEN);return}
   if(mode==='vault'){startVaultBlitz(subject?+subject:10);return}
+  if(mode==='postcall'){startPostCall();return}
+  if(mode==='negdrill'){startNegDrill();return}
+  if(mode==='spotter'){startSpotter();return}
   if(mode==='errdrill'){const t=Object.keys(ERR_LABEL).find(k=>ERR_LABEL[k]===subject)||subject;startErrDrill(t);return}
   if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new one?'))return}
   let smartWhy='';let ids=[];CONF_PENDING=null;if(mode==='smart'){const pl=smartBattlePlan(10);ids=preferRotated(pl.ids);smartWhy=pl.why}else{ids=buildMatch(mode,subject)}
@@ -1011,11 +1019,12 @@ function debriefCard(m){
   if(misses.length)h+='<p class="small"><b>Error pattern:</b> '+(tagged?ERR_TYPES.filter(x=>eb[x[0]]>0).map(x=>x[1]+' ×'+eb[x[0]]).join(', ')+(topErr&&eb[topErr[0]]>0?' — mostly <b class="gold">'+topErr[1]+'</b>':'')+(eb.untagged?' · '+eb.untagged+' untagged':''):'not tagged yet — tap a cause (Concept Gap / Memory Slip / 50-50 Trap / Silly) on each missed question in review')+'</p>';
   h+='</div>';
 
+  h+=negLossBlock(m);
   h+='<div class="dbsec bad"><h4>🛠️ Incorrect Options &amp; Crisp Corrections'+(misses.length?' ('+misses.length+')':'')+'</h4>';
   if(!misses.length)h+='<p class="small">No missed questions in this set. 🎯</p>';
   misses.forEach(ms=>{
     const q=ms.q,a=ms.a;const et=errTagOf(q.id);
-    h+='<div class="dbcard"><div class="row sp wrap"><b class="small">Q'+(ms.i+1)+' · '+esc(q.s)+'</b>'+(et?'<span class="pill w">'+ERR_LABEL[et]+'</span>':'')+(a?'':'<span class="pill y">Not attempted</span>')+'</div>'+
+    h+='<div class="dbcard"><div class="row sp wrap"><b class="small">Q'+(ms.i+1)+' · '+esc(q.s)+'</b><span>'+negBadge(m,ms.i,a)+(et?'<span class="pill w">'+ERR_LABEL[et]+'</span>':'')+(a?'':'<span class="pill y">Not attempted</span>')+'</span></div>'+
       '<div class="small mut dbtopic">'+esc(cleanText(q.t||q.q).slice(0,140))+'</div>'+
       '<div class="dbpick"><span class="dblbl bad-t">You picked:</span> '+(a?esc(dispLetter(m,q,a.c)+'. '+cleanText(q.o[a.c])):'<i>nothing — left unattempted</i>')+'</div>'+
       '<div class="dbcorr"><span class="dblbl ok-t">Correct answer:</span> '+esc(dispLetter(m,q,q.a)+'. '+cleanText(q.o[q.a]))+'</div>'+
@@ -1500,6 +1509,131 @@ function startErrDrill(tag){
   S.tab='match';save();render();window.scrollTo(0,0);
 }
 
+
+// ---------- Gemini audit fixes: Post-Call Catch-Up, Negative-Marking priority, Image Spotter ----------
+function isLocalImageQ(q){
+  const k=q&&q.img;if(!k||typeof k!=='string')return false;
+  if(k.startsWith('img/')||k.startsWith('../img/'))return true;
+  return !!IMGS[k];
+}
+function localImagePool(){return allBank().filter(isLocalImageQ)}
+function lastConfOf(id){const m=S.mastery&&S.mastery[id];return m&&m.lastConf?m.lastConf:null}
+function isMissedNow(id){const sn=S.seen[id];if(sn&&sn.n)return sn.last==='w';const m=S.mastery&&S.mastery[id];return !!(m&&m.status==='missed')}
+// Questions where a confident (Sure) or 50-50 answer was wrong: each cost -1 and were not wild guesses.
+function negTrapPool(){
+  return allBank().filter(q=>{
+    if(!isMissedNow(q.id))return false;
+    const lc=lastConfOf(q.id);const m=S.mastery&&S.mastery[q.id];
+    return lc==='sure'||lc==='fifty'||!!(m&&m.overconfMiss>0)||errTagOf(q.id)==='fifty';
+  });
+}
+function negTrapScore(q){
+  let w=1;const lc=lastConfOf(q.id);const m=S.mastery&&S.mastery[q.id];
+  if(lc==='sure'||(m&&m.overconfMiss>0))w+=4;else if(lc==='fifty')w+=3;
+  if(errTagOf(q.id)==='fifty')w+=1.5;
+  w+=Math.min(4,missCount(q.id));
+  if(q.k!=='I'&&q.k!=='C')w+=1; // NEET PG priority
+  return w;
+}
+function startNegDrill(){
+  const pool=negTrapPool();
+  if(!pool.length){toast('No Sure / 50-50 negative-marking misses recorded yet — mark confidence on questions to track them');return}
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start this drill?'))return}
+  let ids=wpick(pool,negTrapScore,Math.min(10,pool.length)).map(q=>q.id);
+  ids=preferRotated(ids);
+  S.current={mode:'negdrill',subject:null,why:'Negative-marking traps · '+ids.length+' Sure / 50-50 misses that cost −1',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+  ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  S.tab='match';save();render();window.scrollTo(0,0);
+}
+function startSpotter(){
+  const pool=localImagePool();
+  if(!pool.length){toast('No image questions available');return}
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start the Image Spotter Blitz?'))return}
+  const wf=q=>{let w=baseW(q);if(isWrongNow(q))w+=2;if(q.k!=='I'&&q.k!=='C')w+=0.5;return w};
+  let ids=wpick(pool,wf,Math.min(10,pool.length)).map(q=>q.id);
+  S.current={mode:'spotter',subject:null,why:'Image / Visual Spotter Blitz · '+ids.length+' real-image questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+  ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  S.tab='match';save();render();window.scrollTo(0,0);
+}
+function stemLen(q){return String(q.q||'').length}
+function postCallPlan(n){
+  n=n||10;const picked=[];const taken=new Set();const tags={};
+  const add=(list,k,limit)=>{
+    for(const q of list){if(picked.length>=n||limit<=0)break;if(taken.has(q.id))continue;taken.add(q.id);picked.push(q);tags[q.id]=k;limit--}
+  };
+  const concise=(a,b)=>stemLen(a)-stemLen(b);
+  // (a) highest negative-marking-loss misses: Sure / 50-50 misses
+  const neg=negTrapPool().slice().sort((a,b)=>negTrapScore(b)-negTrapScore(a)||concise(a,b));
+  add(neg,'neg',5);
+  // (b) overdue high-yield NEET PG repeats / Volatile Vault items
+  const now=Date.now();
+  let vaultIds=new Set();try{vaultIds=new Set(vaultPool().list.map(q=>q.id))}catch(e){}
+  const overdue=allBank().filter(q=>{
+    if(taken.has(q.id))return false;
+    const m=getMastery(q.id);
+    const due=m.nextDueAt>0&&m.nextDueAt<=now&&(m.status==='learning'||m.status==='review'||m.status==='missed');
+    return due||vaultIds.has(q.id)||(isWrongNow(q)&&missCount(q.id)>=1);
+  }).sort((a,b)=>{
+    const pa=(a.k==='I'||a.k==='C'?0:2)+(vaultIds.has(a.id)?1:0)+Math.min(3,missCount(a.id));
+    const pb=(b.k==='I'||b.k==='C'?0:2)+(vaultIds.has(b.id)?1:0)+Math.min(3,missCount(b.id));
+    return pb-pa||concise(a,b);
+  });
+  add(overdue,'due',Math.max(0,n-picked.length-2));
+  // (c) concise high-yield NEET PG stems (no exhausting long vignettes) to fill up to 10
+  const filler=DATA.Q.filter(q=>!taken.has(q.id)&&stemLen(q)<=320).sort((a,b)=>{
+    const wa=(unseen(a)?2:0)+(a.h?1:0);const wb=(unseen(b)?2:0)+(b.h?1:0);
+    return wb-wa||concise(a,b);
+  });
+  add(filler,'short',n-picked.length);
+  if(picked.length<n)add(allBank().filter(q=>!taken.has(q.id)).sort(concise),'short',n-picked.length);
+  return{ids:picked.map(q=>q.id),tags};
+}
+function startPostCall(){
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start the Post-Call Catch-Up?'))return}
+  const pl=postCallPlan(10);
+  if(!pl.ids.length){toast('No questions available');return}
+  const c=Object.values(pl.tags);
+  const why='Post-Call Catch-Up · '+c.filter(x=>x==='neg').length+' negative-marking misses · '+c.filter(x=>x==='due').length+' overdue / vault · '+c.filter(x=>x==='short').length+' concise high-yield';
+  S.current={mode:'postcall',subject:null,why,ids:pl.ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{},pcTags:pl.tags};
+  pl.ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  S.tab='match';save();render();window.scrollTo(0,0);
+}
+function negLossSummary(m){
+  const out={wrong:0,sure:0,fifty:0,guess:0,none:0};
+  m.ids.forEach((id,i)=>{const a=m.ans[i];if(!a||a.ok)return;out.wrong++;const lv=(m.conf&&m.conf[i])||'none';out[lv]++});
+  return out;
+}
+function negBadge(m,i,a){
+  if(!a)return'<span class="pill y">Skipped · 0</span>';
+  if(a.ok)return'';
+  const lv=m.conf&&m.conf[i];
+  if(lv==='sure')return'<span class="pill w negb">Sure Miss −1</span>';
+  if(lv==='fifty')return'<span class="pill w negb">50-50 Miss −1</span>';
+  if(lv==='guess')return'<span class="pill w negb">Guess Miss −1</span>';
+  return'<span class="pill w negb">Miss −1 · confidence not marked</span>';
+}
+function negLossBlock(m){
+  const x=negLossSummary(m);const traps=negTrapPool().length;
+  let h='<div class="dbsec bad negloss"><h4>🔻 Marks Lost to Negative Marking</h4>';
+  h+='<div class="row wrap"><div class="stat"><b class="bad-t">−'+x.wrong+'</b><span class="mut small">'+x.wrong+' wrong × −1</span></div>'+
+     '<div class="stat"><b class="bad-t">−'+(x.sure+x.fifty)+'</b><span class="mut small">Sure / 50-50 misses (costly traps)</span></div>'+
+     '<div class="stat"><b>−'+x.guess+'</b><span class="mut small">Wild-guess misses</span></div></div>';
+  h+='<div style="margin-top:6px">'+(x.sure?'<span class="pill w">Sure Miss −1 ×'+x.sure+'</span>':'')+(x.fifty?'<span class="pill w">50-50 Miss −1 ×'+x.fifty+'</span>':'')+(x.guess?'<span class="pill w">Guess Miss −1 ×'+x.guess+'</span>':'')+(x.none?'<span class="pill">Unmarked miss −1 ×'+x.none+'</span>':'')+'</div>';
+  if(x.guess)h+='<p class="small" style="margin-top:6px"><b>'+x.guess+' net mark'+(x.guess===1?'':'s')+' left on the table:</b> skipping your '+x.guess+' wrong Wild Guess'+(x.guess===1?'':'es')+' would have scored 0 instead of −1 each.</p>';
+  else h+='<p class="small" style="margin-top:6px">No wrong Wild Guesses this set — no marks lost to blind guessing.</p>';
+  if(x.sure+x.fifty)h+='<p class="small">Sure / 50-50 misses cost <b class="bad-t">−'+(x.sure+x.fifty)+'</b>: these are the highest-priority negative-marking traps to fix.</p>';
+  if(x.none&&!x.sure&&!x.fifty&&!x.guess)h+='<p class="mut small">Tip: tap Sure / 50-50 / Guess before answering to see which misses were costly traps vs wild guesses.</p>';
+  h+='<button type="button" class="btn cy" data-negdrill="1" style="text-align:center;margin-top:6px"'+(traps||x.sure+x.fifty?'':' disabled')+'>🎯 Drill Negative-Marking Traps<span class="sub">'+traps+' Sure / 50-50 miss'+(traps===1?'':'es')+' in your history · rotated on retest</span></button></div>';
+  return h;
+}
+function negTrapCard(){
+  const pool=negTrapPool();
+  const sure=pool.filter(q=>lastConfOf(q.id)==='sure'||((S.mastery&&S.mastery[q.id]||{}).overconfMiss>0)).length;
+  return'<div class="card"><h3>🔻 Negative-Marking Loss Priority</h3><p class="mut small">Ranks review by −1 penalties: Sure and 50-50 misses cost marks you expected to win; wild guesses are best skipped on exam day.</p>'+
+    '<div class="row wrap"><div class="stat"><b>'+pool.length+'</b><span class="mut small">Open Sure / 50-50 miss traps</span></div><div class="stat"><b class="bad-t">'+sure+'</b><span class="mut small">Overconfident Sure misses</span></div></div>'+
+    '<button type="button" class="btn cy" data-negdrill="1" style="text-align:center;margin-top:8px"'+(pool.length?'':' disabled')+'>🎯 Drill Negative-Marking Traps<span class="sub">Prioritises questions where you incurred a −1 penalty on a Sure or 50-50 answer</span></button></div>';
+}
+
 // ---------- Analysis cards ----------
 function errorDiagnosisCard(){
   const cnt={concept:0,memory:0,fifty:0,silly:0};let tot=0;
@@ -1627,9 +1761,12 @@ function lobby(){
   if(cur){h+='<button class="btn" id="resume">▶ Resume match<span class="sub">'+MODES[S.current.mode].n+(S.current.subject&&S.current.mode!=='sealed'&&S.current.mode!=='vault'?' · '+esc(S.current.subject):'')+(S.current.sealed&&!S.current.unsealed?' · ⏱ '+fmtClock(sealedLeft(S.current))+' left':'')+' · question '+(S.current.idx+1)+' of '+S.current.ids.length+'</span></button>'}
 
   const revCount=revengePool().length;
+  const imgN=localImagePool().length;
   const spPreview=smartBattlePlan(10).why;
   h+='<div class="card"><h3>⚔️ Arena Modes</h3>'+
     '<button class="btn" data-mode="smart" style="background:linear-gradient(135deg,#ffd978,#ff9f43)">🧠 Adaptive Smart Battle (10 Qs)<span class="sub">'+esc(spPreview)+'</span></button>'+
+    '<button class="btn alt" data-mode="postcall" id="postCallBtn" style="text-align:center;border-color:#7aa2ff">🌙 Post-Call Catch-Up (10 Qs · ~10 min)<span class="sub">Low-energy after duty: Sure / 50-50 negative-marking misses → overdue high-yield repeats &amp; Volatile Vault → concise stems</span></button>'+
+    '<button class="btn alt" data-mode="spotter" id="spotterBtn" style="text-align:center">🖼️ Image / Visual Spotter Blitz (10 Qs)<span class="sub">'+imgN+' verified real clinical, radiology, pathology &amp; forensic image questions</span></button>'+
     '<button class="btn alt" data-mode="ranked">⚔️ Ranked Battle (10 Qs)<span class="sub">'+DATA.Q.length+' NEET PG Qs · 5 right = Enemy Tower Defeated!</span></button>'+
     '<button class="btn alt" data-mode="revenge">🗡️ Revenge Mode ('+revCount+' misses)<span class="sub">50/50 mix of older + recent misses from your full history</span></button>'+
     '<button class="btn cy" data-mode="focus">🎯 Subject Focus — Auto-Focus Weakest<span class="sub">Targets your highest-priority subjects across all '+DATA.Q.length+' Qs</span></button>'+
@@ -1666,13 +1803,14 @@ function lobby(){
       '<option value="due"'+(CF.pool==='due'?' selected':'')+'>Due for Spaced Review ('+dueReviewPool().length+')</option>'+
       '<option value="missed"'+(CF.pool==='missed'?' selected':'')+'>Missed (Revenge)</option>'+
       '<option value="bookmarked"'+(CF.pool==='bookmarked'?' selected':'')+'>Bookmarked (★ '+Object.keys(S.bookmarks).length+')</option>'+
-      '<option value="image"'+(CF.pool==='image'?' selected':'')+'>Image-Based Only</option>'+
+      '<option value="image"'+(CF.pool==='image'?' selected':'')+'>🖼️ Image / Visual Spotter (real images)</option>'+
       '<option value="overlap"'+(CF.pool==='overlap'?' selected':'')+'>3-Exam Overlap (NEET PG + INI-CET + UPSC CMS)</option>'+
     '</select></div>'+
     '<div><label class="flabel" for="cfLen">Length</label><select id="cfLen">'+
       [10,20,30,50].map(n=>'<option value="'+n+'"'+(+CF.len===n?' selected':'')+'>'+n+' Questions</option>').join('')+
     '</select></div></div>'+
-    '<button class="btn" data-mode="custom" id="startCustom" '+(cCount<1?'disabled':'')+'>⚔️ Start Custom Battle ('+Math.min(cCount,+CF.len||10)+' Qs)<span class="sub">'+cCount+' matching questions available · 50% right = Victory</span></button></div>';
+    '<button class="btn" data-mode="custom" id="startCustom" '+(cCount<1?'disabled':'')+'>⚔️ Start Custom Battle ('+Math.min(cCount,+CF.len||10)+' Qs)<span class="sub">'+cCount+' matching questions available · 50% right = Victory</span></button>'+
+    '<button type="button" class="btn alt" id="spotterToggle" aria-pressed="'+(CF.pool==='image'?'true':'false')+'" style="text-align:center'+(CF.pool==='image'?';border-color:var(--gold)':'')+'">'+(CF.pool==='image'?'🖼️ Image / Visual Spotter filter: ON':'🖼️ Image / Visual Spotter Blitz filter')+'<span class="sub">'+imgN+' verified real-image questions across the bank · tap to '+(CF.pool==='image'?'clear':'show only image spotters')+'</span></button></div>';
 
   // Pre-built 10-Question Sets Shelf
   if(DATA.SETS&&DATA.SETS.length){
@@ -1752,8 +1890,19 @@ function match(){
   return h;
 }
 
+// Gemini audit: templated twist maps ("Expect a ... vignette ...", "AIIMS frequently rotates this ...",
+// "UPSC CMS tests this as ...") are generic placeholders, often cut mid-word. Show the twist map only when substantive.
+const GENERIC_TWIST=/^(Expect an? |AIIMS frequently rotates this|UPSC CMS tests this|If asked in )/;
+function twistIsSubstantive(tw){
+  if(!tw||typeof tw!=='object')return false;
+  const vals=['neet','ini','cms'].map(k=>String(tw[k]||'').trim());
+  if(!vals.some(Boolean))return false;
+  if(vals.filter(v=>GENERIC_TWIST.test(v)).length>=2)return false;
+  return Math.max.apply(null,vals.map(v=>v.length))>=25;
+}
 function renderTwists(q){
   const tw=q.twists;
+  if(tw&&(tw.neet||tw.ini||tw.cms)&&!twistIsSubstantive(tw))return'';
   if(tw&&(tw.neet||tw.ini||tw.cms)){
     return'<div class="twistbox"><h4>🔀 Cross-Exam Twist Map</h4>'+
       (tw.neet?'<div class="twitem"><span class="twtag neet">NEET PG</span>'+esc(tw.neet)+'</div>':'')+
@@ -1761,7 +1910,7 @@ function renderTwists(q){
       (tw.cms?'<div class="twitem"><span class="twtag cms">UPSC CMS</span>'+esc(tw.cms)+'</div>':'')+
       '</div>';
   }
-  if(q.eh&&/twist map/i.test(q.eh))return'';
+  return''; // no substantive twist map -> no generic placeholder box
   const topic=q.t||q.s;
   const neetA=q.k==='U'?'Direct clinical vignette / image-based PYQ angle on '+topic+'.':'If asked in NEET PG: expect a 2-step clinical vignette or image-based spotter testing '+topic+'.';
   const iniA=q.k==='I'?'AIIMS/INI-CET assertion-reason or mechanism-level angle on '+topic+'.':'If asked in INI-CET: expect "All EXCEPT", multi-statement true/false, or exact receptor/pathway mechanism on '+topic+'.';
@@ -1890,6 +2039,7 @@ function stats(){
   }
   h+=errorDiagnosisCard();
   h+=confidenceCard();
+  h+=negTrapCard();
   h+=backupCard(false);
   h+='<div class="card"><button type="button" class="btn red" id="reset" style="text-align:center">Reset local progress</button></div>';
   return h;
@@ -1929,6 +2079,7 @@ document.addEventListener('click',e=>{
   if(el.dataset.sealed){startSealed(+el.dataset.sealed);return}
   if(el.dataset.vaultblitz){startVaultBlitz(+el.dataset.vaultblitz);return}
   if(el.dataset.errdrill){startErrDrill(el.dataset.errdrill);return}
+  if(el.dataset.negdrill){startNegDrill();return}
   if(el.dataset.review!=null){const m=S.current;if(m&&m.done){m.reviewing=true;m.idx=+el.dataset.review;S.tab='match';save();render();window.scrollTo(0,0)}return}
   if(el.dataset.jump!=null){jumpQ(+el.dataset.jump);return}
   if(el.dataset.bm){toggleBookmark(el.dataset.bm);return}
@@ -1941,6 +2092,7 @@ document.addEventListener('click',e=>{
     case'unsealBtn':unsealSection(false);break;
     case'reviewSection':{const m=S.current;if(m){m.reviewing=true;m.idx=0;save();render();window.scrollTo(0,0)}break}
     case'backResults':{const m=S.current;if(m){m.reviewing=false;save();render();window.scrollTo(0,0)}break}
+    case'spotterToggle':CF.pool=(CF.pool==='image'?'all':'image');if(CF.pool==='image'){CF.subject='__all__';CF.exam='all'}saveCustom();render();break;
     case'openVault':S.tab='vault';save();render();window.scrollTo(0,0);break;
     case'prevBtn':prevQ();break;
     case'back':case'tolobby':goLobby();break;
@@ -2169,10 +2321,10 @@ function boot(){
   });
 }
 if(BANK_URL){
-  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226chatgptfix').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
+  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226geminifix').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
-      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226chatgptfix').then(r=>r.ok?r.json():null).catch(()=>null)));
+      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226geminifix').then(r=>r.ok?r.json():null).catch(()=>null)));
       extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
     }
     indexBank();seedSeen();initMastery();boot();
