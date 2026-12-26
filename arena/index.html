@@ -377,8 +377,9 @@ const ArenaStorage=(function(){
           restored=true;
         }else if(k===KEY){
           const lsObj=safeParse(lsRaw,null,k);
-          const lsScore=(lsObj?((lsObj.matches||0)*10+Object.keys(lsObj.seen||{}).length):0);
-          const idbScore=((rec.v.matches||0)*10+Object.keys(rec.v.seen||{}).length);
+          const realSeen=o=>Object.values((o&&o.seen)||{}).filter(v=>v&&!v.seed).length;
+          const lsScore=(lsObj?((lsObj.matches||0)*10+realSeen(lsObj)):0);
+          const idbScore=((rec.v.matches||0)*10+realSeen(rec.v));
           if(!lsObj||(lsScore===0&&idbScore>0)){
             try{localStorage.setItem(k,JSON.stringify(rec.v))}catch(e){}
             restored=true;
@@ -396,10 +397,10 @@ const ArenaStorage=(function(){
 })();
 
 const NEET_WEIGHTS={
-  'General Medicine':28,'General Surgery':25,'OBG':22,'PSM/Community Medicine':18,
-  'Pathology':16,'Pharmacology':15,'Microbiology':12,'Paediatrics':12,
-  'Anatomy':10,'Physiology':10,'Biochemistry':8,'Ophthalmology':7,
-  'ENT':6,'Orthopaedics':5,'FMT':5,'Dermatology':4,'Psychiatry':4,'Radiology':4,'Anaesthesia':3
+  'General Medicine':26,'General Surgery':23,'OBG':20,'PSM/Community Medicine':17,
+  'Pathology':15,'Pharmacology':14,'Microbiology':11,'Paediatrics':11,
+  'Anatomy':10,'Physiology':9,'Biochemistry':8,'Ophthalmology':6,
+  'ENT':6,'Orthopaedics':5,'FMT':5,'Dermatology':4,'Psychiatry':4,'Radiology':3,'Anaesthesia':3
 };
 function readinessTier(pct){
   if(pct>=72)return{label:'AIR 5000 Zone (≥72%)',short:'AIR 5000 Zone',cls:'rt-zone',note:'Exam-ready accuracy band for AIR 5000 (~580–600+/800).'};
@@ -482,13 +483,17 @@ let S=loadState();
 function seedSeen(){
   (DATA.Q||[]).forEach(q=>{if(q.fa&&q.fa!=='u'&&!S.seen[q.id])S.seen[q.id]={n:1,r:q.fa==='r'?1:0,last:q.fa,seed:1}});
 }
-seedSeen();
 
 // ---------- Adaptive Spaced-Repetition & Mastery Engine (never permanently retired) ----------
 const SR_INTERVALS=[1,3,7,21,60];
 const DAY_MS=86400000;
 function initMastery(){
-  if(!S.mastery)S.mastery={};
+  if(!S.mastery||typeof S.mastery!=='object')S.mastery={};
+  // Prune any legacy empty 'unseen' placeholders to keep localStorage fast & tiny (~40 KB)
+  Object.keys(S.mastery).forEach(id=>{
+    const m=S.mastery[id];
+    if(!m||(m.status==='unseen'&&!(m.attempts>0)))delete S.mastery[id];
+  });
   const now=Date.now();
   const all=DATA.Q.concat(DATA.BYQ,DATA.INI,DATA.C);
   all.forEach(q=>{
@@ -499,8 +504,6 @@ function initMastery(){
       S.mastery[q.id]={status:'missed',streak:0,intervalDays:1,nextDueAt:now-ageDays*DAY_MS,attempts:prev?prev.n:1,correctCount:prev?prev.r:0,lastSeenAt:now-ageDays*DAY_MS};
     }else if(q.fa==='r'||(prev&&prev.last==='r')){
       S.mastery[q.id]={status:'review',streak:1,intervalDays:3,nextDueAt:now+3*DAY_MS,attempts:prev?prev.n:1,correctCount:prev?prev.r:1,lastSeenAt:now-DAY_MS};
-    }else{
-      S.mastery[q.id]={status:'unseen',streak:0,intervalDays:0,nextDueAt:0,attempts:0,correctCount:0,lastSeenAt:0};
     }
   });
 }
@@ -558,7 +561,7 @@ function dueReviewPool(){
   const now=Date.now();
   return DATA.Q.concat(DATA.BYQ,DATA.INI,DATA.C).filter(q=>{
     const m=getMastery(q.id);
-    return (m.status==='learning'||m.status==='review'||(m.status==='missed'&&m.overconfMiss>0))&&m.nextDueAt>0&&m.nextDueAt<=now;
+    return (m.status==='learning'||m.status==='review'||m.status==='missed')&&m.nextDueAt>0&&m.nextDueAt<=now;
   });
 }
 function subjectImpactMap(){
@@ -613,7 +616,7 @@ function smartBattlePlan(n){
   const targetNpg=Math.max(1,Math.round(N*rNpg));
   let cNpg=0, cDue=0, cConcept=0;
   // 1. Overdue spaced-rep & overconfident Sure misses first
-  const overdue=npg.filter(q=>{const m=getMastery(q.id);return ((m.status==='learning'||m.status==='review')||(m.status==='missed'&&m.overconfMiss>0))&&m.nextDueAt>0&&m.nextDueAt<=now&&notRecent(q)}).sort((a,b)=>{
+  const overdue=npg.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review'||m.status==='missed')&&m.nextDueAt>0&&m.nextDueAt<=now&&notRecent(q)}).sort((a,b)=>{
     const ma=getMastery(a.id),mb=getMastery(b.id);
     return (mb.overconfMiss||0)-(ma.overconfMiss||0)||(ma.nextDueAt-mb.nextDueAt);
   });
@@ -752,7 +755,7 @@ function buildMatch(mode,subject,customLen){
   }
   if(mode==='confusion'){const cp=confusionPlan();ids=cp.ids;CONF_PENDING=cp;return ids}
   if(mode!=='extra')ids.sort(()=>Math.random()-.5);
-  ids=preferRotated(ids);
+  if(mode==='smart'||mode==='ranked'||mode==='sealed')ids=preferRotated(ids);
   return ids;
 }
 
@@ -830,7 +833,7 @@ function answer(i){
   recordConf(m,m.idx,ok);
   save();render();
 }
-function nextQ(){const m=S.current;if(!m)return;if(m.sealed&&!m.unsealed){sealedGo(m.idx+1);return}if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else if(m.done&&m.reviewing){m.reviewing=false;save();render();window.scrollTo(0,0)}else finish()}
+function nextQ(){const m=S.current;if(!m)return;if(m.sealed&&!m.unsealed){sealedGo(m.idx+1);return}if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else if(m.done&&m.reviewing){m.reviewing=false;save();render();window.scrollTo(0,0)}else{const unatt=m.ids.filter((_,i)=>!m.ans[i]).length;if(unatt>0&&!m.sealed&&!confirm(unatt+' question'+(unatt===1?' is':'s are')+' still unattempted. Finish match anyway?'))return;finish()}}
 function prevQ(){const m=S.current;if(!m)return;const lo=(m.sealed&&!m.unsealed&&m.grandMock)?(m.secIdx||0)*(m.secSize||40):0;if(m.idx<=lo)return;m.idx--;if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[m.idx]=1}save();render();window.scrollTo(0,0)}
 function jumpQ(i){const m=S.current;if(!m||i<0||i>=m.ids.length)return;if(m.sealed&&!m.unsealed){sealedGo(i);return}m.idx=i;save();render();window.scrollTo(0,0)}
 function toggleBookmark(id){if(!id)return;if(S.bookmarks[id])delete S.bookmarks[id];else S.bookmarks[id]=1;save();render()}
@@ -906,6 +909,20 @@ function setConf(level){
   if(!sealedLive&&a){
     if(m.confRec&&m.confRec[i]&&prev){confAdjust(prev,!!a.ok,-1);delete m.confRec[i]}
     if(next)recordConf(m,i,!!a.ok);
+    const qid=m.ids[i];
+    if(qid&&S.mastery&&S.mastery[qid]){
+      const mm=S.mastery[qid];
+      const ts=mm.lastSeenAt||Date.now();
+      mm.lastConf=next||null;
+      if(!a.ok){
+        if(prev==='sure'&&next!=='sure'){mm.overconfMiss=Math.max(0,(mm.overconfMiss||0)-1);mm.nextDueAt=ts+DAY_MS}
+        else if(prev!=='sure'&&next==='sure'){mm.overconfMiss=(mm.overconfMiss||0)+1;mm.nextDueAt=ts+0.5*DAY_MS}
+      }else{
+        const st=Math.max(1,mm.streak||1);
+        const iv=(next==='fifty'||next==='guess')?2:(next==='sure'?SURE_INTERVALS[Math.min(st-1,SURE_INTERVALS.length-1)]:SR_INTERVALS[Math.min(st-1,SR_INTERVALS.length-1)]);
+        mm.intervalDays=iv;mm.nextDueAt=ts+iv*DAY_MS;
+      }
+    }
     lsSet(CONF_KEY,CONF);
   }
   save();render();
@@ -1072,28 +1089,43 @@ function sealedBounds(m){
 function grandMockPlan(){
   const now=Date.now();
   const npg=DATA.Q||[],byq=DATA.BYQ||[],bridge=(DATA.INI||[]).concat(DATA.C||[]);
-  const all=npg.concat(byq,bridge);
   const recentSet=new Set(S.recent||[]);
-  const isDue=q=>{const mm=getMastery(q.id);return (mm.status==='learning'||mm.status==='review')&&mm.nextDueAt>0&&mm.nextDueAt<=now};
-  const wf=q=>{let w=baseW(q);if(unseen(q))w+=2.8;if(isDue(q))w+=2.5;if(q.k==='U')w+=1.4;if(q.k==='B')w+=0.8;if(recentSet.has(q.id))w*=0.25;return w};
+  const isDue=q=>{const mm=getMastery(q.id);return (mm.status==='learning'||mm.status==='review'||mm.status==='missed')&&mm.nextDueAt>0&&mm.nextDueAt<=now};
+  const wf=q=>{let w=baseW(q);if(unseen(q))w+=2.8;if(isDue(q))w+=2.5;if(recentSet.has(q.id))w*=0.25;return w};
   const taken=new Set();const picked=[];
-  // Draw proportional 19-subject NEET PG blueprint (total 200 Qs, zero duplicates)
-  const subjects=Object.keys(NEET_WEIGHTS);
-  const totW=subjects.reduce((a,s)=>a+NEET_WEIGHTS[s],0);
-  subjects.forEach(s=>{
-    const want=Math.max(1,Math.round(200*NEET_WEIGHTS[s]/totW));
-    const pool=all.filter(q=>q.s===s&&!taken.has(q.id));
-    const ch=wpick(pool,wf,Math.min(want,pool.length));
+  const draw=(pool,cnt)=>{
+    if(cnt<=0)return 0;
+    const ch=wpick(pool.filter(q=>!taken.has(q.id)),wf,cnt);
     ch.forEach(q=>{taken.add(q.id);picked.push(q)});
+    return ch.length;
+  };
+  // Exact 200-Q 19-subject blueprint with explicit 75% NEET PG (~150) / 20% Beyond-PYQ (~40) / <=5% Bridge (<=10) quotas
+  const subjects=Object.keys(NEET_WEIGHTS);
+  let bridgeBudget=10, byqBudget=40;
+  subjects.forEach(s=>{
+    const want=NEET_WEIGHTS[s];
+    const sNpg=npg.filter(q=>q.s===s);
+    const sByq=byq.filter(q=>q.s===s);
+    const sBrg=bridge.filter(q=>q.s===s);
+    const wBrg=(bridgeBudget>0&&want>=9)?1:0;
+    const wByq=Math.min(byqBudget,Math.max(0,Math.round(want*0.20)));
+    const wNpg=Math.max(0,want-wByq-wBrg);
+    let got=0;
+    got+=draw(sNpg,wNpg);
+    const gotByq=draw(sByq,wByq);got+=gotByq;byqBudget=Math.max(0,byqBudget-gotByq);
+    const gotBrg=draw(sBrg,wBrg);got+=gotBrg;bridgeBudget=Math.max(0,bridgeBudget-gotBrg);
+    // Backfill any subject shortfall from NEET PG first, then Beyond-PYQ, then Bridge
+    if(got<want)got+=draw(sNpg,want-got);
+    if(got<want)got+=draw(sByq,want-got);
+    if(got<want)got+=draw(sBrg,want-got);
   });
-  if(picked.length<200){
-    const extra=wpick(all.filter(q=>!taken.has(q.id)),wf,200-picked.length);
-    extra.forEach(q=>{taken.add(q.id);picked.push(q)});
-  }
+  if(picked.length<200)draw(npg,200-picked.length);
+  if(picked.length<200)draw(byq,200-picked.length);
+  if(picked.length<200)draw(bridge,200-picked.length);
   const final200=picked.slice(0,200);
   // Fisher-Yates shuffle so all 5 sections (A-E) have balanced 19-subject mix
   for(let i=final200.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=final200[i];final200[i]=final200[j];final200[j]=t}
-  return{ids:final200.map(q=>q.id),why:'NBEMS Full Grand Mock · 200 Qs · 5 Sealed Sections (A–E × 40 Qs · 42 min each) · 19-Subject Blueprint'};
+  return{ids:final200.map(q=>q.id),why:'NBEMS Full Grand Mock · 200 Qs · 75% NEET PG / 20% Beyond-PYQ / ≤5% Bridge · 5 Sealed Sections (A–E × 40 Qs)'};
 }
 function sealedPlan(n){
   if(n===200)return grandMockPlan();
@@ -1231,6 +1263,7 @@ function unsealSection(auto){
   S.mockHistory.unshift({d:today(),n:m.ids.length,r:ns.r,w:ns.w,na:ns.na,net:ns.net,max:ns.max,acc:ns.acc,proj800:Math.round(ns.net*(800/Math.max(1,ns.max))),grand:!!m.grandMock});
   S.mockHistory=S.mockHistory.slice(0,30);
   m.reviewing=false;
+  S.tab='match';
   finish();
   if(auto)toast('⏰ Time up — '+(m.grandMock?'Grand Mock':'section')+' auto-submitted & unsealed');
 }
@@ -1239,6 +1272,8 @@ function sealedTimerTick(){
   const left=sealedLeft(m);
   const el=document.getElementById('sealedTimer');
   if(el){el.textContent='⏱ '+fmtClock(left);el.className='stimer'+(left<300000?' red':left<600000?' amber':'')}
+  const lb=document.getElementById('lobbySealedTimer');
+  if(lb){lb.textContent='⏱ '+fmtClock(left)}
   if(left<=0)unsealSection(true);
 }
 setInterval(sealedTimerTick,1000);
@@ -1743,13 +1778,25 @@ function importProgressJSON(file){
       const data=JSON.parse(String(rd.result||''));
       if(!data||data.schema!=='air5000_backup_v1'||!data.state||typeof data.state!=='object'){toast('Invalid backup file format');return}
       if(!confirm('Restore progress from backup exported '+(data.exportedAt||'earlier')+'? This replaces current local state.'))return;
-      S=Object.assign(fresh(),data.state);
+      const base=fresh();
+      S=Object.assign(base,data.state);
+      ['seen','mastery','bookmarks','subjGame','ach','conceptMiss'].forEach(k=>{if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={}});
+      ['recent','history','mockHistory','days'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+      if(!S.unseenStats||typeof S.unseenStats!=='object')S.unseenStats={r:0,a:0};
+      if(!S.repeatStats||typeof S.repeatStats!=='object')S.repeatStats={r:0,a:0};
       if(data.custom&&typeof data.custom==='object')CF=Object.assign(loadCustom(),data.custom);
-      if(data.err&&typeof data.err==='object')ERR=data.err;
-      if(data.conf&&typeof data.conf==='object')CONF=data.conf;
-      if(data.vault&&typeof data.vault==='object')VAULT=data.vault;
+      if(data.err&&typeof data.err==='object'&&!Array.isArray(data.err)){
+        const cleanErr={};Object.keys(data.err).forEach(k=>{if(typeof data.err[k]==='string')cleanErr[k]=data.err[k]});ERR=cleanErr;
+      }
+      if(data.conf&&typeof data.conf==='object'&&!Array.isArray(data.conf)){
+        const cleanConf={};['sure','fifty','guess'].forEach(k=>{const v=data.conf[k];cleanConf[k]={r:Math.max(0,+(v&&v.r)||0),w:Math.max(0,+(v&&v.w)||0)}});CONF=cleanConf;
+      }
+      if(data.vault&&typeof data.vault==='object'&&!Array.isArray(data.vault)){
+        VAULT={pins:(data.vault.pins&&typeof data.vault.pins==='object'&&!Array.isArray(data.vault.pins))?data.vault.pins:{}};
+      }
+      seedSeen();initMastery();
       save();saveCustom();lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);
-      initMastery();toast('✓ Progress restored & synced to IndexedDB');render();
+      toast('✓ Progress restored & synced to IndexedDB');render();
     }catch(e){toast('Could not read backup JSON')}
   };
   rd.readAsText(file);
@@ -1797,6 +1844,13 @@ function extraTopbar(){
 function lobby(){
   const r=rankOf(S.stars);const pt=passTier();const lv=level(S.xp);const cur=S.current&&!S.current.done;
   let h=extraTopbar();
+  if(window.SHARD_ERRORS&&window.SHARD_ERRORS.length){
+    h+='<div class="card" style="border-color:var(--bad);background:rgba(255,95,126,.12)"><h3 style="color:var(--bad)">⚠️ Some QBank Shards Failed to Load</h3><p class="small">Missing: <b>'+esc(window.SHARD_ERRORS.join(', '))+'</b>. Check connection and retry.</p><button type="button" class="btn alt" onclick="location.reload()">↻ Retry Loading Bank</button></div>';
+  }
+  if(S.current&&!S.current.done&&S.current.sealed&&!S.current.unsealed){
+    const _m=S.current,_lbl=_m.grandMock?('200-Q Grand Mock · Section '+SEC_NAMES[_m.secIdx||0]):'Sealed Section';
+    h+='<div class="card" style="border-color:#ff9f43;background:rgba(255,159,67,.12)"><div class="row sp"><div><b>🔒 '+esc(_lbl)+' Running</b><div class="mut small">Timer continues live while in Lobby</div></div><span class="stimer" id="lobbySealedTimer">⏱ '+fmtClock(sealedLeft(_m))+'</span></div><button type="button" class="btn" id="resumeSealedBtn" style="margin-top:8px;background:linear-gradient(135deg,#ffd978,#ff9f43)">▶ Resume '+esc(_lbl)+'</button></div>';
+  }
   h+='<div class="card"><div class="row"><div class="rankbadge">'+r.ic+'</div><div style="flex:1"><div class="mut small">AIR 5000 ARENA · '+esc(S.title)+'</div><h2 style="margin:0">'+r.label+'</h2>'+starRow(r)+'<div class="mut small">Level '+lv+' · Season pass tier '+pt+'/'+PASS.length+'</div></div></div>'+
   '<div class="row wrap" style="margin-top:10px"><div class="stat"><b>🏆 '+S.trophies+'</b><span class="mut small">Trophies</span></div><div class="stat"><b>🪙 '+S.coins+'</b><span class="mut small">Coins</span></div><div class="stat"><b>🔥 '+S.streak+'</b><span class="mut small">Win streak</span></div></div>'+
   '<div class="row wrap" style="margin-top:8px"><div class="stat"><b>🛡️ '+S.shields+'</b><span class="mut small">Star shields</span></div><div class="stat"><b>'+S.wins+'/'+S.matches+'</b><span class="mut small">Wins</span></div><div class="stat"><b>★ '+Object.keys(S.bookmarks).length+'</b><span class="mut small">Bookmarked</span></div></div>'+
@@ -1910,7 +1964,7 @@ function lane(m){
 
 function match(){
   const m=S.current;if(!m)return lobby();
-  if(m.sealed&&!m.unsealed){if(sealedLeft(m)<=0){unsealSection(true);return result()}return sealedMatch(m)}
+  if(m.sealed&&!m.unsealed){if(sealedLeft(m)<=0){unsealSection(true);return m.unsealed?result():sealedMatch(m)}return sealedMatch(m)}
   if(m.done&&m.reviewing)return reviewMatch(m);
   if(m.done)return result();
   const q=QM[m.ids[m.idx]];if(!q){S.current=null;save();return lobby()}
@@ -2057,11 +2111,14 @@ function stats(){
   const mocks=S.mockHistory||[];
   const timedR=mocks.reduce((a,x)=>a+(x.r||0),0), timedAtt=mocks.reduce((a,x)=>a+(x.r||0)+(x.w||0),0);
   const timedAcc=timedAtt?Math.round(1000*timedR/timedAtt)/10:null;
-  const readyMetric=unseenAcc!=null?unseenAcc:overallAcc;
+  const bpObj=blueprintWeighted(merged);
+  const bpAcc=bpObj.totW>0?Math.round(bpObj.p*1000)/10:overallAcc;
+  const readyMetric=(us.a>=30&&unseenAcc!=null)?unseenAcc:bpAcc;
+  const readySrc=(us.a>=30&&unseenAcc!=null)?('Based on '+us.a+' unseen 1st-try attempts'):('Based on NEET PG blueprint-weighted accuracy (unseen 1st-try takes over at 30 attempts: '+us.a+'/30)');
   const rt=readinessTier(readyMetric);
 
   let h=extraTopbar()+'<div class="card"><h2>📊 AIR 5000 Exam-Readiness Dashboard</h2><p class="mut small">Separates 50% tower game wins from true NEET PG AIR 5000 competence (target ≥72% unseen accuracy &amp; ≥580–600/800 timed).</p>'+
-    '<div><span class="rtier '+rt.cls+'">🎯 '+rt.label+'</span></div><p class="mut small" style="margin:6px 0 0">'+esc(rt.note)+'</p>'+
+    '<div><span class="rtier '+rt.cls+'">🎯 '+rt.label+'</span></div><p class="mut small" style="margin:6px 0 0">'+esc(rt.note)+' <span style="opacity:.85">('+esc(readySrc)+')</span></p>'+
     '<div class="row wrap" style="margin-top:8px"><div class="stat"><b>'+prepPct+'%</b><span class="mut small">QBank Progress</span></div><div class="stat"><b>'+overallAcc+'%</b><span class="mut small">Overall Accuracy</span></div><div class="stat"><b>'+(totAtt||an.total_attempted||0)+'</b><span class="mut small">Total Solved</span></div></div>'+
     '<div style="margin-top:10px" class="mut small">Overall QBank Coverage ('+liveSeen+' / '+totalBank+' questions)</div><div class="an-bar"><i style="width:'+prepPct+'%;background:linear-gradient(90deg,#3fa3ff,#3ddc97)"></i></div></div>';
 
@@ -2146,7 +2203,7 @@ document.addEventListener('click',e=>{
   if(el.dataset.jump!=null){jumpQ(+el.dataset.jump);return}
   if(el.dataset.bm){toggleBookmark(el.dataset.bm);return}
   switch(el.id){
-    case'resume':S.tab='match';save();render();break;
+    case'resume':case'resumeSealedBtn':S.tab='match';save();render();window.scrollTo(0,0);break;
     case'next':nextQ();break;
     case'sealedNext':{const m=S.current;if(m)sealedGo(m.idx+1);break}
     case'markReview':toggleMark();break;
@@ -2366,30 +2423,39 @@ function applyUrlParams(){
     }
   }catch(e){}
 }
-function boot(){
+async function boot(){
+  let restored=false;
+  try{
+    restored=await ArenaStorage.syncFromIDB();
+    if(restored){
+      S=loadState();CF=loadCustom();ERR=lsGet(ERR_KEY,{});CONF=lsGet(CONF_KEY,{});VAULT=lsGet(VAULT_KEY,{});
+      ['sure','fifty','guess'].forEach(k=>{if(!CONF[k]||typeof CONF[k]!=='object')CONF[k]={r:0,w:0}});
+      if(!VAULT.pins||typeof VAULT.pins!=='object')VAULT.pins={};
+    }
+  }catch(e){}
+  seedSeen();initMastery();
   if(S.current&&!S.current.done){
     const valid=S.current.ids&&S.current.ids.every(id=>!!QM[id]);
     if(valid){S.tab='match';if(S.current.sealed&&!S.current.unsealed&&sealedLeft(S.current)<=0)unsealSection(true)}else{S.current=null;S.tab='lobby'}
   }else if(S.tab==='match'&&!(S.current&&S.current.done))S.tab='lobby';
   render();
+  if(restored)toast('♻️ Progress auto-restored from IndexedDB backup');
   applyUrlParams();
-  ArenaStorage.syncFromIDB().then(restored=>{
-    if(restored){
-      S=loadState();CF=loadCustom();ERR=lsGet(ERR_KEY,{});CONF=lsGet(CONF_KEY,{});VAULT=lsGet(VAULT_KEY,{});
-      ['sure','fifty','guess'].forEach(k=>{if(!CONF[k]||typeof CONF[k]!=='object')CONF[k]={r:0,w:0}});
-      if(!VAULT.pins||typeof VAULT.pins!=='object')VAULT.pins={};
-      initMastery();render();toast('♻️ Progress auto-restored from IndexedDB backup');
-    }
-  });
 }
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226air5000r2').catch(()=>{})});
+}
+window.SHARD_ERRORS=[];
 if(BANK_URL){
-  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226claudefix').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
+  const CB='v=20261226air5000r2';
+  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
-      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226claudefix').then(r=>r.ok?r.json():null).catch(()=>null)));
+      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{window.SHARD_ERRORS.push(u.replace(/^[.]\//,'')+' ('+(e&&e.message||'network error')+')');return null})));
       extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
+      if(DATA.Q.length+DATA.BYQ.length+DATA.INI.length+DATA.C.length===0)throw new Error('All QBank shards failed to load');
     }
-    indexBank();seedSeen();initMastery();boot();
+    indexBank();await boot();
   }).catch(err=>{
     $('#app').innerHTML='<div class="card"><h3>Could not load Arena Bank</h3><p class="mut small">'+esc(err.message||err)+'</p><button class="btn" onclick="location.reload()">↻ Retry</button></div>';
   });
