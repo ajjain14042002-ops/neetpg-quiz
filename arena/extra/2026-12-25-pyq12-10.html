@@ -5,6 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIR 5000">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1020%27/%3E%3Cpath d=%27M32 8l6.6 13.4 14.8 2.1-10.7 10.4 2.5 14.7L32 41.7l-13.2 6.9 2.5-14.7L10.6 23.5l14.8-2.1z%27 fill=%27%23f6c453%27/%3E%3C/svg%3E">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <title>AIR 5000 Arena – NEET PG PYQ 10 (Set 12) – 2026-12-25</title>
@@ -143,6 +144,8 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 #gbar.sealedlive .gbtns{display:none!important}
 
 .debrief{border-color:var(--gold)}
+.negb{font-weight:700}
+.negloss .stat b{font-size:1.15rem}
 .dbsec{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0e1530;border:1px solid var(--line)}
 .dbsec.ok{border-color:#2f8f6a}.dbsec.mid{border-color:#8f7a2f}.dbsec.bad{border-color:#a8455d}
 .dbsec h4{margin:0 0 6px;font-size:.98rem}
@@ -223,6 +226,47 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
   .segbtn{background:#f0f3fb;color:#334}
   .vinput{background:#fff;color:#141a33}
 }
+.secbar{display:flex;gap:5px;margin:6px 0;flex-wrap:wrap}
+.secpill{flex:1 1 0;min-width:52px;text-align:center;padding:5px 6px;border-radius:10px;border:1px solid var(--line);background:#0e1530;color:var(--mut);font-size:.76rem;font-weight:800}
+.secpill.cur{border-color:var(--gold);color:var(--gold);background:#2a240c88}
+.secpill.done{border-color:var(--green);color:#9ff0cc;background:#0f3a2c88}
+.secpill.lock{opacity:.55}
+.rtier{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:.86rem;margin-top:8px;border:1px solid var(--line)}
+.rt-zone{background:#0f3a2c;border-color:var(--green);color:#9ff0cc}
+.rt-comp{background:#12305c;border-color:var(--blue);color:#9ad8ff}
+.rt-bord{background:#2a240c;border-color:var(--gold);color:#ffd980}
+.rt-need{background:#3d1420;border-color:var(--red);color:#ffb3bd}
+.an-bar{position:relative}
+.an-mark70{position:absolute;top:0;bottom:0;left:70%;width:2px;background:#ffd980;opacity:.9;pointer-events:none}
+.bkpbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bkpbar .btn{flex:1 1 130px;margin:0;min-height:44px;text-align:center;font-size:.88rem;padding:8px 10px}
+@media (prefers-color-scheme: light){
+  .secpill{background:#f0f3fb;color:#334}
+  .secpill.cur{background:#fff6d6;color:#7a5a06}
+  .secpill.done{background:#e3f8ee;color:#0f6b45}
+  .rt-zone{background:#e3f8ee;color:#0f6b45}
+  .rt-comp{background:#e6f0ff;color:#1d55b0}
+  .rt-bord{background:#fff6d6;color:#7a5a06}
+  .rt-need{background:#fdeaf0;color:#a3233a}
+}
+.gmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:8px 0 6px;font-size:.78rem;line-height:1.35}
+.gmeta .gpill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #3fa3ff;background:rgba(63,163,255,.12);color:#9fd0ff;font-weight:700;white-space:nowrap}
+.gmeta .gsrc{color:var(--mut);overflow-wrap:anywhere}
+.vchip{display:inline-block;margin:2px 0 8px;padding:3px 10px;border-radius:999px;border:1px solid #3ddc97;background:rgba(61,220,151,.10);color:#3ddc97;font-size:.78rem;font-weight:700}
+.privnote{margin:8px 0 2px;font-size:.78rem;line-height:1.4;color:var(--mut)}
+.bpw{font-size:1.35rem;font-weight:800;color:var(--gold)}
+@media (prefers-color-scheme: light){.gmeta .gpill{color:#1d55b0}.vchip{color:#0f6b45}}
+
+.modesel{border-color:#3a4c8f}
+.modesel.compact{background:transparent;border:1px dashed var(--line);padding:8px 10px;margin:8px 0}
+.modesel h3{font-size:1rem}
+.modeseg .segbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;font-size:.9rem}
+.smdef{font-size:.62rem;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
+.insetmode{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0 2px}
+.mpill{min-height:36px;border-radius:999px;border:1px solid var(--line);background:#0e1530;color:var(--mut);font-weight:800;font-size:.8rem;padding:5px 12px;cursor:pointer}
+.mpill.on{border-color:var(--gold);color:var(--gold);background:#2a240c88}
+.tpill{font-size:1.05rem;padding:5px 10px}
+@media (prefers-color-scheme: light){.mpill{background:#f0f3fb;color:#334}.mpill.on{background:#fff6d6;color:#7a5a06}}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -263,6 +307,118 @@ indexBank();
 
 const KEY=(IS_EXTRA&&EXTRA.key)||'air5000_arena_v2';
 const CUSTOM_KEY='air5000_custom_filters_v1';
+const ERR_KEY='arena_error_tags_v1';
+const CONF_KEY='arena_conf_v1';
+const VAULT_KEY='arena_vault_v1';
+
+// ---------- Resilient ArenaStorage (localStorage + IndexedDB mirror + corruption recovery) ----------
+const ArenaStorage=(function(){
+  const DB_NAME='air5000_arena_db';
+  const STORE='kv';
+  const MIRROR_KEYS=[KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY];
+  let dbPromise=null;
+  let idbOk=false;
+  function openDB(){
+    if(dbPromise)return dbPromise;
+    if(typeof indexedDB==='undefined')return Promise.resolve(null);
+    dbPromise=new Promise(resolve=>{
+      try{
+        const req=indexedDB.open(DB_NAME,1);
+        req.onupgradeneeded=()=>{
+          const db=req.result;
+          if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'k'});
+        };
+        req.onsuccess=()=>{idbOk=true;resolve(req.result)};
+        req.onerror=()=>resolve(null);
+      }catch(e){resolve(null)}
+    });
+    return dbPromise;
+  }
+  function safeParse(raw,fallback,keyName){
+    if(raw==null||raw==='')return fallback;
+    try{
+      const v=JSON.parse(raw);
+      return (v&&typeof v==='object')?v:fallback;
+    }catch(e){
+      try{if(keyName)localStorage.setItem(keyName+'__corrupt_backup',String(raw).slice(0,50000))}catch(x){}
+      return fallback;
+    }
+  }
+  function lsRead(k,fallback){
+    try{return safeParse(localStorage.getItem(k),fallback,k)}catch(e){return fallback}
+  }
+  function idbPut(k,v){
+    openDB().then(db=>{
+      if(!db)return;
+      try{
+        const tx=db.transaction(STORE,'readwrite');
+        tx.objectStore(STORE).put({k,v,ts:Date.now()});
+      }catch(e){}
+    });
+  }
+  function write(k,val){
+    try{localStorage.setItem(k,JSON.stringify(val))}catch(e){toast('Could not save progress (storage full?)')}
+    idbPut(k,val);
+  }
+  async function idbGetAll(){
+    const db=await openDB();
+    if(!db)return {};
+    return new Promise(resolve=>{
+      try{
+        const tx=db.transaction(STORE,'readonly');
+        const req=tx.objectStore(STORE).getAll();
+        req.onsuccess=()=>{
+          const map={};
+          (req.result||[]).forEach(row=>{if(row&&row.k)map[row.k]=row});
+          resolve(map);
+        };
+        req.onerror=()=>resolve({});
+      }catch(e){resolve({})}
+    });
+  }
+  async function syncFromIDB(){
+    const map=await idbGetAll();
+    let restored=false;
+    for(const k of MIRROR_KEYS){
+      const lsRaw=(function(){try{return localStorage.getItem(k)}catch(e){return null}})();
+      const rec=map[k];
+      if(rec&&rec.v&&typeof rec.v==='object'){
+        if(!lsRaw){
+          try{localStorage.setItem(k,JSON.stringify(rec.v))}catch(e){}
+          restored=true;
+        }else if(k===KEY){
+          const lsObj=safeParse(lsRaw,null,k);
+          const realSeen=o=>Object.values((o&&o.seen)||{}).filter(v=>v&&!v.seed).length;
+          const lsScore=(lsObj?((lsObj.matches||0)*10+realSeen(lsObj)):0);
+          const idbScore=((rec.v.matches||0)*10+realSeen(rec.v));
+          if(!lsObj||(lsScore===0&&idbScore>0)){
+            try{localStorage.setItem(k,JSON.stringify(rec.v))}catch(e){}
+            restored=true;
+          }
+        }
+      }else if(lsRaw){
+        const parsed=safeParse(lsRaw,null,k);
+        if(parsed)idbPut(k,parsed);
+      }
+    }
+    return restored;
+  }
+  function isReady(){return idbOk}
+  return {safeParse,lsRead,write,syncFromIDB,isReady,idbPut};
+})();
+
+const NEET_WEIGHTS={
+  'General Medicine':26,'General Surgery':23,'OBG':20,'PSM/Community Medicine':17,
+  'Pathology':15,'Pharmacology':14,'Microbiology':11,'Paediatrics':11,
+  'Anatomy':10,'Physiology':9,'Biochemistry':8,'Ophthalmology':6,
+  'ENT':6,'Orthopaedics':5,'FMT':5,'Dermatology':4,'Psychiatry':4,'Radiology':3,'Anaesthesia':3
+};
+function readinessTier(pct){
+  if(pct>=72)return{label:'AIR 5000 Zone (≥72%)',short:'AIR 5000 Zone',cls:'rt-zone',note:'Exam-ready accuracy band for AIR 5000 (~580–600+/800).'};
+  if(pct>=65)return{label:'Competitive (65–71%)',short:'Competitive',cls:'rt-comp',note:'Close to AIR 5000 — tighten high-weightage weak subjects & negative marking.'};
+  if(pct>=55)return{label:'Borderline (55–64%)',short:'Borderline',cls:'rt-bord',note:'Surviving sets, but below AIR 5000 mark. Focus on PYQ mastery & concept gaps.'};
+  return{label:'Needs Work (<55%)',short:'Needs Work',cls:'rt-need',note:'Foundation rebuild required before timed mocks — drill weakest high-yield subjects.'};
+}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -307,12 +463,11 @@ function rivalScore(base,i){const days=Math.max(0,Math.floor((Date.now()-new Dat
 
 // ---------- state ----------
 function fresh(){
-  const s={v:2,created:today(),stars:0,trophies:0,coins:0,xp:0,shields:1,matches:0,wins:0,mvps:0,streak:0,bestStreak:0,revCleared:0,imgRight:0,cmsMatches:0,iniMatches:0,days:[],seen:{},notes:{},bookmarks:{},ach:{},weakRun:{},subjGame:{},recent:[],history:[],current:null,claimed:0,title:'Fresh Recruit',lastDelta:null,tab:'lobby',extraDone:0};
+  const s={v:3,created:today(),stars:0,trophies:0,coins:0,xp:0,shields:1,matches:0,wins:0,mvps:0,streak:0,bestStreak:0,revCleared:0,imgRight:0,cmsMatches:0,iniMatches:0,days:[],seen:{},notes:{},bookmarks:{},ach:{},weakRun:{},subjGame:{},recent:[],history:[],current:null,claimed:0,title:'Fresh Recruit',lastDelta:null,tab:'lobby',extraDone:0,unseenStats:{r:0,a:0},repeatStats:{r:0,a:0},mockHistory:[],conceptMiss:{},lastBackupAt:0};
   return s;
 }
 function loadState(){
-  let s=null;
-  try{s=JSON.parse(localStorage.getItem(KEY))||JSON.parse(localStorage.getItem('air5000_arena_v1'))}catch(e){}
+  let s=ArenaStorage.lsRead(KEY,null)||ArenaStorage.lsRead('air5000_arena_v1',null);
   if(!s)s=fresh();
   if(!s.bookmarks)s.bookmarks={};
   if(!s.notes)s.notes={};
@@ -322,19 +477,34 @@ function loadState(){
   if(!s.recent)s.recent=[];
   if(!s.days)s.days=[];
   if(!s.history)s.history=[];
+  if(!s.unseenStats)s.unseenStats={r:0,a:0};
+  if(!s.repeatStats)s.repeatStats={r:0,a:0};
+  if(!s.mockHistory)s.mockHistory=[];
+  if(!s.conceptMiss)s.conceptMiss={};
+  if(!s.lastBackupAt)s.lastBackupAt=0;
   return s;
+}
+function recordAttemptStats(prev,ok){
+  if(!S.unseenStats)S.unseenStats={r:0,a:0};
+  if(!S.repeatStats)S.repeatStats={r:0,a:0};
+  if(!prev||!prev.n){S.unseenStats.a++;if(ok)S.unseenStats.r++}
+  else{S.repeatStats.a++;if(ok)S.repeatStats.r++}
 }
 let S=loadState();
 function seedSeen(){
   (DATA.Q||[]).forEach(q=>{if(q.fa&&q.fa!=='u'&&!S.seen[q.id])S.seen[q.id]={n:1,r:q.fa==='r'?1:0,last:q.fa,seed:1}});
 }
-seedSeen();
 
 // ---------- Adaptive Spaced-Repetition & Mastery Engine (never permanently retired) ----------
 const SR_INTERVALS=[1,3,7,21,60];
 const DAY_MS=86400000;
 function initMastery(){
-  if(!S.mastery)S.mastery={};
+  if(!S.mastery||typeof S.mastery!=='object')S.mastery={};
+  // Prune any legacy empty 'unseen' placeholders to keep localStorage fast & tiny (~40 KB)
+  Object.keys(S.mastery).forEach(id=>{
+    const m=S.mastery[id];
+    if(!m||(m.status==='unseen'&&!(m.attempts>0)))delete S.mastery[id];
+  });
   const now=Date.now();
   const all=DATA.Q.concat(DATA.BYQ,DATA.INI,DATA.C);
   all.forEach(q=>{
@@ -345,8 +515,6 @@ function initMastery(){
       S.mastery[q.id]={status:'missed',streak:0,intervalDays:1,nextDueAt:now-ageDays*DAY_MS,attempts:prev?prev.n:1,correctCount:prev?prev.r:0,lastSeenAt:now-ageDays*DAY_MS};
     }else if(q.fa==='r'||(prev&&prev.last==='r')){
       S.mastery[q.id]={status:'review',streak:1,intervalDays:3,nextDueAt:now+3*DAY_MS,attempts:prev?prev.n:1,correctCount:prev?prev.r:1,lastSeenAt:now-DAY_MS};
-    }else{
-      S.mastery[q.id]={status:'unseen',streak:0,intervalDays:0,nextDueAt:0,attempts:0,correctCount:0,lastSeenAt:0};
     }
   });
 }
@@ -354,16 +522,26 @@ function getMastery(id){
   if(!S.mastery)S.mastery={};
   return S.mastery[id]||{status:'unseen',streak:0,intervalDays:0,nextDueAt:0,attempts:0,correctCount:0,lastSeenAt:0};
 }
-function updateMastery(id,ok){
+const SURE_INTERVALS=[3,7,21,60];
+function updateMastery(id,ok,confLevel){
   if(!S.mastery)S.mastery={};
   const now=Date.now();
-  const m=Object.assign({status:'unseen',streak:0,intervalDays:0,nextDueAt:0,attempts:0,correctCount:0,lastSeenAt:0},S.mastery[id]||{});
+  const m=Object.assign({status:'unseen',streak:0,intervalDays:0,nextDueAt:0,attempts:0,correctCount:0,lastSeenAt:0,overconfMiss:0},S.mastery[id]||{});
   m.attempts=(m.attempts||0)+1;
   m.lastSeenAt=now;
+  m.lastConf=confLevel||null;
+  const q=QM[id];
   if(ok){
     m.correctCount=(m.correctCount||0)+1;
     m.streak=(m.streak||0)+1;
-    const iv=SR_INTERVALS[Math.min(m.streak-1,SR_INTERVALS.length-1)];
+    let iv;
+    if(confLevel==='fifty'||confLevel==='guess'){
+      iv=2; // uncertain correct gets a short 2-day reinforcement check
+    }else if(confLevel==='sure'){
+      iv=SURE_INTERVALS[Math.min(m.streak-1,SURE_INTERVALS.length-1)]; // 3d -> 7d -> 21d -> 60d
+    }else{
+      iv=SR_INTERVALS[Math.min(m.streak-1,SR_INTERVALS.length-1)];
+    }
     m.intervalDays=iv;
     m.status=m.streak>=2?'review':'learning';
     m.nextDueAt=now+iv*DAY_MS;
@@ -371,7 +549,22 @@ function updateMastery(id,ok){
     m.streak=0;
     m.intervalDays=1;
     m.status='missed';
-    m.nextDueAt=now+DAY_MS;
+    if(confLevel==='sure'){
+      m.overconfMiss=(m.overconfMiss||0)+1;
+      m.nextDueAt=now+0.5*DAY_MS; // aggressive high-priority reset for overconfident Sure miss
+    }else{
+      m.nextDueAt=now+DAY_MS;
+    }
+    if(q){
+      if(!S.conceptMiss)S.conceptMiss={};
+      topicTokens(q).slice(0,3).forEach(tok=>{
+        S.conceptMiss[tok]={at:now,s:q.s,id:q.id};
+      });
+      const ckeys=Object.keys(S.conceptMiss);
+      if(ckeys.length>80){
+        ckeys.sort((a,b)=>(S.conceptMiss[b].at||0)-(S.conceptMiss[a].at||0)).slice(80).forEach(k=>delete S.conceptMiss[k]);
+      }
+    }
   }
   S.mastery[id]=m;
 }
@@ -379,8 +572,23 @@ function dueReviewPool(){
   const now=Date.now();
   return DATA.Q.concat(DATA.BYQ,DATA.INI,DATA.C).filter(q=>{
     const m=getMastery(q.id);
-    return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now;
+    return (m.status==='learning'||m.status==='review'||m.status==='missed')&&m.nextDueAt>0&&m.nextDueAt<=now;
   });
+}
+function subjectImpactMap(){
+  const an=DATA.analytics||{};
+  const baseSubs=an.subjects||{};
+  const out={};
+  prioritySubjects().forEach(s=>{
+    const b=baseSubs[s]||{attempts:0,correct:0};
+    const g=S.subjGame[s]||[0,0];
+    const att=b.attempts+g[1],cor=b.correct+g[0];
+    const acc=att?Math.round(100*cor/att):60;
+    const wt=NEET_WEIGHTS[s]||8;
+    const gap=Math.max(0,72-acc);
+    out[s]={att,cor,acc,wt,impact:wt*(1+gap/28)};
+  });
+  return out;
 }
 function smartBattlePlan(n){
   const N=n||10;
@@ -391,43 +599,78 @@ function smartBattlePlan(n){
   const notRecent=q=>!recentSet.has(q.id);
   const taken=new Set();
   const picked=[];
-  const weakSet=new Set(focusSubjects().slice(0,6));
+  const imp=subjectImpactMap();
+  const topWeak=Object.keys(imp).sort((a,b)=>imp[b].impact-imp[a].impact).slice(0,5);
+  const weakSet=new Set(topWeak);
+  // Performance-driven tilt around 70/20/10 baseline
+  let totA=0,totC=0;
+  Object.values(imp).forEach(x=>{totA+=x.att;totC+=x.cor});
+  const liveAcc=totA>=15?(100*totC/totA):65;
+  const rNpg=liveAcc<60?0.75:(liveAcc>=75?0.60:0.70);
+  const rByq=liveAcc<60?0.15:(liveAcc>=75?0.25:0.20);
+  const perfW=q=>{
+    let w=baseW(q);
+    const si=imp[q.s];
+    if(si)w*=Math.max(0.7,Math.min(2.4,si.impact/15));
+    const mm=getMastery(q.id);
+    if(mm.overconfMiss>0)w+=4;
+    if(q.img)w+=1.2;
+    return w;
+  };
   const pushFrom=(pool,limit,wf)=>{
     if(limit<=0)return 0;
     const cands=pool.filter(q=>!taken.has(q.id));
-    const chosen=wpick(cands,wf||baseW,limit,Array.from(taken));
+    const chosen=wpick(cands,wf||perfW,limit,Array.from(taken));
     chosen.forEach(q=>{taken.add(q.id);picked.push(q)});
     return chosen.length;
   };
-  const targetNpg=Math.max(1,Math.round(N*0.7));
-  let cNpg=0;
-  const overdue=npg.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now&&notRecent(q)}).sort((a,b)=>getMastery(a.id).nextDueAt-getMastery(b.id).nextDueAt);
-  cNpg+=pushFrom(overdue,Math.min(2,targetNpg),q=>3+Math.min(5,(now-getMastery(q.id).nextDueAt)/DAY_MS));
+  const targetNpg=Math.max(1,Math.round(N*rNpg));
+  let cNpg=0, cDue=0, cConcept=0;
+  // 1. Overdue spaced-rep & overconfident Sure misses first
+  const overdue=npg.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review'||m.status==='missed')&&m.nextDueAt>0&&m.nextDueAt<=now&&notRecent(q)}).sort((a,b)=>{
+    const ma=getMastery(a.id),mb=getMastery(b.id);
+    return (mb.overconfMiss||0)-(ma.overconfMiss||0)||(ma.nextDueAt-mb.nextDueAt);
+  });
+  cDue=pushFrom(overdue,Math.min(2,targetNpg),q=>4+(getMastery(q.id).overconfMiss?4:0)+Math.min(4,(now-getMastery(q.id).nextDueAt)/DAY_MS));
+  cNpg+=cDue;
+  // 2. Concept-level rotated-angle follow-ups (different question sharing missed concept tokens)
+  const cm=S.conceptMiss||{};
+  const cmKeys=Object.keys(cm);
+  if(cmKeys.length&&cNpg<targetNpg){
+    const cmSet=new Set(cmKeys);
+    const cmSrcIds=new Set(cmKeys.map(k=>cm[k].id));
+    const conceptPool=npg.filter(q=>notRecent(q)&&!cmSrcIds.has(q.id)&&topicTokens(q).some(t=>cmSet.has(t)));
+    cConcept=pushFrom(conceptPool,Math.min(2,targetNpg-cNpg),perfW);
+    cNpg+=cConcept;
+  }
+  // 3. Old + recent misses weighted by weak subject impact
   const missedNpg=npg.filter(q=>getMastery(q.id).status==='missed'&&notRecent(q));
   const mOld=missedNpg.filter(q=>q.revAge!=='recent'), mRec=missedNpg.filter(q=>q.revAge==='recent');
   const missLim=Math.min(3,targetNpg-cNpg);
-  let mGot=pushFrom(mOld,Math.ceil(missLim/2),baseW);
-  mGot+=pushFrom(mRec,missLim-mGot,baseW);
-  if(mGot<missLim)mGot+=pushFrom(missedNpg,missLim-mGot,baseW);
+  let mGot=pushFrom(mOld,Math.ceil(missLim/2),perfW);
+  mGot+=pushFrom(mRec,missLim-mGot,perfW);
+  if(mGot<missLim)mGot+=pushFrom(missedNpg,missLim-mGot,perfW);
   cNpg+=mGot;
-  if(cNpg<targetNpg)cNpg+=pushFrom(npg.filter(q=>weakSet.has(q.s)&&notRecent(q)),targetNpg-cNpg,q=>baseW(q)+(q.img?1.5:0));
-  if(cNpg<targetNpg)cNpg+=pushFrom(npg.filter(notRecent),targetNpg-cNpg,baseW);
-  const targetByq=byq.length?Math.max(1,Math.round(N*0.2)):0;
-  const cByq=pushFrom(byq.filter(notRecent),targetByq,q=>baseW(q)+(weakSet.has(q.s)?1.5:0));
+  // 4. High-weightage weak-subject unseen/core PYQs
+  if(cNpg<targetNpg)cNpg+=pushFrom(npg.filter(q=>weakSet.has(q.s)&&notRecent(q)),targetNpg-cNpg,perfW);
+  if(cNpg<targetNpg)cNpg+=pushFrom(npg.filter(notRecent),targetNpg-cNpg,perfW);
+  const targetByq=byq.length?Math.max(1,Math.round(N*rByq)):0;
+  const cByq=pushFrom(byq.filter(notRecent),targetByq,perfW);
   const targetBridge=bridge.length?Math.max(1,N-picked.length):0;
-  const cBridge=pushFrom(bridge.filter(notRecent),targetBridge,q=>baseW(q)+(weakSet.has(q.s)?1.2:0));
-  if(picked.length<N)pushFrom(all,N-picked.length,baseW);
-  return{ids:picked.map(q=>q.id),why:'70/20/10 Mix: '+cNpg+' NEET PG PYQ · '+cByq+' Beyond-PYQ · '+cBridge+' INI/CMS'};
+  const cBridge=pushFrom(bridge.filter(notRecent),targetBridge,perfW);
+  if(picked.length<N)pushFrom(all,N-picked.length,perfW);
+  const mixLbl=Math.round(rNpg*100)+'/'+Math.round(rByq*100)+'/'+Math.round((1-rNpg-rByq)*100);
+  return{ids:picked.map(q=>q.id),why:'Adaptive '+mixLbl+' · '+cNpg+' PYQ · '+cByq+' Beyond-PYQ · '+cBridge+' INI/CMS'+(cConcept?' · '+cConcept+' concept twist'+(cConcept>1?'s':''):'')+(cDue?' · '+cDue+' due SRS':'')+' · Focus: '+topWeak.slice(0,2).join(', ')};
 }
 initMastery();
 
 function loadCustom(){
   const def={exam:'all',subject:'__focus__',pool:'all',len:10};
-  try{return Object.assign(def,JSON.parse(localStorage.getItem(CUSTOM_KEY)||'{}'))}catch(e){return def}
+  return Object.assign(def,ArenaStorage.lsRead(CUSTOM_KEY,{}));
 }
 let CF=loadCustom();
-function saveCustom(){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(CF))}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save progress (storage full?)')}}
+function saveCustom(){ArenaStorage.write(CUSTOM_KEY,CF)}
+function save(){ArenaStorage.write(KEY,S)}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 // ---------- selection ----------
@@ -458,7 +701,7 @@ function customPool(cf){
   else if(cf.pool==='missed')pool=pool.filter(isWrongNow);
   else if(cf.pool==='bookmarked')pool=pool.filter(q=>isBookmarked(q.id));
   else if(cf.pool==='due'){const now=Date.now();pool=pool.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now})}
-  else if(cf.pool==='image')pool=pool.filter(q=>!!q.img);
+  else if(cf.pool==='image')pool=pool.filter(isLocalImageQ);
   else if(cf.pool==='overlap')pool=pool.filter(q=>!!(q.overlap||q.triple));
   return pool;
 }
@@ -477,7 +720,10 @@ const MODES={
   sealed:{n:'NBEMS Sealed Section',ic:'🔒',d:'Timed sealed section · no feedback until unsealed'},
   confusion:{n:'Confusion-Pair Rapid Fire',ic:'🔀',d:'5 lookalike pairs × 2 back-to-back'},
   vault:{n:'Volatile Vault Blitz',ic:'⚡',d:'High-yield volatile questions'},
-  errdrill:{n:'Error Drill',ic:'🧭',d:'Drill questions by classified error cause'}
+  errdrill:{n:'Error Drill',ic:'🧭',d:'Drill questions by classified error cause'},
+  postcall:{n:'Post-Call Catch-Up',ic:'🌙',d:'10 Qs · ~10 min · negative-marking misses, overdue high-yield repeats & concise stems'},
+  negdrill:{n:'Negative-Marking Trap Drill',ic:'🎯',d:'Questions where a Sure / 50-50 answer cost you −1'},
+  spotter:{n:'Image / Visual Spotter Blitz',ic:'🖼️',d:'10 Qs with real clinical, radiology, pathology & forensic images'}
 };
 
 let CONF_PENDING=null;
@@ -520,7 +766,7 @@ function buildMatch(mode,subject,customLen){
   }
   if(mode==='confusion'){const cp=confusionPlan();ids=cp.ids;CONF_PENDING=cp;return ids}
   if(mode!=='extra')ids.sort(()=>Math.random()-.5);
-  ids=preferRotated(ids);
+  if(mode==='smart'||mode==='ranked'||mode==='sealed')ids=preferRotated(ids);
   return ids;
 }
 
@@ -562,6 +808,92 @@ function preferRotated(ids){
   });
 }
 
+
+// ===================== UCA-69: Review / Timed / Test session modes =====================
+// Always starts in Review on every fresh open (never persisted), so the user is never locked into Timed/Test.
+let SESSION_MODE='review';
+const PACE_SEC=63; // NEET PG pace: 210 min / 200 Qs
+const SMODE_INFO={
+  review:{ic:'📖',n:'Review',d:'Default · untimed · right/wrong + full explanation right after each question'},
+  timed:{ic:'⏱',n:'Timed',d:'NEET PG pace 63 s/question (10 Qs = 10:30) · still Review: answer + explanation right after each question'},
+  test:{ic:'📝',n:'Test',d:'Timed 63 s/question · answers & explanations hidden until you submit or time runs out'}
+};
+function paceLabel(n){return fmtClock(n*PACE_SEC*1000)}
+function modeSelector(where){
+  const sm=SESSION_MODE;
+  return '<div class="card modesel'+(where==='custom'?' compact':'')+'" data-modesel="'+where+'"><h3 style="margin:0">🎛️ Question Mode</h3><div class="mut small">Applies to every set, subject &amp; length · NBEMS Sealed / Grand Mock keep official timing</div>'+
+    '<div class="seg modeseg" role="radiogroup" aria-label="Question mode">'+['review','timed','test'].map(k=>'<button type="button" role="radio" aria-checked="'+(sm===k?'true':'false')+'" class="segbtn'+(sm===k?' on':'')+'" data-smode="'+k+'">'+SMODE_INFO[k].ic+' '+SMODE_INFO[k].n+(k==='review'?'<span class="smdef">default</span>':'')+'</button>').join('')+'</div>'+
+    '<p class="mut small smdesc" style="margin:4px 0 0">'+SMODE_INFO[sm].ic+' <b>'+SMODE_INFO[sm].n+' mode:</b> '+SMODE_INFO[sm].d+'</p></div>';
+}
+function setSessionMode(k){if(!SMODE_INFO[k])return;SESSION_MODE=k;render()}
+function isOfficialSealed(m){return !!(m&&m.sealed&&!m.testMode)}
+function applySessionMode(m){
+  if(!m||!m.ids||!m.ids.length||m.mode==='sealed')return m;
+  const n=m.ids.length,now=Date.now();
+  m.smode=SESSION_MODE;
+  if(SESSION_MODE==='timed'){
+    m.timed=true;m.limitSec=n*PACE_SEC;m.endsAt=now+m.limitSec*1000;m.timerFrom=now;
+  }else if(SESSION_MODE==='test'){
+    m.timed=true;m.sealed=true;m.testMode=true;m.unsealed=false;m.reviewing=false;m.grandMock=false;
+    m.picks=m.ids.map(()=>null);m.marked={};m.visited={0:1};
+    m.limitSec=n*PACE_SEC;m.endsAt=now+m.limitSec*1000;m.autoSubmitted=false;
+  }
+  return m;
+}
+function timedLeft(m){return Math.max(0,(m.endsAt||0)-Date.now())}
+function timerCls(m,left){
+  if(isOfficialSealed(m))return left<300000?' red':left<600000?' amber':'';
+  const tot=Math.max(1,(m.limitSec||1)*1000),f=left/tot;
+  return f<0.10?' red':f<0.25?' amber':'';
+}
+function timerPill(m){
+  if(!m.timed||m.done)return'';
+  const left=timedLeft(m);
+  return '<span class="stimer tpill'+timerCls(m,left)+'" id="timedTimer" title="NEET PG pace · 63 s per question">⏱ '+fmtClock(left)+'</span>';
+}
+function answeredAny(m){return (m.ans||[]).some(a=>a!=null)||(m.picks||[]).some(p=>p!=null)}
+function inSetToggle(m){
+  if(!m||m.done||isOfficialSealed(m))return'';
+  if(m.testMode)return '<div class="insetmode"><span class="mpill on">📝 Test Mode · answers at the end</span><span class="mpill on">⏱ '+paceLabel(m.ids.length)+' · 63 s/Q</span></div>';
+  let h='<div class="insetmode"><button type="button" class="mpill'+(m.timed?' on':'')+'" id="toggleTimer" aria-pressed="'+(m.timed?'true':'false')+'">⏱ Timer: '+(m.timed?'On':'Off')+'</button>';
+  if(!answeredAny(m))h+='<button type="button" class="mpill" id="switchTest">📝 Switch to Test Mode</button>';
+  h+='</div>';
+  return h;
+}
+function toggleTimerInSet(){
+  const m=S.current;if(!m||m.done||m.sealed)return;
+  if(m.timed){m.timed=false;m.smode='review';toast('⏱ Timer off — Review mode');}
+  else{const n=m.ids.length;m.timed=true;m.smode='timed';m.limitSec=n*PACE_SEC;m.timerFrom=Date.now();m.endsAt=m.timerFrom+m.limitSec*1000;toast('⏱ Timer on — '+paceLabel(n)+' at NEET PG pace (63 s/Q)');}
+  save();render();
+}
+function switchToTestInSet(){
+  const m=S.current;if(!m||m.done||m.sealed)return;
+  if(answeredAny(m)){toast('Test Mode can only be switched on before answering Q1');return}
+  const n=m.ids.length,now=Date.now();
+  m.timed=true;m.sealed=true;m.testMode=true;m.unsealed=false;m.reviewing=false;m.grandMock=false;m.smode='test';
+  m.picks=m.ids.map(()=>null);m.marked={};m.visited={};m.visited[m.idx]=1;m.ans=[];
+  m.limitSec=n*PACE_SEC;m.endsAt=now+m.limitSec*1000;m.autoSubmitted=false;
+  save();render();window.scrollTo(0,0);
+  toast('📝 Test Mode — '+paceLabel(n)+' · answers & explanations revealed after submit');
+}
+function timedExpire(m){
+  if(!m||!m.timed||m.done||m.sealed)return;
+  m.timedOut=true;
+  finish();
+  toast('⏰ Time up — set auto-finished');
+}
+function timedTick(){
+  const m=S.current;if(!m||!m.timed||m.sealed||m.done)return;
+  const left=timedLeft(m);
+  const el=document.getElementById('timedTimer');
+  if(el){el.textContent='⏱ '+fmtClock(left);el.className='stimer tpill'+timerCls(m,left)}
+  const lb=document.getElementById('lobbyTimedTimer');
+  if(lb){lb.textContent='⏱ '+fmtClock(left);lb.className='stimer tpill'+timerCls(m,left)}
+  if(left<=0)timedExpire(m);
+}
+setInterval(timedTick,1000);
+// ===================== end session modes =====================
+
 function startMatch(mode,subject){
   if(IS_EXTRA&&mode!=='extra'){
     window.location.href=LOBBY_URL+'?mode='+encodeURIComponent(mode)+(subject?'&subject='+encodeURIComponent(subject):'');
@@ -569,6 +901,9 @@ function startMatch(mode,subject){
   }
   if(mode==='sealed'){startSealed(subject?+subject:SEALED_LEN);return}
   if(mode==='vault'){startVaultBlitz(subject?+subject:10);return}
+  if(mode==='postcall'){startPostCall();return}
+  if(mode==='negdrill'){startNegDrill();return}
+  if(mode==='spotter'){startSpotter();return}
   if(mode==='errdrill'){const t=Object.keys(ERR_LABEL).find(k=>ERR_LABEL[k]===subject)||subject;startErrDrill(t);return}
   if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new one?'))return}
   let smartWhy='';let ids=[];CONF_PENDING=null;if(mode==='smart'){const pl=smartBattlePlan(10);ids=preferRotated(pl.ids);smartWhy=pl.why}else{ids=buildMatch(mode,subject)}
@@ -576,7 +911,7 @@ function startMatch(mode,subject){
   S.current={mode,subject:subject||null,why:smartWhy,ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   if(mode==='confusion'&&CONF_PENDING){S.current.pairBadge=CONF_PENDING.badge;S.current.why='Confusion pairs: '+CONF_PENDING.pairs.join(' · ')}
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 
 function answer(i){
@@ -585,8 +920,9 @@ function answer(i){
   m.ans[m.idx]={c:i,ok};
   const prev=S.seen[q.id];const wasWrong=prev&&prev.last==='w';
   if(wasWrong||(!prev&&q.rev))m.ans[m.idx].pw=1;
+  recordAttemptStats(prev,ok);
   S.seen[q.id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w'};
-  updateMastery(q.id,ok);
+  updateMastery(q.id,ok,m.conf&&m.conf[m.idx]);
   if(ok&&wasWrong)S.revCleared++;
   if(ok&&q.img)S.imgRight++;
   const sg=S.subjGame[q.s]||[0,0];sg[0]+=ok?1:0;sg[1]++;S.subjGame[q.s]=sg;
@@ -594,8 +930,8 @@ function answer(i){
   recordConf(m,m.idx,ok);
   save();render();
 }
-function nextQ(){const m=S.current;if(!m)return;if(m.sealed&&!m.unsealed){sealedGo(m.idx+1);return}if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else if(m.done&&m.reviewing){m.reviewing=false;save();render();window.scrollTo(0,0)}else finish()}
-function prevQ(){const m=S.current;if(!m||m.idx<=0)return;m.idx--;if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[m.idx]=1}save();render();window.scrollTo(0,0)}
+function nextQ(){const m=S.current;if(!m)return;if(m.sealed&&!m.unsealed){sealedGo(m.idx+1);return}if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else if(m.done&&m.reviewing){m.reviewing=false;save();render();window.scrollTo(0,0)}else{const unatt=m.ids.filter((_,i)=>!m.ans[i]).length;if(unatt>0&&!m.sealed&&!confirm(unatt+' question'+(unatt===1?' is':'s are')+' still unattempted. Finish match anyway?'))return;finish()}}
+function prevQ(){const m=S.current;if(!m)return;const lo=(m.sealed&&!m.unsealed&&m.grandMock)?(m.secIdx||0)*(m.secSize||40):0;if(m.idx<=lo)return;m.idx--;if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[m.idx]=1}save();render();window.scrollTo(0,0)}
 function jumpQ(i){const m=S.current;if(!m||i<0||i>=m.ids.length)return;if(m.sealed&&!m.unsealed){sealedGo(i);return}m.idx=i;save();render();window.scrollTo(0,0)}
 function toggleBookmark(id){if(!id)return;if(S.bookmarks[id])delete S.bookmarks[id];else S.bookmarks[id]=1;save();render()}
 
@@ -631,11 +967,8 @@ function nextTarget(){const r=rankOf(S.stars);const nx=starsToNext(S.stars);cons
 
 
 // ===================== AIR 5000 v2 features: Sealed Section · Error Classifier · +4/−1 Confidence · Confusion Pairs · Volatile Vault =====================
-const ERR_KEY='arena_error_tags_v1';
-const CONF_KEY='arena_conf_v1';
-const VAULT_KEY='arena_vault_v1';
-function lsGet(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:def}catch(e){return def}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Could not save (storage full?)')}}
+function lsGet(k,def){return ArenaStorage.lsRead(k,def)}
+function lsSet(k,v){ArenaStorage.write(k,v)}
 let ERR=lsGet(ERR_KEY,{});
 let CONF=lsGet(CONF_KEY,{});
 let VAULT=lsGet(VAULT_KEY,{});
@@ -673,6 +1006,20 @@ function setConf(level){
   if(!sealedLive&&a){
     if(m.confRec&&m.confRec[i]&&prev){confAdjust(prev,!!a.ok,-1);delete m.confRec[i]}
     if(next)recordConf(m,i,!!a.ok);
+    const qid=m.ids[i];
+    if(qid&&S.mastery&&S.mastery[qid]){
+      const mm=S.mastery[qid];
+      const ts=mm.lastSeenAt||Date.now();
+      mm.lastConf=next||null;
+      if(!a.ok){
+        if(prev==='sure'&&next!=='sure'){mm.overconfMiss=Math.max(0,(mm.overconfMiss||0)-1);mm.nextDueAt=ts+DAY_MS}
+        else if(prev!=='sure'&&next==='sure'){mm.overconfMiss=(mm.overconfMiss||0)+1;mm.nextDueAt=ts+0.5*DAY_MS}
+      }else{
+        const st=Math.max(1,mm.streak||1);
+        const iv=(next==='fifty'||next==='guess')?2:(next==='sure'?SURE_INTERVALS[Math.min(st-1,SURE_INTERVALS.length-1)]:SR_INTERVALS[Math.min(st-1,SR_INTERVALS.length-1)]);
+        mm.intervalDays=iv;mm.nextDueAt=ts+iv*DAY_MS;
+      }
+    }
     lsSet(CONF_KEY,CONF);
   }
   save();render();
@@ -794,11 +1141,12 @@ function debriefCard(m){
   if(misses.length)h+='<p class="small"><b>Error pattern:</b> '+(tagged?ERR_TYPES.filter(x=>eb[x[0]]>0).map(x=>x[1]+' ×'+eb[x[0]]).join(', ')+(topErr&&eb[topErr[0]]>0?' — mostly <b class="gold">'+topErr[1]+'</b>':'')+(eb.untagged?' · '+eb.untagged+' untagged':''):'not tagged yet — tap a cause (Concept Gap / Memory Slip / 50-50 Trap / Silly) on each missed question in review')+'</p>';
   h+='</div>';
 
+  h+=negLossBlock(m);
   h+='<div class="dbsec bad"><h4>🛠️ Incorrect Options &amp; Crisp Corrections'+(misses.length?' ('+misses.length+')':'')+'</h4>';
   if(!misses.length)h+='<p class="small">No missed questions in this set. 🎯</p>';
   misses.forEach(ms=>{
     const q=ms.q,a=ms.a;const et=errTagOf(q.id);
-    h+='<div class="dbcard"><div class="row sp wrap"><b class="small">Q'+(ms.i+1)+' · '+esc(q.s)+'</b>'+(et?'<span class="pill w">'+ERR_LABEL[et]+'</span>':'')+(a?'':'<span class="pill y">Not attempted</span>')+'</div>'+
+    h+='<div class="dbcard"><div class="row sp wrap"><b class="small">Q'+(ms.i+1)+' · '+esc(q.s)+'</b><span>'+negBadge(m,ms.i,a)+(et?'<span class="pill w">'+ERR_LABEL[et]+'</span>':'')+(a?'':'<span class="pill y">Not attempted</span>')+'</span></div>'+
       '<div class="small mut dbtopic">'+esc(cleanText(q.t||q.q).slice(0,140))+'</div>'+
       '<div class="dbpick"><span class="dblbl bad-t">You picked:</span> '+(a?esc(dispLetter(m,q,a.c)+'. '+cleanText(q.o[a.c])):'<i>nothing — left unattempted</i>')+'</div>'+
       '<div class="dbcorr"><span class="dblbl ok-t">Correct answer:</span> '+esc(dispLetter(m,q,q.a)+'. '+cleanText(q.o[q.a]))+'</div>'+
@@ -825,9 +1173,59 @@ function toolRow(q,bmOn){
   return'<div class="toolrow"><button type="button" class="bmbtn'+(bmOn?' on':'')+'" data-bm="'+esc(q.id)+'">'+(bmOn?'★ Saved':'☆ Save')+'</button>'+vaultBtn(q.id)+'</div>';
 }
 
-// ---------- NBEMS Sealed Section ----------
+// ---------- NBEMS Sealed Section & 200-Q 5-Section Grand Mock ----------
 let SEALED_LEN=36;
+const SEC_NAMES=['A','B','C','D','E'];
+function sealedBounds(m){
+  if(m&&m.grandMock&&!m.unsealed){
+    const sz=m.secSize||40,si=m.secIdx||0;
+    return{start:si*sz,end:Math.min(m.ids.length,(si+1)*sz)};
+  }
+  return{start:0,end:m?m.ids.length:0};
+}
+function grandMockPlan(){
+  const now=Date.now();
+  const npg=DATA.Q||[],byq=DATA.BYQ||[],bridge=(DATA.INI||[]).concat(DATA.C||[]);
+  const recentSet=new Set(S.recent||[]);
+  const isDue=q=>{const mm=getMastery(q.id);return (mm.status==='learning'||mm.status==='review'||mm.status==='missed')&&mm.nextDueAt>0&&mm.nextDueAt<=now};
+  const wf=q=>{let w=baseW(q);if(unseen(q))w+=2.8;if(isDue(q))w+=2.5;if(recentSet.has(q.id))w*=0.25;return w};
+  const taken=new Set();const picked=[];
+  const draw=(pool,cnt)=>{
+    if(cnt<=0)return 0;
+    const ch=wpick(pool.filter(q=>!taken.has(q.id)),wf,cnt);
+    ch.forEach(q=>{taken.add(q.id);picked.push(q)});
+    return ch.length;
+  };
+  // Exact 200-Q 19-subject blueprint with explicit 75% NEET PG (~150) / 20% Beyond-PYQ (~40) / <=5% Bridge (<=10) quotas
+  const subjects=Object.keys(NEET_WEIGHTS);
+  let bridgeBudget=10, byqBudget=40;
+  subjects.forEach(s=>{
+    const want=NEET_WEIGHTS[s];
+    const sNpg=npg.filter(q=>q.s===s);
+    const sByq=byq.filter(q=>q.s===s);
+    const sBrg=bridge.filter(q=>q.s===s);
+    const wBrg=(bridgeBudget>0&&want>=9)?1:0;
+    const wByq=Math.min(byqBudget,Math.max(0,Math.round(want*0.20)));
+    const wNpg=Math.max(0,want-wByq-wBrg);
+    let got=0;
+    got+=draw(sNpg,wNpg);
+    const gotByq=draw(sByq,wByq);got+=gotByq;byqBudget=Math.max(0,byqBudget-gotByq);
+    const gotBrg=draw(sBrg,wBrg);got+=gotBrg;bridgeBudget=Math.max(0,bridgeBudget-gotBrg);
+    // Backfill any subject shortfall from NEET PG first, then Beyond-PYQ, then Bridge
+    if(got<want)got+=draw(sNpg,want-got);
+    if(got<want)got+=draw(sByq,want-got);
+    if(got<want)got+=draw(sBrg,want-got);
+  });
+  if(picked.length<200)draw(npg,200-picked.length);
+  if(picked.length<200)draw(byq,200-picked.length);
+  if(picked.length<200)draw(bridge,200-picked.length);
+  const final200=picked.slice(0,200);
+  // Fisher-Yates shuffle so all 5 sections (A-E) have balanced 19-subject mix
+  for(let i=final200.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=final200[i];final200[i]=final200[j];final200[j]=t}
+  return{ids:final200.map(q=>q.id),why:'NBEMS Full Grand Mock · 200 Qs · 75% NEET PG / 20% Beyond-PYQ / ≤5% Bridge · 5 Sealed Sections (A–E × 40 Qs)'};
+}
 function sealedPlan(n){
+  if(n===200)return grandMockPlan();
   const now=Date.now();
   const npg=DATA.Q||[],byq=DATA.BYQ||[],bridge=(DATA.INI||[]).concat(DATA.C||[]);
   const all=npg.concat(byq,bridge);
@@ -860,15 +1258,17 @@ function sealedPlan(n){
   return{ids:picked.map(q=>q.id),why:'Sealed blueprint: '+cN+' NEET PG PYQ · '+cB+' Beyond-PYQ · '+cR+' INI/CMS · unseen & due prioritised'};
 }
 function startSealed(n){
-  n=n===18?18:36;
-  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new sealed section?'))return}
+  n=n===200?200:(n===18?18:36);
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new '+(n===200?'200-Q Grand Mock':'sealed section')+'?'))return}
   const pl=sealedPlan(n);
-  const ids=preferRotated(pl.ids);
+  const ids=n===200?pl.ids:preferRotated(pl.ids);
   if(!ids.length){toast('No questions available');return}
+  const isGrand=n===200;
   const mins=n===18?21:42;
   const now=Date.now();
   S.current={mode:'sealed',subject:String(n),why:pl.why,ids,idx:0,ans:[],done:false,started:now,perm:{},sealed:true,unsealed:false,reviewing:false,
-    picks:ids.map(()=>null),marked:{},visited:{0:1},conf:{},confRec:{},endsAt:now+mins*60000,limitSec:mins*60,autoSubmitted:false};
+    grandMock:isGrand,secIdx:0,secSize:isGrand?40:ids.length,secCount:isGrand?5:1,secLogs:[],secStartedAt:now,
+    picks:ids.map(()=>null),marked:{},visited:{0:1},conf:{},confRec:{},endsAt:now+mins*60000,limitSec:isGrand?210*60:mins*60,autoSubmitted:false};
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
   S.tab='match';save();render();window.scrollTo(0,0);
 }
@@ -888,27 +1288,66 @@ function toggleMark(){
   save();render();
 }
 function clearSealedPick(){const m=S.current;if(!m||!m.sealed||m.unsealed||!m.picks)return;m.picks[m.idx]=null;save();render()}
-function sealedGo(i){const m=S.current;if(!m||i<0||i>=m.ids.length)return;m.idx=i;if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[i]=1}save();render();window.scrollTo(0,0)}
+function sealedGo(i){
+  const m=S.current;if(!m)return;
+  const b=sealedBounds(m);
+  if(i<b.start||i>=b.end)return;
+  m.idx=i;
+  if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[i]=1}
+  save();render();window.scrollTo(0,0);
+}
 function sealedCounts(m){
   const p=m.picks||[];let ans=0,mk=0,am=0,un=0,nv=0;
-  m.ids.forEach((id,i)=>{const a=p[i]!=null,k=!!(m.marked&&m.marked[i]);if(a&&k)am++;else if(k)mk++;else if(a)ans++;else if(m.visited&&m.visited[i])un++;else nv++});
-  return{ans,mk,am,un,nv,attempted:ans+am,left:m.ids.length-ans-am};
+  const b=sealedBounds(m);
+  for(let i=b.start;i<b.end;i++){
+    const a=p[i]!=null,k=!!(m.marked&&m.marked[i]);
+    if(a&&k)am++;else if(k)mk++;else if(a)ans++;else if(m.visited&&m.visited[i])un++;else nv++;
+  }
+  const len=b.end-b.start;
+  return{ans,mk,am,un,nv,attempted:ans+am,left:len-ans-am,total:len};
 }
 function unsealSection(auto){
   const m=S.current;if(!m||!m.sealed||m.unsealed)return;
+  const b=sealedBounds(m);
+  const secLbl=m.grandMock?('Section '+SEC_NAMES[m.secIdx||0]):'section';
   if(!auto){
     const c=sealedCounts(m);
-    if(c.left>0&&!confirm(c.left+' question'+(c.left===1?' is':'s are')+' unattempted. Submit & unseal the section now?'))return;
+    const msg=m.grandMock&&m.secIdx<(m.secCount-1)
+      ? (c.left>0?c.left+' unattempted in '+secLbl+'. ':'')+'Lock '+secLbl+' permanently and move to Section '+SEC_NAMES[(m.secIdx||0)+1]+'?'
+      : (c.left>0?c.left+' question'+(c.left===1?' is':'s are')+' unattempted. ':'')+(m.testMode?'Submit & reveal results now?':'Submit & unseal '+(m.grandMock?'the full 200-Q Grand Mock':'the section')+' now?');
+    if(!confirm(msg))return;
+  }
+  if(!m.picks)m.picks=m.ids.map(()=>null);
+  if(m.grandMock){
+    let sr=0,sw=0,sna=0;
+    for(let i=b.start;i<b.end;i++){
+      const q=QM[m.ids[i]],p=m.picks[i];
+      if(p==null||!q)sna++;else if(p===q.a)sr++;else sw++;
+    }
+    const usedSec=Math.min(42*60,Math.max(1,Math.round((Date.now()-(m.secStartedAt||m.started||Date.now()))/1000)));
+    if(!m.secLogs)m.secLogs=[];
+    m.secLogs.push({label:'Section '+SEC_NAMES[m.secIdx||0],r:sr,w:sw,na:sna,net:4*sr-sw,acc:(sr+sw)?Math.round(100*sr/(sr+sw)):0,usedSec,auto:!!auto});
+    if((m.secIdx||0)<(m.secCount||5)-1){
+      m.secIdx=(m.secIdx||0)+1;
+      m.idx=m.secIdx*(m.secSize||40);
+      m.secStartedAt=Date.now();
+      m.endsAt=Date.now()+42*60000;
+      if(!m.visited)m.visited={};
+      m.visited[m.idx]=1;
+      save();render();window.scrollTo(0,0);
+      toast((auto?'⏰ Time up — ':'🔒 ')+secLbl+' permanently sealed · Section '+SEC_NAMES[m.secIdx]+' started (42:00)');
+      return;
+    }
   }
   m.unsealed=true;m.autoSubmitted=!!auto;m.submittedAt=Date.now();
-  if(!m.picks)m.picks=m.ids.map(()=>null);
   m.ans=m.ids.map((id,i)=>{
     const q=QM[id];const p=m.picks[i];
     if(p==null||!q)return null;
     const ok=p===q.a;
     const prev=S.seen[id];const wasWrong=prev&&prev.last==='w';
+    recordAttemptStats(prev,ok);
     S.seen[id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w'};
-    updateMastery(id,ok);
+    updateMastery(id,ok,m.conf&&m.conf[i]);
     if(ok&&wasWrong)S.revCleared++;
     if(ok&&q.img)S.imgRight++;
     const sg=S.subjGame[q.s]||[0,0];sg[0]+=ok?1:0;sg[1]++;S.subjGame[q.s]=sg;
@@ -916,28 +1355,49 @@ function unsealSection(auto){
     recordConf(m,i,ok);
     const rec={c:p,ok};if(wasWrong||(!prev&&q.rev))rec.pw=1;return rec;
   });
+  const ns=neetScore(m);
+  if(!m.testMode){
+  if(!S.mockHistory)S.mockHistory=[];
+  S.mockHistory.unshift({d:today(),n:m.ids.length,r:ns.r,w:ns.w,na:ns.na,net:ns.net,max:ns.max,acc:ns.acc,proj800:Math.round(ns.net*(800/Math.max(1,ns.max))),grand:!!m.grandMock});
+  S.mockHistory=S.mockHistory.slice(0,30);
+  }
   m.reviewing=false;
+  S.tab='match';
   finish();
-  if(auto)toast('⏰ Time up — section auto-submitted & unsealed');
+  if(auto)toast('⏰ Time up — '+(m.testMode?'test auto-submitted · results revealed':(m.grandMock?'Grand Mock':'section')+' auto-submitted & unsealed'));
 }
 function sealedTimerTick(){
   const m=S.current;if(!m||!m.sealed||m.unsealed)return;
   const left=sealedLeft(m);
   const el=document.getElementById('sealedTimer');
-  if(el){el.textContent='⏱ '+fmtClock(left);el.className='stimer'+(left<300000?' red':left<600000?' amber':'')}
+  if(el){el.textContent='⏱ '+fmtClock(left);el.className='stimer'+timerCls(m,left)}
+  const lb=document.getElementById('lobbySealedTimer');
+  if(lb){lb.textContent='⏱ '+fmtClock(left)}
   if(left<=0)unsealSection(true);
 }
 setInterval(sealedTimerTick,1000);
 function sealedStrip(m){
   const c=sealedCounts(m);
-  return'<div class="sealedstrip"><div class="row sp"><b>🔒 Sealed Section</b><span class="mut small">'+c.attempted+'/'+m.ids.length+' answered · no feedback until you unseal</span></div>'+
-    '<div class="qstrip" aria-label="Question navigator">'+m.ids.map((id,i)=>{
-      const a=m.picks&&m.picks[i]!=null,k=!!(m.marked&&m.marked[i]);
-      let cls='qnum sq ';
-      if(a&&k)cls+='am';else if(k)cls+='mk';else if(a)cls+='an';else if(m.visited&&m.visited[i])cls+='uv';else cls+='nv';
-      if(i===m.idx)cls+=' c';
-      return'<button type="button" class="'+cls+'" data-sjump="'+i+'">'+(i+1)+'</button>';
-    }).join('')+'</div>'+
+  const b=sealedBounds(m);
+  const title=m.testMode?('📝 Test Mode · '+esc(MODES[m.mode]?MODES[m.mode].n:m.mode)):(m.grandMock?('🔒 Section '+SEC_NAMES[m.secIdx||0]+' (Q'+(b.start+1)+'–'+b.end+')'):'🔒 Sealed Section');
+  let secBar='';
+  if(m.grandMock){
+    secBar='<div class="secbar">'+SEC_NAMES.slice(0,m.secCount||5).map((nm,si)=>{
+      const cls=si<(m.secIdx||0)?'done':(si===(m.secIdx||0)?'cur':'lock');
+      const icon=si<(m.secIdx||0)?'✓ ':si===(m.secIdx||0)?'● ':'🔒 ';
+      return'<div class="secpill '+cls+'">'+icon+'Sec '+nm+'</div>';
+    }).join('')+'</div>';
+  }
+  const btns=[];
+  for(let i=b.start;i<b.end;i++){
+    const a=m.picks&&m.picks[i]!=null,k=!!(m.marked&&m.marked[i]);
+    let cls='qnum sq ';
+    if(a&&k)cls+='am';else if(k)cls+='mk';else if(a)cls+='an';else if(m.visited&&m.visited[i])cls+='uv';else cls+='nv';
+    if(i===m.idx)cls+=' c';
+    btns.push('<button type="button" class="'+cls+'" data-sjump="'+i+'">'+(i+1)+'</button>');
+  }
+  return'<div class="sealedstrip">'+secBar+'<div class="row sp"><b>'+title+'</b><span class="mut small">'+c.attempted+'/'+c.total+' answered · '+(m.testMode?'answers hidden until submit':'locked until unsealed')+'</span></div>'+
+    '<div class="qstrip" aria-label="Question navigator">'+btns.join('')+'</div>'+
     '<div class="legend small"><span><i class="lg nv"></i>Unvisited '+c.nv+'</span><span><i class="lg uv"></i>Not answered '+c.un+'</span><span><i class="lg an"></i>Answered '+c.ans+'</span><span><i class="lg mk"></i>Marked '+c.mk+'</span><span><i class="lg am"></i>Answered &amp; marked '+c.am+'</span></div></div>';
 }
 function sealedMatch(m){
@@ -945,14 +1405,16 @@ function sealedMatch(m){
   if(!m.picks)m.picks=m.ids.map(()=>null);
   if(!m.visited)m.visited={};
   m.visited[m.idx]=1;
+  const b=sealedBounds(m);
   const left=sealedLeft(m);
   const pick=m.picks[m.idx];
   const bmOn=isBookmarked(q.id);
   let h='<div class="row sp sealedhead"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ Lobby</button>'+
-    '<span class="stimer'+(left<300000?' red':left<600000?' amber':'')+'" id="sealedTimer" aria-live="off">⏱ '+fmtClock(left)+'</span>'+
-    '<span class="mut small">Q'+(m.idx+1)+'/'+m.ids.length+'</span></div>';
+    '<span class="stimer'+timerCls(m,left)+'" id="sealedTimer" aria-live="off">⏱ '+fmtClock(left)+'</span>'+
+    '<span class="mut small">'+(m.grandMock?'Sec '+SEC_NAMES[m.secIdx||0]+' · ':'')+'Q'+(m.idx+1)+'/'+m.ids.length+'</span></div>';
   h+=sealedStrip(m);
-  if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">🔒 '+esc(m.why)+'</div>';
+  if(m.testMode)h+=inSetToggle(m);
+  if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">'+(m.testMode?'📝 Test Mode · ':'🔒 ')+esc(m.why)+'</div>';
   h+='<div class="card"><div class="row sp wrap"><div><span class="pill">'+esc(q.s)+'</span>'+
     (q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':q.k==='B'?'<span class="pill g">Beyond-PYQ</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
     '</div>'+toolRow(q,bmOn)+'</div>';
@@ -964,9 +1426,11 @@ function sealedMatch(m){
   order.forEach((oi,di)=>{h+='<button class="opt'+(pick===oi?' sel':'')+'" data-spick="'+oi+'"><b>'+'ABCD'[di]+'</b><span>'+esc(o2(q,oi))+'</span></button>'});
   h+=confBar(m,m.idx);
   h+='<div class="sealacts"><button type="button" class="btn alt mkbtn'+(m.marked&&m.marked[m.idx]?' on':'')+'" id="markReview">'+(m.marked&&m.marked[m.idx]?'🔖 Marked for Review ✓':'🔖 Mark for Review')+'</button>'+(pick!=null?'<button type="button" class="btn alt" id="clearPick">Clear response</button>':'')+'</div>';
-  h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<m.ids.length-1?'<button type="button" class="btn alt" id="sealedNext">Save &amp; Next ▶</button>':'')+'</div>';
-  h+='<button type="button" class="btn red" id="unsealBtn" style="text-align:center">📨 Submit &amp; Unseal Section</button>';
-  h+='<p class="mut small" style="text-align:center">Answers can be changed until you submit. The section auto-submits at 00:00.</p>';
+  h+='<div class="qnav">'+(m.idx>b.start?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<b.end-1?'<button type="button" class="btn alt" id="sealedNext">Save &amp; Next ▶</button>':'')+'</div>';
+  const isLastSec=!m.grandMock||(m.secIdx||0)>=(m.secCount||5)-1;
+  const subLabel=m.testMode?'📨 Submit &amp; Reveal Results':isLastSec?(m.grandMock?'🔓 Submit Section E &amp; Unseal 200-Q Grand Mock':'📨 Submit &amp; Unseal Section'):('🔒 Lock Section '+SEC_NAMES[m.secIdx||0]+' → Start Section '+SEC_NAMES[(m.secIdx||0)+1]);
+  h+='<button type="button" class="btn red" id="unsealBtn" style="text-align:center">'+subLabel+'</button>';
+  h+='<p class="mut small" style="text-align:center">'+(m.testMode?'📝 Test Mode: answers can be changed until you submit. Auto-submits at 00:00, then full +4/−1 score, debrief &amp; explanations.':m.grandMock?'Real NBEMS rule: once a section is locked or hits 00:00, you cannot return to it.':'Answers can be changed until you submit. The section auto-submits at 00:00.')+'</p>';
   return h;
 }
 function o2(q,oi){return q.o[oi]}
@@ -989,7 +1453,7 @@ function reviewMatch(m){
   h+='</div>';
   h+='<div class="card"><div class="verdict '+(a?(a.ok?'ok':'bad'):'')+'">'+(a?(a.ok?'✔ Correct':'✖ Wrong'):'— Not attempted')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,order.indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
   if(a&&!a.ok)h+=errChips(q);
-  h+='<h3 style="margin-top:10px">Explanation</h3><div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
+  h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
   if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
   h+=renderTwists(q);
   h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
@@ -1000,14 +1464,31 @@ function sealedResultExtras(m){
   const s=neetScore(m);
   const usedMs=Math.max(0,(m.submittedAt||Date.now())-(m.started||Date.now()));
   const usedSec=Math.min(Math.round(usedMs/1000),m.limitSec||1e9);
-  const att=s.r+s.w;
+  const proj800=Math.round(s.net*(800/Math.max(1,s.max)));
+  const gap590=proj800-590;
+  const benchTxt=proj800>=590?('🟢 AIR 5000 Zone (+'+gap590+' above 590/800 target)'):('🟠 '+(590-proj800)+' marks below AIR 5000 benchmark (580–600/800)');
   const subj={};
   m.ids.forEach((id,i)=>{const q=QM[id];if(!q)return;const r=subj[q.s]||(subj[q.s]={r:0,w:0,na:0});const a=m.ans[i];if(!a)r.na++;else if(a.ok)r.r++;else r.w++});
   const rows=Object.keys(subj).sort((a,b)=>a.localeCompare(b)).map(k=>{const x=subj[k];const t=x.r+x.w;return'<tr><td>'+esc(k)+'</td><td>'+x.r+'</td><td>'+x.w+'</td><td>'+x.na+'</td><td>'+(4*x.r-x.w)+'</td><td>'+(t?Math.round(100*x.r/t)+'%':'—')+'</td></tr>'}).join('');
-  return'<div class="card"><h3>🔓 Section Unsealed'+(m.autoSubmitted?' · ⏰ auto-submitted at 00:00':'')+'</h3>'+
-    '<div class="row wrap"><div class="stat"><b>'+Math.floor(usedSec/60)+'m '+String(usedSec%60).padStart(2,'0')+'s</b><span class="mut small">Time used of '+Math.round((m.limitSec||0)/60)+' min</span></div>'+
-    '<div class="stat"><b>'+(Math.round(10*usedSec/Math.max(1,m.ids.length))/10)+' s</b><span class="mut small">Average sec / Q</span></div>'+
-    '<div class="stat"><b>'+s.acc+'%</b><span class="mut small">Accuracy (attempted)</span></div></div>'+
+  let fatigueHtml='';
+  if(m.grandMock&&m.secLogs&&m.secLogs.length){
+    const earlyAcc=Math.round(m.secLogs.slice(0,2).reduce((a,x)=>a+x.acc,0)/Math.min(2,m.secLogs.length));
+    const lateSlice=m.secLogs.slice(-2);
+    const lateAcc=Math.round(lateSlice.reduce((a,x)=>a+x.acc,0)/lateSlice.length);
+    const fatigueDrop=earlyAcc-lateAcc;
+    fatigueHtml='<h3 style="margin-top:12px">📉 Section-by-Section Pacing &amp; Fatigue Curve (A → E)</h3>'+
+      '<div class="tblwrap"><table class="subtbl"><thead><tr><th>Section</th><th>✔</th><th>✖</th><th>—</th><th>+4/−1</th><th>Acc</th><th>s/Q</th></tr></thead><tbody>'+
+      m.secLogs.map(x=>'<tr><td><b>'+esc(x.label)+'</b></td><td>'+x.r+'</td><td>'+x.w+'</td><td>'+x.na+'</td><td>'+(x.net>=0?'+':'')+x.net+'</td><td>'+x.acc+'%</td><td>'+(Math.round(10*x.usedSec/40)/10)+'</td></tr>').join('')+
+      '</tbody></table></div>'+
+      (fatigueDrop>=10?'<p class="small bad-t" style="margin-top:6px">⚠️ Fatigue detected: late sections (D–E: '+lateAcc+'%) dropped '+fatigueDrop+'% below early sections (A–B: '+earlyAcc+'%). Practice full 200-Q stamina.</p>':'<p class="small ok-t" style="margin-top:6px">✓ Steady exam stamina across Sections A→E (early '+earlyAcc+'% vs late '+lateAcc+'%).</p>');
+  }
+  return'<div class="card"><h3>'+(m.testMode?'📝 Test Mode Results':('🔓 '+(m.grandMock?'200-Q Grand Mock Unsealed':'Section Unsealed')))+(m.autoSubmitted?' · ⏰ auto-submitted at 00:00':'')+'</h3>'+
+    '<div class="row wrap"><div class="stat"><b>'+proj800+' / 800</b><span class="mut small">'+(m.grandMock?'Actual NEET PG Score':'Projected / 800')+'</span></div>'+
+    '<div class="stat"><b>'+Math.floor(usedSec/60)+'m '+String(usedSec%60).padStart(2,'0')+'s</b><span class="mut small">Time used of '+Math.round((m.limitSec||0)/60)+' min</span></div>'+
+    '<div class="stat"><b>'+(Math.round(10*usedSec/Math.max(1,m.ids.length))/10)+' s</b><span class="mut small">Avg sec / Q</span></div>'+
+    '<div class="stat"><b>'+s.acc+'%</b><span class="mut small">Timed Accuracy</span></div></div>'+
+    '<p class="small" style="margin-top:8px"><b>AIR 5000 Benchmark:</b> '+benchTxt+'</p>'+
+    fatigueHtml+
     '<h3 style="margin-top:12px">Subject-wise breakdown</h3><div class="tblwrap"><table class="subtbl"><thead><tr><th>Subject</th><th>✔</th><th>✖</th><th>—</th><th>+4/−1</th><th>Acc</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<button type="button" class="btn cy" id="reviewSection" style="text-align:center">🔍 Review question by question<span class="sub">Full explanations, images, twist maps &amp; 1-tap error classifier</span></button></div>';
 }
@@ -1139,7 +1620,7 @@ function vaultView(){
   const {list,v}=vaultFiltered();
   const subs=[...new Set(vaultPool().list.map(q=>q.s))].sort();
   let h=extraTopbar()+'<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ Lobby</button><span class="mut small">⚡ Volatile Vault</span></div>';
-  h+='<div class="card"><h2>⚡ Volatile Vault</h2><p class="mut small">Auto-built last-15-days high-yield bank: repeat misses, Memory Slip tags, your manual ⚡ pins, and high-decay facts.</p>'+
+  h+='<div class="card"><h2>⚡ Volatile Vault</h2><div><span class="vchip" id="vaultReval">🛡 Revalidation Status: Bank verified '+BANK_VERIFIED+' · '+guidelineCount()+' guideline items tracked</span></div><p class="mut small">Auto-built last-15-days high-yield bank: repeat misses, Memory Slip tags, your manual ⚡ pins, and high-decay facts. Guideline-linked items show their source and "Last verified" date inside each explanation.</p>'+
     '<div class="row wrap"><div class="stat"><b>'+v.auto.length+'</b><span class="mut small">Auto-Captured</span></div><div class="stat"><b>'+v.pins.length+'</b><span class="mut small">Manual Pins</span></div><div class="stat"><b>'+v.decay.length+'</b><span class="mut small">High-Decay Bank</span></div></div>'+
     '<label class="decaytog"><input type="checkbox" id="vaultDecay"'+(VAULT_UI.decay?' checked':'')+'> Include High-Decay Volatile Topics (BNS 2023, cutoffs, drug of choice, splints/signs, stains, milestones, NTEP/NACO/UIP)</label>'+
     '<div class="fgrid"><div><label class="flabel" for="vaultSearch">Search</label><input type="search" id="vaultSearch" class="vinput" placeholder="Search vault…" value="'+esc(VAULT_UI.q)+'"></div>'+
@@ -1158,7 +1639,7 @@ function startVaultBlitz(n){
   ids=preferRotated(ids);
   S.current={mode:'vault',subject:String(n),why:'Volatile Vault Blitz · '+ids.length+' high-yield volatile questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 function startErrDrill(tag){
   const ids0=Object.keys(ERR).filter(id=>errTagOf(id)===tag&&QM[id]);
@@ -1168,9 +1649,183 @@ function startErrDrill(tag){
   ids=preferRotated(ids);
   S.current={mode:'errdrill',subject:ERR_LABEL[tag],why:'Error drill · '+ERR_LABEL[tag]+' · '+ids.length+' tagged questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 
+
+// ---------- Gemini audit fixes: Post-Call Catch-Up, Negative-Marking priority, Image Spotter ----------
+function isLocalImageQ(q){
+  const k=q&&q.img;if(!k||typeof k!=='string')return false;
+  if(k.startsWith('img/')||k.startsWith('../img/'))return true;
+  return !!IMGS[k];
+}
+function localImagePool(){return allBank().filter(isLocalImageQ)}
+function lastConfOf(id){const m=S.mastery&&S.mastery[id];return m&&m.lastConf?m.lastConf:null}
+function isMissedNow(id){const sn=S.seen[id];if(sn&&sn.n)return sn.last==='w';const m=S.mastery&&S.mastery[id];return !!(m&&m.status==='missed')}
+// Questions where a confident (Sure) or 50-50 answer was wrong: each cost -1 and were not wild guesses.
+function negTrapPool(){
+  return allBank().filter(q=>{
+    if(!isMissedNow(q.id))return false;
+    const lc=lastConfOf(q.id);const m=S.mastery&&S.mastery[q.id];
+    return lc==='sure'||lc==='fifty'||!!(m&&m.overconfMiss>0)||errTagOf(q.id)==='fifty';
+  });
+}
+function negTrapScore(q){
+  let w=1;const lc=lastConfOf(q.id);const m=S.mastery&&S.mastery[q.id];
+  if(lc==='sure'||(m&&m.overconfMiss>0))w+=4;else if(lc==='fifty')w+=3;
+  if(errTagOf(q.id)==='fifty')w+=1.5;
+  w+=Math.min(4,missCount(q.id));
+  if(q.k!=='I'&&q.k!=='C')w+=1; // NEET PG priority
+  return w;
+}
+function startNegDrill(){
+  const pool=negTrapPool();
+  if(!pool.length){toast('No Sure / 50-50 negative-marking misses recorded yet — mark confidence on questions to track them');return}
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start this drill?'))return}
+  let ids=wpick(pool,negTrapScore,Math.min(10,pool.length)).map(q=>q.id);
+  ids=preferRotated(ids);
+  S.current={mode:'negdrill',subject:null,why:'Negative-marking traps · '+ids.length+' Sure / 50-50 misses that cost −1',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+  ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
+}
+function startSpotter(){
+  const pool=localImagePool();
+  if(!pool.length){toast('No image questions available');return}
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start the Image Spotter Blitz?'))return}
+  const wf=q=>{let w=baseW(q);if(isWrongNow(q))w+=2;if(q.k!=='I'&&q.k!=='C')w+=0.5;return w};
+  let ids=wpick(pool,wf,Math.min(10,pool.length)).map(q=>q.id);
+  S.current={mode:'spotter',subject:null,why:'Image / Visual Spotter Blitz · '+ids.length+' real-image questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
+  ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
+}
+function stemLen(q){return String(q.q||'').length}
+function postCallPlan(n){
+  n=n||10;const picked=[];const taken=new Set();const tags={};
+  const add=(list,k,limit)=>{
+    for(const q of list){if(picked.length>=n||limit<=0)break;if(taken.has(q.id))continue;taken.add(q.id);picked.push(q);tags[q.id]=k;limit--}
+  };
+  const concise=(a,b)=>stemLen(a)-stemLen(b);
+  // (a) highest negative-marking-loss misses: Sure / 50-50 misses
+  const neg=negTrapPool().slice().sort((a,b)=>negTrapScore(b)-negTrapScore(a)||concise(a,b));
+  add(neg,'neg',5);
+  // (b) overdue high-yield NEET PG repeats / Volatile Vault items
+  const now=Date.now();
+  let vaultIds=new Set();try{vaultIds=new Set(vaultPool().list.map(q=>q.id))}catch(e){}
+  const overdue=allBank().filter(q=>{
+    if(taken.has(q.id))return false;
+    const m=getMastery(q.id);
+    const due=m.nextDueAt>0&&m.nextDueAt<=now&&(m.status==='learning'||m.status==='review'||m.status==='missed');
+    return due||vaultIds.has(q.id)||(isWrongNow(q)&&missCount(q.id)>=1);
+  }).sort((a,b)=>{
+    const pa=(a.k==='I'||a.k==='C'?0:2)+(vaultIds.has(a.id)?1:0)+Math.min(3,missCount(a.id));
+    const pb=(b.k==='I'||b.k==='C'?0:2)+(vaultIds.has(b.id)?1:0)+Math.min(3,missCount(b.id));
+    return pb-pa||concise(a,b);
+  });
+  add(overdue,'due',Math.max(0,n-picked.length-2));
+  // (c) concise high-yield NEET PG stems (no exhausting long vignettes) to fill up to 10
+  const filler=DATA.Q.filter(q=>!taken.has(q.id)&&stemLen(q)<=320).sort((a,b)=>{
+    const wa=(unseen(a)?2:0)+(a.h?1:0);const wb=(unseen(b)?2:0)+(b.h?1:0);
+    return wb-wa||concise(a,b);
+  });
+  add(filler,'short',n-picked.length);
+  if(picked.length<n)add(allBank().filter(q=>!taken.has(q.id)).sort(concise),'short',n-picked.length);
+  return{ids:picked.map(q=>q.id),tags};
+}
+function startPostCall(){
+  if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start the Post-Call Catch-Up?'))return}
+  const pl=postCallPlan(10);
+  if(!pl.ids.length){toast('No questions available');return}
+  const c=Object.values(pl.tags);
+  const why='Post-Call Catch-Up · '+c.filter(x=>x==='neg').length+' negative-marking misses · '+c.filter(x=>x==='due').length+' overdue / vault · '+c.filter(x=>x==='short').length+' concise high-yield';
+  S.current={mode:'postcall',subject:null,why,ids:pl.ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{},pcTags:pl.tags};
+  pl.ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
+}
+function negLossSummary(m){
+  const out={wrong:0,sure:0,fifty:0,guess:0,none:0};
+  m.ids.forEach((id,i)=>{const a=m.ans[i];if(!a||a.ok)return;out.wrong++;const lv=(m.conf&&m.conf[i])||'none';out[lv]++});
+  return out;
+}
+function negBadge(m,i,a){
+  if(!a)return'<span class="pill y">Skipped · 0</span>';
+  if(a.ok)return'';
+  const lv=m.conf&&m.conf[i];
+  if(lv==='sure')return'<span class="pill w negb">Sure Miss −1</span>';
+  if(lv==='fifty')return'<span class="pill w negb">50-50 Miss −1</span>';
+  if(lv==='guess')return'<span class="pill w negb">Guess Miss −1</span>';
+  return'<span class="pill w negb">Miss −1 · confidence not marked</span>';
+}
+function negLossBlock(m){
+  const x=negLossSummary(m);const traps=negTrapPool().length;
+  let h='<div class="dbsec bad negloss"><h4>🔻 Marks Lost to Negative Marking</h4>';
+  h+='<div class="row wrap"><div class="stat"><b class="bad-t">−'+x.wrong+'</b><span class="mut small">'+x.wrong+' wrong × −1</span></div>'+
+     '<div class="stat"><b class="bad-t">−'+(x.sure+x.fifty)+'</b><span class="mut small">Sure / 50-50 misses (costly traps)</span></div>'+
+     '<div class="stat"><b>−'+x.guess+'</b><span class="mut small">Wild-guess misses</span></div></div>';
+  h+='<div style="margin-top:6px">'+(x.sure?'<span class="pill w">Sure Miss −1 ×'+x.sure+'</span>':'')+(x.fifty?'<span class="pill w">50-50 Miss −1 ×'+x.fifty+'</span>':'')+(x.guess?'<span class="pill w">Guess Miss −1 ×'+x.guess+'</span>':'')+(x.none?'<span class="pill">Unmarked miss −1 ×'+x.none+'</span>':'')+'</div>';
+  if(x.guess)h+='<p class="small" style="margin-top:6px"><b>'+x.guess+' net mark'+(x.guess===1?'':'s')+' left on the table:</b> skipping your '+x.guess+' wrong Wild Guess'+(x.guess===1?'':'es')+' would have scored 0 instead of −1 each.</p>';
+  else h+='<p class="small" style="margin-top:6px">No wrong Wild Guesses this set — no marks lost to blind guessing.</p>';
+  if(x.sure+x.fifty)h+='<p class="small">Sure / 50-50 misses cost <b class="bad-t">−'+(x.sure+x.fifty)+'</b>: these are the highest-priority negative-marking traps to fix.</p>';
+  if(x.none&&!x.sure&&!x.fifty&&!x.guess)h+='<p class="mut small">Tip: tap Sure / 50-50 / Guess before answering to see which misses were costly traps vs wild guesses.</p>';
+  h+='<button type="button" class="btn cy" data-negdrill="1" style="text-align:center;margin-top:6px"'+(traps||x.sure+x.fifty?'':' disabled')+'>🎯 Drill Negative-Marking Traps<span class="sub">'+traps+' Sure / 50-50 miss'+(traps===1?'':'es')+' in your history · rotated on retest</span></button></div>';
+  return h;
+}
+function negTrapCard(){
+  const pool=negTrapPool();
+  const sure=pool.filter(q=>lastConfOf(q.id)==='sure'||((S.mastery&&S.mastery[q.id]||{}).overconfMiss>0)).length;
+  return'<div class="card"><h3>🔻 Negative-Marking Loss Priority</h3><p class="mut small">Ranks review by −1 penalties: Sure and 50-50 misses cost marks you expected to win; wild guesses are best skipped on exam day.</p>'+
+    '<div class="row wrap"><div class="stat"><b>'+pool.length+'</b><span class="mut small">Open Sure / 50-50 miss traps</span></div><div class="stat"><b class="bad-t">'+sure+'</b><span class="mut small">Overconfident Sure misses</span></div></div>'+
+    '<button type="button" class="btn cy" data-negdrill="1" style="text-align:center;margin-top:8px"'+(pool.length?'':' disabled')+'>🎯 Drill Negative-Marking Traps<span class="sub">Prioritises questions where you incurred a −1 penalty on a Sure or 50-50 answer</span></button></div>';
+}
+
+// ---------- Claude audit: guideline metadata pill, Wilson CI, blueprint-weighted accuracy ----------
+const BANK_VERIFIED='Dec 2026';
+function guidelineCount(){try{return allBank().filter(q=>q&&q.guideline_yr).length}catch(e){return 0}}
+function guidelinePill(q){
+  if(!q)return'';
+  const g=q.guideline_yr?String(q.guideline_yr).trim():'';
+  const r=q.ref?String(q.ref).trim():'';
+  if(!g&&!r)return'';
+  const label=g?'Guideline':'Source';
+  let src=g||r;
+  if(g&&r&&r.toLowerCase()!==g.toLowerCase()&&!g.toLowerCase().includes(r.toLowerCase()))src+=' · Ref: '+r;
+  return '<div class="gmeta" role="note"><span class="gpill">📋 '+label+' · Last verified '+BANK_VERIFIED+'</span><span class="gsrc">'+esc(src)+'</span></div>';
+}
+function wilsonCI(c,n,z){
+  z=z||1.96;
+  if(!n)return null;
+  const p=c/n,z2=z*z,den=1+z2/n;
+  const centre=(p+z2/(2*n))/den;
+  const half=z*Math.sqrt(p*(1-p)/n+z2/(4*n*n))/den;
+  return{lo:Math.max(0,centre-half),hi:Math.min(1,centre+half),half};
+}
+function blueprintWeighted(merged){
+  let wSum=0,accSum=0,n=0,c=0,covered=0,totalW=0,totalSubs=0;
+  merged.forEach(x=>{
+    const wt=NEET_WEIGHTS[x.s]||0;if(!wt)return;
+    totalW+=wt;totalSubs++;
+    if(x.att>0){wSum+=wt;accSum+=wt*(x.cor/x.att);n+=x.att;c+=x.cor;covered++}
+  });
+  if(!wSum||!n)return{n:0,covered,totalSubs,totalW};
+  const p=accSum/wSum;
+  // Effective sample size for a weighted proportion (Kish): keeps the CI honest when attempts cluster in a few subjects.
+  const w2=merged.reduce((a,x)=>{const wt=NEET_WEIGHTS[x.s]||0;return a+(x.att>0&&wt?wt*wt/x.att:0)},0);
+  const nEff=w2?Math.max(1,Math.min(n,(wSum*wSum)/w2)):n;
+  const ci=wilsonCI(p*nEff,nEff);
+  return{p,n,c,nEff,ci,covered,totalSubs,wSum,totalW};
+}
+function blueprintCard(merged){
+  const b=blueprintWeighted(merged);
+  let h='<div class="card" id="blueprintCard"><h3>📐 NEET PG Blueprint-Weighted Accuracy</h3><p class="mut small">Each attempted subject\'s accuracy is weighted by its NEET PG 200-question share (Medicine ~28, Surgery ~25, OBG ~22, PSM ~18 … short subjects proportionally), so a weak high-weightage subject counts more than a weak short subject.</p>';
+  if(!b.n){h+='<p class="mut small">Attempt questions to unlock your blueprint-weighted score and its 95% confidence interval.</p></div>';return h}
+  const pct=x=>(Math.round(1000*x)/10).toFixed(1);
+  const half=pct(b.ci.half);
+  h+='<div class="bpw" id="bpwScore">'+pct(b.p)+'% ± '+half+'% <span class="mut small" style="font-weight:600">(n='+b.n+')</span></div>';
+  h+='<p class="small" style="margin:4px 0">95% Wilson confidence interval: <b>'+pct(b.ci.lo)+'% – '+pct(b.ci.hi)+'%</b> · subjects attempted: '+b.covered+'/'+b.totalSubs+'</p>';
+  if(b.n<30)h+='<p class="small gold" id="bpwPrelim">Preliminary estimate — complete 30+ Qs for tight confidence interval.</p>';
+  if(b.covered<b.totalSubs)h+='<p class="mut small">Unattempted subjects are left out and the remaining weights renormalised, so the score reflects only subjects you have attempted.</p>';
+  h+='<p class="mut small">AIR 5000 readiness band starts at about 72%.</p></div>';
+  return h;
+}
 // ---------- Analysis cards ----------
 function errorDiagnosisCard(){
   const cnt={concept:0,memory:0,fifty:0,silly:0};let tot=0;
@@ -1186,20 +1841,74 @@ function errorDiagnosisCard(){
   return h;
 }
 function confidenceCard(){
-  let h='<div class="card"><h3>🎲 Negative-Marking &amp; Confidence EV</h3><p class="mut small">Expected NEET PG points per attempted question = (4 × right − 1 × wrong) ÷ attempted, by your confidence tag.</p>';
+  let h='<div class="card"><h3>🎲 Confidence Calibration &amp; +4/−1 EV</h3><p class="mut small">Checks whether your self-rated confidence matches actual accuracy — and flags overconfident "Sure" misses.</p>';
   const tips=[];let any=false;
   CONF_LEVELS.forEach(x=>{
     const c=CONF[x[0]];const r=c.r||0,w=c.w||0,n=r+w;
     if(n)any=true;
     const ev=n?(4*r-w)/n:null;
-    h+='<div class="an-row"><div class="row sp"><span class="small"><b>'+x[1]+'</b> <span class="mut">('+r+' right / '+w+' wrong)</span></span><span class="an-badge '+(ev==null?'mid':ev>=2?'hi':ev>0?'mid':'lo')+'">'+(ev==null?'—':(ev>0?'+':'')+ev.toFixed(2)+' / Q')+'</span></div></div>';
-    if(n>=3&&x[0]==='fifty')tips.push(ev>0?'Your 50-50s are net-positive ('+(ev>0?'+':'')+ev.toFixed(2)+' per question): attempt them after eliminating at least one option.':'Your 50-50s are net-negative: skip a 50-50 unless you can eliminate two options.');
-    if(n>=3&&x[0]==='guess')tips.push(ev<0?'Wild Guesses are costing marks ('+ev.toFixed(2)+' per question): leave pure guesses unattempted on exam day.':'Your Guesses are not losing marks so far, but blind guesses average −0.25 to +0.25 — skip them unless one option is eliminated.');
-    if(n>=3&&x[0]==='sure'&&w>0&&w/n>0.15)tips.push('You miss '+Math.round(100*w/n)+'% of questions marked Sure — re-check "Sure" answers for EXCEPT / false-statement traps.');
+    const acc=n?Math.round(100*r/n):null;
+    const reliable=n>=10;
+    const overFlag=(x[0]==='sure'&&reliable&&w>=2&&acc!==null&&acc<85);
+    const evTxt=!reliable?('n='+n+' · need ≥10 for reliable EV'):(ev==null?'—':(ev>0?'+':'')+ev.toFixed(2)+' / Q');
+    h+='<div class="an-row"><div class="row sp"><span class="small"><b>'+x[1]+'</b> <span class="mut">('+r+'R / '+w+'W'+(reliable&&acc!=null?' · <b>'+acc+'% acc</b>':'')+')</span>'+(overFlag?' <span class="pill w">⚠ Overconfident</span>':'')+'</span><span class="an-badge '+(reliable?(ev>=2?'hi':ev>0?'mid':'lo'):'mid')+'">'+evTxt+'</span></div></div>';
+    if(n>=10&&x[0]==='sure'&&w>0&&acc<85)tips.push('Overconfidence alert: only '+acc+'% accuracy on "Sure" answers ('+w+' Sure misses). Re-read stems for EXCEPT / NOT / age traps; Sure misses now reset to 12h high-priority SRS.');
+    if(n>=10&&x[0]==='fifty')tips.push(ev>0?'Your 50-50s are calibrated ('+acc+'% acc, +' +ev.toFixed(2)+'/Q): attempt when you eliminate ≥1–2 options.':'Your 50-50s are under-calibrated ('+acc+'% acc, '+ev.toFixed(2)+'/Q): skip unless you can rule out two options.');
+    if(n>=10&&x[0]==='guess')tips.push('Guesses ('+acc+'% acc, '+(ev>0?'+':'')+ev.toFixed(2)+'/Q): never chase EV on blind guesses — leave pure guesses unattempted on exam day.');
   });
-  if(!any)h+='<p class="mut small">Tag confidence (Sure · 50-50 · Guess) on questions to unlock exam-day guidance.</p>';
+  if(!any)h+='<p class="mut small">Tag confidence (Sure · 50-50 · Guess) on questions to unlock calibration &amp; overconfidence checks.</p>';
   tips.forEach(t=>{h+='<p class="small">▶ '+esc(t)+'</p>'});
   return h+'</div>';
+}
+function exportProgressJSON(){
+  S.lastBackupAt=Date.now();save();
+  const payload={schema:'air5000_backup_v1',exportedAt:new Date().toISOString(),state:S,custom:CF,err:ERR,conf:CONF,vault:VAULT};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='air5000-arena-backup-'+today()+'.json';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  toast('⬇ Backup JSON downloaded');render();
+}
+function importProgressJSON(file){
+  if(!file)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const data=JSON.parse(String(rd.result||''));
+      if(!data||data.schema!=='air5000_backup_v1'||!data.state||typeof data.state!=='object'){toast('Invalid backup file format');return}
+      if(!confirm('Restore progress from backup exported '+(data.exportedAt||'earlier')+'? This replaces current local state.'))return;
+      const base=fresh();
+      S=Object.assign(base,data.state);
+      ['seen','mastery','bookmarks','subjGame','ach','conceptMiss'].forEach(k=>{if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={}});
+      ['recent','history','mockHistory','days'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+      if(!S.unseenStats||typeof S.unseenStats!=='object')S.unseenStats={r:0,a:0};
+      if(!S.repeatStats||typeof S.repeatStats!=='object')S.repeatStats={r:0,a:0};
+      if(data.custom&&typeof data.custom==='object')CF=Object.assign(loadCustom(),data.custom);
+      if(data.err&&typeof data.err==='object'&&!Array.isArray(data.err)){
+        const cleanErr={};Object.keys(data.err).forEach(k=>{if(typeof data.err[k]==='string')cleanErr[k]=data.err[k]});ERR=cleanErr;
+      }
+      if(data.conf&&typeof data.conf==='object'&&!Array.isArray(data.conf)){
+        const cleanConf={};['sure','fifty','guess'].forEach(k=>{const v=data.conf[k];cleanConf[k]={r:Math.max(0,+(v&&v.r)||0),w:Math.max(0,+(v&&v.w)||0)}});CONF=cleanConf;
+      }
+      if(data.vault&&typeof data.vault==='object'&&!Array.isArray(data.vault)){
+        VAULT={pins:(data.vault.pins&&typeof data.vault.pins==='object'&&!Array.isArray(data.vault.pins))?data.vault.pins:{}};
+      }
+      seedSeen();initMastery();
+      save();saveCustom();lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);
+      toast('✓ Progress restored & synced to IndexedDB');render();
+    }catch(e){toast('Could not read backup JSON')}
+  };
+  rd.readAsText(file);
+}
+function backupCard(compact){
+  const last=S.lastBackupAt?new Date(S.lastBackupAt).toLocaleString():'Never exported';
+  const idbTxt=ArenaStorage.isReady()?'IndexedDB Mirror Active ✓':'Local + IDB Mirror';
+  return'<div class="card"><h3>'+(compact?'💾 iPhone-Safe Backup &amp; Restore':'💾 Data Safety · IndexedDB Mirror &amp; Backup')+'</h3>'+
+    '<p class="mut small">'+idbTxt+' · Auto-recovers if iOS clears Safari storage · Last JSON backup: <b>'+esc(last)+'</b></p>'+
+    '<div class="bkpbar"><button type="button" class="btn alt" id="exportBackup">⬇ Export Progress JSON</button>'+
+    '<button type="button" class="btn alt" id="importBackupBtn">⬆ Import Progress JSON</button>'+
+    '<input type="file" id="importBackupFile" accept="application/json,.json" style="display:none"></div></div>';
 }
 function featureSummaryText(m){
   const s=neetScore(m);const cb=matchConfBreakdown(m);const eb=matchErrBreakdown(m);
@@ -1214,12 +1923,15 @@ function featureSummaryText(m){
 function lobbyFeatureCards(){
   const vc=vaultPool().list.length;
   let pc=0;try{pc=confusionPairCount()}catch(e){}
-  return '<div class="card featurecard"><h3>🔒 NBEMS Sealed Section (36 Qs · 42 min)</h3><p class="mut small">Real exam pacing: countdown timer, changeable answers, Mark for Review, no feedback until you Submit &amp; Unseal. Scored with +4 / −1.</p>'+
-    '<div class="seg" role="group" aria-label="Sealed section length"><button type="button" class="segbtn'+(SEALED_LEN===36?' on':'')+'" data-sealedlen="36">1 Sealed Section · 36 Qs / 42 min</button><button type="button" class="segbtn'+(SEALED_LEN===18?' on':'')+'" data-sealedlen="18">Quick Sealed · 18 Qs / 21 min</button></div>'+
-    '<button type="button" class="btn" data-sealed="'+SEALED_LEN+'" style="text-align:center">🔒 Start '+(SEALED_LEN===18?'Quick Sealed (18 Qs · 21 min)':'NBEMS Sealed Section (36 Qs · 42 min)')+'<span class="sub">70% NEET PG PYQ · 20% Beyond-PYQ · 10% INI-CET/UPSC CMS · unseen &amp; due first</span></button></div>'+
+  const sLabel=SEALED_LEN===200?'Full 200-Q Grand Mock (5 × 40 Qs · 210 min)':(SEALED_LEN===18?'Quick Sealed (18 Qs · 21 min)':'NBEMS Sealed Section (36 Qs · 42 min)');
+  const sSub=SEALED_LEN===200?'Real NEET PG 2024–2026 pattern: 5 sequential locked sections (A–E, 42m each) · 19-subject blueprint · Projected /800 + Fatigue Curve':'Real exam pacing: locked answers until unsealed · +4 / −1 scoring · unseen &amp; due prioritised';
+  return '<div class="card featurecard"><h3>🔒 NBEMS Sealed Exam Simulator (200-Q Grand Mock &amp; Sections)</h3><p class="mut small">Real NBEMS NEET PG pacing: sequential section lock, Mark for Review, +4 / −1 scoring, and Projected /800 AIR 5000 benchmark.</p>'+
+    '<div class="seg" role="group" aria-label="Sealed exam mode"><button type="button" class="segbtn'+(SEALED_LEN===200?' on':'')+'" data-sealedlen="200">🏆 Grand Mock · 200 Qs</button><button type="button" class="segbtn'+(SEALED_LEN===36?' on':'')+'" data-sealedlen="36">1 Section · 36 Qs</button><button type="button" class="segbtn'+(SEALED_LEN===18?' on':'')+'" data-sealedlen="18">Quick · 18 Qs</button></div>'+
+    '<button type="button" class="btn" data-sealed="'+SEALED_LEN+'" style="text-align:center">🔒 Start '+sLabel+'<span class="sub">'+sSub+'</span></button></div>'+
     '<div class="card featurecard"><h3>🔀 Confusion-Pair &amp; ⚡ Volatile Vault</h3>'+
     '<button type="button" class="btn cy" data-mode="confusion" style="text-align:center">🔀 Confusion-Pair Rapid Fire (10 Qs)<span class="sub">5 lookalike pairs × 2 back-to-back · '+pc+' curated NEET PG / INI-CET / CMS pairs · prior misses &amp; 50-50 traps first</span></button>'+
-    '<button type="button" class="btn alt" id="openVault" style="text-align:center">⚡ Volatile Vault · '+vc+' Qs<span class="sub">Repeat misses · Memory Slips · manual pins · high-decay topics · 10-Q / 20-Q Vault Blitz</span></button></div>';
+    '<button type="button" class="btn alt" id="openVault" style="text-align:center">⚡ Volatile Vault · '+vc+' Qs<span class="sub">Repeat misses · Memory Slips · manual pins · high-decay topics · 10-Q / 20-Q Vault Blitz</span></button></div>'+
+    backupCard(true);
 }
 // ===================== end AIR 5000 v2 features =====================
 
@@ -1232,6 +1944,17 @@ function extraTopbar(){
 function lobby(){
   const r=rankOf(S.stars);const pt=passTier();const lv=level(S.xp);const cur=S.current&&!S.current.done;
   let h=extraTopbar();
+  h+=modeSelector('top');
+  if(window.SHARD_ERRORS&&window.SHARD_ERRORS.length){
+    h+='<div class="card" style="border-color:var(--bad);background:rgba(255,95,126,.12)"><h3 style="color:var(--bad)">⚠️ Some QBank Shards Failed to Load</h3><p class="small">Missing: <b>'+esc(window.SHARD_ERRORS.join(', '))+'</b>. Check connection and retry.</p><button type="button" class="btn alt" onclick="location.reload()">↻ Retry Loading Bank</button></div>';
+  }
+  if(S.current&&!S.current.done&&S.current.sealed&&!S.current.unsealed){
+    const _m=S.current,_lbl=_m.testMode?('Test Mode · '+(MODES[_m.mode]?MODES[_m.mode].n:_m.mode)):(_m.grandMock?('200-Q Grand Mock · Section '+SEC_NAMES[_m.secIdx||0]):'Sealed Section');
+    h+='<div class="card" style="border-color:#ff9f43;background:rgba(255,159,67,.12)"><div class="row sp"><div><b>🔒 '+esc(_lbl)+' Running</b><div class="mut small">Timer continues live while in Lobby</div></div><span class="stimer" id="lobbySealedTimer">⏱ '+fmtClock(sealedLeft(_m))+'</span></div><button type="button" class="btn" id="resumeSealedBtn" style="margin-top:8px;background:linear-gradient(135deg,#ffd978,#ff9f43)">▶ Resume '+esc(_lbl)+'</button></div>';
+  }else if(S.current&&!S.current.done&&S.current.timed&&!S.current.sealed){
+    const _t=S.current;
+    h+='<div class="card" style="border-color:#ff9f43;background:rgba(255,159,67,.12)"><div class="row sp"><div><b>⏱ Timed '+esc(MODES[_t.mode]?MODES[_t.mode].n:_t.mode)+' Running</b><div class="mut small">Timer continues live while in Lobby</div></div><span class="stimer tpill'+timerCls(_t,timedLeft(_t))+'" id="lobbyTimedTimer">⏱ '+fmtClock(timedLeft(_t))+'</span></div><button type="button" class="btn" id="resume" style="margin-top:8px">▶ Resume timed set</button></div>';
+  }
   h+='<div class="card"><div class="row"><div class="rankbadge">'+r.ic+'</div><div style="flex:1"><div class="mut small">AIR 5000 ARENA · '+esc(S.title)+'</div><h2 style="margin:0">'+r.label+'</h2>'+starRow(r)+'<div class="mut small">Level '+lv+' · Season pass tier '+pt+'/'+PASS.length+'</div></div></div>'+
   '<div class="row wrap" style="margin-top:10px"><div class="stat"><b>🏆 '+S.trophies+'</b><span class="mut small">Trophies</span></div><div class="stat"><b>🪙 '+S.coins+'</b><span class="mut small">Coins</span></div><div class="stat"><b>🔥 '+S.streak+'</b><span class="mut small">Win streak</span></div></div>'+
   '<div class="row wrap" style="margin-top:8px"><div class="stat"><b>🛡️ '+S.shields+'</b><span class="mut small">Star shields</span></div><div class="stat"><b>'+S.wins+'/'+S.matches+'</b><span class="mut small">Wins</span></div><div class="stat"><b>★ '+Object.keys(S.bookmarks).length+'</b><span class="mut small">Bookmarked</span></div></div>'+
@@ -1255,9 +1978,12 @@ function lobby(){
   if(cur){h+='<button class="btn" id="resume">▶ Resume match<span class="sub">'+MODES[S.current.mode].n+(S.current.subject&&S.current.mode!=='sealed'&&S.current.mode!=='vault'?' · '+esc(S.current.subject):'')+(S.current.sealed&&!S.current.unsealed?' · ⏱ '+fmtClock(sealedLeft(S.current))+' left':'')+' · question '+(S.current.idx+1)+' of '+S.current.ids.length+'</span></button>'}
 
   const revCount=revengePool().length;
+  const imgN=localImagePool().length;
   const spPreview=smartBattlePlan(10).why;
   h+='<div class="card"><h3>⚔️ Arena Modes</h3>'+
     '<button class="btn" data-mode="smart" style="background:linear-gradient(135deg,#ffd978,#ff9f43)">🧠 Adaptive Smart Battle (10 Qs)<span class="sub">'+esc(spPreview)+'</span></button>'+
+    '<button class="btn alt" data-mode="postcall" id="postCallBtn" style="text-align:center;border-color:#7aa2ff">🌙 Post-Call Catch-Up (10 Qs · ~10 min)<span class="sub">Low-energy after duty: Sure / 50-50 negative-marking misses → overdue high-yield repeats &amp; Volatile Vault → concise stems</span></button>'+
+    '<button class="btn alt" data-mode="spotter" id="spotterBtn" style="text-align:center">🖼️ Image / Visual Spotter Blitz (10 Qs)<span class="sub">'+imgN+' verified real clinical, radiology, pathology &amp; forensic image questions</span></button>'+
     '<button class="btn alt" data-mode="ranked">⚔️ Ranked Battle (10 Qs)<span class="sub">'+DATA.Q.length+' NEET PG Qs · 5 right = Enemy Tower Defeated!</span></button>'+
     '<button class="btn alt" data-mode="revenge">🗡️ Revenge Mode ('+revCount+' misses)<span class="sub">50/50 mix of older + recent misses from your full history</span></button>'+
     '<button class="btn cy" data-mode="focus">🎯 Subject Focus — Auto-Focus Weakest<span class="sub">Targets your highest-priority subjects across all '+DATA.Q.length+' Qs</span></button>'+
@@ -1294,13 +2020,15 @@ function lobby(){
       '<option value="due"'+(CF.pool==='due'?' selected':'')+'>Due for Spaced Review ('+dueReviewPool().length+')</option>'+
       '<option value="missed"'+(CF.pool==='missed'?' selected':'')+'>Missed (Revenge)</option>'+
       '<option value="bookmarked"'+(CF.pool==='bookmarked'?' selected':'')+'>Bookmarked (★ '+Object.keys(S.bookmarks).length+')</option>'+
-      '<option value="image"'+(CF.pool==='image'?' selected':'')+'>Image-Based Only</option>'+
+      '<option value="image"'+(CF.pool==='image'?' selected':'')+'>🖼️ Image / Visual Spotter (real images)</option>'+
       '<option value="overlap"'+(CF.pool==='overlap'?' selected':'')+'>3-Exam Overlap (NEET PG + INI-CET + UPSC CMS)</option>'+
     '</select></div>'+
     '<div><label class="flabel" for="cfLen">Length</label><select id="cfLen">'+
       [10,20,30,50].map(n=>'<option value="'+n+'"'+(+CF.len===n?' selected':'')+'>'+n+' Questions</option>').join('')+
     '</select></div></div>'+
-    '<button class="btn" data-mode="custom" id="startCustom" '+(cCount<1?'disabled':'')+'>⚔️ Start Custom Battle ('+Math.min(cCount,+CF.len||10)+' Qs)<span class="sub">'+cCount+' matching questions available · 50% right = Victory</span></button></div>';
+    modeSelector('custom')+
+    '<button class="btn" data-mode="custom" id="startCustom" '+(cCount<1?'disabled':'')+'>⚔️ Start Custom Battle ('+Math.min(cCount,+CF.len||10)+' Qs)<span class="sub">'+cCount+' matching questions available · 50% right = Victory</span></button>'+
+    '<button type="button" class="btn alt" id="spotterToggle" aria-pressed="'+(CF.pool==='image'?'true':'false')+'" style="text-align:center'+(CF.pool==='image'?';border-color:var(--gold)':'')+'">'+(CF.pool==='image'?'🖼️ Image / Visual Spotter filter: ON':'🖼️ Image / Visual Spotter Blitz filter')+'<span class="sub">'+imgN+' verified real-image questions across the bank · tap to '+(CF.pool==='image'?'clear':'show only image spotters')+'</span></button></div>';
 
   // Pre-built 10-Question Sets Shelf
   if(DATA.SETS&&DATA.SETS.length){
@@ -1309,7 +2037,7 @@ function lobby(){
       '</div></div>';
   }
   h+=lobbyFeatureCards();
-  h+='<p class="mut small">No timer in battle modes (the Sealed Section is timed). MCQs only. 50% right defeats the Enemy Tower. Tip: on iPhone Safari, tap Share → Add to Home Screen for full-screen app mode.</p>';
+  h+='<p class="mut small">Battle modes start in Review (untimed, instant answers); pick ⏱ Timed or 📝 Test above for NEET PG pace (63 s/Q). The NBEMS Sealed Section &amp; Grand Mock keep official timing. MCQs only. 50% right defeats the Enemy Tower. Tip: on iPhone Safari, tap Share → Add to Home Screen for full-screen app mode.</p>';
   return h;
 }
 
@@ -1341,14 +2069,15 @@ function lane(m){
 
 function match(){
   const m=S.current;if(!m)return lobby();
-  if(m.sealed&&!m.unsealed){if(sealedLeft(m)<=0){unsealSection(true);return result()}return sealedMatch(m)}
+  if(m.sealed&&!m.unsealed){if(sealedLeft(m)<=0){unsealSection(true);return m.unsealed?result():sealedMatch(m)}return sealedMatch(m)}
+  if(m.timed&&!m.sealed&&!m.done&&timedLeft(m)<=0){timedExpire(m);return result()}
   if(m.done&&m.reviewing)return reviewMatch(m);
   if(m.done)return result();
   const q=QM[m.ids[m.idx]];if(!q){S.current=null;save();return lobby()}
   const a=m.ans[m.idx];
   const bmOn=isBookmarked(q.id);
   let h=extraTopbar();
-  h+='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ '+(IS_EXTRA?'Arena Lobby':'Lobby')+'</button><span class="mut small">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>'+lane(m);
+  h+='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ '+(IS_EXTRA?'Arena Lobby':'Lobby')+'</button><span class="mut small">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+timerPill(m)+toolRow(q,bmOn)+'</div>'+inSetToggle(m)+lane(m);
 
   if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">🧠 '+esc(m.why)+'</div>';
   h+='<div class="card"><div><span class="pill">'+esc(q.s)+'</span>'+
@@ -1371,7 +2100,7 @@ function match(){
   if(a){
     h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,permFor(m,q).indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
     if(!a.ok)h+=errChips(q);
-    h+='<h3 style="margin-top:10px">Explanation</h3><div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
+    h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
     h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
@@ -1380,8 +2109,19 @@ function match(){
   return h;
 }
 
+// Gemini audit: templated twist maps ("Expect a ... vignette ...", "AIIMS frequently rotates this ...",
+// "UPSC CMS tests this as ...") are generic placeholders, often cut mid-word. Show the twist map only when substantive.
+const GENERIC_TWIST=/^(Expect an? |AIIMS frequently rotates this|UPSC CMS tests this|If asked in )/;
+function twistIsSubstantive(tw){
+  if(!tw||typeof tw!=='object')return false;
+  const vals=['neet','ini','cms'].map(k=>String(tw[k]||'').trim());
+  if(!vals.some(Boolean))return false;
+  if(vals.filter(v=>GENERIC_TWIST.test(v)).length>=2)return false;
+  return Math.max.apply(null,vals.map(v=>v.length))>=25;
+}
 function renderTwists(q){
   const tw=q.twists;
+  if(tw&&(tw.neet||tw.ini||tw.cms)&&!twistIsSubstantive(tw))return'';
   if(tw&&(tw.neet||tw.ini||tw.cms)){
     return'<div class="twistbox"><h4>🔀 Cross-Exam Twist Map</h4>'+
       (tw.neet?'<div class="twitem"><span class="twtag neet">NEET PG</span>'+esc(tw.neet)+'</div>':'')+
@@ -1389,7 +2129,7 @@ function renderTwists(q){
       (tw.cms?'<div class="twitem"><span class="twtag cms">UPSC CMS</span>'+esc(tw.cms)+'</div>':'')+
       '</div>';
   }
-  if(q.eh&&/twist map/i.test(q.eh))return'';
+  return''; // no substantive twist map -> no generic placeholder box
   const topic=q.t||q.s;
   const neetA=q.k==='U'?'Direct clinical vignette / image-based PYQ angle on '+topic+'.':'If asked in NEET PG: expect a 2-step clinical vignette or image-based spotter testing '+topic+'.';
   const iniA=q.k==='I'?'AIIMS/INI-CET assertion-reason or mechanism-level angle on '+topic+'.':'If asked in INI-CET: expect "All EXCEPT", multi-statement true/false, or exact receptor/pathway mechanism on '+topic+'.';
@@ -1401,7 +2141,11 @@ function renderTwists(q){
 }
 function result(){
   const m=S.current,r=m.result;const ach=(r.newAch||[]).map(id=>ACH.find(a=>a[0]===id)).filter(Boolean);
-  let h=extraTopbar()+lane(m)+'<div class="card" style="text-align:center"><div class="big '+(r.win?'victory':'defeat')+'">'+(r.mvp?'MVP · VICTORY':r.win?'VICTORY · TOWER DEFEATED':'DEFEAT')+'</div><div class="mut">'+MODES[m.mode].n+' · '+r.c+'/'+r.n+' correct (Victory ≥ '+r.targetWins+'/'+r.n+')</div>'+
+  const rPct=r.n?Math.round(100*r.c/r.n):0;
+  const rt=readinessTier(rPct);
+  let h=extraTopbar()+lane(m)+'<div class="card" style="text-align:center"><div class="big '+(r.win?'victory':'defeat')+'">'+(r.mvp?'MVP · VICTORY':r.win?'VICTORY · TOWER DEFEATED':'DEFEAT')+'</div><div class="mut">'+MODES[m.mode].n+' · '+r.c+'/'+r.n+' correct ('+rPct+'% · Tower Victory ≥ '+r.targetWins+'/'+r.n+')</div>'+
+  '<div><span class="rtier '+rt.cls+'">🎯 AIR 5000 Readiness: '+rt.label+'</span></div>'+
+  (r.win&&rPct<72?'<div class="mut small" style="margin-top:4px">Tower cleared (≥50% game rule), but AIR 5000 exam readiness requires ≥72% accuracy.</div>':'')+
   '<div class="row wrap" style="margin-top:10px"><div class="stat"><b>'+(r.ds>0?'+':'')+r.ds+' ★</b><span class="mut small">'+(r.shield?'Shield saved star':'Stars')+'</span></div><div class="stat"><b>'+(r.dt>=0?'+':'')+r.dt+' 🏆</b><span class="mut small">Trophies</span></div><div class="stat"><b>+'+r.coins+' 🪙</b><span class="mut small">Coins</span></div></div>'+
   '<p>'+(r.rb!==r.ra?'Rank: '+r.rb+' → <b class="gold">'+r.ra+'</b>':'Rank: '+r.ra)+' · +'+r.xp+' XP'+(r.lvUp?' · <b class="gold">Level up!</b>':'')+'</p>'+
   (ach.length?'<div>'+ach.map(a=>'<div class="pill g">'+a[1]+' '+a[2]+' unlocked (+25 🪙)</div>').join('')+'</div>':'')+'</div>';
@@ -1417,6 +2161,7 @@ function result(){
 
   h+='<div class="card" id="endsend"><h3>📤 Send your results &amp; doubts to Grok Bot</h3><p class="mut small escore">'+r.c+'/'+r.n+' correct · '+dn.length+' doubt(s) saved.</p>'+
     '<button type="button" class="esbtn pri" data-gact="send-all">📤 Send results &amp; doubts<span class="sub">Compact send — auto-copies to clipboard if server is slow</span></button>'+
+    '<p class="privnote" id="privNote">🔒 Sends only your set score, missed question IDs, error/confidence summary, and doubts to your study email via FormSubmit; your full history stays local on this device.</p>'+
     '<div id="endstat" aria-live="polite"></div>'+
     '<div class="esrow"><button type="button" class="esbtn" data-gact="copy-all">📋 Copy results &amp; doubts<span class="sub">One-tap copy for chat</span></button><button type="button" class="esbtn" data-gact="download">⬇ Download .txt<span class="sub">Save &amp; attach in chat</span></button></div>'+
     '<button type="button" class="esbtn" data-gact="send-doubts">💬 Send doubts only</button>'+
@@ -1465,28 +2210,52 @@ function stats(){
   const strongSubs=merged.filter(x=>x.att>0&&x.acc>=72).sort((a,b)=>b.acc-a.acc);
   const weakest=weakSubs[0]?weakSubs[0].s:focusSubjects()[0];
 
-  let h=extraTopbar()+'<div class="card"><h2>📊 Pre-PG Prep Analysis</h2><p class="mut small">Live diagnosis combining your full history + every question solved in Arena.</p>'+
+  const us=S.unseenStats||{r:0,a:0};
+  const rs=S.repeatStats||{r:0,a:0};
+  const unseenAcc=us.a?Math.round(1000*us.r/us.a)/10:null;
+  const repeatAcc=rs.a?Math.round(1000*rs.r/rs.a)/10:null;
+  const mocks=S.mockHistory||[];
+  const timedR=mocks.reduce((a,x)=>a+(x.r||0),0), timedAtt=mocks.reduce((a,x)=>a+(x.r||0)+(x.w||0),0);
+  const timedAcc=timedAtt?Math.round(1000*timedR/timedAtt)/10:null;
+  const bpObj=blueprintWeighted(merged);
+  const bpAcc=bpObj.totW>0?Math.round(bpObj.p*1000)/10:overallAcc;
+  const readyMetric=(us.a>=30&&unseenAcc!=null)?unseenAcc:bpAcc;
+  const readySrc=(us.a>=30&&unseenAcc!=null)?('Based on '+us.a+' unseen 1st-try attempts'):('Based on NEET PG blueprint-weighted accuracy (unseen 1st-try takes over at 30 attempts: '+us.a+'/30)');
+  const rt=readinessTier(readyMetric);
+
+  let h=extraTopbar()+'<div class="card"><h2>📊 AIR 5000 Exam-Readiness Dashboard</h2><p class="mut small">Separates 50% tower game wins from true NEET PG AIR 5000 competence (target ≥72% unseen accuracy &amp; ≥580–600/800 timed).</p>'+
+    '<div><span class="rtier '+rt.cls+'">🎯 '+rt.label+'</span></div><p class="mut small" style="margin:6px 0 0">'+esc(rt.note)+' <span style="opacity:.85">('+esc(readySrc)+')</span></p>'+
     '<div class="row wrap" style="margin-top:8px"><div class="stat"><b>'+prepPct+'%</b><span class="mut small">QBank Progress</span></div><div class="stat"><b>'+overallAcc+'%</b><span class="mut small">Overall Accuracy</span></div><div class="stat"><b>'+(totAtt||an.total_attempted||0)+'</b><span class="mut small">Total Solved</span></div></div>'+
     '<div style="margin-top:10px" class="mut small">Overall QBank Coverage ('+liveSeen+' / '+totalBank+' questions)</div><div class="an-bar"><i style="width:'+prepPct+'%;background:linear-gradient(90deg,#3fa3ff,#3ddc97)"></i></div></div>';
+
+  h+=blueprintCard(merged);
+
+  h+='<div class="card"><h3>🎯 Exam Predictors: Unseen vs Repeat &amp; Timed Mocks</h3><div class="row wrap">'+
+    '<div class="stat"><b>'+(unseenAcc!=null?unseenAcc+'%':'—')+'</b><span class="mut small">Unseen 1st-Try ('+us.r+'/'+us.a+')</span></div>'+
+    '<div class="stat"><b>'+(repeatAcc!=null?repeatAcc+'%':'—')+'</b><span class="mut small">Repeat / Revision ('+rs.r+'/'+rs.a+')</span></div>'+
+    '<div class="stat"><b>'+(timedAcc!=null?timedAcc+'%':'—')+'</b><span class="mut small">Timed Accuracy ('+mocks.length+' mock'+(mocks.length===1?'':'s')+')</span></div></div>'+
+    (mocks.length?'<div style="margin-top:8px"><div class="mut small">Recent Timed / Grand Mock Projected Score (/800 · target ≥590):</div>'+
+      mocks.slice(0,6).map(mk=>'<div class="lb"><span class="nm small">'+(mk.grand?'🏆 200-Q Grand Mock':'🔒 '+mk.n+'-Q Sealed')+' · '+esc(mk.d)+'</span><span class="an-badge '+(mk.proj800>=590?'hi':mk.proj800>=500?'mid':'lo')+'">'+mk.proj800+'/800 ('+mk.acc+'%)</span></div>').join('')+'</div>':'<p class="mut small" style="margin-top:6px">Complete a Sealed Section or 200-Q Grand Mock to populate your timed score trend.</p>')+'</div>';
 
   h+='<div class="card"><h3>📋 Backlog Breakdown</h3><div class="row wrap">'+
     '<div class="stat"><b>'+unseenCnt+'</b><span class="mut small">Unseen Qs</span></div>'+
     '<div class="stat"><b>'+missBacklog+'</b><span class="mut small">Miss Backlog</span></div>'+
-    '<div class="stat"><b>'+dueSrq+'</b><span class="mut small">Due Review</span></div>'+
+    '<div class="stat"><b>'+dueReviewPool().length+'</b><span class="mut small">Due SRS</span></div>'+
     '<div class="stat"><b>★ '+bmCnt+'</b><span class="mut small">Bookmarked</span></div></div></div>';
 
   h+='<div class="card" style="border-color:var(--gold)"><h3>🧠 AI Prep Diagnosis &amp; Next Focus</h3>'+
     '<p class="small"><b>Weakest focus area:</b> <span class="gold">'+esc(weakest)+'</span>'+(weakSubs[0]?' ('+weakSubs[0].acc+'% accuracy)':'')+'. '+
     (strongSubs.length?'<b>Strongest:</b> '+strongSubs.slice(0,3).map(x=>esc(x.s)+' ('+x.acc+'%)').join(', ')+'.':'')+'</p>'+
-    '<p class="mut small">Recommended next move: attack your weakest priority subjects or clear 10 old+recent misses from your Revenge backlog.</p>'+
+    '<p class="mut small">Recommended next move: attack your weakest high-weightage subjects or clear old+recent misses from Revenge.</p>'+
     '<div class="esrow"><button type="button" class="btn cy" style="text-align:center;margin:4px 0" data-mode="focus">🎯 Launch Weakest Subjects</button>'+
     '<button type="button" class="btn" style="text-align:center;margin:4px 0" data-mode="revenge">🗡️ Clear Miss Backlog</button></div></div>';
 
-  h+='<div class="card"><h3>📈 All 19 Subjects — Strong vs Weak</h3>'+
-    merged.sort((a,b)=>a.acc-b.acc).map(x=>{
-      const cls=x.acc>=75?'hi':(x.acc>=65?'mid':'lo');
-      const col=x.acc>=75?'#3ddc97':(x.acc>=65?'#f6c453':'#ff5a6b');
-      return'<div class="an-row"><div class="row sp"><span class="small"><b>'+esc(x.s)+'</b> <span class="mut">('+x.cor+'/'+x.att+')</span></span><span class="an-badge '+cls+'">'+x.acc+'%</span></div><div class="an-bar"><i style="width:'+Math.min(100,x.acc)+'%;background:'+col+'"></i></div></div>';
+  const rankedSubs=merged.map(x=>{const wt=NEET_WEIGHTS[x.s]||6;const gap=Math.max(0,70-x.acc);return Object.assign({},x,{wt,impact:wt*(gap+2)})}).sort((a,b)=>b.impact-a.impact);
+  h+='<div class="card"><h3>📈 Per-Subject AIR 5000 Benchmark (70% Target Line)</h3><p class="mut small">Sorted by NEET PG exam impact (weightage × gap below 70%). Gold tick marks the 70% AIR 5000 floor.</p>'+
+    rankedSubs.map(x=>{
+      const cls=x.acc>=72?'hi':(x.acc>=60?'mid':'lo');
+      const col=x.acc>=72?'#3ddc97':(x.acc>=60?'#f6c453':'#ff5a6b');
+      return'<div class="an-row"><div class="row sp"><span class="small"><b>'+esc(x.s)+'</b> <span class="mut">~'+x.wt+'Q · ('+x.cor+'/'+x.att+')</span></span><span class="an-badge '+cls+'">'+x.acc+'%</span></div><div class="an-bar"><i style="width:'+Math.min(100,x.acc)+'%;background:'+col+'"></i><span class="an-mark70" title="70% AIR 5000 benchmark"></span></div></div>';
     }).join('')+'</div>';
 
   if(an.weak_topics&&an.weak_topics.length){
@@ -1495,6 +2264,8 @@ function stats(){
   }
   h+=errorDiagnosisCard();
   h+=confidenceCard();
+  h+=negTrapCard();
+  h+=backupCard(false);
   h+='<div class="card"><button type="button" class="btn red" id="reset" style="text-align:center">Reset local progress</button></div>';
   return h;
 }
@@ -1522,6 +2293,7 @@ document.addEventListener('click',e=>{
     if(el.dataset.tab==='match'&&!S.current){toast('Start a match from the lobby');return}
     S.tab=el.dataset.tab;save();render();window.scrollTo(0,0);return;
   }
+  if(el.dataset.smode){setSessionMode(el.dataset.smode);return}
   if(el.dataset.mode){startMatch(el.dataset.mode,el.dataset.mode==='drill'?($('#subj')?$('#subj').value:null):null);return}
   if(el.dataset.opt!=null){answer(+el.dataset.opt);return}
   if(el.dataset.spick!=null){sealedPick(+el.dataset.spick);return}
@@ -1529,15 +2301,18 @@ document.addEventListener('click',e=>{
   if(el.dataset.conf){setConf(el.dataset.conf);return}
   if(el.dataset.etag){setErrTag(el.dataset.eid,el.dataset.etag);return}
   if(el.dataset.vault){toggleVaultPin(el.dataset.vault);return}
-  if(el.dataset.sealedlen){SEALED_LEN=+el.dataset.sealedlen===18?18:36;render();return}
+  if(el.dataset.sealedlen){const v=+el.dataset.sealedlen;SEALED_LEN=v===200?200:(v===18?18:36);render();return}
   if(el.dataset.sealed){startSealed(+el.dataset.sealed);return}
   if(el.dataset.vaultblitz){startVaultBlitz(+el.dataset.vaultblitz);return}
   if(el.dataset.errdrill){startErrDrill(el.dataset.errdrill);return}
+  if(el.dataset.negdrill){startNegDrill();return}
   if(el.dataset.review!=null){const m=S.current;if(m&&m.done){m.reviewing=true;m.idx=+el.dataset.review;S.tab='match';save();render();window.scrollTo(0,0)}return}
   if(el.dataset.jump!=null){jumpQ(+el.dataset.jump);return}
   if(el.dataset.bm){toggleBookmark(el.dataset.bm);return}
   switch(el.id){
-    case'resume':S.tab='match';save();render();break;
+    case'toggleTimer':toggleTimerInSet();break;
+    case'switchTest':switchToTestInSet();break;
+    case'resume':case'resumeSealedBtn':S.tab='match';save();render();window.scrollTo(0,0);break;
     case'next':nextQ();break;
     case'sealedNext':{const m=S.current;if(m)sealedGo(m.idx+1);break}
     case'markReview':toggleMark();break;
@@ -1545,10 +2320,13 @@ document.addEventListener('click',e=>{
     case'unsealBtn':unsealSection(false);break;
     case'reviewSection':{const m=S.current;if(m){m.reviewing=true;m.idx=0;save();render();window.scrollTo(0,0)}break}
     case'backResults':{const m=S.current;if(m){m.reviewing=false;save();render();window.scrollTo(0,0)}break}
+    case'spotterToggle':CF.pool=(CF.pool==='image'?'all':'image');if(CF.pool==='image'){CF.subject='__all__';CF.exam='all'}saveCustom();render();break;
     case'openVault':S.tab='vault';save();render();window.scrollTo(0,0);break;
     case'prevBtn':prevQ();break;
     case'back':case'tolobby':goLobby();break;
-    case'again':{const m=S.current;if(m.sealed)startSealed(m.ids.length===18?18:36);else startMatch(m.mode,m.subject);break}
+    case'again':{const m=S.current;if(m.sealed&&!m.testMode)startSealed(m.grandMock?200:(m.ids.length===18?18:36));else startMatch(m.mode,m.subject);break}
+    case'exportBackup':exportProgressJSON();break;
+    case'importBackupBtn':{const inp=$('#importBackupFile');if(inp)inp.click();break}
     case'claim':claimPass();break;
     case'reset':if(confirm('Reset ALL local progress, stats, bookmarks and notes?')){S=fresh();seedSeen();initMastery();save();ERR={};CONF={sure:{r:0,w:0},fifty:{r:0,w:0},guess:{r:0,w:0}};VAULT={pins:{}};lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);render()}break;
   }
@@ -1562,6 +2340,7 @@ document.addEventListener('change',e=>{
   }
   if(id==='vaultSubj'){VAULT_UI.subject=e.target.value;render()}
   if(id==='vaultDecay'){VAULT_UI.decay=!!e.target.checked;render()}
+  if(id==='importBackupFile'&&e.target.files&&e.target.files[0]){importProgressJSON(e.target.files[0]);e.target.value=''}
 });
 document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save()}
   if(e.target.id==='vaultSearch'){VAULT_UI.q=e.target.value;const pos=e.target.selectionStart;render();const el=$('#vaultSearch');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
@@ -1753,22 +2532,39 @@ function applyUrlParams(){
     }
   }catch(e){}
 }
-function boot(){
+async function boot(){
+  let restored=false;
+  try{
+    restored=await ArenaStorage.syncFromIDB();
+    if(restored){
+      S=loadState();CF=loadCustom();ERR=lsGet(ERR_KEY,{});CONF=lsGet(CONF_KEY,{});VAULT=lsGet(VAULT_KEY,{});
+      ['sure','fifty','guess'].forEach(k=>{if(!CONF[k]||typeof CONF[k]!=='object')CONF[k]={r:0,w:0}});
+      if(!VAULT.pins||typeof VAULT.pins!=='object')VAULT.pins={};
+    }
+  }catch(e){}
+  seedSeen();initMastery();
   if(S.current&&!S.current.done){
     const valid=S.current.ids&&S.current.ids.every(id=>!!QM[id]);
-    if(valid){S.tab='match';if(S.current.sealed&&!S.current.unsealed&&sealedLeft(S.current)<=0)unsealSection(true)}else{S.current=null;S.tab='lobby'}
+    if(valid){S.tab='match';if(S.current.sealed&&!S.current.unsealed&&sealedLeft(S.current)<=0)unsealSection(true);else if(S.current.timed&&!S.current.sealed&&!S.current.done&&timedLeft(S.current)<=0){S.current.timedOut=true;finish()}}else{S.current=null;S.tab='lobby'}
   }else if(S.tab==='match'&&!(S.current&&S.current.done))S.tab='lobby';
   render();
+  if(restored)toast('♻️ Progress auto-restored from IndexedDB backup');
   applyUrlParams();
 }
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js?v=20261226modes').catch(()=>{})});
+}
+window.SHARD_ERRORS=[];
 if(BANK_URL){
-  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+'v=20261226air5000v2').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
+  const CB='v=20261226modes';
+  fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
-      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+'v=20261226air5000v2').then(r=>r.ok?r.json():null).catch(()=>null)));
+      const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{window.SHARD_ERRORS.push(u.replace(/^[.]\//,'')+' ('+(e&&e.message||'network error')+')');return null})));
       extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
+      if(DATA.Q.length+DATA.BYQ.length+DATA.INI.length+DATA.C.length===0)throw new Error('All QBank shards failed to load');
     }
-    indexBank();seedSeen();initMastery();boot();
+    indexBank();await boot();
   }).catch(err=>{
     $('#app').innerHTML='<div class="card"><h3>Could not load Arena Bank</h3><p class="mut small">'+esc(err.message||err)+'</p><button class="btn" onclick="location.reload()">↻ Retry</button></div>';
   });

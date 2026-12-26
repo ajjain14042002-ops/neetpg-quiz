@@ -256,6 +256,17 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
 .privnote{margin:8px 0 2px;font-size:.78rem;line-height:1.4;color:var(--mut)}
 .bpw{font-size:1.35rem;font-weight:800;color:var(--gold)}
 @media (prefers-color-scheme: light){.gmeta .gpill{color:#1d55b0}.vchip{color:#0f6b45}}
+
+.modesel{border-color:#3a4c8f}
+.modesel.compact{background:transparent;border:1px dashed var(--line);padding:8px 10px;margin:8px 0}
+.modesel h3{font-size:1rem}
+.modeseg .segbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;font-size:.9rem}
+.smdef{font-size:.62rem;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
+.insetmode{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0 2px}
+.mpill{min-height:36px;border-radius:999px;border:1px solid var(--line);background:#0e1530;color:var(--mut);font-weight:800;font-size:.8rem;padding:5px 12px;cursor:pointer}
+.mpill.on{border-color:var(--gold);color:var(--gold);background:#2a240c88}
+.tpill{font-size:1.05rem;padding:5px 10px}
+@media (prefers-color-scheme: light){.mpill{background:#f0f3fb;color:#334}.mpill.on{background:#fff6d6;color:#7a5a06}}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -797,6 +808,92 @@ function preferRotated(ids){
   });
 }
 
+
+// ===================== UCA-69: Review / Timed / Test session modes =====================
+// Always starts in Review on every fresh open (never persisted), so the user is never locked into Timed/Test.
+let SESSION_MODE='review';
+const PACE_SEC=63; // NEET PG pace: 210 min / 200 Qs
+const SMODE_INFO={
+  review:{ic:'📖',n:'Review',d:'Default · untimed · right/wrong + full explanation right after each question'},
+  timed:{ic:'⏱',n:'Timed',d:'NEET PG pace 63 s/question (10 Qs = 10:30) · still Review: answer + explanation right after each question'},
+  test:{ic:'📝',n:'Test',d:'Timed 63 s/question · answers & explanations hidden until you submit or time runs out'}
+};
+function paceLabel(n){return fmtClock(n*PACE_SEC*1000)}
+function modeSelector(where){
+  const sm=SESSION_MODE;
+  return '<div class="card modesel'+(where==='custom'?' compact':'')+'" data-modesel="'+where+'"><h3 style="margin:0">🎛️ Question Mode</h3><div class="mut small">Applies to every set, subject &amp; length · NBEMS Sealed / Grand Mock keep official timing</div>'+
+    '<div class="seg modeseg" role="radiogroup" aria-label="Question mode">'+['review','timed','test'].map(k=>'<button type="button" role="radio" aria-checked="'+(sm===k?'true':'false')+'" class="segbtn'+(sm===k?' on':'')+'" data-smode="'+k+'">'+SMODE_INFO[k].ic+' '+SMODE_INFO[k].n+(k==='review'?'<span class="smdef">default</span>':'')+'</button>').join('')+'</div>'+
+    '<p class="mut small smdesc" style="margin:4px 0 0">'+SMODE_INFO[sm].ic+' <b>'+SMODE_INFO[sm].n+' mode:</b> '+SMODE_INFO[sm].d+'</p></div>';
+}
+function setSessionMode(k){if(!SMODE_INFO[k])return;SESSION_MODE=k;render()}
+function isOfficialSealed(m){return !!(m&&m.sealed&&!m.testMode)}
+function applySessionMode(m){
+  if(!m||!m.ids||!m.ids.length||m.mode==='sealed')return m;
+  const n=m.ids.length,now=Date.now();
+  m.smode=SESSION_MODE;
+  if(SESSION_MODE==='timed'){
+    m.timed=true;m.limitSec=n*PACE_SEC;m.endsAt=now+m.limitSec*1000;m.timerFrom=now;
+  }else if(SESSION_MODE==='test'){
+    m.timed=true;m.sealed=true;m.testMode=true;m.unsealed=false;m.reviewing=false;m.grandMock=false;
+    m.picks=m.ids.map(()=>null);m.marked={};m.visited={0:1};
+    m.limitSec=n*PACE_SEC;m.endsAt=now+m.limitSec*1000;m.autoSubmitted=false;
+  }
+  return m;
+}
+function timedLeft(m){return Math.max(0,(m.endsAt||0)-Date.now())}
+function timerCls(m,left){
+  if(isOfficialSealed(m))return left<300000?' red':left<600000?' amber':'';
+  const tot=Math.max(1,(m.limitSec||1)*1000),f=left/tot;
+  return f<0.10?' red':f<0.25?' amber':'';
+}
+function timerPill(m){
+  if(!m.timed||m.done)return'';
+  const left=timedLeft(m);
+  return '<span class="stimer tpill'+timerCls(m,left)+'" id="timedTimer" title="NEET PG pace · 63 s per question">⏱ '+fmtClock(left)+'</span>';
+}
+function answeredAny(m){return (m.ans||[]).some(a=>a!=null)||(m.picks||[]).some(p=>p!=null)}
+function inSetToggle(m){
+  if(!m||m.done||isOfficialSealed(m))return'';
+  if(m.testMode)return '<div class="insetmode"><span class="mpill on">📝 Test Mode · answers at the end</span><span class="mpill on">⏱ '+paceLabel(m.ids.length)+' · 63 s/Q</span></div>';
+  let h='<div class="insetmode"><button type="button" class="mpill'+(m.timed?' on':'')+'" id="toggleTimer" aria-pressed="'+(m.timed?'true':'false')+'">⏱ Timer: '+(m.timed?'On':'Off')+'</button>';
+  if(!answeredAny(m))h+='<button type="button" class="mpill" id="switchTest">📝 Switch to Test Mode</button>';
+  h+='</div>';
+  return h;
+}
+function toggleTimerInSet(){
+  const m=S.current;if(!m||m.done||m.sealed)return;
+  if(m.timed){m.timed=false;m.smode='review';toast('⏱ Timer off — Review mode');}
+  else{const n=m.ids.length;m.timed=true;m.smode='timed';m.limitSec=n*PACE_SEC;m.timerFrom=Date.now();m.endsAt=m.timerFrom+m.limitSec*1000;toast('⏱ Timer on — '+paceLabel(n)+' at NEET PG pace (63 s/Q)');}
+  save();render();
+}
+function switchToTestInSet(){
+  const m=S.current;if(!m||m.done||m.sealed)return;
+  if(answeredAny(m)){toast('Test Mode can only be switched on before answering Q1');return}
+  const n=m.ids.length,now=Date.now();
+  m.timed=true;m.sealed=true;m.testMode=true;m.unsealed=false;m.reviewing=false;m.grandMock=false;m.smode='test';
+  m.picks=m.ids.map(()=>null);m.marked={};m.visited={};m.visited[m.idx]=1;m.ans=[];
+  m.limitSec=n*PACE_SEC;m.endsAt=now+m.limitSec*1000;m.autoSubmitted=false;
+  save();render();window.scrollTo(0,0);
+  toast('📝 Test Mode — '+paceLabel(n)+' · answers & explanations revealed after submit');
+}
+function timedExpire(m){
+  if(!m||!m.timed||m.done||m.sealed)return;
+  m.timedOut=true;
+  finish();
+  toast('⏰ Time up — set auto-finished');
+}
+function timedTick(){
+  const m=S.current;if(!m||!m.timed||m.sealed||m.done)return;
+  const left=timedLeft(m);
+  const el=document.getElementById('timedTimer');
+  if(el){el.textContent='⏱ '+fmtClock(left);el.className='stimer tpill'+timerCls(m,left)}
+  const lb=document.getElementById('lobbyTimedTimer');
+  if(lb){lb.textContent='⏱ '+fmtClock(left);lb.className='stimer tpill'+timerCls(m,left)}
+  if(left<=0)timedExpire(m);
+}
+setInterval(timedTick,1000);
+// ===================== end session modes =====================
+
 function startMatch(mode,subject){
   if(IS_EXTRA&&mode!=='extra'){
     window.location.href=LOBBY_URL+'?mode='+encodeURIComponent(mode)+(subject?'&subject='+encodeURIComponent(subject):'');
@@ -814,7 +911,7 @@ function startMatch(mode,subject){
   S.current={mode,subject:subject||null,why:smartWhy,ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   if(mode==='confusion'&&CONF_PENDING){S.current.pairBadge=CONF_PENDING.badge;S.current.why='Confusion pairs: '+CONF_PENDING.pairs.join(' · ')}
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 
 function answer(i){
@@ -1217,7 +1314,7 @@ function unsealSection(auto){
     const c=sealedCounts(m);
     const msg=m.grandMock&&m.secIdx<(m.secCount-1)
       ? (c.left>0?c.left+' unattempted in '+secLbl+'. ':'')+'Lock '+secLbl+' permanently and move to Section '+SEC_NAMES[(m.secIdx||0)+1]+'?'
-      : (c.left>0?c.left+' question'+(c.left===1?' is':'s are')+' unattempted. ':'')+'Submit & unseal '+(m.grandMock?'the full 200-Q Grand Mock':'the section')+' now?';
+      : (c.left>0?c.left+' question'+(c.left===1?' is':'s are')+' unattempted. ':'')+(m.testMode?'Submit & reveal results now?':'Submit & unseal '+(m.grandMock?'the full 200-Q Grand Mock':'the section')+' now?');
     if(!confirm(msg))return;
   }
   if(!m.picks)m.picks=m.ids.map(()=>null);
@@ -1259,19 +1356,21 @@ function unsealSection(auto){
     const rec={c:p,ok};if(wasWrong||(!prev&&q.rev))rec.pw=1;return rec;
   });
   const ns=neetScore(m);
+  if(!m.testMode){
   if(!S.mockHistory)S.mockHistory=[];
   S.mockHistory.unshift({d:today(),n:m.ids.length,r:ns.r,w:ns.w,na:ns.na,net:ns.net,max:ns.max,acc:ns.acc,proj800:Math.round(ns.net*(800/Math.max(1,ns.max))),grand:!!m.grandMock});
   S.mockHistory=S.mockHistory.slice(0,30);
+  }
   m.reviewing=false;
   S.tab='match';
   finish();
-  if(auto)toast('⏰ Time up — '+(m.grandMock?'Grand Mock':'section')+' auto-submitted & unsealed');
+  if(auto)toast('⏰ Time up — '+(m.testMode?'test auto-submitted · results revealed':(m.grandMock?'Grand Mock':'section')+' auto-submitted & unsealed'));
 }
 function sealedTimerTick(){
   const m=S.current;if(!m||!m.sealed||m.unsealed)return;
   const left=sealedLeft(m);
   const el=document.getElementById('sealedTimer');
-  if(el){el.textContent='⏱ '+fmtClock(left);el.className='stimer'+(left<300000?' red':left<600000?' amber':'')}
+  if(el){el.textContent='⏱ '+fmtClock(left);el.className='stimer'+timerCls(m,left)}
   const lb=document.getElementById('lobbySealedTimer');
   if(lb){lb.textContent='⏱ '+fmtClock(left)}
   if(left<=0)unsealSection(true);
@@ -1280,7 +1379,7 @@ setInterval(sealedTimerTick,1000);
 function sealedStrip(m){
   const c=sealedCounts(m);
   const b=sealedBounds(m);
-  const title=m.grandMock?('🔒 Section '+SEC_NAMES[m.secIdx||0]+' (Q'+(b.start+1)+'–'+b.end+')'):'🔒 Sealed Section';
+  const title=m.testMode?('📝 Test Mode · '+esc(MODES[m.mode]?MODES[m.mode].n:m.mode)):(m.grandMock?('🔒 Section '+SEC_NAMES[m.secIdx||0]+' (Q'+(b.start+1)+'–'+b.end+')'):'🔒 Sealed Section');
   let secBar='';
   if(m.grandMock){
     secBar='<div class="secbar">'+SEC_NAMES.slice(0,m.secCount||5).map((nm,si)=>{
@@ -1297,7 +1396,7 @@ function sealedStrip(m){
     if(i===m.idx)cls+=' c';
     btns.push('<button type="button" class="'+cls+'" data-sjump="'+i+'">'+(i+1)+'</button>');
   }
-  return'<div class="sealedstrip">'+secBar+'<div class="row sp"><b>'+title+'</b><span class="mut small">'+c.attempted+'/'+c.total+' answered · locked until unsealed</span></div>'+
+  return'<div class="sealedstrip">'+secBar+'<div class="row sp"><b>'+title+'</b><span class="mut small">'+c.attempted+'/'+c.total+' answered · '+(m.testMode?'answers hidden until submit':'locked until unsealed')+'</span></div>'+
     '<div class="qstrip" aria-label="Question navigator">'+btns.join('')+'</div>'+
     '<div class="legend small"><span><i class="lg nv"></i>Unvisited '+c.nv+'</span><span><i class="lg uv"></i>Not answered '+c.un+'</span><span><i class="lg an"></i>Answered '+c.ans+'</span><span><i class="lg mk"></i>Marked '+c.mk+'</span><span><i class="lg am"></i>Answered &amp; marked '+c.am+'</span></div></div>';
 }
@@ -1311,10 +1410,11 @@ function sealedMatch(m){
   const pick=m.picks[m.idx];
   const bmOn=isBookmarked(q.id);
   let h='<div class="row sp sealedhead"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ Lobby</button>'+
-    '<span class="stimer'+(left<300000?' red':left<600000?' amber':'')+'" id="sealedTimer" aria-live="off">⏱ '+fmtClock(left)+'</span>'+
+    '<span class="stimer'+timerCls(m,left)+'" id="sealedTimer" aria-live="off">⏱ '+fmtClock(left)+'</span>'+
     '<span class="mut small">'+(m.grandMock?'Sec '+SEC_NAMES[m.secIdx||0]+' · ':'')+'Q'+(m.idx+1)+'/'+m.ids.length+'</span></div>';
   h+=sealedStrip(m);
-  if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">🔒 '+esc(m.why)+'</div>';
+  if(m.testMode)h+=inSetToggle(m);
+  if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">'+(m.testMode?'📝 Test Mode · ':'🔒 ')+esc(m.why)+'</div>';
   h+='<div class="card"><div class="row sp wrap"><div><span class="pill">'+esc(q.s)+'</span>'+
     (q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':q.k==='B'?'<span class="pill g">Beyond-PYQ</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
     '</div>'+toolRow(q,bmOn)+'</div>';
@@ -1328,9 +1428,9 @@ function sealedMatch(m){
   h+='<div class="sealacts"><button type="button" class="btn alt mkbtn'+(m.marked&&m.marked[m.idx]?' on':'')+'" id="markReview">'+(m.marked&&m.marked[m.idx]?'🔖 Marked for Review ✓':'🔖 Mark for Review')+'</button>'+(pick!=null?'<button type="button" class="btn alt" id="clearPick">Clear response</button>':'')+'</div>';
   h+='<div class="qnav">'+(m.idx>b.start?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<b.end-1?'<button type="button" class="btn alt" id="sealedNext">Save &amp; Next ▶</button>':'')+'</div>';
   const isLastSec=!m.grandMock||(m.secIdx||0)>=(m.secCount||5)-1;
-  const subLabel=isLastSec?(m.grandMock?'🔓 Submit Section E &amp; Unseal 200-Q Grand Mock':'📨 Submit &amp; Unseal Section'):('🔒 Lock Section '+SEC_NAMES[m.secIdx||0]+' → Start Section '+SEC_NAMES[(m.secIdx||0)+1]);
+  const subLabel=m.testMode?'📨 Submit &amp; Reveal Results':isLastSec?(m.grandMock?'🔓 Submit Section E &amp; Unseal 200-Q Grand Mock':'📨 Submit &amp; Unseal Section'):('🔒 Lock Section '+SEC_NAMES[m.secIdx||0]+' → Start Section '+SEC_NAMES[(m.secIdx||0)+1]);
   h+='<button type="button" class="btn red" id="unsealBtn" style="text-align:center">'+subLabel+'</button>';
-  h+='<p class="mut small" style="text-align:center">'+(m.grandMock?'Real NBEMS rule: once a section is locked or hits 00:00, you cannot return to it.':'Answers can be changed until you submit. The section auto-submits at 00:00.')+'</p>';
+  h+='<p class="mut small" style="text-align:center">'+(m.testMode?'📝 Test Mode: answers can be changed until you submit. Auto-submits at 00:00, then full +4/−1 score, debrief &amp; explanations.':m.grandMock?'Real NBEMS rule: once a section is locked or hits 00:00, you cannot return to it.':'Answers can be changed until you submit. The section auto-submits at 00:00.')+'</p>';
   return h;
 }
 function o2(q,oi){return q.o[oi]}
@@ -1382,7 +1482,7 @@ function sealedResultExtras(m){
       '</tbody></table></div>'+
       (fatigueDrop>=10?'<p class="small bad-t" style="margin-top:6px">⚠️ Fatigue detected: late sections (D–E: '+lateAcc+'%) dropped '+fatigueDrop+'% below early sections (A–B: '+earlyAcc+'%). Practice full 200-Q stamina.</p>':'<p class="small ok-t" style="margin-top:6px">✓ Steady exam stamina across Sections A→E (early '+earlyAcc+'% vs late '+lateAcc+'%).</p>');
   }
-  return'<div class="card"><h3>🔓 '+(m.grandMock?'200-Q Grand Mock Unsealed':'Section Unsealed')+(m.autoSubmitted?' · ⏰ auto-submitted at 00:00':'')+'</h3>'+
+  return'<div class="card"><h3>'+(m.testMode?'📝 Test Mode Results':('🔓 '+(m.grandMock?'200-Q Grand Mock Unsealed':'Section Unsealed')))+(m.autoSubmitted?' · ⏰ auto-submitted at 00:00':'')+'</h3>'+
     '<div class="row wrap"><div class="stat"><b>'+proj800+' / 800</b><span class="mut small">'+(m.grandMock?'Actual NEET PG Score':'Projected / 800')+'</span></div>'+
     '<div class="stat"><b>'+Math.floor(usedSec/60)+'m '+String(usedSec%60).padStart(2,'0')+'s</b><span class="mut small">Time used of '+Math.round((m.limitSec||0)/60)+' min</span></div>'+
     '<div class="stat"><b>'+(Math.round(10*usedSec/Math.max(1,m.ids.length))/10)+' s</b><span class="mut small">Avg sec / Q</span></div>'+
@@ -1539,7 +1639,7 @@ function startVaultBlitz(n){
   ids=preferRotated(ids);
   S.current={mode:'vault',subject:String(n),why:'Volatile Vault Blitz · '+ids.length+' high-yield volatile questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 function startErrDrill(tag){
   const ids0=Object.keys(ERR).filter(id=>errTagOf(id)===tag&&QM[id]);
@@ -1549,7 +1649,7 @@ function startErrDrill(tag){
   ids=preferRotated(ids);
   S.current={mode:'errdrill',subject:ERR_LABEL[tag],why:'Error drill · '+ERR_LABEL[tag]+' · '+ids.length+' tagged questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 
 
@@ -1586,7 +1686,7 @@ function startNegDrill(){
   ids=preferRotated(ids);
   S.current={mode:'negdrill',subject:null,why:'Negative-marking traps · '+ids.length+' Sure / 50-50 misses that cost −1',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 function startSpotter(){
   const pool=localImagePool();
@@ -1596,7 +1696,7 @@ function startSpotter(){
   let ids=wpick(pool,wf,Math.min(10,pool.length)).map(q=>q.id);
   S.current={mode:'spotter',subject:null,why:'Image / Visual Spotter Blitz · '+ids.length+' real-image questions',ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 function stemLen(q){return String(q.q||'').length}
 function postCallPlan(n){
@@ -1639,7 +1739,7 @@ function startPostCall(){
   const why='Post-Call Catch-Up · '+c.filter(x=>x==='neg').length+' negative-marking misses · '+c.filter(x=>x==='due').length+' overdue / vault · '+c.filter(x=>x==='short').length+' concise high-yield';
   S.current={mode:'postcall',subject:null,why,ids:pl.ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{},pcTags:pl.tags};
   pl.ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
-  S.tab='match';save();render();window.scrollTo(0,0);
+  applySessionMode(S.current);S.tab='match';save();render();window.scrollTo(0,0);
 }
 function negLossSummary(m){
   const out={wrong:0,sure:0,fifty:0,guess:0,none:0};
@@ -1844,12 +1944,16 @@ function extraTopbar(){
 function lobby(){
   const r=rankOf(S.stars);const pt=passTier();const lv=level(S.xp);const cur=S.current&&!S.current.done;
   let h=extraTopbar();
+  h+=modeSelector('top');
   if(window.SHARD_ERRORS&&window.SHARD_ERRORS.length){
     h+='<div class="card" style="border-color:var(--bad);background:rgba(255,95,126,.12)"><h3 style="color:var(--bad)">⚠️ Some QBank Shards Failed to Load</h3><p class="small">Missing: <b>'+esc(window.SHARD_ERRORS.join(', '))+'</b>. Check connection and retry.</p><button type="button" class="btn alt" onclick="location.reload()">↻ Retry Loading Bank</button></div>';
   }
   if(S.current&&!S.current.done&&S.current.sealed&&!S.current.unsealed){
-    const _m=S.current,_lbl=_m.grandMock?('200-Q Grand Mock · Section '+SEC_NAMES[_m.secIdx||0]):'Sealed Section';
+    const _m=S.current,_lbl=_m.testMode?('Test Mode · '+(MODES[_m.mode]?MODES[_m.mode].n:_m.mode)):(_m.grandMock?('200-Q Grand Mock · Section '+SEC_NAMES[_m.secIdx||0]):'Sealed Section');
     h+='<div class="card" style="border-color:#ff9f43;background:rgba(255,159,67,.12)"><div class="row sp"><div><b>🔒 '+esc(_lbl)+' Running</b><div class="mut small">Timer continues live while in Lobby</div></div><span class="stimer" id="lobbySealedTimer">⏱ '+fmtClock(sealedLeft(_m))+'</span></div><button type="button" class="btn" id="resumeSealedBtn" style="margin-top:8px;background:linear-gradient(135deg,#ffd978,#ff9f43)">▶ Resume '+esc(_lbl)+'</button></div>';
+  }else if(S.current&&!S.current.done&&S.current.timed&&!S.current.sealed){
+    const _t=S.current;
+    h+='<div class="card" style="border-color:#ff9f43;background:rgba(255,159,67,.12)"><div class="row sp"><div><b>⏱ Timed '+esc(MODES[_t.mode]?MODES[_t.mode].n:_t.mode)+' Running</b><div class="mut small">Timer continues live while in Lobby</div></div><span class="stimer tpill'+timerCls(_t,timedLeft(_t))+'" id="lobbyTimedTimer">⏱ '+fmtClock(timedLeft(_t))+'</span></div><button type="button" class="btn" id="resume" style="margin-top:8px">▶ Resume timed set</button></div>';
   }
   h+='<div class="card"><div class="row"><div class="rankbadge">'+r.ic+'</div><div style="flex:1"><div class="mut small">AIR 5000 ARENA · '+esc(S.title)+'</div><h2 style="margin:0">'+r.label+'</h2>'+starRow(r)+'<div class="mut small">Level '+lv+' · Season pass tier '+pt+'/'+PASS.length+'</div></div></div>'+
   '<div class="row wrap" style="margin-top:10px"><div class="stat"><b>🏆 '+S.trophies+'</b><span class="mut small">Trophies</span></div><div class="stat"><b>🪙 '+S.coins+'</b><span class="mut small">Coins</span></div><div class="stat"><b>🔥 '+S.streak+'</b><span class="mut small">Win streak</span></div></div>'+
@@ -1922,6 +2026,7 @@ function lobby(){
     '<div><label class="flabel" for="cfLen">Length</label><select id="cfLen">'+
       [10,20,30,50].map(n=>'<option value="'+n+'"'+(+CF.len===n?' selected':'')+'>'+n+' Questions</option>').join('')+
     '</select></div></div>'+
+    modeSelector('custom')+
     '<button class="btn" data-mode="custom" id="startCustom" '+(cCount<1?'disabled':'')+'>⚔️ Start Custom Battle ('+Math.min(cCount,+CF.len||10)+' Qs)<span class="sub">'+cCount+' matching questions available · 50% right = Victory</span></button>'+
     '<button type="button" class="btn alt" id="spotterToggle" aria-pressed="'+(CF.pool==='image'?'true':'false')+'" style="text-align:center'+(CF.pool==='image'?';border-color:var(--gold)':'')+'">'+(CF.pool==='image'?'🖼️ Image / Visual Spotter filter: ON':'🖼️ Image / Visual Spotter Blitz filter')+'<span class="sub">'+imgN+' verified real-image questions across the bank · tap to '+(CF.pool==='image'?'clear':'show only image spotters')+'</span></button></div>';
 
@@ -1932,7 +2037,7 @@ function lobby(){
       '</div></div>';
   }
   h+=lobbyFeatureCards();
-  h+='<p class="mut small">No timer in battle modes (the Sealed Section is timed). MCQs only. 50% right defeats the Enemy Tower. Tip: on iPhone Safari, tap Share → Add to Home Screen for full-screen app mode.</p>';
+  h+='<p class="mut small">Battle modes start in Review (untimed, instant answers); pick ⏱ Timed or 📝 Test above for NEET PG pace (63 s/Q). The NBEMS Sealed Section &amp; Grand Mock keep official timing. MCQs only. 50% right defeats the Enemy Tower. Tip: on iPhone Safari, tap Share → Add to Home Screen for full-screen app mode.</p>';
   return h;
 }
 
@@ -1965,13 +2070,14 @@ function lane(m){
 function match(){
   const m=S.current;if(!m)return lobby();
   if(m.sealed&&!m.unsealed){if(sealedLeft(m)<=0){unsealSection(true);return m.unsealed?result():sealedMatch(m)}return sealedMatch(m)}
+  if(m.timed&&!m.sealed&&!m.done&&timedLeft(m)<=0){timedExpire(m);return result()}
   if(m.done&&m.reviewing)return reviewMatch(m);
   if(m.done)return result();
   const q=QM[m.ids[m.idx]];if(!q){S.current=null;save();return lobby()}
   const a=m.ans[m.idx];
   const bmOn=isBookmarked(q.id);
   let h=extraTopbar();
-  h+='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ '+(IS_EXTRA?'Arena Lobby':'Lobby')+'</button><span class="mut small">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>'+lane(m);
+  h+='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="back">◀ '+(IS_EXTRA?'Arena Lobby':'Lobby')+'</button><span class="mut small">'+MODES[m.mode].ic+' '+MODES[m.mode].n+(m.subject?' · '+esc(m.subject):'')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+timerPill(m)+toolRow(q,bmOn)+'</div>'+inSetToggle(m)+lane(m);
 
   if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">🧠 '+esc(m.why)+'</div>';
   h+='<div class="card"><div><span class="pill">'+esc(q.s)+'</span>'+
@@ -2187,6 +2293,7 @@ document.addEventListener('click',e=>{
     if(el.dataset.tab==='match'&&!S.current){toast('Start a match from the lobby');return}
     S.tab=el.dataset.tab;save();render();window.scrollTo(0,0);return;
   }
+  if(el.dataset.smode){setSessionMode(el.dataset.smode);return}
   if(el.dataset.mode){startMatch(el.dataset.mode,el.dataset.mode==='drill'?($('#subj')?$('#subj').value:null):null);return}
   if(el.dataset.opt!=null){answer(+el.dataset.opt);return}
   if(el.dataset.spick!=null){sealedPick(+el.dataset.spick);return}
@@ -2203,6 +2310,8 @@ document.addEventListener('click',e=>{
   if(el.dataset.jump!=null){jumpQ(+el.dataset.jump);return}
   if(el.dataset.bm){toggleBookmark(el.dataset.bm);return}
   switch(el.id){
+    case'toggleTimer':toggleTimerInSet();break;
+    case'switchTest':switchToTestInSet();break;
     case'resume':case'resumeSealedBtn':S.tab='match';save();render();window.scrollTo(0,0);break;
     case'next':nextQ();break;
     case'sealedNext':{const m=S.current;if(m)sealedGo(m.idx+1);break}
@@ -2215,7 +2324,7 @@ document.addEventListener('click',e=>{
     case'openVault':S.tab='vault';save();render();window.scrollTo(0,0);break;
     case'prevBtn':prevQ();break;
     case'back':case'tolobby':goLobby();break;
-    case'again':{const m=S.current;if(m.sealed)startSealed(m.grandMock?200:(m.ids.length===18?18:36));else startMatch(m.mode,m.subject);break}
+    case'again':{const m=S.current;if(m.sealed&&!m.testMode)startSealed(m.grandMock?200:(m.ids.length===18?18:36));else startMatch(m.mode,m.subject);break}
     case'exportBackup':exportProgressJSON();break;
     case'importBackupBtn':{const inp=$('#importBackupFile');if(inp)inp.click();break}
     case'claim':claimPass();break;
@@ -2436,18 +2545,18 @@ async function boot(){
   seedSeen();initMastery();
   if(S.current&&!S.current.done){
     const valid=S.current.ids&&S.current.ids.every(id=>!!QM[id]);
-    if(valid){S.tab='match';if(S.current.sealed&&!S.current.unsealed&&sealedLeft(S.current)<=0)unsealSection(true)}else{S.current=null;S.tab='lobby'}
+    if(valid){S.tab='match';if(S.current.sealed&&!S.current.unsealed&&sealedLeft(S.current)<=0)unsealSection(true);else if(S.current.timed&&!S.current.sealed&&!S.current.done&&timedLeft(S.current)<=0){S.current.timedOut=true;finish()}}else{S.current=null;S.tab='lobby'}
   }else if(S.tab==='match'&&!(S.current&&S.current.done))S.tab='lobby';
   render();
   if(restored)toast('♻️ Progress auto-restored from IndexedDB backup');
   applyUrlParams();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226air5000r2').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226modes').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226air5000r2';
+  const CB='v=20261226modes';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
