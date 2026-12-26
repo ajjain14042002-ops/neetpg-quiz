@@ -1,22 +1,46 @@
 // AIR 5000 Arena Offline Service Worker
-// App shell (index.html / navigations): NETWORK-FIRST so installed iPhone Home Screen PWAs get fresh updates when online,
-// falling back to cache when offline. QBank JSON shards & images: cache-first with background refresh (fast + offline).
-const CACHE_NAME = 'air5000-v20261226essential';
+// App shell: network-first, with offline fallback.
+// Versioned question banks and images: cache-first; a new version URL fetches fresh data.
+const CACHE_NAME = 'air5000-v20261226fullaudit';
+const VERSION = 'v=20261226fullaudit';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './bank.json',
+  './bank.json?' + VERSION,
+  './bank_neetpg.json?' + VERSION,
+  './bank_beyond_pyq.json?' + VERSION,
+  './bank_inicet.json?' + VERSION,
+  './bank_upsccms.json?' + VERSION,
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Reuse data already fetched by the page during this first load.
+    await Promise.all(CORE_ASSETS.map(async (asset) => {
+      const url = new URL(asset, self.registration.scope).href;
+      if (asset.includes('.json?') && await cache.match(url)) return;
+      const res = await fetch(new Request(url, { cache: 'no-cache' }));
+      if (!res.ok) throw new Error('Could not cache ' + asset + ': HTTP ' + res.status);
+      await cache.put(url, res);
+    }));
+    // Keep previously viewed images available after an update, including offline.
+    const oldKeys = (await caches.keys()).filter((k) => k.startsWith('air5000-') && k !== CACHE_NAME);
+    for (const k of oldKeys) {
+      const old = await caches.open(k);
+      for (const req of await old.keys()) {
+        const u = new URL(req.url);
+        if (/\.(?:png|jpe?g|webp|gif|svg)$/i.test(u.pathname) && !(await cache.match(req))) {
+          const res = await old.match(req);
+          if (res) await cache.put(req, res);
+        }
+      }
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
@@ -31,18 +55,28 @@ async function networkFirst(req, cache) {
   try {
     const res = await fetch(req, { cache: 'no-cache' });
     if (res && res.ok) {
-      cache.put(req, res.clone()).catch(() => {});
-      // keep the plain ./index.html entry fresh too, so offline opens get the latest shell
+      await cache.put(req, res.clone()).catch(() => {});
       const u = new URL(req.url);
-      if (u.pathname.endsWith('/index.html') || u.pathname.endsWith('/arena/') || u.pathname.endsWith('/arena')) {
-        cache.put('./index.html', res.clone()).catch(() => {});
+      const scope = new URL(self.registration.scope);
+      if (u.pathname === scope.pathname + 'index.html' || u.pathname === scope.pathname) {
+        await cache.put('./index.html', res.clone()).catch(() => {});
       }
       return res;
     }
+    if (res && res.status < 500) return res;
+    const cached = await cache.match(req, { ignoreSearch: true });
+    if (cached) return cached;
     if (res) return res;
   } catch (e) {}
-  const cached = await cache.match(req, { ignoreSearch: true }) || await cache.match('./index.html') || await cache.match('./');
-  return cached || new Response('Offline — app not yet cached', { status: 503, statusText: 'Offline' });
+  const cached = await cache.match(req, { ignoreSearch: true });
+  if (cached) return cached;
+  const u = new URL(req.url);
+  const scope = new URL(self.registration.scope);
+  if (u.pathname === scope.pathname || u.pathname === scope.pathname + 'index.html') {
+    const shell = await cache.match('./index.html') || await cache.match('./');
+    if (shell) return shell;
+  }
+  return new Response('Offline — app not yet cached', { status: 503, statusText: 'Offline' });
 }
 
 self.addEventListener('fetch', (event) => {
@@ -57,34 +91,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const isCacheable =
-    url.pathname.endsWith('.json') ||
-    url.pathname.includes('/img/') ||
-    url.pathname.endsWith('.png') ||
-    url.pathname.endsWith('.svg') ||
-    url.pathname.endsWith('.webp') ||
-    url.pathname.endsWith('.jpg') ||
-    url.pathname.endsWith('.jpeg');
+  const isJson = url.pathname.endsWith('.json');
+  const isImage = url.pathname.includes('/img/') || /\.(?:png|jpe?g|webp|gif|svg)$/i.test(url.pathname);
+  if (!isJson && !isImage) return;
 
-  if (!isCacheable) return;
-
-  event.respondWith(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: false }) || await cache.match(req, { ignoreSearch: true });
-      const fetchPromise = fetch(req).then((res) => {
-        if (res && res.ok) {
-          cache.put(req, res.clone()).catch(() => {});
-        }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(req, { ignoreSearch: false });
+    if (cached) return cached;
+    try {
+      const res = await fetch(req);
+      if (res && res.ok) {
+        await cache.put(req, res.clone()).catch(() => {});
         return res;
-      }).catch(() => null);
-
-      if (cached) {
-        event.waitUntil(fetchPromise);
-        return cached;
       }
-      const netRes = await fetchPromise;
-      if (netRes) return netRes;
-      return new Response('Offline — asset not yet cached', { status: 503, statusText: 'Offline' });
-    })
-  );
+      const fallback = await cache.match(req, { ignoreSearch: true });
+      return fallback || res;
+    } catch (e) {
+      const fallback = await cache.match(req, { ignoreSearch: true });
+      return fallback || new Response('Offline — asset not yet cached', { status: 503, statusText: 'Offline' });
+    }
+  })());
 });

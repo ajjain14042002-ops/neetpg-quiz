@@ -323,6 +323,29 @@ textarea#note:focus{outline:3px solid #7a5cff66;border-color:var(--gold)}
  .ess-pill.done{background:#dcf7e9;color:#08633d;border-color:#8bd0af}
 }
 @media (max-width:340px){.pl-scale .pl-marklab{left:70%}}
+
+/* Full audit: responsive explanations and readable light-mode text */
+.expl,.stem,.opt,.oneliner,.twitem{overflow-wrap:anywhere}
+.expl table{max-width:100%;width:100%;table-layout:fixed;box-sizing:border-box}
+.expl th,.expl td{overflow-wrap:anywhere;word-break:normal;vertical-align:top}
+.expl svg,.qimg svg,.expl img,.expl figure{max-width:100%;box-sizing:border-box}
+.expl svg,.qimg svg{height:auto}
+.opt>span{min-width:0}
+@media (prefers-color-scheme: light){
+ .expl [style*="color:#ffd980"],.expl [style*="color: #ffd980"],.expl [style*="color:#f6c453"]{color:#805500!important}
+ .expl [style*="color:#cfe0ff"]{color:#173b70!important}
+ .expl [style*="color:#9db4dc"],.expl [style*="color:#9aa6c8"],.expl [style*="color:#cbd5e1"]{color:#43516f!important}
+ .pill{color:#43516f}.pill.w{color:#a32038}.pill.g{color:#126b43}.pill.y{color:#805500}.pill.b{color:#1256a0}
+ .twistbox{background:#f0f3fb;border-color:#c5d0eb}
+ .twistbox h4{color:#805500}
+ .an-row{border-bottom-color:#d5dcf0}
+}
+
+.pl-scale{margin-top:5px}
+@media (prefers-color-scheme: light){
+ .segbtn.on,.modeseg .segbtn.on{background:#fff0bd;color:#704800;border-color:#b8860b}
+ .segbtn.on .smdef{opacity:1}
+}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -726,12 +749,13 @@ function loadCustom(){
 }
 let CF=loadCustom();
 function saveCustom(){ArenaStorage.write(CUSTOM_KEY,CF)}
-function save(){ArenaStorage.write(KEY,S)}
+let arenaBooted=false;
+function save(){if(!arenaBooted)return;ArenaStorage.write(KEY,S)}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 // ---------- selection ----------
 function wpick(pool,wf,n,taken){const out=[];const used=new Set(taken||[]);for(let k=0;k<n;k++){const c=pool.filter(q=>!used.has(q.id));if(!c.length)break;let tot=0;const ws=c.map(q=>{const w=Math.max(0.01,wf(q));tot+=w;return w});let r=Math.random()*tot,i=0;for(;i<c.length;i++){r-=ws[i];if(r<=0)break}const q=c[Math.min(i,c.length-1)];used.add(q.id);out.push(q)}return out}
-const isWrongNow=q=>!!((S.seen[q.id]&&S.seen[q.id].last==='w')||q.rev);
+const isWrongNow=q=>{const sn=S.seen[q.id];return sn?sn.last==='w':!!q.rev};
 const unseen=q=>!S.seen[q.id];
 const isBookmarked=id=>!!(S.bookmarks&&S.bookmarks[id]);
 function baseW(q){let w=1;if(q.wk&&q.wk.length)w+=3;if(isWrongNow(q))w+=3;if(unseen(q))w+=1.8;if(q.h)w+=1.2;if(q.eh)w+=0.8;if(S.recent.includes(q.id))w*=0.04;return w}
@@ -756,7 +780,7 @@ function customPool(cf){
   if(cf.pool==='unseen')pool=pool.filter(unseen);
   else if(cf.pool==='missed')pool=pool.filter(isWrongNow);
   else if(cf.pool==='bookmarked')pool=pool.filter(q=>isBookmarked(q.id));
-  else if(cf.pool==='due'){const now=Date.now();pool=pool.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review')&&m.nextDueAt>0&&m.nextDueAt<=now})}
+  else if(cf.pool==='due'){const now=Date.now();pool=pool.filter(q=>{const m=getMastery(q.id);return (m.status==='learning'||m.status==='review'||m.status==='missed')&&m.nextDueAt>0&&m.nextDueAt<=now})}
   else if(cf.pool==='image')pool=pool.filter(isLocalImageQ);
   else if(cf.pool==='overlap')pool=pool.filter(q=>!!(q.overlap||q.triple));
   return pool;
@@ -973,8 +997,10 @@ function startMatch(mode,subject){
 }
 
 function answer(i){
-  const m=S.current;if(!m||m.ans[m.idx]!=null)return;
-  const q=QM[m.ids[m.idx]];const ok=i===q.a;
+  const m=S.current;if(!m||m.done||m.sealed||m.ans[m.idx]!=null)return;
+  if(m.timed&&timedLeft(m)<=0){timedExpire(m);return}
+  const q=QM[m.ids[m.idx]];if(!q||!Number.isInteger(i)||i<0||i>=q.o.length)return;
+  const ok=i===q.a;
   m.ans[m.idx]={c:i,ok};
   const prev=S.seen[q.id];const wasWrong=prev&&prev.last==='w';
   if(wasWrong||(!prev&&q.rev))m.ans[m.idx].pw=1;
@@ -994,7 +1020,7 @@ function jumpQ(i){const m=S.current;if(!m||i<0||i>=m.ids.length)return;if(m.seal
 function toggleBookmark(id){if(!id)return;if(S.bookmarks[id])delete S.bookmarks[id];else S.bookmarks[id]=1;save();render()}
 
 function finish(){
-  const m=S.current;if(m.done)return;
+  const m=S.current;if(!m||m.done)return;
   const n=m.ids.length,c=m.ans.filter(a=>a&&a.ok).length;
   const targetWins=Math.ceil(n*0.5);
   const win=c>=targetWins;
@@ -1289,7 +1315,7 @@ function sealedPlan(n){
   const npg=DATA.Q||[],byq=DATA.BYQ||[],bridge=(DATA.INI||[]).concat(DATA.C||[]);
   const all=npg.concat(byq,bridge);
   const recentSet=new Set(S.recent||[]);
-  const isDue=q=>{const mm=getMastery(q.id);return (mm.status==='learning'||mm.status==='review')&&mm.nextDueAt>0&&mm.nextDueAt<=now};
+  const isDue=q=>{const mm=getMastery(q.id);return (mm.status==='learning'||mm.status==='review'||mm.status==='missed')&&mm.nextDueAt>0&&mm.nextDueAt<=now};
   const wf=q=>{let w=baseW(q);if(unseen(q))w+=2.5;if(isDue(q))w+=3;if(recentSet.has(q.id))w*=0.2;return w};
   const subjCount={};all.forEach(q=>{subjCount[q.s]=(subjCount[q.s]||0)+1});
   const tot=Math.max(1,all.length);
@@ -1389,8 +1415,10 @@ function unsealSection(auto){
     if((m.secIdx||0)<(m.secCount||5)-1){
       m.secIdx=(m.secIdx||0)+1;
       m.idx=m.secIdx*(m.secSize||40);
-      m.secStartedAt=Date.now();
-      m.endsAt=Date.now()+42*60000;
+      const nextStart=(auto&&m.endsAt&&m.endsAt<=Date.now())?m.endsAt:Date.now();
+      m.secStartedAt=nextStart;
+      m.endsAt=nextStart+42*60000;
+      if(auto&&m.endsAt<=Date.now()){unsealSection(true);return;}
       if(!m.visited)m.visited={};
       m.visited[m.idx]=1;
       save();render();window.scrollTo(0,0);
@@ -1493,6 +1521,16 @@ function sealedMatch(m){
   return h;
 }
 function o2(q,oi){return q.o[oi]}
+// Keep the displayed answer letter consistent when options are shuffled on review.
+function explanationHTML(m,q){
+  if(!q.eh)return esc(q.e||'No explanation recorded.');
+  const order=permFor(m,q);
+  if(order.every((v,i)=>v===i))return q.eh;
+  return q.eh.replace(/(<div[^>]*>\s*)Answer:\s*([A-D])\.\s/, (whole,prefix,letter)=>{
+    if('ABCD'.indexOf(letter)!==q.a)return whole;
+    return prefix+'Answer: '+dispLetter(m,q,q.a)+'. ';
+  });
+}
 function reviewMatch(m){
   const q=QM[m.ids[m.idx]];if(!q){m.reviewing=false;return result()}
   const a=m.ans[m.idx];
@@ -1512,7 +1550,7 @@ function reviewMatch(m){
   h+='</div>';
   h+='<div class="card"><div class="verdict '+(a?(a.ok?'ok':'bad'):'')+'">'+(a?(a.ok?'✔ Correct':'✖ Wrong'):'— Not attempted')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,order.indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
   if(a&&!a.ok)h+=errChips(q);
-  h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
+  h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
   if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
   h+=renderTwists(q);
   h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
@@ -1874,7 +1912,7 @@ function blueprintWeighted(merged){
 }
 function blueprintCard(merged){
   const b=blueprintWeighted(merged);
-  let h='<div class="card" id="blueprintCard"><h3>📐 NEET PG Blueprint-Weighted Accuracy</h3><p class="mut small">Each attempted subject\'s accuracy is weighted by its NEET PG 200-question share (Medicine ~28, Surgery ~25, OBG ~22, PSM ~18 … short subjects proportionally), so a weak high-weightage subject counts more than a weak short subject.</p>';
+  let h='<div class="card" id="blueprintCard"><h3>📐 NEET PG Blueprint-Weighted Accuracy</h3><p class="mut small">Each attempted subject\'s accuracy is weighted by its NEET PG 200-question share (Medicine 26, Surgery 23, OBG 20, PSM 17 … with the remaining subjects as in the Grand Mock), so a weak high-weightage subject counts more than a weak short subject.</p>';
   if(!b.n){h+='<p class="mut small">Attempt questions to unlock your blueprint-weighted score and its 95% confidence interval.</p></div>';return h}
   const pct=x=>(Math.round(1000*x)/10).toFixed(1);
   const half=pct(b.ci.half);
@@ -1945,13 +1983,22 @@ function importProgressJSON(file){
       if(!S.repeatStats||typeof S.repeatStats!=='object')S.repeatStats={r:0,a:0};
       if(data.custom&&typeof data.custom==='object')CF=Object.assign(loadCustom(),data.custom);
       if(data.err&&typeof data.err==='object'&&!Array.isArray(data.err)){
-        const cleanErr={};Object.keys(data.err).forEach(k=>{if(typeof data.err[k]==='string')cleanErr[k]=data.err[k]});ERR=cleanErr;
+        const cleanErr={};Object.keys(data.err).forEach(k=>{
+        if(k==='__proto__'||k==='constructor'||k==='prototype')return;
+        const v=data.err[k];
+        if(v&&typeof v==='object'&&!Array.isArray(v)&&ERR_LABEL[v.tag])cleanErr[k]={tag:v.tag,at:Number(v.at)||Date.now()};
+        else if(typeof v==='string'&&ERR_LABEL[v])cleanErr[k]={tag:v,at:Date.now()};
+      });ERR=cleanErr;
       }
       if(data.conf&&typeof data.conf==='object'&&!Array.isArray(data.conf)){
         const cleanConf={};['sure','fifty','guess'].forEach(k=>{const v=data.conf[k];cleanConf[k]={r:Math.max(0,+(v&&v.r)||0),w:Math.max(0,+(v&&v.w)||0)}});CONF=cleanConf;
       }
       if(data.vault&&typeof data.vault==='object'&&!Array.isArray(data.vault)){
         VAULT={pins:(data.vault.pins&&typeof data.vault.pins==='object'&&!Array.isArray(data.vault.pins))?data.vault.pins:{}};
+      }
+      ['notes','weakRun'].forEach(k=>{if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={}});
+      if(S.current&&(!Array.isArray(S.current.ids)||!S.current.ids.length||!Array.isArray(S.current.ans)||!S.current.ids.every(id=>!!QM[id])||!MODES[S.current.mode]||(S.current.done&&!S.current.result))){
+        S.current=null;S.tab='lobby';
       }
       seedSeen();initMastery();
       save();saveCustom();lsSet(ERR_KEY,ERR);lsSet(CONF_KEY,CONF);lsSet(VAULT_KEY,VAULT);
@@ -2140,6 +2187,7 @@ function prepLevelCard(){
   const gap=Math.round((pct-72)*10)/10;
   const proj=Math.round(pct*8);
   const pill=!has?'<span class="pl-pill wait">Start practicing</span>':
+    b.n<30?'<span class="pl-pill wait" id="prepGap">Preliminary · '+b.n+'/30 Qs</span>':
     gap>=0?'<span class="pl-pill good" id="prepGap">+'+gap.toFixed(1)+'% · AIR 5000 Zone</span>':
     '<span class="pl-pill wait" id="prepGap">−'+Math.abs(gap).toFixed(1)+'% to AIR 5000</span>';
 
@@ -2379,7 +2427,7 @@ function match(){
   if(a){
     h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,permFor(m,q).indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
     if(!a.ok)h+=errChips(q);
-    h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+(q.eh?q.eh:esc(q.e||'No explanation recorded.'))+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
+    h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
     h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved automatically as you type. Tap Send or Copy at any time.</div></div>';
@@ -2440,7 +2488,7 @@ function result(){
 
   h+='<div class="card" id="endsend"><h3>📤 Send your results &amp; doubts to Grok Bot</h3><p class="mut small escore">'+r.c+'/'+r.n+' correct · '+dn.length+' doubt(s) saved.</p>'+
     '<button type="button" class="esbtn pri" data-gact="send-all">📤 Send results &amp; doubts<span class="sub">Compact send — auto-copies to clipboard if server is slow</span></button>'+
-    '<p class="privnote" id="privNote">🔒 Sends only your set score, missed question IDs, error/confidence summary, and doubts to your study email via FormSubmit; your full history stays local on this device.</p>'+
+    '<p class="privnote" id="privNote">🔒 Sends this set’s score, question-by-question results, error/confidence summary, and doubts to your study email via FormSubmit; your full history stays local on this device.</p>'+
     '<div id="endstat" aria-live="polite"></div>'+
     '<div class="esrow"><button type="button" class="esbtn" data-gact="copy-all">📋 Copy results &amp; doubts<span class="sub">One-tap copy for chat</span></button><button type="button" class="esbtn" data-gact="download">⬇ Download .txt<span class="sub">Save &amp; attach in chat</span></button></div>'+
     '<button type="button" class="esbtn" data-gact="send-doubts">💬 Send doubts only</button>'+
@@ -2563,6 +2611,7 @@ function goLobby(){
   S.tab='lobby';save();render();window.scrollTo(0,0);
 }
 
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('#zoom');if(z)z.style.display='none'}});
 document.addEventListener('click',e=>{
   const img=e.target.closest('.qimg img, .expl img');
   if(img){$('#zoomimg').src=img.src;$('#zoom').style.display='flex';return}
@@ -2822,7 +2871,11 @@ async function boot(){
       if(!VAULT.pins||typeof VAULT.pins!=='object')VAULT.pins={};
     }
   }catch(e){}
+  arenaBooted=true;
   seedSeen();initMastery();
+  if(S.current&&S.current.done&&(!Array.isArray(S.current.ids)||!S.current.ids.every(id=>!!QM[id])||!S.current.result)){
+    S.current=null;S.tab='lobby';
+  }
   if(S.current&&!S.current.done){
     const valid=S.current.ids&&S.current.ids.every(id=>!!QM[id]);
     if(valid){S.tab='match';if(S.current.sealed&&!S.current.unsealed&&sealedLeft(S.current)<=0)unsealSection(true);else if(S.current.timed&&!S.current.sealed&&!S.current.done&&timedLeft(S.current)<=0){S.current.timedOut=true;finish()}}else{S.current=null;S.tab='lobby'}
@@ -2832,15 +2885,16 @@ async function boot(){
   applyUrlParams();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226essential').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226fullaudit').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226essential';
+  const CB='v=20261226fullaudit';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
       const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{window.SHARD_ERRORS.push(u.replace(/^[.]\//,'')+' ('+(e&&e.message||'network error')+')');return null})));
+      if(window.SHARD_ERRORS.length)throw new Error('Could not load all question banks: '+window.SHARD_ERRORS.join(', ')+'. Your saved progress has been kept.');
       extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C)});
       if(DATA.Q.length+DATA.BYQ.length+DATA.INI.length+DATA.C.length===0)throw new Error('All QBank shards failed to load');
     }
