@@ -549,12 +549,26 @@ textarea.fs-note{display:block;width:100%;min-height:88px;border-radius:12px;bac
 .return-set-btn.primary{display:flex;width:100%;min-height:52px;font-size:1.02rem}
 .row:has(> .return-set-btn){flex-wrap:wrap;gap:8px}
 @media(prefers-color-scheme:light){.return-set-btn{background:#245bd6;border-color:#245bd6;color:#fff}.return-set-btn.original{background:#fff;color:#1746ad;border-color:#245bd6}}
+
+.auto-sync-status{margin:10px 0;text-align:center}
+.auto-sync-status[hidden],.auto-sync-footer[hidden]{display:none!important}
+.auto-sync-pill{display:inline-block;max-width:100%;box-sizing:border-box;padding:5px 11px;border-radius:999px;border:1px solid #5276bd;background:#172544;color:#cfe0ff;font-size:.78rem;font-weight:700;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.auto-sync-pill.synced{background:#123d2c;border-color:#2f9e6d;color:#9af0c1}
+.auto-sync-pill.queued{background:#443315;border-color:#b88b32;color:#ffe09a}
+.auto-sync-footer{text-align:center;margin:10px 0 16px}
+#endstat:empty{display:none}
+#endstat.auto-sync-empty{display:none}
+@media(prefers-color-scheme:light){
+ .auto-sync-pill{background:#eaf0ff;border-color:#8aa8e8;color:#1746ad}
+ .auto-sync-pill.synced{background:#e5f7ed;border-color:#70bd94;color:#126b43}
+ .auto-sync-pill.queued{background:#fff4d6;border-color:#d5ad55;color:#805600}
+}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
   <div id="gcounts"></div>
   <div class="gbtns">
-    <button type="button" class="gbtn pri" data-gact="send-all">📤 Send results &amp; doubts</button>
+    <button type="button" class="gbtn pri" data-gact="send-all">📤 <span data-sync-label>Send results &amp; doubts</span></button>
     <button type="button" class="gbtn" data-gact="send-doubts">💬 Doubts only</button>
     <button type="button" class="gbtn" data-gact="copy-all">📋 Copy</button>
   </div>
@@ -598,7 +612,7 @@ const DOUBTS_KEY='air5000_doubts_v1';
 const ArenaStorage=(function(){
   const DB_NAME='air5000_arena_db';
   const STORE='kv';
-  const MIRROR_KEYS=[KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY,DOUBTS_KEY];
+  const MIRROR_KEYS=['air5000_synced_ids_v1','air5000_sync_queue_v1',KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY,DOUBTS_KEY];
   let dbPromise=null;
   let idbOk=false;
   function openDB(){
@@ -669,6 +683,12 @@ const ArenaStorage=(function(){
         if(!lsRaw){
           try{localStorage.setItem(k,JSON.stringify(rec.v))}catch(e){}
           restored=true;
+        }else if(k==='air5000_synced_ids_v1'||k==='air5000_sync_queue_v1'){
+          const lsArr=safeParse(lsRaw,null,k);
+          if(!Array.isArray(lsArr)&&Array.isArray(rec.v)){
+            try{localStorage.setItem(k,JSON.stringify(rec.v))}catch(e){}
+            restored=true;
+          }
         }else if(k===DOUBTS_KEY){
           const lsObj=safeParse(lsRaw,null,k);
           if(!lsObj){
@@ -960,7 +980,7 @@ function loadCustom(){
 let CF=loadCustom();
 function saveCustom(){ArenaStorage.write(CUSTOM_KEY,CF)}
 let arenaBooted=false;
-function save(){if(!arenaBooted)return;syncMatchStack();ArenaStorage.write(KEY,S);if(IS_EXTRA)coachPublishExtra()}
+function save(){if(!arenaBooted)return;if(S&&S.current&&!S.current.done)ensureSyncId(S.current);syncMatchStack();ArenaStorage.write(KEY,S);if(IS_EXTRA)coachPublishExtra()}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 // ---------- selection ----------
@@ -1550,7 +1570,7 @@ function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
  const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261226timedux').then(r=>{
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261226autosync').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -2002,10 +2022,12 @@ function finish(){
   const td=today();if(!S.days.includes(td))S.days.push(td);
   recordEssentialDaily(m);
   const newAch=[];for(const a of ACH){if(!S.ach[a[0]]&&a[4](S)){S.ach[a[0]]=td;newAch.push(a[0]);S.coins+=25}}
+  ensureSyncId(m);
   m.done=true;m.result={c,n,targetWins,win,mvp,ds,dt,coins,xp,shield,rb,ra:rankOf(S.stars).label,lvUp:level(S.xp)>lvB,newAch};
   const prepKind=prepRecordFinish(m);
   const coachRec=coachFinish(m);
   S.history.unshift({d:td,ts:coachRec.timestamp,coach:coachRec.coach,mode:m.mode,c,n,win,smode:prepKind||'review',timed:!!prepKind,grand:!!m.grandMock,att:m.ans.filter(a=>a!=null).length,pt:1,net:(function(){let rr=0,ww=0;m.ans.forEach(a=>{if(a){if(a.ok)rr++;else ww++}});return 4*rr-ww})()});S.history=S.history.slice(0,50);
+  autoSyncCompleted(m);
   save();render();window.scrollTo(0,0);
 }
 function level(xp){return Math.floor(xp/100)+1}
@@ -2419,6 +2441,7 @@ function unsealSection(auto){
   m.reviewing=false;
   S.tab='match';
   finish();
+  if(m.done)autoSyncCompleted(m);
   if(auto)toast('⏰ Time up — '+(m.testMode?'test auto-submitted · results revealed':(m.grandMock?'Grand Mock':'section')+' auto-submitted & unsealed'));
 }
 function sealedTimerTick(){
@@ -3974,6 +3997,7 @@ function lobby(){
   }
   h+=lobbyFeatureCards();
   h+='<p class="mut small">Battle modes start in Review (untimed, instant answers); pick ⏱ Timed or 📝 Test above for NEET PG pace (63 s/Q). The NBEMS Sealed Section &amp; Grand Mock keep official timing. MCQs only. 50% right defeats the Enemy Tower. Tip: on iPhone Safari, tap Share → Add to Home Screen for full-screen app mode.</p>';
+  h+=autoSyncLobbyBadge();
   return h;
 }
 
@@ -4107,9 +4131,9 @@ function result(){
   h+='<div class="card"><h3>Match review</h3>'+m.ids.map((id,i)=>{const q=QM[id],a=m.ans[i];const et=a&&!a.ok?errTagOf(id):(!a&&m.sealed?errTagOf(id):null);return'<div class="lb"><span class="n">'+(a?(a.ok?'✔':'✖'):'—')+'</span><span class="nm small">'+esc(q.s)+' – '+esc((q.t||q.q).slice(0,90))+(et?' <span class="pill w">'+ERR_LABEL[et]+'</span>':'')+'</span><button type="button" class="bmbtn" data-review="'+i+'">Review</button></div>'}).join('')+'</div>';
 
   const dn=m.ids.filter(id=>(S.notes[id]||'').trim());
-  h+='<div class="card" id="endsend"><h3>📤 Send your results &amp; doubts to Grok Bot</h3><p class="mut small escore">'+r.c+'/'+r.n+' correct · '+dn.length+' doubt(s) saved.</p>'+
-    '<button type="button" class="esbtn pri" data-gact="send-all">📤 Send results &amp; doubts<span class="sub">Compact send — auto-copies to clipboard if server is slow</span></button>'+
-    '<p class="privnote" id="privNote">🔒 Sends this set’s score, question-by-question results, error/confidence summary, and doubts to your study email via FormSubmit; your full history stays local on this device.</p>'+
+  h+='<div class="card" id="endsend"><h3>📤 Results &amp; doubts for Ucandoit</h3><p class="mut small escore">'+r.c+'/'+r.n+' correct · '+dn.length+' doubt(s) saved.</p>'+
+    ''+autoSyncPill(m)+'<button type="button" class="esbtn pri" data-gact="send-all">📤 <span data-sync-label>'+autoSyncButtonLabel(m)+'</span><span class="sub">Compact send — auto-copies to clipboard if server is slow</span></button>'+
+    '<p class="privnote" id="privNote">🔒 Completed sets automatically send their score, question-by-question results, error/confidence summary, and doubts to your study email via FormSubmit; your full history stays local on this device.</p>'+
     '<div id="endstat" aria-live="polite"></div>'+
     '<div class="esrow"><button type="button" class="esbtn" data-gact="copy-all">📋 Copy results &amp; doubts<span class="sub">One-tap copy for chat</span></button><button type="button" class="esbtn" data-gact="download">⬇ Download .txt<span class="sub">Save &amp; attach in chat</span></button></div>'+
     '<button type="button" class="esbtn" data-gact="send-doubts">💬 Send doubts only</button>'+
@@ -5051,6 +5075,222 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save();doubtRefreshLocal();upsertDoubt(id,e.target.value)}
   if(e.target.id==='vaultSearch'){VAULT_UI.q=e.target.value;const pos=e.target.selectionStart;render();const el=$('#vaultSearch');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
 
+
+// ---------- Automatic background sync on set completion ----------
+const AUTO_SYNC_QUEUE='air5000_sync_queue_v1';
+const AUTO_SYNC_IDS='air5000_synced_ids_v1';
+const AUTO_SYNC_MAX=5;
+const autoSyncMemory={};
+let autoSyncRunning=null,autoSyncAgain=false,autoSyncForce=false,autoSyncTimer=null;
+let autoSyncActive=null;
+const autoSyncManual=new Set();
+
+function ensureSyncId(m){
+  if(m&&!m.syncId)m.syncId='m_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+  return m?m.syncId:null;
+}
+function autoSyncRead(k){
+  if(Object.prototype.hasOwnProperty.call(autoSyncMemory,k))return autoSyncMemory[k].slice();
+  const v=ArenaStorage.lsRead(k,[]);
+  return Array.isArray(v)?v.slice():[];
+}
+function autoSyncWrite(k,v){
+  try{
+    localStorage.setItem(k,JSON.stringify(v));
+    delete autoSyncMemory[k];
+  }catch(e){autoSyncMemory[k]=v.slice()}
+  ArenaStorage.idbPut(k,v);
+}
+function autoSyncQueue(){return autoSyncRead(AUTO_SYNC_QUEUE)}
+function autoSyncSent(){return autoSyncRead(AUTO_SYNC_IDS)}
+function autoSyncMarkSent(id){
+  const sent=autoSyncSent();
+  if(!sent.includes(id)){sent.push(id);autoSyncWrite(AUTO_SYNC_IDS,sent)}
+  const q=autoSyncQueue();
+  if(q.some(x=>x&&x.syncId===id))autoSyncWrite(AUTO_SYNC_QUEUE,q.filter(x=>!x||x.syncId!==id));
+}
+function autoSyncStatus(m){
+  if(!m||!m.done||!m.syncId)return null;
+  const id=m.syncId;
+  if(autoSyncActive===id)return{cls:'syncing',text:'↻ Syncing to Ucandoit…'};
+  const item=autoSyncQueue().find(x=>x&&x.syncId===id);
+  if(item){
+    if(!navigator.onLine)return{cls:'queued',text:'⏳ Queued offline (will auto-sync when online)'};
+    if((item.attempts||0)>=AUTO_SYNC_MAX)return{cls:'queued',text:'⏳ Sync paused — use Re-send to send this set'};
+    if(item.attempts>0)return{cls:'queued',text:'⏳ Queued (will retry automatically)'};
+    return{cls:'syncing',text:'↻ Syncing to Ucandoit…'};
+  }
+  if(autoSyncSent().includes(id))return{cls:'synced',text:'✓ Synced automatically'};
+  return null;
+}
+function autoSyncPill(m){
+  const st=autoSyncStatus(m);
+  return '<div class="auto-sync-status" id="autoSyncStatus" role="status" aria-live="polite"'+(st?'':' hidden')+'>'+
+    (st?'<span class="auto-sync-pill '+st.cls+'">'+esc(st.text)+'</span>':'')+'</div>';
+}
+function autoSyncLobbyBadge(){
+  const n=autoSyncQueue().length;
+  return '<footer class="auto-sync-footer" id="autoSyncFooter"'+(n?'':' hidden')+'>'+
+    (n?'<span class="auto-sync-pill queued">Pending sync: '+n+'</span>':'')+'</footer>';
+}
+function autoSyncButtonLabel(m){
+  return m&&m.done&&m.syncId&&autoSyncSent().includes(m.syncId)?'Re-send / Send Updated Notes':'Send results &amp; doubts';
+}
+function refreshAutoSyncUI(){
+  const m=S&&S.current;
+  const box=document.getElementById('autoSyncStatus');
+  if(box){
+    const st=autoSyncStatus(m);
+    const html=st?'<span class="auto-sync-pill '+st.cls+'">'+esc(st.text)+'</span>':'';
+    if(box.innerHTML!==html)box.innerHTML=html;
+    box.hidden=!st;
+  }
+  const footer=document.getElementById('autoSyncFooter');
+  if(footer){
+    const n=autoSyncQueue().length;
+    const html=n?'<span class="auto-sync-pill queued">Pending sync: '+n+'</span>':'';
+    if(footer.innerHTML!==html)footer.innerHTML=html;
+    footer.hidden=!n;
+  }
+  document.querySelectorAll('[data-gact="send-all"]').forEach(b=>{
+    const label=b.querySelector('[data-sync-label]');
+    if(label){
+      const text=autoSyncButtonLabel(m).replace('&amp;','&');
+      if(label.textContent!==text)label.textContent=text;
+    }
+  });
+  const es=document.getElementById('endstat');
+  if(es&&autoSyncStatus(m)&&(!es.textContent||es.textContent==='Not sent yet.'))es.textContent='';
+}
+function buildCompactPayload(mode){
+  const m=S.current,D=window.__arenaSend.buildDoubts(),text=window.__arenaSend.bundleText(mode);
+  const qn=window.__arenaSend.quizName(),R=window.__arenaSend.buildResults();
+  const payload={
+    _subject:'NEET PG '+qn+(mode==='doubts'?' – doubts':' – results'),
+    _template:'table',_captcha:'false',
+    quiz:qn,
+    submitted_at:new Date().toISOString(),
+    score:(R.r||0)+'/'+(m.ids.length)+' ('+(R.w||0)+' wrong)',
+    neet_score:(function(){const s=neetScore(m);return (s.net>0?'+':'')+s.net+' / '+s.max+' (+4/-1, -'+s.neg+' negative)'})(),
+    confidence:(function(){const cb=matchConfBreakdown(m);return CONF_LEVELS.map(x=>x[1]+': '+cb[x[0]][0]+' right / '+cb[x[0]][1]+' wrong').join('; ')})(),
+    error_tags:(function(){const eb=matchErrBreakdown(m);return ERR_TYPES.map(x=>x[1]+': '+eb[x[0]]).join('; ')+'; Untagged: '+eb.untagged})(),
+    summary:text.slice(0,12000),
+    doubts:D.text.slice(0,12000),
+    sync_id:ensureSyncId(m)
+  };
+  return payload;
+}
+function autoSyncCompleted(m){
+  try{
+    if(!m||!m.done||(m.sealed&&!m.unsealed))return;
+    const id=ensureSyncId(m);
+    if(m._autoSynced||autoSyncSent().includes(id))return;
+    const q=autoSyncQueue();
+    if(!q.some(x=>x&&x.syncId===id)){
+      if(S.current!==m)return;
+      q.push({syncId:id,payload:buildCompactPayload('all'),attempts:0,nextAttemptAt:0,queuedAt:Date.now()});
+      autoSyncWrite(AUTO_SYNC_QUEUE,q);
+    }
+    m._autoSynced=true;
+    save();
+    refreshAutoSyncUI();
+    if(navigator.onLine)setTimeout(()=>{flushSyncQueue()},0);
+  }catch(e){
+    // Never interrupt completion or the Results screen.
+    refreshAutoSyncUI();
+  }
+}
+async function autoSyncPost(payload){
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;
+  let timer;
+  try{
+    const request=(async()=>{
+      const url=document.getElementById('gform').action.replace('formsubmit.co/','formsubmit.co/ajax/');
+      const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ac?ac.signal:undefined,keepalive:false});
+      if(r.status<200||r.status>=300)throw new Error('HTTP '+r.status);
+      const t=await r.text();
+      let j=null;try{j=JSON.parse(t)}catch(e){}
+      // FormSubmit can report a rejected submission inside an HTTP 200 response.
+      if(j&&(j.success===false||String(j.success).toLowerCase()==='false'))throw new Error('Submission not accepted');
+      return true;
+    })();
+    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{try{if(ac)ac.abort()}catch(e){}reject(new Error('Sync timed out'))},15000)});
+    return await Promise.race([request,timeout]);
+  }finally{clearTimeout(timer)}
+}
+function autoSyncSchedule(){
+  clearTimeout(autoSyncTimer);autoSyncTimer=null;
+  if(!navigator.onLine)return;
+  const pending=autoSyncQueue().filter(x=>x&&(x.attempts||0)<AUTO_SYNC_MAX);
+  if(!pending.length)return;
+  const next=Math.min(...pending.map(x=>x.nextAttemptAt||0));
+  autoSyncTimer=setTimeout(()=>{autoSyncTimer=null;flushSyncQueue()},Math.max(250,next-Date.now()));
+}
+async function autoSyncDrain(force){
+  const attempted=new Set();
+  while(navigator.onLine){
+    const q=autoSyncQueue();
+    const sent=autoSyncSent();
+    if(q.some(x=>x&&sent.includes(x.syncId))){
+      autoSyncWrite(AUTO_SYNC_QUEUE,q.filter(x=>!x||!sent.includes(x.syncId)));
+      continue;
+    }
+    const item=q.find(x=>x&&!attempted.has(x.syncId)&&!autoSyncManual.has(x.syncId)&&(x.attempts||0)<AUTO_SYNC_MAX&&(force||autoSyncForce||(x.nextAttemptAt||0)<=Date.now()));
+    if(!item)break;
+    attempted.add(item.syncId);
+    // Persist the attempt before sending so a reload during a broken request is also capped.
+    const attempts=(item.attempts||0)+1;
+    let current=autoSyncQueue();
+    current=current.map(x=>x&&x.syncId===item.syncId?Object.assign({},x,{attempts,nextAttemptAt:Date.now()+Math.min(300000,15000*Math.pow(2,attempts-1))}):x);
+    autoSyncWrite(AUTO_SYNC_QUEUE,current);
+    autoSyncActive=item.syncId;refreshAutoSyncUI();
+    try{
+      await autoSyncPost(item.payload);
+      autoSyncMarkSent(item.syncId);
+    }catch(e){
+      if(!navigator.onLine){
+        // Losing connectivity should not exhaust the retry allowance.
+        autoSyncWrite(AUTO_SYNC_QUEUE,autoSyncQueue().map(x=>x&&x.syncId===item.syncId?Object.assign({},x,{attempts:Math.max(0,attempts-1),nextAttemptAt:0}):x));
+      }
+    }finally{
+      autoSyncActive=null;refreshAutoSyncUI();
+    }
+  }
+}
+function flushSyncQueue(eventOrForce){
+  const force=eventOrForce===true||!!(eventOrForce&&eventOrForce.type==='online');
+  if(!navigator.onLine){refreshAutoSyncUI();return Promise.resolve()}
+  if(autoSyncRunning){
+    autoSyncAgain=true;
+    if(force)autoSyncForce=true;
+    return autoSyncRunning;
+  }
+  clearTimeout(autoSyncTimer);autoSyncTimer=null;
+  autoSyncRunning=(async()=>{
+    let f=force;
+    try{
+      do{
+        autoSyncAgain=false;
+        const run=()=>autoSyncDrain(f);
+        if(navigator.locks&&typeof navigator.locks.request==='function')await navigator.locks.request('air5000_auto_sync',run);
+        else await run();
+        f=autoSyncForce;autoSyncForce=false;
+      }while(autoSyncAgain&&navigator.onLine);
+    }catch(e){
+      // Queued payloads remain available for the next trigger.
+    }finally{
+      autoSyncRunning=null;autoSyncActive=null;
+      refreshAutoSyncUI();autoSyncSchedule();
+    }
+  })();
+  return autoSyncRunning;
+}
+window.addEventListener('online',flushSyncQueue);
+window.addEventListener('offline',refreshAutoSyncUI);
+window.addEventListener('storage',e=>{if(e.key===AUTO_SYNC_QUEUE||e.key===AUTO_SYNC_IDS)refreshAutoSyncUI()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&arenaBooted&&navigator.onLine)flushSyncQueue()});
+// ---------- end automatic background sync ----------
+
 // ---------- bottom bar + send / copy / download ----------
 (function(){
 const GB=$('#gbar'),TABS_EL=$('#tabs');
@@ -5087,7 +5327,8 @@ function updateBar(){
     $('#gcounts').innerHTML='<span class="tt"><b>'+a+'/'+n+'</b> attempted</span> · <span class="tt tok">✔ <b>'+rt+'</b> right</span> · <span class="tt tbad">✖ <b>'+wr+'</b> wrong</span>'+(d>0?' · <span class="tt tdoubt">💬 <b>'+d+'</b> doubt'+(d===1?'':'s')+'</span>':'');
   }
   const ta=$('#note');if(ta)growTa(ta);
-  const es=$('#endstat');if(es&&!es.textContent){es.textContent=lastStatus[0]||'Not sent yet.';es.className=lastStatus[1]}
+  const es=$('#endstat');if(es&&!es.textContent){es.textContent=lastStatus[0]||(autoSyncStatus(m)?'':'Not sent yet.');es.className=lastStatus[1]}
+  refreshAutoSyncUI();
   requestAnimationFrame(chrome);
 }
 updateBarFn=updateBar;
@@ -5163,38 +5404,44 @@ function fallbackAutoCopy(text,reason){
 function sealedLocked(){const m=curMatch();return !!(m&&m.sealed&&!m.unsealed)}
 function sendBundle(mode){
   if(sending)return;
+  if(curMatch()&&autoSyncActive&&curMatch().syncId===autoSyncActive){setStatus('This set is syncing now. You can re-send updated notes in a moment.','wait');return}
   if(sealedLocked()){setStatus('🔒 Section is sealed — submit & unseal it before sending results.','bad');return}
   if(!curMatch()){setStatus('Start or resume a match first.','bad');return}
   captureMatchDoubts();
   const D=buildDoubts();if(mode==='doubts'&&!D.n){setStatus('No doubts typed yet.','bad');return}
   afterSendingDoubts();
   const text=bundleText(mode);
-  const qn=quizName(),R=buildResults();
-  const payload={
-    _subject:'NEET PG '+qn+(mode==='doubts'?' – doubts':' – results'),
-    _template:'table',_captcha:'false',
-    quiz:qn,
-    submitted_at:new Date().toISOString(),
-    score:(R.r||0)+'/'+(curMatch().ids.length)+' ('+(R.w||0)+' wrong)',
-    neet_score:(function(){const s=neetScore(curMatch());return (s.net>0?'+':'')+s.net+' / '+s.max+' (+4/-1, -'+s.neg+' negative)'})(),
-    confidence:(function(){const cb=matchConfBreakdown(curMatch());return CONF_LEVELS.map(x=>x[1]+': '+cb[x[0]][0]+' right / '+cb[x[0]][1]+' wrong').join('; ')})(),
-    error_tags:(function(){const eb=matchErrBreakdown(curMatch());return ERR_TYPES.map(x=>x[1]+': '+eb[x[0]]).join('; ')+'; Untagged: '+eb.untagged})(),
-    summary:text.slice(0,12000)
-  };
+  const payload=buildCompactPayload(mode);
+  save();
   if(!window.fetch){fallbackAutoCopy(text,'Offline browser');return}
+  const manualId=payload.sync_id;
+  autoSyncManual.add(manualId);
   sending=true;setBusy(true);setStatus('Sending compact results…','wait');
   const ac=typeof AbortController!=='undefined'?new AbortController():null;let finished=false;
-  const to=setTimeout(()=>{if(finished)return;finished=true;try{if(ac)ac.abort()}catch(x){}sending=false;setBusy(false);fallbackAutoCopy(text,'Server timed out (15s)')},15000);
+  const to=setTimeout(()=>{if(finished)return;finished=true;try{if(ac)ac.abort()}catch(x){}autoSyncManual.delete(manualId);sending=false;setBusy(false);fallbackAutoCopy(text,'Server timed out (15s)')},15000);
   const url=$('#gform').action.replace('formsubmit.co/','formsubmit.co/ajax/');
   fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ac?ac.signal:undefined})
     .then(r=>r.text().then(t=>{let j=null;try{j=JSON.parse(t)}catch(x){}return{ok:r.ok,j}}))
     .then(res=>{
       if(finished)return;finished=true;clearTimeout(to);sending=false;setBusy(false);
       const good=res.j&&(res.j.success===true||String(res.j.success).toLowerCase()==='true');
-      if(good)setStatus(mode==='doubts'?'Sent ✓ — Grok Bot received your doubts.':'Sent ✓ — Grok Bot received your results & doubts.','ok');
-      else fallbackAutoCopy(text,'Server did not confirm');
+      autoSyncManual.delete(manualId);
+      if(res.ok&&good){
+        if(mode!=='doubts'){
+          const sentMatch=findSyncMatch(manualId);
+          if(sentMatch&&sentMatch.done){autoSyncMarkSent(manualId);sentMatch._autoSynced=true;save()}
+        }
+        setStatus(mode==='doubts'?'Sent ✓ — Grok Bot received your doubts.':'Sent ✓ — Grok Bot received your results & doubts.','ok');
+      }else fallbackAutoCopy(text,'Server did not confirm');
+      refreshAutoSyncUI();
+      if(navigator.onLine)flushSyncQueue();
     })
-    .catch(()=>{if(finished)return;finished=true;clearTimeout(to);sending=false;setBusy(false);fallbackAutoCopy(text,'Network/server unavailable')});
+    .catch(()=>{if(finished)return;finished=true;clearTimeout(to);autoSyncManual.delete(manualId);sending=false;setBusy(false);fallbackAutoCopy(text,'Network/server unavailable');if(navigator.onLine)flushSyncQueue()});
+}
+function findSyncMatch(id){
+  if(S.current&&S.current.syncId===id)return S.current;
+  const entry=(S.matchStack||[]).find(e=>e&&e.match&&e.match.syncId===id);
+  return entry?entry.match:null;
 }
 function copyAll(btn){
   if(sealedLocked()){setStatus('🔒 Section is sealed — submit & unseal it before copying results.','bad');return}
@@ -5223,7 +5470,7 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
-window.__arenaSend={bundleText,buildDoubts,buildResults,updateBar};
+window.__arenaSend={bundleText,buildDoubts,buildResults,updateBar,quizName};
 })();
 
 // ---------- bootstrap (sync for extra sets, async bank.json for main Arena Lobby) ----------
@@ -5265,13 +5512,15 @@ async function boot(){
   render();
   if(restored)toast('♻️ Progress auto-restored from IndexedDB backup');
   applyUrlParams();
+  if(navigator.onLine)flushSyncQueue(true);
+  refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226timedux').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226autosync').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226timedux';
+  const CB='v=20261226autosync';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){

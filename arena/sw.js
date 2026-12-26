@@ -1,8 +1,8 @@
 // AIR 5000 Arena Offline Service Worker
 // App shell: network-first, with offline fallback.
 // Versioned question banks and images: cache-first; a new version URL fetches fresh data.
-const CACHE_NAME = 'air5000-v20261226timedux';
-const VERSION = 'v=20261226timedux';
+const CACHE_NAME = 'air5000-v20261226autosync';
+const VERSION = 'v=20261226autosync';
 const CORE_ASSETS = [
   './',
   './index.html',
