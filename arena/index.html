@@ -455,6 +455,55 @@ nav.tabs button{position:relative;min-width:0;font-size:.68rem;line-height:1.15}
 @media(max-width:480px){.result-actions{grid-template-columns:1fr}}
 @media(prefers-color-scheme:light){.simbtn{color:#1256a0;border-color:#5b9bd5}.db-inlinekey a{color:#1256a0}}
 @media(prefers-reduced-motion:reduce){.db-spinner{animation:none}}
+
+/* Dynamic daily target coach */
+.lobby-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px;color:var(--txt);font-weight:900;font-size:.95rem;letter-spacing:.04em}
+.lobby-brand span{font-size:.72rem;font-weight:600;letter-spacing:0;color:var(--mut)}
+.modesel.lobby-modes{padding:7px 9px;margin:0 0 8px;border-radius:12px}
+.modesel.lobby-modes h3,.modesel.lobby-modes>.mut{display:none}
+.modesel.lobby-modes .modeseg{margin:0!important}
+.modesel.lobby-modes .modeseg .segbtn{flex-direction:row;gap:4px;min-height:36px;padding:4px;font-size:.82rem}
+.coach-card{border:2px solid #36d98b;background:linear-gradient(145deg,#142d30 0%,#172440 55%,#151c33 100%);margin-top:8px}
+.coach-card .ess-kicker{color:#a7f3c8;font-size:.66rem;letter-spacing:.03em}
+.coach-card .ess-head h3{font-size:1.05rem;margin:2px 0 9px}
+.coach-next{padding:11px;border-radius:12px;background:#0d1730;border:1px solid #40558e}
+.coach-topline{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.coach-label{font-size:.95rem;font-weight:950;letter-spacing:.09em;color:#ffdc70}
+.coach-badge{font-size:.68rem;font-weight:850;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:#263c70;color:#fff;border:1px solid #6d85c4}
+.coach-title{font-size:1.2rem;line-height:1.25;margin:7px 0 5px;color:var(--txt);overflow-wrap:anywhere}
+.coach-reason{font-size:.84rem;line-height:1.4;margin:0 0 10px;color:var(--txt);overflow-wrap:anywhere}
+.coach-launch{display:block;width:100%;min-height:52px;border:1px solid #ffe08a;border-radius:11px;padding:9px 10px;background:#ffd75e;color:#10162a;font:inherit;font-size:.96rem;font-weight:850;line-height:1.25;cursor:pointer;overflow-wrap:anywhere}
+.coach-launch span{display:block;font-size:.73rem;font-weight:650;margin-top:2px;color:#10162a}
+.coach-daily{margin:11px 0 10px}
+.coach-dailyrow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.coach-target{display:inline-block;background:#4ade80;color:#052e16;border:1px solid #86efac;border-radius:999px;padding:4px 11px;font-size:.94rem;font-weight:900;line-height:1.3}
+.coach-done{color:#86efac;font-size:.94rem;font-weight:850}
+.coach-progress{height:10px;border-radius:999px;background:#091321;border:1px solid #36516a;overflow:hidden}
+.coach-progress i{display:block;height:100%;background:#4ade80;border-radius:999px;transition:width .2s ease}
+.coach-dailyfoot{display:flex;justify-content:space-between;gap:3px 8px;flex-wrap:wrap;margin-top:5px;font-size:.7rem;color:#d0d9ef}
+.coach-quicklabel{font-size:.75rem;font-weight:750;color:var(--txt);margin-bottom:5px}
+.coach-card .ess-btns button{background:#202b49;color:#eef2ff;border:1px solid #53628d;min-height:48px}
+.coach-card .ess-btns button.ess-recommended{background:#4ade80;color:#052e16;border:2px solid #bbf7d0;box-shadow:0 0 0 2px rgba(74,222,128,.3)}
+.coach-card .ess-mode{color:#d0d9ef;line-height:1.4}
+.modesel.lobby-modes .smdef{display:none}
+.coach-card button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+@media (prefers-color-scheme:light){
+ .coach-card{border-color:#15803d;background:linear-gradient(145deg,#ecfdf3 0%,#ffffff 55%,#ffffff 100%)}
+ .coach-card .ess-kicker{color:#14532d}
+ .coach-next{background:#fff;border-color:#b8c5e5}
+ .coach-label{color:#854d0e}
+ .coach-badge{background:#e0e9ff;color:#173477;border-color:#9fb2e5}
+ .coach-launch{background:#14532d;border-color:#14532d;color:#fff}
+ .coach-launch span{color:#fff}
+ .coach-target{background:#166534;color:#fff;border-color:#166534}
+ .coach-done{color:#14532d}
+ .coach-progress{background:#e2e8f0;border-color:#a8b8ac}
+ .coach-progress i{background:#15803d}
+ .coach-dailyfoot,.coach-card .ess-mode{color:#3f4b68}
+ .coach-card .ess-btns button{background:#fff;color:#141a33;border-color:#aab5ce}
+ .coach-card .ess-btns button.ess-recommended{background:#166534;color:#fff;border-color:#14532d;box-shadow:0 0 0 2px rgba(22,101,52,.2)}
+}
+@media(prefers-reduced-motion:reduce){.coach-progress i{transition:none}}
 </style></head><body>
 <div id="app"><div class="card" style="text-align:center;padding:28px 16px"><h3>⚔️ Loading AIR 5000 Arena…</h3><p class="mut small">Loading your full QBank &amp; progress</p></div></div>
 <div id="gbar" hidden><div class="in">
@@ -866,7 +915,7 @@ function loadCustom(){
 let CF=loadCustom();
 function saveCustom(){ArenaStorage.write(CUSTOM_KEY,CF)}
 let arenaBooted=false;
-function save(){if(!arenaBooted)return;ArenaStorage.write(KEY,S)}
+function save(){if(!arenaBooted)return;ArenaStorage.write(KEY,S);if(IS_EXTRA)coachPublishExtra()}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 // ---------- selection ----------
@@ -1376,7 +1425,7 @@ function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
  const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261226similar').then(r=>{
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261226nextstep').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -1604,6 +1653,7 @@ function answer(i){
   if(m.timed)m.ans[m.idx].tm=1;
   const prev=S.seen[q.id];const wasWrong=prev&&prev.last==='w';
   if(wasWrong||(!prev&&q.rev))m.ans[m.idx].pw=1;
+  coachCountAnswer(m,m.idx);
   recordAttemptStats(prev,ok);
   S.seen[q.id]={n:(prev?prev.n:0)+1,r:(prev?prev.r:0)+(ok?1:0),last:ok?'r':'w',s:q.s};
   updateMastery(q.id,ok,m.conf&&m.conf[m.idx]);
@@ -1643,7 +1693,8 @@ function finish(){
   const newAch=[];for(const a of ACH){if(!S.ach[a[0]]&&a[4](S)){S.ach[a[0]]=td;newAch.push(a[0]);S.coins+=25}}
   m.done=true;m.result={c,n,targetWins,win,mvp,ds,dt,coins,xp,shield,rb,ra:rankOf(S.stars).label,lvUp:level(S.xp)>lvB,newAch};
   const prepKind=prepRecordFinish(m);
-  S.history.unshift({d:td,mode:m.mode,c,n,win,smode:prepKind||'review',timed:!!prepKind,grand:!!m.grandMock,att:m.ans.filter(a=>a!=null).length,pt:1,net:(function(){let rr=0,ww=0;m.ans.forEach(a=>{if(a){if(a.ok)rr++;else ww++}});return 4*rr-ww})()});S.history=S.history.slice(0,50);
+  const coachRec=coachFinish(m);
+  S.history.unshift({d:td,ts:coachRec.timestamp,coach:coachRec.coach,mode:m.mode,c,n,win,smode:prepKind||'review',timed:!!prepKind,grand:!!m.grandMock,att:m.ans.filter(a=>a!=null).length,pt:1,net:(function(){let rr=0,ww=0;m.ans.forEach(a=>{if(a){if(a.ok)rr++;else ww++}});return 4*rr-ww})()});S.history=S.history.slice(0,50);
   save();render();window.scrollTo(0,0);
 }
 function level(xp){return Math.floor(xp/100)+1}
@@ -1965,6 +2016,7 @@ function sealedPick(i){
   if(sealedLeft(m)<=0){unsealSection(true);return}
   if(!m.picks)m.picks=m.ids.map(()=>null);
   m.picks[m.idx]=i;m.visited[m.idx]=1;
+  coachCountAnswer(m,m.idx);
   save();render();
 }
 function sealedLeft(m){return Math.max(0,(m.endsAt||0)-Date.now())}
@@ -3057,34 +3109,468 @@ function prepLevelCard(analysis){
   return h+'</section>';
 }
 // ===================== end objective preparation model =====================
-function essentialCard(){
-  const e=essentialToday();
-  const done=+e.n||0;
-  return '<section class="card ess-card" id="essentialCard" aria-label="Essential for Prep">'+
-    '<div class="ess-head"><div><div class="ess-kicker">Must-Do Daily Core</div><h3>⭐ ESSENTIAL FOR PREP</h3></div>'+
-      '<span class="ess-pill'+(done>=10?' done':'')+'" id="essentialToday">Today: '+done+' Qs done</span></div>'+
-    '<p class="ess-sub">Must-do high-ROI core — do these no matter what</p>'+
-    '<div class="ess-mix"><span>35% Misses &amp; due reviews</span><span>35% 3-exam repeats</span><span>30% Weak subjects &amp; guidelines</span></div>'+
-    '<div class="ess-btns">'+[10,20,30].map(n=>'<button type="button" data-essential="'+n+'" aria-label="Start Essential for Prep, '+n+' questions"><b>'+n+' Qs</b><span>'+(SESSION_MODE==='review'?'~'+Math.round(n*63/60)+' min':paceLabel(n))+'</span></button>').join('')+'</div>'+
-    '<div class="ess-mode" id="essentialMode">'+SMODE_INFO[SESSION_MODE].ic+' Starts in <b>'+SMODE_INFO[SESSION_MODE].n+'</b> mode · change it in Question Mode above</div>'+
+// ===================== Dynamic daily target and next-step coach =====================
+function getDailyTarget(prep){
+  const p=prep||computeObjectivePrep(),v=prepNum(p.prepPct);
+  if(v<35)return {count:20,stage:'Early Foundation',next:35,nextCount:30};
+  if(v<55)return {count:30,stage:'Building Base',next:55,nextCount:40};
+  if(v<75)return {count:40,stage:'Contender',next:75,nextCount:50};
+  return {count:50,stage:v>=90?'AIR 5000 Ready':'Approaching AIR 5000',next:null,nextCount:null};
+}
+function coachDateOf(ts){
+  const d=new Date(ts);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function coachDaysSince(d){
+  if(!d||!/^\d{4}-\d{2}-\d{2}/.test(String(d)))return Infinity;
+  const p=String(d).slice(0,10).split('-').map(Number),now=new Date();
+  return Math.max(0,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(p[0],p[1]-1,p[2]))/DAY_MS));
+}
+function coachLegacyCount(st,d){
+  let n=0;
+  (Array.isArray(st.history)?st.history:[]).forEach(h=>{
+    if(h&&h.d===d)n+=Math.max(0,prepNum(h.att!=null?h.att:h.n));
+  });
+  const m=st.current;
+  if(m&&!m.done&&(!m.started||coachDateOf(m.started)===d)){
+    const arr=m.sealed&&!m.unsealed?(m.picks||[]):(m.ans||[]);
+    n+=arr.filter(a=>a!=null).length;
+  }
+  if(st.essentialDaily&&st.essentialDaily.d===d)n=Math.max(n,prepNum(st.essentialDaily.n));
+  return n;
+}
+function coachDaily(){
+  const d=today();
+  if(S.dailyAll&&typeof S.dailyAll==='object'&&S.dailyAll.d===d){
+    S.dailyAll.n=Math.max(0,prepNum(S.dailyAll.n));
+    return S.dailyAll;
+  }
+  if(!S.dailyAll||typeof S.dailyAll!=='object'){
+    const n=coachLegacyCount(S,d),m=S.current;
+    if(m&&!m.done&&m.sealed&&!m.unsealed){
+      m.dailyCounted=m.dailyCounted||{};
+      (m.picks||[]).forEach((p,i)=>{if(p!=null)m.dailyCounted[i]=1});
+    }
+    S.dailyAll={d,n};
+  }else S.dailyAll={d,n:0};
+  return S.dailyAll;
+}
+function coachCountAnswer(m,i){
+  const day=coachDaily();
+  if(m.sealed){
+    if(!m.dailyCounted||typeof m.dailyCounted!=='object')m.dailyCounted={};
+    if(m.dailyCounted[i])return;
+    m.dailyCounted[i]=1;
+  }
+  day.n++;
+}
+function coachFromHistory(h){
+  if(!h)return null;
+  const n=prepNum(h.n),att=h.att!=null?prepNum(h.att):n,c=prepNum(h.c);
+  const grand=!!(h.grand||h.mode==='grandmock'||(h.mode==='sealed'&&n===200));
+  const timed=!!(h.timed||h.smode==='timed'||h.smode==='test'||h.smode==='sealed'||h.mode==='sealed');
+  return {mode:grand?'grandmock':h.mode,accuracy:att?Math.round(1000*c/att)/10:0,timed,
+    sealed:h.mode==='sealed'||h.smode==='sealed'||h.smode==='test',timestamp:h.ts|| (h.d?new Date(h.d+'T00:00:00').getTime():0),
+    d:h.d,coach:h.coach||null,att,c,n};
+}
+function coachFinish(m){
+  coachDaily();
+  const sc=neetScore(m),att=sc.r+sc.w,now=Date.now();
+  const answers=(m.ans||[]).filter(a=>a!=null);
+  const timed=!!(m.grandMock||m.sealed||m.timed||(m.mixedTiming&&answers.some(a=>a.tm)));
+  const rec={mode:m.grandMock?'grandmock':m.mode,accuracy:att?Math.round(1000*sc.r/att)/10:0,
+    timed,sealed:!!m.sealed,timestamp:now,d:today(),coach:m.coachKind||null,att,c:sc.r,n:m.ids.length};
+  S.coachLast=rec;
+  S.coachRecent=[rec].concat(Array.isArray(S.coachRecent)?S.coachRecent:[]).slice(0,12);
+  return rec;
+}
+const COACH_EXTRA_KEY='air5000_extra_daily_activity_v1';
+function coachPublishExtra(){
+  if(!IS_EXTRA)return;
+  try{
+    const d=today(),old=ArenaStorage.lsRead(COACH_EXTRA_KEY,{}),data=old&&typeof old==='object'&&!Array.isArray(old)?old:{};
+    Object.keys(data).forEach(k=>{if(!data[k]||data[k].d!==d)delete data[k]});
+    data[KEY]={d,n:coachDaily().n,last:S.coachLast||null};
+    localStorage.setItem(COACH_EXTRA_KEY,JSON.stringify(data));
+  }catch(e){}
+}
+function coachExtraActivity(){
+  if(IS_EXTRA)return {n:0,last:null,recent:[]};
+  const d=today(),map={};
+  try{
+    const shared=ArenaStorage.lsRead(COACH_EXTRA_KEY,{});
+    if(shared&&typeof shared==='object'&&!Array.isArray(shared))Object.keys(shared).forEach(k=>{
+      if(shared[k]&&shared[k].d===d)map[k]=shared[k];
+    });
+    // Include extra sets completed today before this update, without changing their saved progress.
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k||!k.startsWith('arena_extra_')||k.endsWith('__corrupt_backup')||map[k])continue;
+      const st=ArenaStorage.lsRead(k,null);
+      if(!st||typeof st!=='object')continue;
+      if(st.dailyAll&&st.dailyAll.d===d)map[k]={d,n:prepNum(st.dailyAll.n),last:st.coachLast||null};
+      else if(!st.dailyAll){
+        const n=coachLegacyCount(st,d);
+        if(n)map[k]={d,n,last:coachFromHistory((st.history||[]).find(h=>h&&h.d===d))};
+      }
+    }
+  }catch(e){}
+  let n=0,last=null;const recent=[];
+  Object.values(map).forEach(x=>{
+    n+=Math.max(0,prepNum(x.n));
+    if(x.last&&x.last.d===d){recent.push(x.last);if(!last||prepNum(x.last.timestamp)>prepNum(last.timestamp))last=x.last}
+  });
+  return {n,last,recent};
+}
+function coachTodayCount(){return coachDaily().n+coachExtraActivity().n}
+function coachChunk(todayQs,dailyTarget){
+  const left=dailyTarget-todayQs;
+  if(left<=0)return 10;
+  if(left<=10)return 10;
+  if(left<=20)return 20;
+  return 30;
+}
+function coachValid(q){return !!(q&&q.id!=null&&QM[q.id]&&Array.isArray(q.o)&&q.o.length>1)}
+function coachUnique(list){
+  const seen=new Set();
+  return list.filter(q=>{if(!coachValid(q)||seen.has(q.id))return false;seen.add(q.id);return true});
+}
+let COACH_TOPIC_CACHE=null,COACH_TOPIC_SOURCE=null;
+function coachHistoricalTopics(){
+  const bank=allBank();
+  if(COACH_TOPIC_CACHE&&COACH_TOPIC_SOURCE===DATA&&COACH_TOPIC_CACHE.size===bank.length)return COACH_TOPIC_CACHE.topics;
+  const weak=(DATA.analytics&&Array.isArray(DATA.analytics.weak_topics))?DATA.analytics.weak_topics:[];
+  const texts=bank.filter(coachValid).map(q=>({q,txt:String((q.t||'')+' '+(q.q||'')+' '+((q.o&&q.o[q.a])||'')).toLowerCase()}));
+  const mapped=weak.filter(w=>w&&w.concept&&(!w.stage||w.stage==='active_drill')).map(w=>{
+    const head=String(w.concept).replace(/\([^)]*\)/g,' ').toLowerCase();
+    const parts=head.split(/\s+vs\.?\s+|[;:]/).map(x=>x.trim()).filter(x=>x.length>=3);
+    const groups=parts.map(part=>part.split(/[^a-z0-9]+/).filter(t=>t.length>=3&&!SIM_STOP.has(t)&&!['the','and','for','with','counts','timing','clock','age'].includes(t))).filter(g=>g.length);
+    const ids=texts.filter(({q,txt})=>{
+      if(q.s!==w.subject)return false;
+      return groups.some(g=>{
+        const hits=g.filter(t=>txt.includes(t)).length;
+        return hits>=Math.min(2,g.length);
+      });
+    }).map(({q})=>q.id);
+    return {concept:w.concept,ids};
+  });
+  COACH_TOPIC_SOURCE=DATA;COACH_TOPIC_CACHE={size:bank.length,topics:mapped};
+  return mapped;
+}
+function coachInputs(prep){
+  prep=prep||computeObjectivePrep();
+  const extra=coachExtraActivity(),todayQs=coachDaily().n+extra.n;
+  const target=getDailyTarget(prep),dailyTarget=target.count;
+  let lastSet=S.coachLast&&typeof S.coachLast==='object'?S.coachLast:coachFromHistory((S.history||[])[0]);
+  if(extra.last&&(!lastSet||prepNum(extra.last.timestamp)>prepNum(lastSet.timestamp)))lastSet=extra.last;
+  // A new day starts fresh; yesterday's last set should not dictate today's first action.
+  if(lastSet&&lastSet.d&&lastSet.d!==today())lastSet=null;
+  const now=Date.now(),bank=coachUnique(allBank());
+  const dueMisses=bank.filter(q=>{const m=S.mastery&&S.mastery[q.id];return !!(m&&m.status==='missed'&&m.nextDueAt>0&&m.nextDueAt<=now)}).map(q=>q.id);
+  const concept=new Set(),fifty=new Set();
+  bank.forEach(q=>{
+    const m=(S.mastery&&S.mastery[q.id])||{},tag=errTagOf(q.id),missed=isMissedNow(q.id);
+    if((tag==='concept'&&(missed||prepNum(m.streak)<2))||(missed&&missCount(q.id)>=2))concept.add(q.id);
+    if((tag==='fifty'&&(missed||prepNum(m.streak)<2))||(m.lastConf==='fifty'&&(missed||prepNum(m.streak)<2)))fifty.add(q.id);
+  });
+  const negTrapIds=negTrapPool().filter(coachValid).map(q=>q.id);
+  const historical=coachHistoricalTopics();
+  const historicalIds=[];
+  historical.forEach(t=>t.ids.forEach(id=>{
+    const m=S.mastery&&S.mastery[id];
+    if(!m||prepNum(m.streak)<2)historicalIds.push(id);
+  }));
+  // Use recorded recurring weak topics when the user has not manually tagged concept errors.
+  if(concept.size<4){
+    historicalIds.forEach(id=>{if(isMissedNow(id))concept.add(id)});
+    if(concept.size<4)historicalIds.forEach(id=>concept.add(id));
+  }
+
+  const available=new Set(bank.map(q=>q.s));
+  const high=prep.subjects.filter(x=>x.w>=10&&available.has(x.s));
+  high.sort((a,b)=>(b.w*Math.max(0,.8-b.shrunkAcc))-(a.w*Math.max(0,.8-a.shrunkAcc)));
+  const weakestHighWeightSubject=high.length?high[0]:null;
+
+  const ini=new Set((DATA.INI||[]).map(q=>q.id));
+  let iniRecentCount=0;
+  (S.recent||[]).forEach(id=>{if(ini.has(id))iniRecentCount++});
+  const records=(Array.isArray(S.prepProof)?S.prepProof:[]).filter(Boolean).concat(prepLegacyRecords());
+  const grands=records.filter(x=>x.kind==='grandmock'&&prepNum(x.n)===200&&prepNum(x.att)>0);
+  const daysSinceLastGrandMock=grands.length?Math.min(...grands.map(x=>coachDaysSince(x.d))):Infinity;
+  const recentSets=(Array.isArray(S.coachRecent)?S.coachRecent:[]).filter(x=>x&&x.d===today()).concat(extra.recent)
+    .sort((a,b)=>prepNum(b.timestamp)-prepNum(a.timestamp));
+  return {prep,todayQs,dailyTarget,target,lastSet,dueMisses,conceptGapIds:Array.from(concept),fiftyTrapIds:Array.from(fifty),
+    negTrapIds,historicalIds:Array.from(new Set(historicalIds)),weakestHighWeightSubject,iniRecentCount,daysSinceLastGrandMock,
+    timedBlocksDone:prep.timedBlocks,timedQCompleted:prep.timedQCompleted,grandMocksDone:prep.grandMocksDone,recentSets};
+}
+function coachLastKind(l){
+  if(!l)return null;
+  if(l.coach)return l.coach;
+  if(l.mode==='grandmock')return 'grandmock';
+  if(l.mode==='sealed')return 'sealed';
+  if(l.mode==='essential')return l.timed?'timed':'essential';
+  if(['drill','errdrill','negdrill','confusion','revenge','retry','similar','focus','vault','postcall'].includes(l.mode))return 'drill';
+  if(l.mode==='ini'||l.mode==='cms')return 'bridge';
+  if(l.mode==='spotter')return 'spotter';
+  return l.mode;
+}
+function computeNextPrescription(prep){
+  const x=coachInputs(prep||computeObjectivePrep()),p=x.prep,l=x.lastSet;
+  const {todayQs,dailyTarget,lastSet,dueMisses,conceptGapIds,fiftyTrapIds,negTrapIds}=x;
+  const lastKind=coachLastKind(l);
+  const left=Math.max(0,dailyTarget-todayQs);
+  const selected=SMODE_INFO[SESSION_MODE]?SESSION_MODE:'review';
+  const penalty=(Math.round(p.untimedPenalty*1000)/10);
+  const weak=x.weakestHighWeightSubject;
+  const isDrill=!!(l&&(['drill','errdrill','negdrill','confusion','revenge','retry','similar','focus','vault','postcall'].includes(l.mode)||['concept','fifty','neg','confusion','weak'].includes(l.coach)));
+  const candidates={};
+
+  candidates.grandmock={kind:'grandmock',badge:'GRAND MOCK',title:'200-Q Full NEET PG Grand Mock',mode:'sealed',n:200,session:'timed',
+    reason:'Your base coverage is ready ('+(p.p2_coverage*100).toFixed(1)+'%) — prove 3.5-hour stamina & real /800 score; '+(x.grandMocksDone?'last Grand Mock '+x.daysSinceLastGrandMock+' days ago.':'0 Grand Mocks completed.')};
+  if(x.timedQCompleted===0){
+    candidates.timed={kind:'timed',badge:'TIMED BLOCK',title:'10-Q Essential Core (Timed)',mode:'essential',n:10,session:'timed',
+      reason:todayQs+' Qs done today and 0 timed Qs so far — unlock your Timed pillar and cut the −'+penalty+'% untimed penalty.'};
+  }else{
+    candidates.timed={kind:'sealed',badge:'TIMED BLOCK',title:'36-Q NBEMS Sealed Block (42 min)',mode:'sealed',n:36,session:'timed',
+      reason:'Timed pillar is '+(p.p3_timed*100).toFixed(1)+'% ('+x.timedQCompleted+'/360 timed Qs) — build timed proof and cut the −'+penalty+'% untimed penalty.'};
+  }
+
+  const drills=[];
+  if(conceptGapIds.length>=4)drills.push({kind:'concept',badge:'CONCEPT DRILL',title:'Drill Concept Gaps',mode:'errdrill',n:Math.min(10,Math.max(conceptGapIds.length,4)),session:'review',
+    reason:conceptGapIds.length+' active concept-gap questions — shut down your biggest active negative-marking leak'+(l?' after '+Math.round(l.accuracy)+'% accuracy in your last set.':'.')});
+  if(fiftyTrapIds.length>=4)drills.push({kind:'fifty',badge:'50-50 DRILL',title:'Drill 50-50 Traps',mode:'errdrill',n:Math.min(10,fiftyTrapIds.length),session:'review',
+    reason:fiftyTrapIds.length+' active 50-50 traps — shut down your biggest active negative-marking leak.'});
+  if(negTrapIds.length>=4){
+    const confusion=confusionPairCount()>0&&(x.recentSets.length%2===1);
+    drills.push(confusion?
+      {kind:'confusion',badge:'CONFUSION DRILL',title:'Confusion-Pair Rapid Fire',mode:'confusion',n:10,session:'review',
+       reason:negTrapIds.length+' Sure / 50-50 misses still cost marks — separate lookalike concepts to stop negative marking.'}:
+      {kind:'neg',badge:'NEGATIVE-MARKING DRILL',title:'Drill Negative-Marking Traps',mode:'negdrill',n:Math.min(10,negTrapIds.length),session:'review',
+       reason:negTrapIds.length+' confident or 50-50 misses — shut down your biggest active negative-marking leak.'});
+  }
+  // Prefer the error type that is largest, rotating among available drill types.
+  const drillSize=d=>d.kind==='concept'?conceptGapIds.length:d.kind==='fifty'?fiftyTrapIds.length:negTrapIds.length;
+  drills.sort((a,b)=>drillSize(b)-drillSize(a));
+  if(fiftyTrapIds.length>=4&&fiftyTrapIds.length>=conceptGapIds.length){
+    drills.sort((a,b)=>(a.kind==='fifty'?-1:0)-(b.kind==='fifty'?-1:0));
+  }
+
+  const essN=left>=20&&todayQs>0?20:10;
+  const essSession=selected==='timed'||selected==='test'?selected:'review';
+  candidates.essential={kind:'essential',badge:'ESSENTIAL CORE',title:'Essential Core ('+essN+' Qs)',mode:'essential',n:essN,session:essSession,
+    reason:(todayQs===0?'Start today: ':'')+dueMisses.length+' overdue misses to revisit, plus 3-exam overlaps and weak-subject PYQs. '+left+' Qs left today.'};
+
+  const bridgeCount=coachUnique((DATA.INI||[]).concat(allBank().filter(q=>q.overlap||q.triple))).length;
+  candidates.bridge=bridgeCount?{kind:'bridge',badge:'INI-CET BRIDGE',title:'INI-CET / 3-Exam Overlap Bridge ('+Math.min(10,bridgeCount)+' Qs)',mode:'ini',n:Math.min(10,bridgeCount),session:selected,
+    reason:(left===0?'Daily target met ('+todayQs+'/'+dailyTarget+'). ':'')+x.iniRecentCount+' of your last '+(S.recent||[]).length+' answers were INI-CET — test the same topics from another exam angle.'}:null;
+  const spotN=localImagePool().length;
+  candidates.spotter=spotN?{kind:'spotter',badge:'VISUAL SPOTTER',title:'Visual Spotter Blitz ('+Math.min(10,spotN)+' Qs)',mode:'spotter',n:Math.min(10,spotN),session:selected,
+    reason:(left===0?'Daily target met ('+todayQs+'/'+dailyTarget+'). ':'')+spotN+' real-image questions available — strengthen visual diagnosis across subjects.'}:null;
+  candidates.weak=weak?{kind:'weak',badge:'WEAK SUBJECT',title:'Weakest Subject Drill ('+weak.s+' · 10 Qs)',mode:'drill',subject:weak.s,n:10,session:selected,
+    reason:weak.s+' carries '+weak.w+'/200 NEET PG questions; adjusted accuracy '+(weak.shrunkAcc*100).toFixed(1)+'% and '+weak.remaining+' unique Qs still needed.'}:null;
+
+  const repeats=c=>{
+    if(!c||!l)return false;
+    if(lastKind===c.kind)return true;
+    if(c.kind==='timed'&&l.mode==='essential'&&l.timed)return true;
+    if(c.kind==='weak'&&l.mode==='drill'&&!l.coach)return true;
+    if(c.kind==='essential'&&l.mode==='essential'&&!l.timed)return true;
+    return false;
+  };
+  const done=c=>Object.assign({},c,{inputs:{todayQs,dailyTarget,lastSet,p1_netScore:p.p1_netScore,p2_coverage:p.p2_coverage,p3_timed:p.p3_timed,p4_mocks:p.p4_mocks,
+    dueMisses:dueMisses.length,conceptGapIds:conceptGapIds.length,fiftyTrapIds:fiftyTrapIds.length,negTrapIds:negTrapIds.length,
+    weakestHighWeightSubject:weak?weak.s:null,iniRecentCount:x.iniRecentCount,daysSinceLastGrandMock:x.daysSinceLastGrandMock}});
+
+  if(p.p2_coverage>=.40&&(x.grandMocksDone===0||x.daysSinceLastGrandMock>=14)&&(!lastSet||lastSet.mode!=='grandmock'))return done(candidates.grandmock);
+
+  if(todayQs>=10&&(x.timedBlocksDone===0||p.p3_timed<.25)&&!(l&&(l.timed||l.sealed))){
+    if(!repeats(candidates.timed)){
+      // After the daily target, mix required timed practice with the three cross-exam and subject options.
+      const timedToday=(S.history||[]).some(h=>h&&h.d===today()&&h.timed)||x.recentSets.some(t=>t.timed);
+      const recentKinds=x.recentSets.slice(0,3).map(coachLastKind);
+      if(todayQs<dailyTarget||!timedToday||(recentKinds.length===3&&recentKinds.every(k=>['bridge','spotter','weak','concept','fifty','neg','confusion'].includes(k))))return done(candidates.timed);
+    }
+  }
+
+  // Rotate post-target practice instead of letting a persistent backlog dominate every remaining set.
+  const post=[candidates.bridge,candidates.spotter,candidates.weak].filter(Boolean);
+  const rotation=()=>{
+    if(!post.length)return null;
+    const order=post.slice();
+    if(x.iniRecentCount>=3&&order.length>1){order.push(order.shift())}
+    const count=x.recentSets.filter(s=>['bridge','spotter','weak'].includes(coachLastKind(s))).length;
+    let start=count%order.length;
+    if(l){
+      const idx=order.findIndex(c=>c.kind===lastKind);
+      if(idx>=0)start=(idx+1)%order.length;
+    }
+    for(let j=0;j<order.length;j++){
+      const c=order[(start+j)%order.length];
+      if(!repeats(c))return c;
+    }
+    return order[0];
+  };
+
+  if(todayQs>=dailyTarget){
+    // After the daily target, include one concept drill if the latest set exposed a weak result.
+    if(l&&l.accuracy<60&&!isDrill&&drills.length&&!repeats(drills[0]))return done(drills[0]);
+    const r=rotation();
+    if(r)return done(r);
+  }
+
+  // The first action of a new day is the must-do Essential Core unless a Grand Mock is due.
+  if(todayQs===0&&!l)return done(candidates.essential);
+
+  if(drills.length&&!isDrill){
+    const d=drills.find(c=>!repeats(c));
+    if(d)return done(d);
+  }
+
+  if(todayQs<dailyTarget){
+    if(!repeats(candidates.essential))return done(candidates.essential);
+    // The previous set was already an untimed Essential Core: change the angle.
+    const alt=drills.find(c=>!repeats(c))||rotation();
+    if(alt)return done(alt);
+    return done(candidates.essential);
+  }
+  return done(rotation()||candidates.essential);
+}
+function coachPick(primary,n,fallback){
+  const now=Date.now(),recent=new Set(S.recent||[]),out=[],ids=new Set(),stems=new Set();
+  const weight=q=>{
+    const m=(S.mastery&&S.mastery[q.id])||{};
+    let w=1+(q.h?1:0)+(unseen(q)?1.5:0)+(isMissedNow(q.id)?1.5:0);
+    if(q.k==='I'||q.k==='C')w*=.8;
+    if(recent.has(q.id))w*=.04;
+    if(m.lastSeenAt&&now-m.lastSeenAt<DAY_MS&&!(S.seen[q.id]&&S.seen[q.id].seed))w*=.03;
+    return w;
+  };
+  [primary,fallback||[]].forEach(pool=>{
+    let candidates=coachUnique(pool).filter(q=>!ids.has(q.id));
+    while(out.length<n&&candidates.length){
+      let total=0;const ws=candidates.map(q=>{const w=Math.max(.0001,weight(q));total+=w;return w});
+      let r=Math.random()*total,j=0;
+      for(;j<candidates.length-1;j++){r-=ws[j];if(r<=0)break}
+      const q=candidates.splice(j,1)[0];
+      const stem=String(q.q||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().toLowerCase()+(q.img?'|'+q.img:'');
+      if(ids.has(q.id)||(stem&&stems.has(stem)))continue;
+      ids.add(q.id);if(stem)stems.add(stem);out.push(q);
+    }
+  });
+  return out.map(q=>q.id);
+}
+function coachRelated(ids){
+  const sources=ids.map(id=>QM[id]).filter(Boolean);
+  const sourceSet=new Set(ids),bySubject={};
+  sources.forEach(q=>{
+    if(!bySubject[q.s])bySubject[q.s]=new Set();
+    topicTokens(q).filter(t=>!SIM_STOP.has(t)).forEach(t=>bySubject[q.s].add(t));
+  });
+  const now=Date.now();
+  const older=sources.filter(q=>{const m=S.mastery&&S.mastery[q.id];return !m||!m.lastSeenAt||now-m.lastSeenAt>=DAY_MS});
+  const related=coachUnique(allBank()).filter(q=>{
+    if(sourceSet.has(q.id)||!bySubject[q.s])return false;
+    let hits=0;for(const t of topicTokens(q)){if(bySubject[q.s].has(t)&&++hits>=2)return true}
+    return false;
+  });
+  return {older,related};
+}
+function launchNextPrescription(){
+  const x=coachInputs(computeObjectivePrep()),p=computeNextPrescription(x.prep);
+  const previousMode=SESSION_MODE,previousMatch=S.current;
+  try{
+    if(p.mode==='sealed'){
+      startSealed(p.n);
+    }else if(p.mode==='essential'){
+      SESSION_MODE=p.session;startEssential(p.n);
+    }else{
+      if(S.current&&!S.current.done&&!confirm('You have an unfinished match. Abandon it and start '+p.title+'?'))return;
+      let ids=[],pairs=null;
+      const map=a=>a.map(id=>QM[id]).filter(coachValid);
+      if(p.kind==='concept'||p.kind==='fifty'||p.kind==='neg'){
+        const src=p.kind==='concept'?x.conceptGapIds:p.kind==='fifty'?x.fiftyTrapIds:x.negTrapIds;
+        const rel=coachRelated(src);
+        const extra=p.kind==='concept'?map(x.historicalIds):[];
+        // Mix older due misses with different questions on the same concepts.
+        const a=coachPick(rel.older,5,[]);
+        const b=coachPick(rel.related.concat(extra).filter(q=>!a.includes(q.id)),10-a.length,[]);
+        ids=a.concat(b);
+        if(ids.length<10){
+          const more=coachPick(rel.related.concat(extra,map(src)).filter(q=>!ids.includes(q.id)),10-ids.length,[]);
+          ids=ids.concat(more);
+        }
+        ids=Array.from(new Set(ids)).slice(0,10);
+      }else if(p.kind==='confusion'){
+        pairs=confusionPlan();ids=pairs.ids;
+      }else if(p.kind==='bridge'){
+        const a=coachPick(DATA.INI||[],6,[]);
+        const overlap=allBank().filter(q=>(q.overlap||q.triple)&&!a.includes(q.id));
+        const b=coachPick(overlap,10-a.length,[]);
+        ids=a.concat(b);
+        if(ids.length<10)ids=ids.concat(coachPick((DATA.INI||[]).concat(overlap).filter(q=>!ids.includes(q.id)),10-ids.length,[]));
+      }else if(p.kind==='spotter'){
+        ids=coachPick(localImagePool(),10,[]);
+      }else if(p.kind==='weak'){
+        ids=coachPick(DATA.Q.filter(q=>q.s===p.subject),10,allBank().filter(q=>q.s===p.subject));
+      }
+      ids=Array.from(new Set(ids)).filter(id=>QM[id]);
+      if(!ids.length){toast('No questions available');return}
+      const m={mode:p.mode,subject:p.subject||null,drillTitle:p.title,why:p.reason,ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{},coachKind:p.kind};
+      if(pairs){m.pairBadge=pairs.badge;m.why='Confusion pairs: '+pairs.pairs.join(' · ')}
+      ids.forEach(id=>permFor(m,QM[id]));
+      SESSION_MODE=p.session;applySessionMode(m);
+      S.current=m;S.tab='match';save();render();window.scrollTo(0,0);
+    }
+    if(S.current&&S.current!==previousMatch){S.current.coachKind=p.kind;save()}
+  }finally{SESSION_MODE=previousMode}
+}
+function essentialCard(prep){
+  prep=prep||computeObjectivePrep();
+  const target=getDailyTarget(prep),dailyTarget=target.count,done=coachTodayCount();
+  const p=computeNextPrescription(prep),chunk=coachChunk(done,dailyTarget);
+  const pct=Math.min(100,Math.round(100*done/dailyTarget)),left=Math.max(0,dailyTarget-done);
+  const modeName=p.mode==='sealed'?(p.n===200?'210 min · official timing':'42 min · official timing'):(p.session==='review'?'Review · untimed':SMODE_INFO[p.session].n+' · '+paceLabel(p.n));
+  return '<section class="card ess-card coach-card" id="essentialCard" aria-label="Essential Daily Target and Do This Next" data-day="'+today()+'">'+
+    '<div class="ess-head"><div><div class="ess-kicker">Must-do high-ROI core — do these no matter what</div><h3>⭐ ESSENTIAL DAILY TARGET</h3></div></div>'+
+    '<div class="coach-next" id="coachNext" data-kind="'+esc(p.kind)+'">'+
+      '<div class="coach-topline"><span class="coach-label">DO THIS NEXT</span><span class="coach-badge">'+esc(p.badge)+'</span></div>'+
+      '<h3 class="coach-title">'+esc(p.title)+'</h3>'+
+      '<p class="coach-reason" id="coachReason">'+esc(p.reason)+'</p>'+
+      '<button type="button" class="coach-launch" id="coachLaunch">▶ Start '+esc(p.title)+'<span>'+esc(modeName)+'</span></button>'+
+    '</div>'+
+    '<div class="coach-daily">'+
+      '<div class="coach-dailyrow"><span class="coach-target" id="dailyTarget">Daily Target: '+dailyTarget+' Qs</span>'+
+      '<strong id="essentialToday" class="coach-done">'+done+' / '+dailyTarget+' done today</strong></div>'+
+      '<div class="coach-progress" role="progressbar" aria-label="Daily question target" aria-valuemin="0" aria-valuemax="'+dailyTarget+'" aria-valuenow="'+Math.min(done,dailyTarget)+'"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="coach-dailyfoot"><span>'+(left?left+' Qs remaining today':'✓ Daily target complete')+' · all modes</span><span>'+esc(target.stage)+(target.next?' · '+target.nextCount+' Qs/day at '+target.next+'%':'')+'</span></div>'+
+    '</div>'+
+    '<div class="coach-quicklabel">Essential Core quick start</div>'+
+    '<div class="ess-btns">'+[10,20,30].map(n=>'<button type="button" class="'+(n===chunk?'ess-recommended':'')+'" data-essential="'+n+'" aria-label="Start Essential for Prep, '+n+' questions'+(n===chunk?', recommended':'')+'"><b>'+n+' Qs</b><span>'+(SESSION_MODE==='review'?'~'+Math.round(n*63/60)+' min':paceLabel(n))+(n===chunk?' · ✓':'')+'</span></button>').join('')+'</div>'+
+    '<div class="ess-mode" id="essentialMode">'+SMODE_INFO[SESSION_MODE].ic+' Quick start in <b>'+SMODE_INFO[SESSION_MODE].n+'</b> mode · 35% misses &amp; due reviews · 35% 3-exam repeats · 30% weak subjects &amp; guidelines</div>'+
   '</section>';
 }
 function refreshEssentialDay(){
-  const el=document.getElementById('essentialToday');
-  if(!el)return;
-  const done=+essentialToday().n||0;
-  const t='Today: '+done+' Qs done';
-  if(el.textContent!==t){el.textContent=t;el.classList.toggle('done',done>=10)}
+  const el=document.getElementById('essentialCard');
+  if(!el||IS_EXTRA)return;
+  const html=essentialCard();
+  if(el.outerHTML!==html){
+    // Avoid replacing the focused button when nothing meaningful changed.
+    const tmp=document.createElement('template');tmp.innerHTML=html;
+    if(tmp.content.firstElementChild&&tmp.content.firstElementChild.outerHTML!==el.outerHTML)el.replaceWith(tmp.content.firstElementChild);
+  }
 }
 setInterval(refreshEssentialDay,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshEssentialDay()});
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshEssentialDay()});
+window.addEventListener('storage',e=>{if(e.key===COACH_EXTRA_KEY||(e.key&&e.key.startsWith('arena_extra_')))refreshEssentialDay()});
 // ===================== end Homepage Prep-Level + Essential for Prep =====================
 
 function lobby(){
   const r=rankOf(S.stars);const pt=passTier();const lv=level(S.xp);const cur=S.current&&!S.current.done;
   let h=extraTopbar();
-  h+=modeSelector('top');
-  if(!IS_EXTRA)h+=prepLevelCard()+essentialCard();
+  if(!IS_EXTRA)h+='<header class="lobby-brand"><b>⚔️ AIR 5000 ARENA</b><span>NEET PG · INI-CET · UPSC CMS</span></header>';
+  h+=IS_EXTRA?modeSelector('top'):modeSelector('top').replace('class="card modesel','class="card modesel lobby-modes');
+  if(!IS_EXTRA)h+=essentialCard()+prepLevelCard();
   h+=doubtsLobbyCard();
   if(window.SHARD_ERRORS&&window.SHARD_ERRORS.length){
     h+='<div class="card" style="border-color:var(--bad);background:rgba(255,95,126,.12)"><h3 style="color:var(--bad)">⚠️ Some QBank Shards Failed to Load</h3><p class="small">Missing: <b>'+esc(window.SHARD_ERRORS.join(', '))+'</b>. Check connection and retry.</p><button type="button" class="btn alt" onclick="location.reload()">↻ Retry Loading Bank</button></div>';
@@ -4156,6 +4642,7 @@ document.addEventListener('click',e=>{
   if(el.id==='retryIncorrect'){retryIncorrect();return}
   if(el.id==='freshAngleDrill'){startFreshAngleDrill();return}
   if(el.dataset.smode){setSessionMode(el.dataset.smode);return}
+  if(el.id==='coachLaunch'){launchNextPrescription();return}
   if(el.dataset.essential){startEssential(+el.dataset.essential);return}
   if(el.dataset.mode){startMatch(el.dataset.mode,el.dataset.mode==='drill'?($('#subj')?$('#subj').value:null):null);return}
   if(el.dataset.opt!=null){answer(+el.dataset.opt);return}
@@ -4409,7 +4896,7 @@ async function boot(){
   }catch(e){}
   arenaBooted=true;
   DOUBTS=normalizeDoubts(ArenaStorage.lsRead(DOUBTS_KEY,[]));
-  seedSeen();initMastery();prepEnsureLedger();
+  seedSeen();initMastery();prepEnsureLedger();coachDaily();
   migrateNotesToDoubts();
   loadDoubtFeed();
   if(S.current&&S.current.done&&(!Array.isArray(S.current.ids)||!S.current.ids.every(id=>!!QM[id])||!S.current.result)){
@@ -4424,11 +4911,11 @@ async function boot(){
   applyUrlParams();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226similar').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226nextstep').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226similar';
+  const CB='v=20261226nextstep';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
