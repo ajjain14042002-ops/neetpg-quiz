@@ -1,7 +1,73 @@
 {
   "schema": "air5000_doubts_resolved_v1",
-  "updatedAt": "2026-12-26T11:45:00.000Z",
+  "updatedAt": "2026-12-27T12:01:33.000Z",
   "doubts": [
+    {
+      "id": "feed-npg2020-0069-malaria-smear",
+      "qid": "NPG2020-0069",
+      "qids": [
+        "NPG2020-0069"
+      ],
+      "s": "Microbiology",
+      "t": "Peripheral Blood Smear: Plasmodium vivax vs P. falciparum vs P. malariae vs Babesia",
+      "topics": [
+        "NEET PG 2020 · Microbiology"
+      ],
+      "keywords": [
+        "vivax",
+        "falciparum",
+        "malaria smear",
+        "schuffner",
+        "image is not provided"
+      ],
+      "doubt": "Image is not provided",
+      "createdAt": "2026-12-27T07:08:47.000Z",
+      "answeredAt": "2026-12-27T12:01:33.000Z",
+      "status": "answered",
+      "answer": "<h4>Fixed on this card</h4><p>The real CDC DPDx <i>Plasmodium vivax</i> thin-blood-smear micrograph has now been attached to <b>NPG2020-0069</b>, along with real smear comparisons for all three distractors.</p><h4>High-yield smear differentiation</h4><div class=\"db-tablewrap\"><table><thead><tr><th>Pathogen</th><th>RBC size</th><th>Key smear findings</th></tr></thead><tbody><tr><td><b><i>P. vivax</i></b></td><td>Enlarged, pale</td><td><b>Schuffner's dots</b>, amoeboid trophozoites, mature schizont (12-24 merozoites), round gametocytes, all stages in peripheral blood.</td></tr><tr><td><b><i>P. falciparum</i></b></td><td>Normal</td><td>Multiple delicate rings per cell, applique/accole forms, double chromatin dots, <b>banana/crescent gametocytes</b>, Maurer's clefts; usually only rings + gametocytes peripherally.</td></tr><tr><td><b><i>P. malariae</i></b></td><td>Normal</td><td><b>Band-form trophozoites</b>, rosette/daisy-head schizonts (6-12 merozoites), Ziemann's stippling.</td></tr><tr><td><b><i>Babesia microti</i></b></td><td>Normal</td><td><b>Maltese-cross tetrads</b>, pleomorphic rings, <b>no haemozoin pigment</b>.</td></tr></tbody></table></div>",
+      "imgs": [
+        {
+          "src": "img/malaria_pvivax_troph_cdc.jpg",
+          "caption": "P. vivax: enlarged RBC with Schuffner's dots and amoeboid trophozoite (CDC DPDx)."
+        },
+        {
+          "src": "img/malaria_pfalciparum_gametocyte_cdc.jpg",
+          "caption": "P. falciparum: banana/crescent gametocyte (CDC DPDx)."
+        },
+        {
+          "src": "img/malaria_pmalariae_band_cdc.jpg",
+          "caption": "P. malariae: band-form trophozoite in a normal-sized RBC (CDC DPDx)."
+        },
+        {
+          "src": "img/malaria_babesia_tetrad_cdc.jpg",
+          "caption": "Babesia microti: Maltese-cross tetrad with no pigment (CDC DPDx)."
+        }
+      ]
+    },
+    {
+      "id": "feed-poncho-trial",
+      "qid": "X-2026-12-25-pyq10-10-02",
+      "qids": [
+        "X-2026-12-25-pyq10-10-02"
+      ],
+      "s": "General Surgery",
+      "t": "Timing of Cholecystectomy in Gallstone Pancreatitis (PONCHO Trial)",
+      "topics": [
+        "Rotated-angle miss-recall: Timing of cholecystectomy in severe gallstone pancreatitis with collections"
+      ],
+      "keywords": [
+        "poncho",
+        "gallstone pancreatitis",
+        "cholecystectomy timing",
+        "same admission"
+      ],
+      "doubt": "Poncho trial important for neet pg? What is it?",
+      "createdAt": "2026-12-27T07:08:47.000Z",
+      "answeredAt": "2026-12-27T12:01:33.000Z",
+      "status": "answered",
+      "answer": "<h4>Direct answer</h4><p>The trial name <b>PONCHO</b> itself is rarely tested directly in NEET PG, but the clinical rule it established is asked constantly across NEET PG, INI-CET, and UPSC CMS.</p><h4>What PONCHO showed (Lancet 2015, Dutch Pancreatitis Study Group)</h4><ul><li>Randomised patients with <b>mild gallstone pancreatitis</b> to same-admission laparoscopic cholecystectomy (within 72 hours) vs interval cholecystectomy (after 25-30 days).</li><li>Same-admission cholecystectomy cut recurrent gallstone-related complications (recurrent pancreatitis, cholangitis, biliary colic) from <b>17% to 5%</b> without increasing surgical difficulty or complications.</li></ul><h4>Exam timing rules to lock in</h4><div class=\"db-tablewrap\"><table><thead><tr><th>Clinical scenario</th><th>Management &amp; timing</th></tr></thead><tbody><tr><td><b>Mild gallstone pancreatitis</b></td><td><b>Same-admission</b> laparoscopic cholecystectomy (once pain and enzymes settle).</td></tr><tr><td><b>Severe / necrotising pancreatitis with fluid collections</b></td><td><b>Delay ~6 weeks</b> until inflammation subsides and collections resolve or wall off (WON).</td></tr><tr><td><b>Concurrent acute cholangitis or persistent CBD obstruction</b></td><td><b>Urgent ERCP within 24 hours</b>, followed by cholecystectomy once stable.</td></tr></tbody></table></div>",
+      "imgs": []
+    },
     {
       "id": "feed-splints",
       "qid": "X-2026-12-25-pyq11-10-09",
