@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NEET PG Daily 5 – 27 Dec 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2233;--muted:#667085;--border:#e3e7ef;--accent:#4f46e5;--accent2:#eef0ff;
+--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--chip:#f0f2f7;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--live-h:calc(44px + var(--sab));--hd-h:calc(88px + var(--sat));--qnav-h:62px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171d2b;--text:#e7eaf2;--muted:#98a2b3;--border:#2a3245;--accent:#818cf8;--accent2:#232a45;
+--ok:#22c55e;--okbg:#10291b;--bad:#f87171;--badbg:#341618;--chip:#202838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;scroll-padding-top:var(--hd-h);scroll-padding-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+html,body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+body{margin:0}
+form{max-width:720px;margin:0 auto;padding:0 max(14px,var(--sal)) calc(var(--live-h) + var(--qnav-h) + 12px) max(14px,var(--sar))}
+/* Visually hide radios/toggles WITHOUT position:fixed at the top of the screen.
+   Fixed 1px radios at top:0 made iOS Safari focus-scroll, leaving the header
+   visible but untappable, and Prev/Next jumped out of the visual viewport. */
+input.pg,input.ans,input.tg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + var(--sat)) 0 8px;border-bottom:1px solid var(--border)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-weight:700;font-size:15px}
+.score{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-align:center;user-select:none;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:13px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.dis{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.hy{background:var(--chip);color:var(--muted);font-weight:600}
+.qno{font-size:13px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;font-weight:600;margin:12px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:relative}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer;min-height:56px;touch-action:manipulation}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt .t{flex:1;padding-top:3px}
+.opt .m{font-weight:800;padding-top:3px}
+.opt:active{transform:scale(.99)}
+/* answer feedback (works with scripts OFF) */
+input.c:checked+.opt,.opts:has(input.ans:checked) input.c+.opt{border-color:var(--ok);background:var(--okbg)}
+input.c:checked+.opt .l,.opts:has(input.ans:checked) input.c+.opt .l{background:var(--ok);border-color:var(--ok);color:#fff}
+input.c:checked+.opt .m::after,.opts:has(input.ans:checked) input.c+.opt .m::after{content:"✓"}
+input.w:checked+.opt{border-color:var(--bad);background:var(--badbg)}
+input.w:checked+.opt .l{background:var(--bad);border-color:var(--bad);color:#fff}
+input.w:checked+.opt .m::after{content:"✗"}
+.opts:has(input.ans:checked) .opt{pointer-events:none;cursor:default}
+input.ans:checked~.opt{pointer-events:none}
+.res{display:none;scroll-margin-top:calc(var(--hd-h) + 8px);scroll-margin-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+input.ans:checked~.res{display:block}
+.verdict{margin-top:14px;font-weight:800;font-size:16px;display:none}
+.okv{color:var(--ok)}.badv{color:var(--bad)}
+input.c:checked~.res .okv,input.w:checked~.res .badv{display:block}
+.expl{margin-top:8px;border-top:1px dashed var(--border);padding-top:10px}
+.expl h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.expl p{margin:0 0 10px}
+.one{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}
+/* Sticky Prev/Next stay above the fixed score bar and never slide under it
+   when an explanation expands or iOS resizes the visual viewport. */
+.qnav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:var(--live-h);z-index:4;background:var(--bg);padding:8px 0;border-top:1px solid var(--border)}
+.qnav>*{flex:1}
+.doubt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.doubt-title{font-weight:700;font-size:14px;margin:0 0 8px}
+.doubt-ta{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;min-height:84px;resize:vertical;margin:0 0 8px}
+.doubt-ta:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.doubt .doubt-copy{width:100%}
+.doubt-fb{display:none;font-weight:700;font-size:13px;margin-top:8px}
+.doubt-fb.ok{color:var(--ok);display:block}
+.doubt-fb.err{color:var(--bad);display:block}
+/* paging: keep inactive pages in the DOM for CSS counters, but do NOT park
+   them far off-screen (iOS Safari expands the scrollable overflow). */
+main{position:relative}
+main>section{position:absolute;visibility:hidden;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);left:0;top:0;margin:0;pointer-events:none}
+/* palette */
+.palwrap{display:none}
+#tp:checked~.ph .palwrap{display:block}
+#tp:checked~.ph .palbtn-open{display:none}
+#tp:not(:checked)~.ph .palbtn-close{display:none}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.pal label{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;min-height:38px;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--border)}
+/* live score via CSS counters (no JS needed) — fixed at the bottom, above the home indicator */
+.live{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 14px calc(8px + var(--sab));font-size:14px;text-align:center;z-index:5}
+.live b.r::after{content:counter(r)}
+.live b.w::after{content:counter(w)}
+.sum-r::after{content:counter(r)}.sum-w::after{content:counter(w)}
+.big{font-size:36px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* review-wrong mode: show every wrongly answered question as a list */
+.rvbar{display:none;position:sticky;top:0;z-index:6;background:var(--card);padding:12px 16px;margin-top:10px;padding-top:calc(12px + var(--sat))}
+#rv:checked~.rvbar{display:block}
+#rv:checked~main>section{position:absolute!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;left:0!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#rv:checked~main>section.q:has(input.w:checked){position:static!important;visibility:visible!important;height:auto!important;width:auto!important;overflow:visible!important;left:auto!important;clip:auto!important;clip-path:none!important;pointer-events:auto!important}
+#rv:checked~main .qnav{display:none}
+#rv:checked~.ph{display:none}
+/* in-page reset confirm */
+.rcbox{display:none}
+#rc:checked~main .rcbox{display:block}
+#rc:checked~main .rcopen{display:none}
+.qimg{margin:10px 0 2px}.qimg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--border);background:#000}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.send{margin-top:14px}.send .btn{width:100%}
+.sent-ok{display:none;color:var(--ok);font-weight:700;margin-top:8px}
+.sent-err{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.copy-res-wrap{margin-top:10px}
+.copy-res-wrap.is-fallback #copyResBtn{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+
+/* ===== UI fix 2026-12-20: readable auto-growing doubt box + bottom send bar ===== */
+:root{--dta-bg:#ffffff;--dta-fg:#111827;--dta-bd:#6366f1;--dta-ph:#6b7280}
+@media (prefers-color-scheme:dark){:root{--dta-bg:#0b1020;--dta-fg:#f8fafc;--dta-bd:#818cf8;--dta-ph:#9ca3af}}
+.doubt-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.doubt-saved{font-size:12px;font-weight:700;color:var(--ok);opacity:0;transition:opacity .2s}
+.doubt-saved.on{opacity:1}
+textarea.doubt-ta{background:var(--dta-bg)!important;color:var(--dta-fg)!important;-webkit-text-fill-color:var(--dta-fg)!important;caret-color:var(--dta-bd);border:2px solid var(--dta-bd);font-size:17px!important;line-height:1.45;min-height:110px;padding:12px;resize:none;overflow-y:auto;opacity:1;-webkit-appearance:none;appearance:none;color-scheme:light dark}
+textarea.doubt-ta::placeholder{color:var(--dta-ph);-webkit-text-fill-color:var(--dta-ph);opacity:1}
+textarea.doubt-ta:focus{outline:3px solid var(--accent2);border-color:var(--accent)}
+.doubt .doubt-copy{display:none!important}
+.live.gbar{padding:6px 10px calc(6px + var(--sab));text-align:left;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.gbar .gbar-in{max-width:720px;margin:0 auto}
+.gbar-counts{font-size:12.5px;color:var(--muted);font-weight:600;text-align:center;margin-bottom:5px}
+.gbar-counts b{color:var(--text)}
+.gbar-btns{display:flex;gap:6px}
+.gbar .btn{flex:1 1 0;min-height:42px;padding:8px 6px;font-size:13.5px;border-radius:10px;white-space:normal}
+.gbar .btn.primary{flex:1.5 1 0}
+.gbar .btn[disabled]{opacity:.6}
+.gstat{font-size:12.5px;font-weight:600;margin-top:5px;text-align:center;color:var(--muted)}
+.gstat.ok{color:var(--ok)}.gstat.bad{color:var(--bad)}.gstat.wait{color:var(--text)}
+.gcopybox{margin-top:6px}
+.gcopybox textarea{display:block;width:100%;height:120px;font-size:16px;background:var(--dta-bg);color:var(--dta-fg);-webkit-text-fill-color:var(--dta-fg);border:1.5px solid var(--border);border-radius:8px;padding:8px}
+.live.gbar .btn.small{min-height:36px}
+form{counter-reset:r 0 w 0 s0r 0 s0w 0 s1r 0 s1w 0 s2r 0 s2w 0 s3r 0 s3w 0}
+.s0.c:checked{counter-increment:r s0r}
+.s0.w:checked{counter-increment:w s0w}
+.s1.c:checked{counter-increment:r s1r}
+.s1.w:checked{counter-increment:w s1w}
+.s2.c:checked{counter-increment:r s2r}
+.s2.w:checked{counter-increment:w s2w}
+.s3.c:checked{counter-increment:r s3r}
+.s3.w:checked{counter-increment:w s3w}
+#p1:checked~main #q1,#p2:checked~main #q2,#p3:checked~main #q3,#p4:checked~main #q4,#p5:checked~main #q5,#p6:checked~main #q6{position:static;visibility:visible;height:auto;overflow:visible;width:auto;left:auto;clip:auto;clip-path:none;pointer-events:auto}
+form:has(input[name="D1227-01"].c:checked) .pal label[for="p1"],form:has(input[name="D1227-02"].c:checked) .pal label[for="p2"],form:has(input[name="D1227-03"].c:checked) .pal label[for="p3"],form:has(input[name="D1227-04"].c:checked) .pal label[for="p4"],form:has(input[name="D1227-05"].c:checked) .pal label[for="p5"]{background:var(--ok);border-color:var(--ok);color:#fff}
+form:has(input[name="D1227-01"].w:checked) .pal label[for="p1"],form:has(input[name="D1227-02"].w:checked) .pal label[for="p2"],form:has(input[name="D1227-03"].w:checked) .pal label[for="p3"],form:has(input[name="D1227-04"].w:checked) .pal label[for="p4"],form:has(input[name="D1227-05"].w:checked) .pal label[for="p5"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#p1:checked~.ph .pal label[for="p1"],#p2:checked~.ph .pal label[for="p2"],#p3:checked~.ph .pal label[for="p3"],#p4:checked~.ph .pal label[for="p4"],#p5:checked~.ph .pal label[for="p5"]{outline:3px solid var(--accent);outline-offset:1px}
+.c-s0r::after{content:counter(s0r)}.c-s0w::after{content:counter(s0w)}
+.c-s1r::after{content:counter(s1r)}.c-s1w::after{content:counter(s1w)}
+.c-s2r::after{content:counter(s2r)}.c-s2w::after{content:counter(s2w)}
+.c-s3r::after{content:counter(s3r)}.c-s3w::after{content:counter(s3w)}
+.stem{white-space:pre-line}.expl ul{margin:6px 0 12px;padding-left:22px}.expl li{margin:0 0 8px}</style>
+</head>
+<body>
+<form id="quiz" autocomplete="off" action="https://formsubmit.co/ad00935d28258f1287be438f3a666fd7" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="NEET PG Daily – 2026-12-27 – results">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://ajjain14042002-ops.github.io/neetpg-quiz/daily/2026-12-27.html?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
+<input type="hidden" name="quiz" value="Daily 5 – 2026-12-27">
+<input type="hidden" name="submitted_at" id="f_ts" value="(no-JS submit – see email timestamp)">
+<input type="hidden" name="score" id="f_score" value="see answers below">
+<input type="hidden" name="not_attempted" id="f_na" value="">
+<input type="hidden" name="wrong_concepts" id="f_wc" value="">
+<input type="hidden" name="doubts" id="f_doubts" value="">
+<input type="hidden" name="submission_type" id="f_type" value="results_and_doubts">
+<input type="hidden" name="results_text" id="f_rtext" value="">
+<input type="hidden" name="doubts_text" id="f_dtext" value="">
+<iframe name="fs_hidden_iframe" id="fsHiddenIframe" title="send target" style="display:none" aria-hidden="true"></iframe>
+<input type="radio" name="pg" class="pg" id="p1" value="last viewed page 1" checked><input type="radio" name="pg" class="pg" id="p2" value="last viewed page 2"><input type="radio" name="pg" class="pg" id="p3" value="last viewed page 3"><input type="radio" name="pg" class="pg" id="p4" value="last viewed page 4"><input type="radio" name="pg" class="pg" id="p5" value="last viewed page 5"><input type="radio" name="pg" class="pg" id="p6" value="last viewed page 6">
+<input type="checkbox" class="tg" id="tp"><input type="checkbox" class="tg" id="rv"><input type="checkbox" class="tg" id="rc">
+<div class="hd ph">
+ <div class="top"><div class="title"><a href="./" style="color:inherit;text-decoration:none">‹ Menu</a> · NEET PG Daily 5 – 27 Dec 2026</div><div class="score">Not timed · 5 questions</div></div>
+ <div class="row">
+  <label class="btn small palbtn-open" for="tp">▦ Question palette</label>
+  <label class="btn small palbtn-close" for="tp">✕ Close palette</label>
+  <label class="btn small" for="p6">📊 Summary</label>
+ </div>
+ <div class="palwrap card">
+  <b>Jump to question</b>
+  <div class="pal"><label for="p1">1</label><label for="p2">2</label><label for="p3">3</label><label for="p4">4</label><label for="p5">5</label></div>
+  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Wrong</span><span><i></i>Not attempted</span></div>
+ </div>
+</div>
+<div class="rvbar card"><b>Reviewing your wrong answers</b> (scroll down)<div class="row"><label class="btn primary" for="rv">✕ Exit review</label></div></div>
+<main>
+<section class="q card" id="q1" data-s="Community Medicine (PSM)">
+<div class="meta"><span class="qno">Question 1 of 5</span><span><span class="tag">Community Medicine (PSM)</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A maternity unit reviews 20,000 term newborns whose birth weights are normally distributed, with a mean of 3,000 g and a standard deviation (SD) of 400 g. A follow-up study enrols every newborn whose birth weight lies in either shaded region of the graph below. Newborns outside both shaded regions are not enrolled. Use ±1 SD = 68.3%, ±2 SD = 95.4% and ±3 SD = 99.7%; the area of each single tail beyond 1, 2 and 3 SD is 15.9%, 2.3% and 0.15%, respectively. Approximately how many newborns are enrolled?</div><div class="qimg"><a href="../img/2026-12-27/normal_1227.png" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-27/normal_1227.png" alt="Image for question 1" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans c s0" name="D1227-01" id="a1_0" value="D1227-01 | Community Medicine (PSM) | Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD | chose A: 9,970 | correct A: 9,970 | RIGHT" data-tag="D1227-01 Community Medicine (PSM): Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD"><label class="opt" for="a1_0"><span class="l">A</span><span class="t">9,970</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1227-01" id="a1_1" value="D1227-01 | Community Medicine (PSM) | Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD | chose B: 19,510 | correct A: 9,970 | WRONG" data-tag="D1227-01 Community Medicine (PSM): Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD"><label class="opt" for="a1_1"><span class="l">B</span><span class="t">19,510</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1227-01" id="a1_2" value="D1227-01 | Community Medicine (PSM) | Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD | chose C: 9,540 | correct A: 9,970 | WRONG" data-tag="D1227-01 Community Medicine (PSM): Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD"><label class="opt" for="a1_2"><span class="l">C</span><span class="t">9,540</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1227-01" id="a1_3" value="D1227-01 | Community Medicine (PSM) | Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD | chose D: 10,000 | correct A: 9,970 | WRONG" data-tag="D1227-01 Community Medicine (PSM): Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD"><label class="opt" for="a1_3"><span class="l">D</span><span class="t">10,000</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. 9,970</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>Region P extends from 1,800 g (−3 SD) to 2,200 g (−2 SD). Region Q extends from the mean, 3,000 g, to 3,800 g (+2 SD). The two regions do not overlap, so their areas are added.</p>
+<ul>
+<li><b>Region P:</b> 2.3% of newborns are below −2 SD, and 0.15% are below −3 SD. Subtracting the smaller tail from the larger gives 2.3% − 0.15% = <b>2.15%</b>, or 430 newborns.</li>
+<li><b>Region Q:</b> One end is the mean, so take half of the central ±2 SD area: 95.4% ÷ 2 = <b>47.7%</b>, or 9,540 newborns.</li>
+<li><b>Total:</b> 2.15% + 47.7% = <b>49.85%</b>. 49.85% × 20,000 = <b>9,970</b>.</li>
+</ul>
+<p><b>Why the other options are wrong:</b></p>
+<ul>
+<li><b>9,540:</b> This counts only Region Q and leaves out the 430 newborns in Region P.</li>
+<li><b>10,000:</b> This uses the entire tail below −2 SD (2.3%) plus Region Q: 2.3% + 47.7% = 50%. It incorrectly includes the 30 newborns (0.15%) below −3 SD, who are not shaded.</li>
+<li><b>19,510:</b> This uses the full ±2 SD area (95.4%) for Region Q instead of halving it, then adds Region P: 95.4% + 2.15% = 97.55%. Region Q starts at the mean and extends only to the right.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) A range starting at the mean is half of the corresponding central area: 34.15%, 47.7% or 49.85%. (2) A band between two cut-offs on the same side of the mean is the difference between the two tail areas. (3) For an asymmetric range that crosses the mean, add the two separate portions on either side. (4) If the question asks for newborns <i>not</i> enrolled, take the complement: 20,000 − 9,970 = 10,030.</p>
+<p>Image: normal_1227.png – original matplotlib diagram.</p></div><div class="one"><b>One-liner to remember: Disjoint normal-distribution regions: calculate each region separately and add; halve any central area that starts at the mean.</b></div><div class="credit">Concept: Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD</div><div class="credit">Image: Normal distribution with two shaded regions – matplotlib diagram (normal_1227.png) (<a href="../img/2026-12-27/normal_1227.png" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q1" aria-label="Doubt about question 1"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><span class="btn dis">‹ Prev</span><label class="btn primary" for="p2">Next ›</label></div>
+</section>
+<section class="q card" id="q2" data-s="Medicine">
+<div class="meta"><span class="qno">Question 2 of 5</span><span><span class="tag">Medicine</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 38-year-old man is brought to the cardiac care unit with fever. Two years ago he survived a cardiac arrest, and an implantable cardioverter-defibrillator was implanted; his echocardiogram and coronary arteries were normal. In the past hour the defibrillator has delivered four appropriate shocks for ventricular fibrillation. His temperature is 39.3 °C, and his blood pressure is 106/68 mmHg. Serum potassium and magnesium are normal. The ECG recorded between episodes is shown below. Along with treating the fever, which of the following is the most appropriate drug to suppress further episodes now?</div><div class="qimg"><a href="../img/2026-12-27/ecg_1227.png" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-27/ecg_1227.png" alt="Image for question 2" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans w s2" name="D1227-02" id="a2_0" value="D1227-02 | Medicine | Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation | chose A: Intravenous esmolol | correct D: Intravenous isoprenaline (isoproterenol) | WRONG" data-tag="D1227-02 Medicine: Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation"><label class="opt" for="a2_0"><span class="l">A</span><span class="t">Intravenous esmolol</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1227-02" id="a2_1" value="D1227-02 | Medicine | Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation | chose B: Intravenous flecainide | correct D: Intravenous isoprenaline (isoproterenol) | WRONG" data-tag="D1227-02 Medicine: Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation"><label class="opt" for="a2_1"><span class="l">B</span><span class="t">Intravenous flecainide</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1227-02" id="a2_2" value="D1227-02 | Medicine | Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation | chose C: Intravenous procainamide | correct D: Intravenous isoprenaline (isoproterenol) | WRONG" data-tag="D1227-02 Medicine: Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation"><label class="opt" for="a2_2"><span class="l">C</span><span class="t">Intravenous procainamide</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="D1227-02" id="a2_3" value="D1227-02 | Medicine | Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation | chose D: Intravenous isoprenaline (isoproterenol) | correct D: Intravenous isoprenaline (isoproterenol) | RIGHT" data-tag="D1227-02 Medicine: Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation"><label class="opt" for="a2_3"><span class="l">D</span><span class="t">Intravenous isoprenaline (isoproterenol)</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Intravenous isoprenaline (isoproterenol)</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>The ECG shows coved ST-segment elevation in V1 and V2, descending into inverted T waves: the <b>type 1 Brugada pattern</b>. There is no short PR interval or delta wave to suggest pre-excitation. Together with his previous cardiac arrest and structurally normal heart, this indicates Brugada syndrome. Fever can accentuate the pattern and precipitate polymorphic ventricular tachycardia or ventricular fibrillation.</p>
+<p><b>Why isoprenaline is correct:</b> Isoprenaline is the drug of choice for suppressing an acute Brugada electrical storm. By increasing the L-type calcium current, it reduces the transmural dispersion of repolarisation in the right ventricular outflow tract that initiates these arrhythmias. Fever should be treated promptly with an antipyretic such as paracetamol, and triggering drugs should be stopped.</p>
+<p><b>Why the other options are wrong:</b></p>
+<ul>
+<li><b>Intravenous esmolol:</b> Beta-blockers are useful in catecholaminergic polymorphic ventricular tachycardia and long QT syndrome. In Brugada syndrome, arrhythmias typically occur at rest or during sleep, when vagal tone is high; beta-blockade does not suppress Brugada storm and may worsen the substrate.</li>
+<li><b>Intravenous flecainide:</b> Flecainide is a class IC sodium-channel blocker. Brugada syndrome is commonly associated with loss-of-function variants in SCN5A, and sodium-channel blockade can unmask or worsen the Brugada pattern and provoke arrhythmias. Flecainide is used diagnostically to unmask Brugada syndrome under monitoring, and it must be avoided as treatment.</li>
+<li><b>Intravenous procainamide:</b> Procainamide is a class IA sodium-channel blocker and can also provoke or aggravate the Brugada pattern. It is not appropriate for Brugada-related ventricular fibrillation.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) Type 1 Brugada = coved ST elevation ≥2 mm in at least one right precordial lead (V1–V2), followed by an inverted T wave; type 2 is saddle-back and is not by itself diagnostic. (2) Survivors of cardiac arrest with Brugada syndrome need an ICD; an ICD terminates ventricular fibrillation but does not prevent recurrent episodes. (3) Quinidine, which blocks the transient outward potassium current, is used to reduce recurrent shocks or when an ICD is declined or unsuitable. (4) Wolff–Parkinson–White syndrome has a short PR interval and delta waves, and its accessory pathway can be treated by catheter ablation.</p>
+<p>Image: File:Brugada syndrome type1 example3 (CardioNetworks ECGpedia).png – P.G. Postema / CardioNetworks ECGpedia, Wikimedia Commons, CC BY-SA 3.0 (white margins cropped).</p></div><div class="one"><b>One-liner to remember: Brugada electrical storm: treat fever and give isoprenaline; avoid sodium-channel blockers such as flecainide; quinidine reduces recurrences.</b></div><div class="credit">Concept: Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation</div><div class="credit">Image: 12-lead ECG – Wikimedia Commons (File:Brugada syndrome type1 example3 (CardioNetworks ECGpedia).png), P.G. Postema / CardioNetworks ECGpedia, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Brugada_syndrome_type1_example3_(CardioNetworks_ECGpedia).png" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q2" aria-label="Doubt about question 2"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p1">‹ Prev</label><label class="btn primary" for="p3">Next ›</label></div>
+</section>
+<section class="q card" id="q3" data-s="Forensic Medicine &amp; Toxicology (FMT)">
+<div class="meta"><span class="qno">Question 3 of 5</span><span><span class="tag">Forensic Medicine &amp; Toxicology (FMT)</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 31-year-old man is brought to hospital about 20 hours after drinking liquid from an unlabelled container in a garage. A friend says he initially appeared intoxicated. He now has deep, rapid breathing, drowsiness, flank pain and oliguria. His vision is normal. Arterial pH is 7.12 and bicarbonate is 8 mmol/L; the anion gap is 30 mmol/L. Serum creatinine is 3.1 mg/dL. Measured serum osmolality is 302 mOsm/kg, and calculated serum osmolarity is 296 mOsm/L. Urine microscopy is shown below. Which of the following statements about this patient is NOT correct?</div><div class="qimg"><a href="../img/2026-12-27/urine_microscopy_1227.jpg" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-27/urine_microscopy_1227.jpg" alt="Image for question 3" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans w s1" name="D1227-03" id="a3_0" value="D1227-03 | Forensic Medicine &amp; Toxicology (FMT) | Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem) | chose A: Intermittent haemodialysis is indicated to remove toxic metabolites and correct the severe acidosis | correct B: The small osmolal gap makes poisoning by the substance responsible for these urinary crystals unlikely | WRONG" data-tag="D1227-03 Forensic Medicine &amp; Toxicology (FMT): Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem)"><label class="opt" for="a3_0"><span class="l">A</span><span class="t">Intermittent haemodialysis is indicated to remove toxic metabolites and correct the severe acidosis</span><span class="m"></span></label>
+<input type="radio" class="ans c s1" name="D1227-03" id="a3_1" value="D1227-03 | Forensic Medicine &amp; Toxicology (FMT) | Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem) | chose B: The small osmolal gap makes poisoning by the substance responsible for these urinary crystals unlikely | correct B: The small osmolal gap makes poisoning by the substance responsible for these urinary crystals unlikely | RIGHT" data-tag="D1227-03 Forensic Medicine &amp; Toxicology (FMT): Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem)"><label class="opt" for="a3_1"><span class="l">B</span><span class="t">The small osmolal gap makes poisoning by the substance responsible for these urinary crystals unlikely</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1227-03" id="a3_2" value="D1227-03 | Forensic Medicine &amp; Toxicology (FMT) | Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem) | chose C: Fomepizole should be given to inhibit alcohol dehydrogenase and prevent further formation of toxic metabolites | correct B: The small osmolal gap makes poisoning by the substance responsible for these urinary crystals unlikely | WRONG" data-tag="D1227-03 Forensic Medicine &amp; Toxicology (FMT): Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem)"><label class="opt" for="a3_2"><span class="l">C</span><span class="t">Fomepizole should be given to inhibit alcohol dehydrogenase and prevent further formation of toxic metabolites</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1227-03" id="a3_3" value="D1227-03 | Forensic Medicine &amp; Toxicology (FMT) | Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem) | chose D: Accumulation of glycolic acid is the principal cause of his high anion gap metabolic acidosis | correct B: The small osmolal gap makes poisoning by the substance responsible for these urinary crystals unlikely | WRONG" data-tag="D1227-03 Forensic Medicine &amp; Toxicology (FMT): Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem)"><label class="opt" for="a3_3"><span class="l">D</span><span class="t">Accumulation of glycolic acid is the principal cause of his high anion gap metabolic acidosis</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: B. The small osmolal gap makes poisoning by the substance responsible for these urinary crystals unlikely</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>The urine shows numerous colourless, envelope-shaped (bipyramidal) crystals, characteristic of <b>calcium oxalate dihydrate</b>. With initial intoxication followed by severe high anion gap metabolic acidosis and acute kidney injury, this indicates <b>ethylene glycol</b> poisoning.</p>
+<p><b>Why the answer is incorrect as a statement:</b> The osmolal gap is produced mainly by the unmetabolised parent alcohol. Early after ingestion, the osmolal gap is high and the anion gap may still be normal. As ethylene glycol is metabolised, the osmolal gap falls while the anion gap rises. A patient presenting late can therefore have a near-normal osmolal gap despite life-threatening poisoning. A small osmolal gap does not exclude the diagnosis.</p>
+<p><b>Why the other statements are correct:</b></p>
+<ul>
+<li><b>Fomepizole:</b> Ethylene glycol itself is relatively non-toxic. Alcohol dehydrogenase converts it to glycolaldehyde, which is further oxidised to glycolic acid, glyoxylic acid and oxalic acid. Fomepizole blocks the first step; ethanol is an alternative when fomepizole is unavailable.</li>
+<li><b>Glycolic acid:</b> Glycolic acid is the main contributor to the metabolic acidosis. Oxalic acid binds calcium and forms calcium oxalate crystals, which deposit in renal tubules and cause acute kidney injury; hypocalcaemia may also occur.</li>
+<li><b>Haemodialysis:</b> Severe acidosis, a very high anion gap and acute kidney injury are indications for extracorporeal removal. The EXTRIP workgroup recommends extracorporeal treatment when the anion gap exceeds 27 mmol/L in ethylene glycol poisoning. Haemodialysis also removes fomepizole, so its dosing must be adjusted during dialysis.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) Methanol → formic acid → visual loss and putaminal injury; treat with fomepizole, folinic acid and dialysis when indicated. (2) Ethylene glycol → glycolic and oxalic acids → kidney injury; thiamine and pyridoxine are adjunct cofactors. (3) Isopropanol → acetone → high osmolal gap and ketosis without significant high anion gap acidosis. (4) Activated charcoal adsorbs toxic alcohols poorly. (5) Calcium oxalate crystals can occur incidentally in normal urine, so interpret them with the clinical and laboratory findings.</p>
+<p>Image: File:Calcium oxalate crystals in urine.jpg – NASA/JSC, Wikimedia Commons, public domain.</p></div><div class="one"><b>One-liner to remember: Ethylene glycol: early high osmolal gap, late high anion gap; a normal osmolal gap does not exclude late poisoning. Treat with fomepizole and dialyse severe cases.</b></div><div class="credit">Concept: Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem)</div><div class="credit">Image: Urine microscopy – Wikimedia Commons (File:Calcium oxalate crystals in urine.jpg), NASA/JSC, public domain (<a href="https://commons.wikimedia.org/wiki/File:Calcium_oxalate_crystals_in_urine.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q3" aria-label="Doubt about question 3"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p2">‹ Prev</label><label class="btn primary" for="p4">Next ›</label></div>
+</section>
+<section class="q card" id="q4" data-s="Community Medicine (PSM)">
+<div class="meta"><span class="qno">Question 4 of 5</span><span><span class="tag">Community Medicine (PSM)</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A district health team follows 3,000 adults for five years to study whether regular coffee drinking is associated with coronary heart disease. Coffee drinkers have a higher incidence of coronary heart disease. They are also far more likely to smoke cigarettes. Smoking is an independent cause of coronary heart disease, and coffee drinking does not cause smoking. When the analysis is stratified into smokers and non-smokers, coffee drinking is no longer associated with coronary heart disease in either stratum.
+Consider the following statements:
+1. Smoking is a confounder in this study.
+2. Increasing the sample size would remove the distortion caused by smoking.
+3. Stratification by smoking controlled this distortion at the analysis stage.
+4. If coffee drinking could be assigned by randomisation, this would help balance unknown as well as known confounders between the groups.
+Which of the statements given above are correct?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1227-04" id="a4_0" value="D1227-04 | Community Medicine (PSM) | Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014) | chose A: 1, 2 and 3 only | correct D: 1, 3 and 4 only | WRONG" data-tag="D1227-04 Community Medicine (PSM): Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014)"><label class="opt" for="a4_0"><span class="l">A</span><span class="t">1, 2 and 3 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1227-04" id="a4_1" value="D1227-04 | Community Medicine (PSM) | Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014) | chose B: 1 and 3 only | correct D: 1, 3 and 4 only | WRONG" data-tag="D1227-04 Community Medicine (PSM): Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014)"><label class="opt" for="a4_1"><span class="l">B</span><span class="t">1 and 3 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1227-04" id="a4_2" value="D1227-04 | Community Medicine (PSM) | Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014) | chose C: 2, 3 and 4 only | correct D: 1, 3 and 4 only | WRONG" data-tag="D1227-04 Community Medicine (PSM): Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014)"><label class="opt" for="a4_2"><span class="l">C</span><span class="t">2, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1227-04" id="a4_3" value="D1227-04 | Community Medicine (PSM) | Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014) | chose D: 1, 3 and 4 only | correct D: 1, 3 and 4 only | RIGHT" data-tag="D1227-04 Community Medicine (PSM): Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014)"><label class="opt" for="a4_3"><span class="l">D</span><span class="t">1, 3 and 4 only</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. 1, 3 and 4 only</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p><b>Statements 1, 3 and 4 are correct.</b></p>
+<ul>
+<li><b>Statement 1 – correct:</b> A confounder is associated with the exposure, independently affects the outcome, and is not an intermediate step on the causal pathway between exposure and outcome. Smoking is associated with coffee drinking in this cohort, independently causes coronary heart disease, and is not caused by coffee drinking.</li>
+<li><b>Statement 3 – correct:</b> Stratification, multivariable regression and standardisation control known confounders during analysis. Here, the crude association disappears within each smoking stratum, showing that smoking accounted for it.</li>
+<li><b>Statement 4 – correct:</b> Randomisation tends to distribute both known and unknown confounders equally between groups. Restriction and matching control only confounders that investigators already know about.</li>
+</ul>
+<p><b>Statement 2 – incorrect:</b> Increasing the sample size reduces random error and improves precision. Confounding is a systematic error, so a larger study can produce a more precise but still confounded estimate.</p>
+<p><b>Why the other options are wrong:</b></p>
+<ul>
+<li><b>1 and 3 only:</b> This omits statement 4. Randomisation is the design method that can balance unknown confounders as well as known ones.</li>
+<li><b>1, 2 and 3 only:</b> This includes the incorrect statement 2 and omits the correct statement 4.</li>
+<li><b>2, 3 and 4 only:</b> This omits statement 1, although smoking meets all three criteria for confounding, and includes the incorrect statement 2.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) Confounding distorts an association and can be controlled by design or analysis. (2) Effect modification is a real difference in the effect of an exposure across strata; report stratum-specific effects rather than removing it. (3) Do not adjust for a mediator on the causal pathway when estimating the total effect. (4) In a matched case-control study, analyse with methods that preserve matching, such as conditional logistic regression.</p></div><div class="one"><b>One-liner to remember: Larger samples reduce random error, not confounding; randomisation balances known and unknown confounders, while stratification controls known ones.</b></div><div class="credit">Concept: Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q4" aria-label="Doubt about question 4"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p3">‹ Prev</label><label class="btn primary" for="p5">Next ›</label></div>
+</section>
+<section class="q card" id="q5" data-s="Surgery">
+<div class="meta"><span class="qno">Question 5 of 5</span><span><span class="tag">Surgery</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 34-year-old woman who received radiotherapy to the neck during childhood presents with a painless, firm 1.8-cm nodule in the right lobe of the thyroid. Her serum TSH is normal. Ultrasonography shows a hypoechoic nodule with microcalcifications and an enlarged ipsilateral lateral cervical lymph node. Cytology from the thyroid nodule is shown below. Which of the following statements about this tumour is most accurate?</div><div class="qimg"><a href="../img/2026-12-27/thyroid_cytology_1227.jpg" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-27/thyroid_cytology_1227.jpg" alt="Image for question 5" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans w s3" name="D1227-05" id="a5_0" value="D1227-05 | Surgery | Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread | chose A: It arises from follicular cells and characteristically spreads through blood to bone, while cervical lymph-node spread is uncommon | correct C: Its nuclear features allow diagnosis on cytology, and it characteristically spreads through lymphatics to cervical lymph nodes | WRONG" data-tag="D1227-05 Surgery: Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread"><label class="opt" for="a5_0"><span class="l">A</span><span class="t">It arises from follicular cells and characteristically spreads through blood to bone, while cervical lymph-node spread is uncommon</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1227-05" id="a5_1" value="D1227-05 | Surgery | Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread | chose B: It arises from neural crest-derived parafollicular C cells, and serum calcitonin is the main tumour marker | correct C: Its nuclear features allow diagnosis on cytology, and it characteristically spreads through lymphatics to cervical lymph nodes | WRONG" data-tag="D1227-05 Surgery: Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread"><label class="opt" for="a5_1"><span class="l">B</span><span class="t">It arises from neural crest-derived parafollicular C cells, and serum calcitonin is the main tumour marker</span><span class="m"></span></label>
+<input type="radio" class="ans c s3" name="D1227-05" id="a5_2" value="D1227-05 | Surgery | Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread | chose C: Its nuclear features allow diagnosis on cytology, and it characteristically spreads through lymphatics to cervical lymph nodes | correct C: Its nuclear features allow diagnosis on cytology, and it characteristically spreads through lymphatics to cervical lymph nodes | RIGHT" data-tag="D1227-05 Surgery: Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread"><label class="opt" for="a5_2"><span class="l">C</span><span class="t">Its nuclear features allow diagnosis on cytology, and it characteristically spreads through lymphatics to cervical lymph nodes</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1227-05" id="a5_3" value="D1227-05 | Surgery | Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread | chose D: It cannot be distinguished from a benign adenoma on cytology, because diagnosis requires demonstration of capsular or vascular invasion | correct C: Its nuclear features allow diagnosis on cytology, and it characteristically spreads through lymphatics to cervical lymph nodes | WRONG" data-tag="D1227-05 Surgery: Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread"><label class="opt" for="a5_3"><span class="l">D</span><span class="t">It cannot be distinguished from a benign adenoma on cytology, because diagnosis requires demonstration of capsular or vascular invasion</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. Its nuclear features allow diagnosis on cytology, and it characteristically spreads through lymphatics to cervical lymph nodes</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>The cytology shows crowded, overlapping cells with enlarged nuclei, longitudinal <b>nuclear grooves</b> and round <b>intranuclear cytoplasmic pseudoinclusions</b>. These are diagnostic nuclear features of <b>papillary thyroid carcinoma</b>. Childhood neck irradiation is a major risk factor, and the microcalcifications and cervical lymphadenopathy support the diagnosis.</p>
+<p><b>Why the correct option is right:</b> Papillary thyroid carcinoma is defined by its nuclear morphology, even in variants that lack papillae. Fine-needle aspiration cytology can therefore diagnose classic papillary carcinoma. It arises from follicular epithelial cells and most often spreads through lymphatics to cervical lymph nodes. BRAF V600E mutations and RET fusions are common drivers; RET fusions are particularly associated with radiation exposure.</p>
+<p><b>Why the other options are wrong:</b></p>
+<ul>
+<li><b>Cannot be distinguished from a benign adenoma on cytology:</b> This describes follicular carcinoma. Follicular carcinoma lacks the characteristic nuclear features of papillary carcinoma, and distinguishing it from a follicular adenoma requires histological examination of the excised tumour for capsular or vascular invasion.</li>
+<li><b>Parafollicular C cells and calcitonin:</b> This describes medullary thyroid carcinoma, which contains amyloid derived from calcitonin and may be associated with RET mutations in MEN 2A and MEN 2B. Medullary carcinoma does not take up radioiodine.</li>
+<li><b>Haematogenous spread to bone:</b> This is the characteristic spread of follicular carcinoma. Papillary carcinoma can metastasise distantly, but its typical route is lymphatic.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) Papillary carcinoma: lymphatic spread, psammoma bodies, serum thyroglobulin for follow-up after total thyroidectomy. (2) Follicular carcinoma: haematogenous spread to bone and lung. (3) Medullary carcinoma: calcitonin and CEA; exclude phaeochromocytoma before thyroid surgery in MEN 2. (4) Anaplastic carcinoma: rapidly enlarging mass in an older adult, very poor prognosis.</p>
+<p>Image: File:Papillary Carcinoma of the Thyroid.jpg – Ed Uthman, MD, Wikimedia Commons, CC BY-SA 2.0 (recompressed).</p></div><div class="one"><b>One-liner to remember: Papillary thyroid carcinoma is diagnosed by nuclear features and spreads to lymph nodes; follicular carcinoma needs histology for invasion and spreads through blood.</b></div><div class="credit">Concept: Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread</div><div class="credit">Image: Thyroid cytology – Wikimedia Commons (File:Papillary Carcinoma of the Thyroid.jpg), Ed Uthman, MD, CC BY-SA 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_the_Thyroid.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q5" aria-label="Doubt about question 5"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p4">‹ Prev</label><label class="btn primary" for="p6">Finish › Summary</label></div>
+</section>
+<section class="card" id="q6">
+ <div class="qno">Your result</div>
+ <div class="big"><span class="sum-r"></span> / 5 correct</div>
+ <div style="color:var(--muted)">Wrong: <b class="sum-w"></b> · Questions you haven't answered are not counted.</div>
+ <div class="row">
+  <label class="btn primary" for="rv">Review wrong answers</label>
+  <label class="btn" for="p1">Back to Q1</label>
+  <label class="btn rcopen" for="rc">Reset quiz</label>
+ </div>
+ <div class="rcbox card"><b>Reset all answers and start again?</b>
+  <div class="row"><button type="reset" class="btn danger" id="resetYes">Yes, reset</button><label class="btn" for="rc">Cancel</label></div></div>
+ <div class="send card"><b>Send results &amp; doubts to Grok Bot</b><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">The bar at the bottom of every page sends your results and all the doubts you typed, in one tap, straight to Grok Bot. You can send any time, even mid-quiz.</div>
+  <div class="row"><button type="button" class="btn primary" data-gact="send-all">📤 Send results &amp; doubts</button><button type="button" class="btn" data-gact="send-doubts">💬 Send doubts only</button><button type="button" class="btn" data-gact="copy-all">📋 Copy all</button></div>
+  <div class="gstat" data-gstat aria-live="polite"></div></div>
+ <table><thead><tr><th>Subject</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Total</th></tr></thead><tbody><tr><td>Community Medicine (PSM)</td><td class="n ok"><span class="c-s0r"></span></td><td class="n bad"><span class="c-s0w"></span></td><td class="n">2</td></tr><tr><td>Forensic Medicine &amp; Toxicology (FMT)</td><td class="n ok"><span class="c-s1r"></span></td><td class="n bad"><span class="c-s1w"></span></td><td class="n">1</td></tr><tr><td>Medicine</td><td class="n ok"><span class="c-s2r"></span></td><td class="n bad"><span class="c-s2w"></span></td><td class="n">1</td></tr><tr><td>Surgery</td><td class="n ok"><span class="c-s3r"></span></td><td class="n bad"><span class="c-s3w"></span></td><td class="n">1</td></tr></tbody></table>
+ <p class="note">If "Review wrong answers" shows nothing, you have no wrong answers yet. Questions are on high-yield, frequently tested NEET PG topics (2020–2026 trends), not verbatim previous-year questions. Facts follow standard textbooks (Harrison, Robbins, KDT, Park, Bailey &amp; Love, Williams/DC Dutta, Nelson/Ghai, Khurana, Dhingra).</p><p class="note">Image credits: Q1: Normal distribution with two shaded regions – matplotlib diagram (normal_1227.png); Q2: 12-lead ECG – Wikimedia Commons (File:Brugada syndrome type1 example3 (CardioNetworks ECGpedia).png), P.G. Postema / CardioNetworks ECGpedia, CC BY-SA 3.0; Q3: Urine microscopy – Wikimedia Commons (File:Calcium oxalate crystals in urine.jpg), NASA/JSC, public domain; Q5: Thyroid cytology – Wikimedia Commons (File:Papillary Carcinoma of the Thyroid.jpg), Ed Uthman, MD, CC BY-SA 2.0. Images are used under their stated licences.</p>
+</section>
+</main>
+<div class="live gbar" id="gbar">
+ <div class="gbar-in">
+  <div class="gbar-counts" id="gcounts"><span class="gcount-a"></span> · Score <b class="r"></b> correct · <b class="w"></b> wrong · <span class="gcount-d"></span></div>
+  <div class="gbar-btns"><button type="button" class="btn primary" data-gact="send-all">📤 Send results &amp; doubts</button><button type="button" class="btn" data-gact="send-doubts">💬 Send doubts only</button><button type="button" class="btn" data-gact="copy-all">📋 Copy all</button></div>
+  <div class="gstat" data-gstat aria-live="polite"></div>
+  <div class="gcopybox" id="gcopybox" hidden><textarea id="gcopytext" readonly aria-label="All results and doubts"></textarea><div class="row"><button type="button" class="btn small" data-gact="download">⬇ Download .txt</button><button type="button" class="btn small" data-gact="hide-copy">Close</button></div></div>
+ </div>
+</div>
+</form>
+<script>
+/* Optional enhancement. The quiz works without this script (pure HTML/CSS).
+   Saves answers + current question + review/palette state on every action and restores them on load.
+   Doubts are stored in a sibling localStorage key (resume key is never wiped). */
+(function(){try{
+ var f=document.getElementById("quiz"),K="neetpg_daily_20261227_v1",DK=K+"_doubts",S=null;
+ try{S=window.localStorage;S.setItem(K+"_t","1");S.removeItem(K+"_t")}catch(e){S=null}
+ var ORIG_QUIZ=(function(){var el=f.querySelector('input[name="quiz"]');return el&&el.value?el.value:document.title})();
+ function quizName(){return ORIG_QUIZ}
+ function measureChrome(){
+  var live=document.querySelector(".live"),hd=document.querySelector(".hd");
+  if(live) document.documentElement.style.setProperty("--live-h",live.offsetHeight+"px");
+  if(hd) document.documentElement.style.setProperty("--hd-h",hd.offsetHeight+"px");
+ }
+ measureChrome();
+ window.addEventListener("resize",measureChrome);
+ window.addEventListener("resize",function(){var t=document.activeElement;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},80)}});
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",measureChrome);window.visualViewport.addEventListener("scroll",measureChrome)}
+ /* iOS Safari scrolls a focused hidden radio into view and desyncs the visual
+    viewport, so the header/nav can be seen but not tapped. Blur those controls. */
+ document.addEventListener("focusin",function(e){
+  var t=e.target;
+  if(t&&(t.classList.contains("pg")||t.classList.contains("tg")||t.classList.contains("ans"))){try{t.blur()}catch(x){}}
+ },true);
+ function state(){var a={};f.querySelectorAll("input.ans:checked").forEach(function(i){var s=i.id.split("_");a[s[0]]=s[1]});
+  var p=f.querySelector("input.pg:checked");return {a:a,p:p?p.id:"p1",rv:document.getElementById("rv").checked,y:window.scrollY||0,ts:Date.now()}}
+ function save(){if(!S)return;try{S.setItem(K,JSON.stringify(state()))}catch(e){}}
+ function loadDoubts(){if(!S)return {};try{return JSON.parse(S.getItem(DK)||"{}")||{}}catch(e){return {}}}
+ function saveDoubts(d){if(!S)return;try{S.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function collectDoubts(){var d=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(!id)return;var v=(ta.value||"").trim();if(v)d[id]=v;else delete d[id]});return d}
+ function persistDoubts(){saveDoubts(collectDoubts())}
+ var d=null;if(S){try{d=JSON.parse(S.getItem(K)||"null")}catch(e){d=null}}
+ if(d&&d.a){for(var n in d.a){var el=document.getElementById(n+"_"+d.a[n]);if(el)el.checked=true}
+  var pg=document.getElementById(d.p);if(pg)pg.checked=true;
+  var rvEl=document.getElementById("rv");if(rvEl)rvEl.checked=!!d.rv;
+  var y=d.y||0;requestAnimationFrame(function(){window.scrollTo(0,y);measureChrome()})}
+ window.__resume={key:K,storage:!!S,restored:!!(d&&d.a)};
+ (function(){var db=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(id&&db[id])ta.value=db[id]})})();
+ function scrollTopSafe(){
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(x){}
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);measureChrome()});
+ }
+ function scrollResIntoView(r){
+  if(!r)return;
+  var hd=document.querySelector(".hd");
+  var topPad=(hd?hd.getBoundingClientRect().bottom:0)+8;
+  var sec=r.closest("section");
+  var qnav=sec?sec.querySelector(".qnav"):null;
+  var live=document.querySelector(".live");
+  var botPad=(live?live.getBoundingClientRect().height:50)+(qnav?qnav.getBoundingClientRect().height:60)+8;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var rect=r.getBoundingClientRect();
+  if(rect.top<topPad||rect.bottom>vh-botPad){
+   var y=window.scrollY+rect.top-topPad;
+   try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}
+  }
+ }
+ f.addEventListener("change",function(e){var t=e.target;
+  if(t.classList.contains("pg")){var tp=document.getElementById("tp");if(tp)tp.checked=false;scrollTopSafe()}
+  if(t.id==="tp"){requestAnimationFrame(function(){measureChrome();if(t.checked){var hd=document.querySelector(".hd");if(hd)hd.scrollIntoView({block:"start"})}})}
+  save();
+  if(t.classList.contains("ans")){var r=t.parentNode.querySelector(".res");setTimeout(function(){scrollResIntoView(r)},60)}});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){ta.value=""});if(S)try{S.removeItem(DK)}catch(e){}scrollTopSafe();save()},0)});
+ var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(save,300)},{passive:true});
+ var dtm=null;f.addEventListener("input",function(e){if(e.target&&e.target.classList.contains("doubt-ta")){clearTimeout(dtm);dtm=setTimeout(persistDoubts,200)}});
+ function textOf(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+ function qMeta(sec){
+  var chosen=sec.querySelector("input.ans:checked"),correct=sec.querySelector("input.ans.c");
+  function optLine(inp){if(!inp)return "(not answered)";var lab=inp.nextElementSibling;return (textOf(lab&&lab.querySelector(".l"))+". "+textOf(lab&&lab.querySelector(".t"))).replace(/^\. /,"")}
+  var cred=sec.querySelector(".expl .credit");
+  var concept=cred?textOf(cred).replace(/^Concept:\s*/,""):"";
+  return {id:sec.id,qno:textOf(sec.querySelector(".qno"))||sec.id,subject:sec.getAttribute("data-s")||textOf(sec.querySelector(".tag")),concept:concept,stem:textOf(sec.querySelector(".stem")),chose:optLine(chosen),correct:optLine(correct),right:!!(chosen&&chosen.classList.contains("c")),answered:!!chosen};
+ }
+ function doubtPrompt(sec,doubtText){
+  var m=qMeta(sec);
+  return ["I have a doubt from my NEET PG quiz. Please explain it clearly.","","Quiz: "+quizName(),"Question: "+m.qno,"Subject / concept: "+m.subject+(m.concept?" — "+m.concept:""),"","Question:",m.stem,"","I chose: "+m.chose,"Correct answer: "+m.correct,"","My doubt:",(doubtText||"").trim()||"(no text typed)","","Please answer this doubt in the context of this question."].join("\n");
+ }
+ function resultsText(){
+  var r=0,w=0,na=0,body=[];
+  f.querySelectorAll("section.q").forEach(function(sec){
+   var m=qMeta(sec),dv=((sec.querySelector(".doubt-ta")||{}).value||"").trim();
+   if(!m.answered){na++;body.push("","— "+m.qno+" ["+m.subject+"] NOT ATTEMPTED")}
+   else{if(m.right)r++;else w++;body.push("","— "+m.qno+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(m.right?"RIGHT":"WRONG"));body.push("  Stem: "+m.stem);body.push("  I chose: "+m.chose);body.push("  Correct: "+m.correct)}
+   if(dv)body.push("  Doubt: "+dv);
+  });
+  return ["NEET PG quiz results to analyse","","Quiz: "+quizName(),"Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n");
+ }
+ function copyText(text){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+ }
+ function flash(el,msg,ok){if(!el)return;el.textContent=msg;el.className="doubt-fb "+(ok?"ok":"err");el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none"},2500)}
+ function fill(){
+  var all=f.querySelectorAll("section.q"),r=0,w=0,na=[],wc=[];
+  persistDoubts();
+  all.forEach(function(s){var c=s.querySelector("input.ans:checked");if(!c){na.push(s.id.replace("q","Q"));return}if(c.classList.contains("c"))r++;else{w++;wc.push(c.getAttribute("data-tag"))}});
+  var dt=new Date(),ist="";try{ist=dt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST | "}catch(x){}
+  var ts=document.getElementById("f_ts"),sc=document.getElementById("f_score"),fn=document.getElementById("f_na"),fw=document.getElementById("f_wc");
+  if(ts)ts.value=ist+dt.toISOString();
+  if(sc)sc.value=r+" correct, "+w+" wrong, "+na.length+" not attempted (of "+all.length+")";
+  if(fn)fn.value=na.join(", ")||"none";
+  if(fw)fw.value=wc.join(" || ")||"none";
+ }
+ /* ===== UI fix 2026-12-20: doubts auto-save badge, auto-grow, keep visible above keyboard; one-tap send ===== */
+ function allSecs(){return Array.prototype.slice.call(f.querySelectorAll("section.q"))}
+ function doubtOf(sec){var ta=sec.querySelector(".doubt-ta");return ta?(ta.value||"").trim():""}
+ function answeredCount(){return f.querySelectorAll("section.q input.ans:checked").length}
+ function doubtCount(){var n=0;allSecs().forEach(function(s){if(doubtOf(s))n++});return n}
+ function updateCounts(){
+  var N=allSecs().length,a=answeredCount(),d=doubtCount();
+  var ea=document.querySelector(".gcount-a"),ed=document.querySelector(".gcount-d");
+  if(ea)ea.innerHTML="<b>"+a+"/"+N+"</b> answered";
+  if(ed)ed.innerHTML="<b>"+d+"</b> doubt"+(d===1?"":"s")+" saved";
+ }
+ function growTa(ta){if(!ta)return;ta.style.height="auto";
+  var vv=window.visualViewport,vTop=vv?vv.offsetTop:0,vH=vv?vv.height:window.innerHeight;
+  var max=Math.max(110,Math.round(vH*0.42));
+  if(document.activeElement===ta){
+   var hd=document.querySelector(".hd"),top=(hd?Math.max(vTop,hd.getBoundingClientRect().bottom):vTop)+8;
+   var gb=document.getElementById("gbar"),bot=vTop+vH;
+   if(gb){var gr=gb.getBoundingClientRect();if(gr.top<bot)bot=gr.top}
+   var sec=ta.closest("section"),nav=sec?sec.querySelector(".qnav"):null;
+   if(nav&&getComputedStyle(nav).display!=="none")bot-=nav.getBoundingClientRect().height;
+   var avail=Math.floor(bot-top-18);
+   if(avail>60)max=Math.min(max,Math.max(avail,72));
+  }
+  ta.style.height=Math.min(Math.max(ta.scrollHeight+2,Math.min(110,max)),max)+"px";ta.style.overflowY=(ta.scrollHeight+2>max)?"auto":"hidden";if(document.activeElement===ta&&ta.selectionEnd===ta.value.length)ta.scrollTop=ta.scrollHeight}
+ function keepVisible(ta){
+  if(!ta)return;
+  var vv=window.visualViewport;
+  var vTop=vv?vv.offsetTop:0, vH=vv?vv.height:window.innerHeight;
+  var hd=document.querySelector(".hd");
+  var topLimit=Math.max(vTop, hd?hd.getBoundingClientRect().bottom:0)+8;
+  var bars=0;[document.getElementById("gbar")].forEach(function(b){if(b){var r=b.getBoundingClientRect();if(r.top<vTop+vH)bars=Math.max(bars,(vTop+vH)-r.top)}});
+  var sec=ta.closest("section"),nav=sec?sec.querySelector(".qnav"):null;
+  if(nav&&getComputedStyle(nav).display!=="none")bars+=nav.getBoundingClientRect().height;
+  var botLimit=vTop+vH-bars-10;
+  var r=ta.getBoundingClientRect();
+  var dy=0;
+  if(r.bottom>botLimit)dy=r.bottom-botLimit;
+  if(r.top-dy<topLimit)dy=r.top-topLimit;
+  if(Math.abs(dy)>2){try{window.scrollBy(0,dy)}catch(x){window.scrollTo(0,(window.scrollY||0)+dy)}}
+ }
+ function badge(ta,on){var box=ta.closest(".doubt");var b=box&&box.querySelector(".doubt-saved");if(!b)return;if(on){b.textContent="Saved ✓";b.classList.add("on")}else{b.classList.remove("on")}}
+ f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){
+  var head=ta.parentNode.querySelector(".doubt-title");
+  if(head&&!ta.parentNode.querySelector(".doubt-saved")){var w=document.createElement("div");w.className="doubt-head";head.parentNode.insertBefore(w,head);w.appendChild(head);var s=document.createElement("span");s.className="doubt-saved";s.setAttribute("aria-live","polite");w.appendChild(s)}
+  if((ta.value||"").trim())badge(ta,true);
+  growTa(ta);
+ });
+ var growT=null;
+ f.addEventListener("input",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("doubt-ta")){persistDoubts();badge(t,true);growTa(t);updateCounts();setTimeout(function(){keepVisible(t)},30)}});
+ f.addEventListener("focusin",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},350);setTimeout(function(){keepVisible(t)},800)}});
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",function(){var t=document.activeElement;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},60)}})}
+ f.addEventListener("change",function(e){if(e.target.classList.contains("ans"))setTimeout(function(){var sec=e.target.closest("section");if(sec)growTa(sec.querySelector(".doubt-ta"));updateCounts()},80)});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){badge(ta,false);growTa(ta)});updateCounts()},10)});
+
+ function letterOf(line){var m=/^([A-D])\./.exec(line||"");return m?m[1]:""}
+ function buildResults(){
+  var r=0,w=0,na=0,body=[];
+  allSecs().forEach(function(sec,k){
+   var m=qMeta(sec);
+   body.push("", "— Question "+(k+1)+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(!m.answered?"NOT ATTEMPTED":(m.right?"RIGHT":"WRONG")));
+   body.push("  Stem: "+m.stem);
+   if(m.answered){if(m.right)r++;else w++;body.push("  I chose: "+m.chose)}else{na++}
+   body.push("  Correct: "+m.correct);
+  });
+  return {r:r,w:w,na:na,text:["Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n")};
+ }
+ function buildDoubts(){
+  var out=[],n=0;
+  allSecs().forEach(function(sec,k){
+   var dv=doubtOf(sec);if(!dv)return;n++;
+   var m=qMeta(sec);
+   out.push("", "— Doubt on Question "+(k+1)+" ["+m.subject+(m.concept?" / "+m.concept:"")+"]");
+   out.push("  Question: "+m.stem);
+   out.push("  I chose: "+m.chose);
+   out.push("  Correct answer: "+m.correct);
+   out.push("  My doubt:", dv.split(/\n/).map(function(l){return "    "+l}).join("\n"));
+  });
+  return {n:n,text:n?("DOUBTS ("+n+") — please answer each one in the context of its question:"+out.join("\n")):"DOUBTS: none typed"};
+ }
+ function bundleText(mode){
+  var R=buildResults(),D=buildDoubts();
+  var head=[mode==="doubts"?"NEET PG quiz doubts to answer":"NEET PG quiz results to analyse","","Quiz: "+quizName()];
+  if(mode==="doubts")return head.concat(["Answered so far: "+(R.r+R.w)+" of "+(R.r+R.w+R.na),"",D.text]).join("\n");
+  return head.concat([R.text,"","==============================","",D.text]).join("\n");
+ }
+ function setStatus(msg,cls){document.querySelectorAll("[data-gstat]").forEach(function(el){el.textContent=msg;el.className="gstat "+(cls||"")});try{measureChrome()}catch(x){}}
+ function setBusy(on){document.querySelectorAll('[data-gact="send-all"],[data-gact="send-doubts"]').forEach(function(b){b.disabled=on})}
+ function showCopyBox(text){var box=document.getElementById("gcopybox"),t=document.getElementById("gcopytext");if(!box||!t)return;t.value=text;box.hidden=false;try{measureChrome()}catch(x){}}
+ var sending=false;
+ function sendBundle(mode){
+  if(sending)return;
+  var D=buildDoubts();
+  if(mode==="doubts"&&!D.n){setStatus("No doubts typed yet. Type a doubt under any question first.","bad");return}
+  try{fill()}catch(x){}
+  var text=bundleText(mode);
+  var R=buildResults();
+  var qn=quizName();
+  var typeF=document.getElementById("f_type"),rt=document.getElementById("f_rtext"),dt=document.getElementById("f_dtext"),fdv=document.getElementById("f_doubts"),subj=f.querySelector('input[name="quiz"]'),sj=f.querySelector('input[name="_subject"]');
+  if(typeF)typeF.value=mode==="doubts"?"doubts_only":"results_and_doubts";
+  if(rt)rt.value=mode==="doubts"?("(doubts only) answered so far: "+(R.r+R.w)+" of "+(R.r+R.w+R.na)):R.text;
+  if(dt)dt.value=D.text;
+  if(fdv)fdv.value=D.text;
+  var sendName=mode==="doubts"?(qn+" – doubts only"):qn;
+  if(subj)subj.value=sendName;
+  if(sj)sj.value="NEET PG "+sendName+(mode==="doubts"?"":" – results");
+  if(!window.fetch||!window.FormData){iframeSubmit(text);return}
+  sending=true;setBusy(true);
+  setStatus("Sending… the server can be slow (up to 2 min). You can keep using the quiz.","wait");
+  var ac=typeof AbortController!=="undefined"?new AbortController():null;
+  var finished=false;
+  var slow=setTimeout(function(){if(!finished)setStatus("Still sending… the server is slow. Keep this page open, or tap Copy all and paste it in Grok Bot.","wait")},8000);
+  var to=setTimeout(function(){if(finished)return;finished=true;try{if(ac)ac.abort()}catch(x){};sending=false;setBusy(false);setStatus("Not confirmed after 2 minutes. It may still have arrived. To be safe, tap Copy all and paste it in Grok Bot.","bad");showCopyBox(text)},120000);
+  var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
+  if(mode==="doubts"){Object.keys(o).forEach(function(k){if(/-\d\d$/.test(k))delete o[k]});delete o.score;delete o.wrong_concepts;delete o.not_attempted}
+  var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
+  var opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)};
+  if(ac)opts.signal=ac.signal;
+  fetch(url,opts).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}return {ok:r.ok,j:j}})}).then(function(res){
+   if(finished)return;
+   var good=res.j&&(res.j.success===true||String(res.j.success).toLowerCase()==="true");
+   finished=true;clearTimeout(to);clearTimeout(slow);sending=false;setBusy(false);
+   if(good){setStatus(mode==="doubts"?"✓ Doubts sent to Grok Bot.":"✓ Results and doubts sent to Grok Bot.","ok")}
+   else{setStatus("The server did not confirm. Trying once more another way…","wait");iframeSubmit(text)}
+  }).catch(function(){
+   if(finished)return;
+   finished=true;clearTimeout(to);clearTimeout(slow);sending=false;setBusy(false);
+   iframeSubmit(text);
+  });
+ }
+ function iframeSubmit(text){
+  try{
+   var ifr=document.getElementById("fsHiddenIframe");
+   f.setAttribute("target","fs_hidden_iframe");
+   HTMLFormElement.prototype.submit.call(f);
+   setTimeout(function(){f.removeAttribute("target")},1500);
+   setStatus("Sent by the backup method. If Grok Bot does not see it, tap Copy all and paste it in Grok Bot.","wait");
+  }catch(x){setStatus("Couldn't send. Tap Copy all and paste it in Grok Bot.","bad");showCopyBox(text)}
+ }
+ function copyAll(){
+  var text=bundleText("all");
+  copyText(text).then(function(ok){
+   if(ok!==false){setStatus("✓ Copied results + all doubts. Paste it in Grok Bot chat.","ok")}
+   else{showCopyBox(text);setStatus("Couldn't copy automatically. Long-press the text below, Select All, then Copy.","bad")}
+  });
+ }
+ function downloadAll(){
+  try{var text=bundleText("all");var blob=new Blob([text],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(quizName().replace(/[^A-Za-z0-9]+/g,"_")+"_results_doubts.txt");document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}catch(x){}
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-gact]"):null;if(!b)return;e.preventDefault();
+  var act=b.getAttribute("data-gact");
+  if(act==="send-all")sendBundle("all");
+  else if(act==="send-doubts")sendBundle("doubts");
+  else if(act==="copy-all")copyAll();
+  else if(act==="download")downloadAll();
+  else if(act==="hide-copy"){var box=document.getElementById("gcopybox");if(box)box.hidden=true;measureChrome()}
+ });
+ f.addEventListener("submit",function(e){e.preventDefault();sendBundle("all")});
+ updateCounts();f.querySelectorAll("textarea.doubt-ta").forEach(growTa);
+ window.addEventListener("pagehide",function(){save();persistDoubts()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();persistDoubts()}});
+}catch(e){}})();
+</script>
+</body>
+</html>

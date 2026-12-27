@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1227-01",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Normal distribution – sum of two disjoint shaded regions: −3 to −2 SD plus mean to +2 SD",
+  "stem": "A maternity unit reviews 20,000 term newborns whose birth weights are normally distributed, with a mean of 3,000 g and a standard deviation (SD) of 400 g. A follow-up study enrols every newborn whose birth weight lies in either shaded region of the graph below. Newborns outside both shaded regions are not enrolled. Use ±1 SD = 68.3%, ±2 SD = 95.4% and ±3 SD = 99.7%; the area of each single tail beyond 1, 2 and 3 SD is 15.9%, 2.3% and 0.15%, respectively. Approximately how many newborns are enrolled?",
+  "options": {
+   "A": "9,970",
+   "B": "19,510",
+   "C": "9,540",
+   "D": "10,000"
+  },
+  "correct": "A",
+  "image": "normal_1227"
+ },
+ {
+  "id": "D1227-02",
+  "subject": "Medicine",
+  "concept": "Brugada electrical storm in an ICD carrier during fever – isoprenaline to suppress recurrent ventricular fibrillation",
+  "stem": "A 38-year-old man is brought to the cardiac care unit with fever. Two years ago he survived a cardiac arrest, and an implantable cardioverter-defibrillator was implanted; his echocardiogram and coronary arteries were normal. In the past hour the defibrillator has delivered four appropriate shocks for ventricular fibrillation. His temperature is 39.3 °C, and his blood pressure is 106/68 mmHg. Serum potassium and magnesium are normal. The ECG recorded between episodes is shown below. Along with treating the fever, which of the following is the most appropriate drug to suppress further episodes now?",
+  "options": {
+   "A": "Intravenous esmolol",
+   "B": "Intravenous flecainide",
+   "C": "Intravenous procainamide",
+   "D": "Intravenous isoprenaline (isoproterenol)"
+  },
+  "correct": "D",
+  "image": "ecg_1227"
+ },
+ {
+  "id": "D1227-03",
+  "subject": "Forensic Medicine & Toxicology (FMT)",
+  "concept": "Late ethylene glycol poisoning – falling osmolal gap with rising anion gap and calcium oxalate crystalluria (NOT stem)",
+  "stem": "A 31-year-old man is brought to hospital about 20 hours after drinking liquid from an unlabelled container in a garage. A friend says he initially appeared intoxicated. He now has deep, rapid breathing, drowsiness, flank pain and oliguria. His vision is normal. Arterial pH is 7.12 and bicarbonate is 8 mmol/L; the anion gap is 30 mmol/L. Serum creatinine is 3.1 mg/dL. Measured serum osmolality is 302 mOsm/kg, and calculated serum osmolarity is 296 mOsm/L. Urine microscopy is shown below. Which of the following statements about this patient is NOT correct?",
+  "options": {
+   "A": "Intermittent haemodialysis is indicated to remove toxic metabolites and correct the severe acidosis",
+   "B": "The small osmolal gap makes poisoning by the substance responsible for these urinary crystals unlikely",
+   "C": "Fomepizole should be given to inhibit alcohol dehydrogenase and prevent further formation of toxic metabolites",
+   "D": "Accumulation of glycolic acid is the principal cause of his high anion gap metabolic acidosis"
+  },
+  "correct": "B",
+  "image": "oxalate_1227"
+ },
+ {
+  "id": "D1227-04",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Confounding by smoking versus increasing sample size – criteria and control at design and analysis stages (UPSC CMS-style, T014)",
+  "stem": "A district health team follows 3,000 adults for five years to study whether regular coffee drinking is associated with coronary heart disease. Coffee drinkers have a higher incidence of coronary heart disease. They are also far more likely to smoke cigarettes. Smoking is an independent cause of coronary heart disease, and coffee drinking does not cause smoking. When the analysis is stratified into smokers and non-smokers, coffee drinking is no longer associated with coronary heart disease in either stratum.\nConsider the following statements:\n1. Smoking is a confounder in this study.\n2. Increasing the sample size would remove the distortion caused by smoking.\n3. Stratification by smoking controlled this distortion at the analysis stage.\n4. If coffee drinking could be assigned by randomisation, this would help balance unknown as well as known confounders between the groups.\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1, 2 and 3 only",
+   "B": "1 and 3 only",
+   "C": "2, 3 and 4 only",
+   "D": "1, 3 and 4 only"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1227-05",
+  "subject": "Surgery",
+  "concept": "Papillary thyroid carcinoma – cytological diagnosis from nuclear features and lymphatic spread",
+  "stem": "A 34-year-old woman who received radiotherapy to the neck during childhood presents with a painless, firm 1.8-cm nodule in the right lobe of the thyroid. Her serum TSH is normal. Ultrasonography shows a hypoechoic nodule with microcalcifications and an enlarged ipsilateral lateral cervical lymph node. Cytology from the thyroid nodule is shown below. Which of the following statements about this tumour is most accurate?",
+  "options": {
+   "A": "It arises from follicular cells and characteristically spreads through blood to bone, while cervical lymph-node spread is uncommon",
+   "B": "It arises from neural crest-derived parafollicular C cells, and serum calcitonin is the main tumour marker",
+   "C": "Its nuclear features allow diagnosis on cytology, and it characteristically spreads through lymphatics to cervical lymph nodes",
+   "D": "It cannot be distinguished from a benign adenoma on cytology, because diagnosis requires demonstration of capsular or vascular invasion"
+  },
+  "correct": "C",
+  "image": "thyroid_1227"
+ }
+]
