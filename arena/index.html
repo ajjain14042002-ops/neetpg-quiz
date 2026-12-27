@@ -1570,7 +1570,7 @@ function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
  const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261226autosync').then(r=>{
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261227syncfix').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -5214,7 +5214,7 @@ async function autoSyncPost(payload){
       if(j&&(j.success===false||String(j.success).toLowerCase()==='false'))throw new Error('Submission not accepted');
       return true;
     })();
-    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{try{if(ac)ac.abort()}catch(e){}reject(new Error('Sync timed out'))},15000)});
+    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{try{if(ac)ac.abort()}catch(e){}const err=new Error('Sync timed out');err.isTimeout=true;reject(err)},60000)});
     return await Promise.race([request,timeout]);
   }finally{clearTimeout(timer)}
 }
@@ -5241,7 +5241,7 @@ async function autoSyncDrain(force){
     // Persist the attempt before sending so a reload during a broken request is also capped.
     const attempts=(item.attempts||0)+1;
     let current=autoSyncQueue();
-    current=current.map(x=>x&&x.syncId===item.syncId?Object.assign({},x,{attempts,nextAttemptAt:Date.now()+Math.min(300000,15000*Math.pow(2,attempts-1))}):x);
+    current=current.map(x=>x&&x.syncId===item.syncId?Object.assign({},x,{attempts,nextAttemptAt:Date.now()+65000}):x);
     autoSyncWrite(AUTO_SYNC_QUEUE,current);
     autoSyncActive=item.syncId;refreshAutoSyncUI();
     try{
@@ -5251,6 +5251,12 @@ async function autoSyncDrain(force){
       if(!navigator.onLine){
         // Losing connectivity should not exhaust the retry allowance.
         autoSyncWrite(AUTO_SYNC_QUEUE,autoSyncQueue().map(x=>x&&x.syncId===item.syncId?Object.assign({},x,{attempts:Math.max(0,attempts-1),nextAttemptAt:0}):x));
+      }else if(e&&e.isTimeout){
+        // FormSubmit often accepts and emails the payload even if the HTTP response takes >60s; do not auto-retry and send duplicate emails.
+        autoSyncWrite(AUTO_SYNC_QUEUE,autoSyncQueue().map(x=>x&&x.syncId===item.syncId?Object.assign({},x,{attempts:AUTO_SYNC_MAX,nextAttemptAt:0}):x));
+      }else{
+        const backoff=Math.min(300000,30000*Math.pow(2,attempts-1));
+        autoSyncWrite(AUTO_SYNC_QUEUE,autoSyncQueue().map(x=>x&&x.syncId===item.syncId?Object.assign({},x,{nextAttemptAt:Date.now()+backoff}):x));
       }
     }finally{
       autoSyncActive=null;refreshAutoSyncUI();
@@ -5516,11 +5522,11 @@ async function boot(){
   refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261226autosync').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261227syncfix').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261226autosync';
+  const CB='v=20261227syncfix';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
