@@ -612,7 +612,7 @@ const DOUBTS_KEY='air5000_doubts_v1';
 const ArenaStorage=(function(){
   const DB_NAME='air5000_arena_db';
   const STORE='kv';
-  const MIRROR_KEYS=['air5000_synced_ids_v1','air5000_sync_queue_v1',KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY,DOUBTS_KEY];
+  const MIRROR_KEYS=['air5000_synced_ids_v1','air5000_sync_queue_v1','air5000_doubt_sync_v1','air5000_doubt_pending_v1',KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY,DOUBTS_KEY];
   let dbPromise=null;
   let idbOk=false;
   function openDB(){
@@ -1953,6 +1953,7 @@ document.addEventListener('input',e=>{
   if(!S.notes)S.notes={};
   S.notes[id]=t.value;save();
   doubtRefreshLocal();upsertDoubt(id,t.value);
+  trackQuestionDoubtInput(id,t.value);
   const box=t.closest('.notebox');
   const saved=box&&box.querySelector('.doubt-saved');
   if(saved){const on=!!t.value.trim();saved.textContent=on?'Saved ✓':'';saved.classList.toggle('on',on)}
@@ -2543,7 +2544,7 @@ function reviewMatch(m){
   if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
   h+=renderTwists(q);
   h+=similarButton(q);
-  h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved to My Doubts · also sent when you tap Send Results</div></div>';
+  h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved to My Doubts · synced automatically to Ucandoit</div></div>';
   h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<m.ids.length-1?'<button type="button" class="btn" id="next">Next question ▶</button>':'<button type="button" class="btn" id="backResults">Back to results 🏁</button>')+'</div></div>';
   return h;
 }
@@ -4075,7 +4076,7 @@ function match(){
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
     h+=similarButton(q);
-    h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved to My Doubts · also sent when you tap Send Results</div></div>';
+    h+='<div class="notebox"><div class="notehead"><h3>Have a doubt about this question?</h3><span class="doubt-saved'+((S.notes[q.id]||'').trim()?' on':'')+'" id="noteSaved" aria-live="polite">'+((S.notes[q.id]||'').trim()?'Saved ✓':'')+'</span></div><textarea id="note" placeholder="Type your doubt about this question or explanation...">'+esc(S.notes[q.id]||'')+'</textarea><div class="mut small notehint">Saved to My Doubts · synced automatically to Ucandoit</div></div>';
     h+='<div class="qnav">'+(m.idx>0?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+'<button type="button" class="btn" id="next">'+(m.idx<m.ids.length-1?'Next question ▶':'Finish match 🏁')+'</button></div></div>';
   }
   return h;
@@ -4500,24 +4501,26 @@ function doubtsView(){
   const list=allDoubts(),c=doubtCounts();
   const locked=doubtTestLocked();
   let h='<section class="card db-head"><div class="db-toolbar">'+liveKeyButton()+'</div><div class="db-title"><h2>💬 My Doubts</h2><button type="button" class="db-btn" data-doubt-act="refresh">↻ Refresh</button></div>'+
-    '<p class="mut small">Every doubt you type during a question is saved here automatically. Send your doubts to Grok Bot to receive an answer; published answers appear here when you are online.</p>'+
+    '<p class="mut small">Every doubt you type is saved here and synced automatically to Ucandoit. Published answers appear here when you are online.</p>'+
     '<div class="db-filters" role="group" aria-label="Filter doubts">'+
     ['all','pending','answered','resolved'].map(f=>'<button type="button" class="db-filter'+(DOUBT_FILTER===f?' on':'')+'" data-doubt-filter="'+f+'" aria-pressed="'+(DOUBT_FILTER===f)+'">'+
       f.charAt(0).toUpperCase()+f.slice(1)+' <span>'+c[f]+'</span></button>').join('')+'</div></section>';
   if(locked)h+='<div class="card mut small">Answers are hidden while your test is in progress. Finish the test to review them.</div>';
-  const shown=list.filter(d=>DOUBT_FILTER==='all'||d.status===DOUBT_FILTER);
+  h+=myDoubtComposerHTML();
+  const shown=list.filter(d=>DOUBT_FILTER==='all'||d.status===DOUBT_FILTER||MY_DOUBT_OPEN.has(String(d.id)));
   if(!shown.length)h+='<div class="card mut small" id="doubtsEmpty">'+(DOUBT_FILTER==='all'?'No doubts saved yet. Type a doubt below a question explanation to save it here.':'No '+DOUBT_FILTER+' doubts.')+'</div>';
   shown.forEach(d=>{
     const f=d.feed,label=d.status.charAt(0).toUpperCase()+d.status.slice(1);
     h+='<article class="card db-card" data-doubt-id="'+esc(d.id)+'"><div class="db-meta"><span class="pill">'+esc(d.s||'General')+'</span><span class="db-status '+d.status+'">'+label+'</span></div>'+
       '<h3 class="db-topic">'+esc(d.t||'Question doubt')+'</h3>'+
       (d.q&&!locked?'<div class="db-stem">'+esc(d.q)+'</div>':'')+
-      '<div class="db-user"><div class="db-label">Your doubt</div>'+esc(d.doubt)+'</div>'+
+      '<div class="db-user"><div class="db-label">Your doubt</div><span class="db-user-text">'+esc(d.doubt)+'</span></div>'+
+      myDoubtEditorHTML(d)+
       '<div class="db-time">'+esc(doubtDate(d.updatedAt||d.createdAt))+'</div>';
     if(!locked){
       if(!liveDoubtLocked(d))h+=doubtImagesHTML(QM[d.qid],f);
       if(f)h+=feedAnswerHTML(f);
-      else if(d.status==='pending'&&!d.liveAnswer)h+='<div class="db-pending">Awaiting an answer. Solve it live, or send your doubts to Grok Bot.</div>';
+      else if(d.status==='pending'&&!d.liveAnswer)h+='<div class="db-pending">Awaiting an answer. Your doubt is synced automatically when online.</div>';
       if(!liveDoubtLocked(d)){
         h+=liveDoubtHTML(d);
         if(!navigator.onLine&&QM[d.qid])h+=deepDiveHTML(null,QM[d.qid]);
@@ -4759,11 +4762,25 @@ function liveDoubtLocked(d){
   return false;
 }
 async function solveDoubtLive(id){
-  if(LIVE_DOUBT_BUSY.has(id))return LIVE_DOUBT_BUSY.get(id);
+  if(LIVE_DOUBT_BUSY.has(id)){
+    try{
+      doubtRefreshLocal();
+      const current=DOUBTS.find(x=>x.id===id);
+      if(current&&!current.feedId)scheduleDoubtAutoSync(current);
+    }catch(e){}
+    return LIVE_DOUBT_BUSY.get(id);
+  }
   doubtRefreshLocal();
   let d=allDoubts().find(x=>x.id===id);
   if(!d&&S.current)d=setDoubtRecords(S.current).find(x=>x.id===id);
   if(!d)return;
+  try{
+    if(!d.preloaded&&!d.feedId){
+      let stored=DOUBTS.find(x=>x.id===d.id);
+      if(!stored&&d.qid){upsertDoubt(d.qid,d.doubt);stored=doubtForQuestion(d.qid)}
+      if(stored)scheduleDoubtAutoSync(stored);
+    }
+  }catch(e){}
   if(liveDoubtLocked(d)){toast('Finish the active question or test before requesting an answer.');return}
   if(!navigator.onLine){refreshDoubtPanels();return}
   const key=geminiKey();
@@ -4947,6 +4964,116 @@ setInterval(()=>{
 // ===================== end inline set doubts and live AI =====================
 
 
+// ---------- Editing and composing doubts in My Doubts ----------
+const MY_DOUBT_OPEN=new Set();
+const MY_DOUBT_LIVE_TIMERS=new Map();
+let MY_DOUBT_COMPOSER_ID='';
+
+function myDoubtEditorHTML(d){
+  if(doubtTestLocked())return '';
+  const open=MY_DOUBT_OPEN.has(String(d.id));
+  return '<details class="db-edit" data-db-edit-wrap="'+esc(d.id)+'"'+(open?' open':'')+' style="margin-top:10px">'+
+    '<summary class="db-label" style="cursor:pointer;padding:6px 0">Edit doubt / add follow-up</summary>'+
+    '<textarea class="fs-note" data-db-edit="'+esc(d.id)+'" aria-label="Edit doubt" placeholder="Edit your doubt or add a follow-up...">'+esc(d.doubt)+'</textarea>'+
+    '<div class="mut small notehint">Saved and synced automatically to Ucandoit</div></details>';
+}
+function myDoubtComposerHTML(){
+  if(doubtTestLocked())return '';
+  const d=MY_DOUBT_COMPOSER_ID?DOUBTS.find(x=>x.id===MY_DOUBT_COMPOSER_ID):null;
+  return '<section class="card db-card" id="myDoubtComposer"><h3 class="db-topic">Ask a new doubt</h3>'+
+    '<textarea class="fs-note" id="myDoubtNew" data-db-new="1" aria-label="New doubt or app suggestion" placeholder="Type a medical doubt or a change you want in the Arena...">'+esc(d?d.doubt:'')+'</textarea>'+
+    '<div class="mut small notehint">Saved and synced automatically to Ucandoit</div>'+
+    '<div class="db-actions"><button type="button" class="db-btn" data-doubt-act="new-general">+ Write another doubt</button></div></section>';
+}
+function scheduleMyDoubtLive(id){
+  if(MY_DOUBT_LIVE_TIMERS.has(id))clearTimeout(MY_DOUBT_LIVE_TIMERS.get(id));
+  MY_DOUBT_LIVE_TIMERS.set(id,setTimeout(()=>{
+    MY_DOUBT_LIVE_TIMERS.delete(id);
+    const d=DOUBTS.find(x=>x.id===id);
+    if(d&&String(d.doubt||'').trim()&&navigator.onLine&&geminiKey()&&!liveDoubtLocked(d)&&needsLiveDoubt(d))solveDoubtLive(id);
+  },1500));
+}
+document.addEventListener('toggle',e=>{
+  const t=e.target;
+  if(!t||!t.matches||!t.matches('[data-db-edit-wrap]'))return;
+  const id=t.getAttribute('data-db-edit-wrap');
+  if(t.open)MY_DOUBT_OPEN.add(id);else MY_DOUBT_OPEN.delete(id);
+},true);
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(!t||!t.matches||!t.matches('[data-db-edit],[data-db-new]'))return;
+  try{
+    doubtRefreshLocal();
+    const value=t.value,now=new Date().toISOString();
+    let d=null;
+    if(t.matches('[data-db-new]')){
+      d=MY_DOUBT_COMPOSER_ID?DOUBTS.find(x=>x.id===MY_DOUBT_COMPOSER_ID):null;
+      if(!d){
+        if(!value.trim())return;
+        MY_DOUBT_COMPOSER_ID='doubt-general-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+        d={id:MY_DOUBT_COMPOSER_ID,qid:'',s:'General',t:'General doubt / app feedback',q:'',doubt:value,createdAt:now,updatedAt:now,status:'pending'};
+        DOUBTS.push(d);saveDoubts();
+      }
+    }else{
+      const id=t.getAttribute('data-db-edit');
+      const original=allDoubts().find(x=>x.id===id);
+      if(!original)return;
+      d=DOUBTS.find(x=>x.id===id&&!x.feedId)||null;
+      if(!d&&original.qid)d=doubtForQuestion(original.qid);
+      if(original.qid&&(!d||!d.feedId)){
+        if(!S.notes)S.notes={};
+        S.notes[original.qid]=value;save();
+        upsertDoubt(original.qid,value);
+        d=doubtForQuestion(original.qid);
+        trackQuestionDoubtInput(original.qid,value);
+        const card=t.closest('[data-doubt-id]');
+        const shown=card&&card.querySelector('.db-user-text');
+        if(shown)shown.textContent=value;
+        if(d)scheduleMyDoubtLive(d.id);
+        return;
+      }
+      if(!d){
+        if(!value.trim())return;
+        const derived='doubt-followup-'+id;
+        d=DOUBTS.find(x=>x.id===derived);
+        if(!d){
+          d={id:derived,qid:'',s:original.s||'General',t:original.t||'',q:original.q||'',doubt:value,createdAt:now,updatedAt:now,status:'pending'};
+          DOUBTS.push(d);saveDoubts();
+        }
+      }
+    }
+    if(!value.trim()){
+      DOUBTS=DOUBTS.filter(x=>x.id!==d.id);
+      saveDoubts();
+      doubtRemovePending([d.id]);
+      dropUnsentDoubtVersions(d.id,null);
+      if(MY_DOUBT_LIVE_TIMERS.has(d.id)){clearTimeout(MY_DOUBT_LIVE_TIMERS.get(d.id));MY_DOUBT_LIVE_TIMERS.delete(d.id)}
+    }else{
+      if(d.doubt!==value){
+        d.doubt=value;d.updatedAt=now;d.status='pending';delete d.liveAnswer;delete d.liveAnswerAt;
+        saveDoubts();
+      }
+      scheduleDoubtAutoSync(d,{user:true,force:true});
+      scheduleMyDoubtLive(d.id);
+    }
+    const card=t.closest('[data-doubt-id]');
+    const shown=card&&card.querySelector('.db-user-text');
+    if(shown)shown.textContent=value;
+  }catch(e){}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-doubt-act="new-general"]');
+  if(!b)return;
+  if(MY_DOUBT_COMPOSER_ID){
+    const p=doubtPending().find(x=>x.id===MY_DOUBT_COMPOSER_ID);
+    if(p&&!p.deferred)commitDoubtAutoSync(p.id);
+  }
+  MY_DOUBT_COMPOSER_ID='';
+  render();
+  const t=document.getElementById('myDoubtNew');if(t)t.focus({preventScroll:true});
+});
+// ---------- end My Doubts editing ----------
+
 // ===================== end My Doubts =====================
 
 const TABS=[['lobby','🏟️','Lobby'],['match','⚔️','Match'],['doubts','💬','My Doubts'],['board','🏆','Rivals'],['pass','🎖️','Pass'],['stats','📊','Analysis']];
@@ -4976,7 +5103,10 @@ function render(){
   }
   const activeDoubt=document.activeElement;
   const doubtFocus=activeDoubt&&activeDoubt.matches&&activeDoubt.matches('[data-result-doubt]')?
-    {id:activeDoubt.id,start:activeDoubt.selectionStart,end:activeDoubt.selectionEnd,match:S.current}:null;const v={lobby,match,board,pass,stats,doubts:doubtsView,vault:vaultView}[t]||lobby;
+    {id:activeDoubt.id,start:activeDoubt.selectionStart,end:activeDoubt.selectionEnd,match:S.current}:null;  const myDoubtFocus=activeDoubt&&activeDoubt.matches&&activeDoubt.matches('[data-db-edit],[data-db-new]')?
+    {edit:activeDoubt.getAttribute('data-db-edit'),start:activeDoubt.selectionStart,end:activeDoubt.selectionEnd,
+     order:Array.from(document.querySelectorAll('#app [data-doubt-id]')).map(x=>x.getAttribute('data-doubt-id'))}:null;
+  const v={lobby,match,board,pass,stats,doubts:doubtsView,vault:vaultView}[t]||lobby;
   const savedKey=document.getElementById('inlineLiveKey');
   const keyDraft=savedKey?savedKey.value:INLINE_KEY_DRAFT;
   const keyFocused=!!savedKey&&document.activeElement===savedKey;
@@ -4989,6 +5119,23 @@ function render(){
     if(restored&&restored.matches('[data-result-doubt]')){
       restored.focus({preventScroll:true});
       try{restored.setSelectionRange(doubtFocus.start,doubtFocus.end)}catch(e){}
+    }
+  }
+  if(myDoubtFocus&&S.tab==='doubts'){
+    const cards=Array.from(document.querySelectorAll('#app [data-doubt-id]'));
+    if(cards.length&&myDoubtFocus.order.length){
+      const parent=cards[0].parentNode;
+      const rank=new Map(myDoubtFocus.order.map((id,i)=>[id,i]));
+      const anchor=cards[cards.length-1].nextSibling;
+      cards.sort((a,b)=>(rank.has(a.getAttribute('data-doubt-id'))?rank.get(a.getAttribute('data-doubt-id')):1e6)-(rank.has(b.getAttribute('data-doubt-id'))?rank.get(b.getAttribute('data-doubt-id')):1e6));
+      cards.forEach(card=>parent.insertBefore(card,anchor));
+    }
+    const restored=myDoubtFocus.edit!==null?
+      Array.from(document.querySelectorAll('[data-db-edit]')).find(x=>x.getAttribute('data-db-edit')===myDoubtFocus.edit):
+      document.getElementById('myDoubtNew');
+    if(restored){
+      restored.focus({preventScroll:true});
+      try{restored.setSelectionRange(myDoubtFocus.start,myDoubtFocus.end)}catch(e){}
     }
   }
   scheduleAutoSolve();
@@ -5072,7 +5219,7 @@ document.addEventListener('change',e=>{
   if(id==='vaultDecay'){VAULT_UI.decay=!!e.target.checked;render()}
   if(id==='importBackupFile'&&e.target.files&&e.target.files[0]){importProgressJSON(e.target.files[0]);e.target.value=''}
 });
-document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save();doubtRefreshLocal();upsertDoubt(id,e.target.value)}
+document.addEventListener('input',e=>{if(e.target.id==='note'&&S.current){const id=S.current.ids[S.current.idx];S.notes[id]=e.target.value;save();doubtRefreshLocal();upsertDoubt(id,e.target.value);trackQuestionDoubtInput(id,e.target.value)}
   if(e.target.id==='vaultSearch'){VAULT_UI.q=e.target.value;const pos=e.target.selectionStart;render();const el=$('#vaultSearch');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
 
 
@@ -5162,7 +5309,8 @@ function refreshAutoSyncUI(){
   const es=document.getElementById('endstat');
   if(es&&autoSyncStatus(m)&&(!es.textContent||es.textContent==='Not sent yet.'))es.textContent='';
 }
-function buildCompactPayload(mode){
+function buildCompactPayload(mode,doubtRecord,context){
+  if(mode==='doubts'&&doubtRecord)return buildDoubtAutoPayload(doubtRecord,context);
   const m=S.current,D=window.__arenaSend.buildDoubts(),text=window.__arenaSend.bundleText(mode);
   const qn=window.__arenaSend.quizName(),R=window.__arenaSend.buildResults();
   const payload={
@@ -5188,8 +5336,11 @@ function autoSyncCompleted(m){
     const q=autoSyncQueue();
     if(!q.some(x=>x&&x.syncId===id)){
       if(S.current!==m)return;
-      q.push({syncId:id,payload:buildCompactPayload('all'),attempts:0,nextAttemptAt:0,queuedAt:Date.now()});
+      initDoubtSyncTracking();
+      const payload=buildCompactPayload('all');
+      q.push({syncId:id,payload,attempts:0,nextAttemptAt:0,queuedAt:Date.now()});
       autoSyncWrite(AUTO_SYNC_QUEUE,q);
+      recordCompletedDoubtSync(m,payload);
     }
     m._autoSynced=true;
     save();
@@ -5295,6 +5446,329 @@ window.addEventListener('online',flushSyncQueue);
 window.addEventListener('offline',refreshAutoSyncUI);
 window.addEventListener('storage',e=>{if(e.key===AUTO_SYNC_QUEUE||e.key===AUTO_SYNC_IDS)refreshAutoSyncUI()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&arenaBooted&&navigator.onLine)flushSyncQueue()});
+// ---------- Automatic background sync for individual doubts ----------
+const DOUBT_SYNC_KEY='air5000_doubt_sync_v1';
+const DOUBT_PENDING_KEY='air5000_doubt_pending_v1';
+const DOUBT_SYNC_DELAY=3000;
+const DOUBT_AUTO_TIMERS=new Map();
+
+function doubtShortHash(text){
+  let a=2166136261,b=5381;
+  const s=String(text==null?'':text);
+  for(let i=0;i<s.length;i++){
+    const c=s.charCodeAt(i);
+    a=Math.imul(a^c,16777619)>>>0;
+    b=(Math.imul(b,33)^c)>>>0;
+  }
+  return a.toString(36)+b.toString(36);
+}
+function doubtSyncId(d){
+  return 'd_'+String(d.id)+'_'+doubtShortHash(String(d.doubt==null?'':d.doubt).trim());
+}
+function doubtForQuestion(qid){
+  const id='doubt-'+qid;
+  return DOUBTS.find(d=>d.id===id)||DOUBTS.find(d=>d.qid===String(qid)&&!d.feedId)||null;
+}
+function doubtIsSynced(d){
+  if(!d)return false;
+  const fp=doubtSyncId(d);
+  return autoSyncRead(DOUBT_SYNC_KEY).includes(fp)||autoSyncSent().includes(fp)||
+    autoSyncQueue().some(x=>x&&x.syncId===fp);
+}
+function doubtPending(){return autoSyncRead(DOUBT_PENDING_KEY).filter(x=>x&&x.id)}
+function doubtWritePending(list){autoSyncWrite(DOUBT_PENDING_KEY,list)}
+function doubtClearTimer(id){
+  id=String(id);
+  if(DOUBT_AUTO_TIMERS.has(id)){clearTimeout(DOUBT_AUTO_TIMERS.get(id));DOUBT_AUTO_TIMERS.delete(id)}
+}
+function doubtRemovePending(ids){
+  const set=new Set(Array.from(ids,String));
+  set.forEach(doubtClearTimer);
+  const p=doubtPending();
+  if(p.some(x=>set.has(String(x.id))))doubtWritePending(p.filter(x=>!set.has(String(x.id))));
+}
+function markDoubtsSynced(records){
+  const list=(records||[]).filter(d=>d&&d.id&&String(d.doubt||'').trim());
+  if(!list.length)return;
+  let fps=autoSyncRead(DOUBT_SYNC_KEY);
+  list.forEach(d=>{
+    const fp=doubtSyncId(d);
+    fps=fps.filter(x=>x!==fp);
+    fps.push(fp);
+  });
+  autoSyncWrite(DOUBT_SYNC_KEY,fps.slice(-200));
+  const remove=[];
+  list.forEach(d=>{
+    const current=DOUBTS.find(x=>x.id===d.id);
+    if(!current||String(current.doubt||'').trim()===String(d.doubt||'').trim())remove.push(d.id);
+  });
+  doubtRemovePending(remove);
+}
+function doubtKnownMatches(){
+  const out=[];
+  if(S&&S.current)out.push(S.current);
+  if(S&&Array.isArray(S.matchStack))S.matchStack.slice().reverse().forEach(e=>{if(e&&e.match&&!out.includes(e.match))out.push(e.match)});
+  return out;
+}
+function doubtMatchTitle(m){
+  if(!m)return '';
+  if(m.drillTitle)return 'AIR 5000 Arena – '+m.drillTitle;
+  if(m.mode==='extra'&&IS_EXTRA)return EXTRA.name;
+  return 'AIR 5000 Arena – '+(MODES[m.mode]?MODES[m.mode].n:m.mode)+(m.subject?' · '+m.subject:'');
+}
+function doubtContextMatch(d){
+  if(!d||!d.qid)return null;
+  return doubtKnownMatches().find(m=>Array.isArray(m.ids)&&m.ids.some(id=>String(id)===String(d.qid)))||null;
+}
+function doubtDeferredMatch(d){
+  // A completed Results screen is post-set, even if it is a drill launched from an unfinished parent.
+  if(S&&S.current&&S.current.done&&S.tab==='match')return null;
+  if(!d||!d.qid)return null;
+  return doubtKnownMatches().find(m=>!m.done&&Array.isArray(m.ids)&&m.ids.some(id=>String(id)===String(d.qid)))||null;
+}
+function buildDoubtAutoPayload(d,context){
+  const q=(d.qid&&QM[d.qid])||{};
+  const m=doubtContextMatch(d);
+  const title=(context&&context.title)||doubtMatchTitle(m)||'AIR 5000 Arena – My Doubts';
+  const syncId=doubtSyncId(d);
+  const text=String(d.doubt||'').trim();
+  const subject=String(q.s||d.s||'General');
+  const topic=String(q.t||d.t||'');
+  const stem=doubtPlain(q.q||d.q||'').slice(0,240);
+  const readable=['DOUBTS (1):','',
+    '— Doubt on question '+(d.qid||'(general)')+' ['+subject+(topic?' / '+topic:'')+']',
+    '  Set: '+title,
+    ...(stem?['  Stem: '+stem]:[]),
+    '  My doubt: '+text].join('\n');
+  const payload={
+    _subject:'NEET PG '+title+' – doubts',
+    _template:'table',_captcha:'false',
+    submission_type:'doubt_auto_sync',
+    quiz:title,match_title:title,
+    submitted_at:new Date().toISOString(),
+    sync_id:syncId,
+    doubt_id:String(d.id),
+    question_id:String(d.qid||''),
+    subject,topic,stem,
+    doubt:text,
+    doubts:readable,
+    summary:readable
+  };
+  const matchId=(context&&context.matchId)||(m&&m.syncId)||'';
+  if(matchId)payload.match_sync_id=matchId;
+  return payload;
+}
+function doubtContext(d){
+  const m=doubtContextMatch(d);
+  return {title:doubtMatchTitle(m)||'AIR 5000 Arena – My Doubts',matchId:m?(m.syncId||''):''};
+}
+function dropUnsentDoubtVersions(id,keepFp){
+  const q=autoSyncQueue();
+  const drop=q.filter(x=>x&&x.payload&&x.payload.submission_type==='doubt_auto_sync'&&
+    String(x.payload.doubt_id)===String(id)&&x.syncId!==keepFp&&
+    !(x.attempts>0)&&autoSyncActive!==x.syncId&&!autoSyncManual.has(x.syncId));
+  if(!drop.length)return;
+  const ids=new Set(drop.map(x=>x.syncId));
+  autoSyncWrite(AUTO_SYNC_QUEUE,q.filter(x=>!x||!ids.has(x.syncId)));
+  autoSyncWrite(DOUBT_SYNC_KEY,autoSyncRead(DOUBT_SYNC_KEY).filter(x=>!ids.has(x)));
+}
+function commitDoubtAutoSync(id){
+  id=String(id);
+  doubtClearTimer(id);
+  try{
+    if(!arenaBooted)return;
+    doubtRefreshLocal();
+    const pending=doubtPending().find(x=>String(x.id)===id);
+    if(!pending)return;
+    const d=DOUBTS.find(x=>String(x.id)===id);
+    if(!d||!String(d.doubt||'').trim()){
+      doubtRemovePending([id]);
+      return;
+    }
+    if(pending.deferred){
+      const matches=doubtKnownMatches();
+      const active=matches.find(m=>!m.done&&Array.isArray(m.ids)&&m.ids.some(x=>String(x)===String(d.qid)));
+      if(active)return;
+    }
+    if(doubtIsSynced(d)){
+      dropUnsentDoubtVersions(d.id,doubtSyncId(d));
+      doubtRemovePending([id]);
+      refreshAutoSyncUI();
+      return;
+    }
+    const payload=buildCompactPayload('doubts',d,pending);
+    const syncId=payload.sync_id;
+    dropUnsentDoubtVersions(d.id,syncId);
+    const q=autoSyncQueue();
+    if(!q.some(x=>x&&x.syncId===syncId)){
+      q.push({syncId,payload,attempts:0,nextAttemptAt:0,queuedAt:Date.now()});
+      autoSyncWrite(AUTO_SYNC_QUEUE,q);
+    }
+    markDoubtsSynced([d]);
+    refreshAutoSyncUI();
+    if(navigator.onLine)flushSyncQueue();
+  }catch(e){
+    // Keep the persisted pending doubt for recovery; never interrupt typing or live answers.
+  }
+}
+function armDoubtAutoSync(id,delay=DOUBT_SYNC_DELAY){
+  id=String(id);
+  doubtClearTimer(id);
+  DOUBT_AUTO_TIMERS.set(id,setTimeout(()=>commitDoubtAutoSync(id),delay));
+}
+function scheduleDoubtAutoSync(doubtRecord,options={}){
+  try{
+    if(!arenaBooted||!doubtRecord)return;
+    const d=typeof doubtRecord==='string'?DOUBTS.find(x=>x.id===doubtRecord):doubtRecord;
+    if(!d||!d.id||d.preloaded||d.feedId)return;
+    const id=String(d.id);
+    if(!String(d.doubt||'').trim()){doubtRemovePending([id]);return}
+    initDoubtSyncTracking();
+    if(doubtIsSynced(d)){
+      if(options.user)dropUnsentDoubtVersions(id,doubtSyncId(d));
+      doubtRemovePending([id]);
+      return;
+    }
+    const p=doubtPending();
+    const existing=p.find(x=>String(x.id)===id);
+    let active=null;
+    if(!options.force){
+      active=doubtDeferredMatch(d);
+      // Preserve a deferred mid-set doubt while its original set is still unfinished.
+      if(!active&&existing&&existing.deferred&&!options.user){
+        active=doubtKnownMatches().find(m=>!m.done&&Array.isArray(m.ids)&&m.ids.some(x=>String(x)===String(d.qid)))||null;
+      }
+    }
+    if(!options.user&&existing){
+      if(!existing.deferred&&!DOUBT_AUTO_TIMERS.has(id))armDoubtAutoSync(id);
+      return;
+    }
+    const ctx=doubtContext(d);
+    if(active){ctx.title=doubtMatchTitle(active);ctx.matchId=ensureSyncId(active)||''}
+    const entry={id,qid:String(d.qid||''),deferred:!!active,page:KEY,title:ctx.title,matchId:ctx.matchId,updatedAt:Date.now()};
+    doubtWritePending(p.filter(x=>String(x.id)!==id).concat([entry]));
+    if(active){doubtClearTimer(id);return}
+    armDoubtAutoSync(id);
+  }catch(e){
+    // Background sync must not affect the editor or Gemini.
+  }
+}
+function trackQuestionDoubtInput(qid,value){
+  try{
+    if(!String(value==null?'':value).trim()){
+      const ids=new Set(['doubt-'+qid]);
+      doubtPending().forEach(p=>{if(String(p.qid)===String(qid))ids.add(String(p.id))});
+      doubtRemovePending(ids);
+      ids.forEach(id=>dropUnsentDoubtVersions(id,null));
+      refreshAutoSyncUI();
+      return;
+    }
+    const d=doubtForQuestion(qid);
+    if(d)scheduleDoubtAutoSync(d,{user:true});
+  }catch(e){}
+}
+function matchDoubtSnapshot(m,payload){
+  const included=[],missing=[];
+  if(!m||!Array.isArray(m.ids)||!payload)return {included,missing};
+  const entries=window.__arenaSend&&window.__arenaSend.doubtEntries?window.__arenaSend.doubtEntries(m):[];
+  const sentText=String(payload.doubts||'');
+  let full='DOUBTS ('+entries.length+'):';
+  entries.forEach(en=>{
+    full+=(full==='DOUBTS ('+entries.length+'):'?'':String.fromCharCode(10))+en.text;
+    const d=doubtForQuestion(en.id)||{id:'doubt-'+en.id,qid:String(en.id),doubt:en.value};
+    const rec=Object.assign({},d,{doubt:en.value});
+    if(full.length<=sentText.length&&sentText.slice(0,full.length)===full)included.push(rec);
+    else missing.push(rec);
+  });
+  return {included,missing};
+}
+function recordCompletedDoubtSync(m,payload){
+  try{
+    initDoubtSyncTracking();
+    doubtRefreshLocal();
+    const snap=matchDoubtSnapshot(m,payload);
+    markDoubtsSynced(snap.included);
+    snap.missing.forEach(d=>{
+      if(!doubtForQuestion(d.qid))upsertDoubt(d.qid,d.doubt);
+      const stored=doubtForQuestion(d.qid);
+      if(stored)scheduleDoubtAutoSync(stored,{user:true,force:true});
+    });
+    return snap.included.map(doubtSyncId);
+  }catch(e){return []}
+}
+function initDoubtSyncTracking(){
+  try{
+    if(localStorage.getItem(DOUBT_SYNC_KEY)!==null||Object.prototype.hasOwnProperty.call(autoSyncMemory,DOUBT_SYNC_KEY))return;
+  }catch(e){
+    if(Object.prototype.hasOwnProperty.call(autoSyncMemory,DOUBT_SYNC_KEY))return;
+  }
+  // Upgrade baseline: avoid resending historical doubts that were already delivered
+  // before individual doubt tracking existed.
+  const baseline=[];
+  const recover=[];
+  const queued=autoSyncQueue();
+  const records=DOUBTS.filter(d=>d&&!d.feedId&&String(d.doubt||'').trim());
+  records.forEach(d=>{
+    let unsynced=false;
+    const m=S&&S.current;
+    if(m&&m.done&&Array.isArray(m.ids)&&m.ids.some(id=>String(id)===String(d.qid))){
+      const item=queued.find(x=>x&&x.syncId===m.syncId);
+      if(item&&item.payload){
+        const text=String(d.doubt||'').trim();
+        if(!String(item.payload.doubts||'').includes('My doubt: '+text))unsynced=true;
+      }
+    }
+    if(unsynced)recover.push(d);
+    else baseline.push(d);
+  });
+  baseline.sort((a,b)=>(Date.parse(a.updatedAt)||0)-(Date.parse(b.updatedAt)||0));
+  autoSyncWrite(DOUBT_SYNC_KEY,baseline.slice(-200).map(doubtSyncId));
+  recover.forEach(d=>{
+    const p=doubtPending();
+    const ctx=doubtContext(d);
+    doubtWritePending(p.filter(x=>x.id!==d.id).concat([Object.assign({id:String(d.id),qid:String(d.qid||''),deferred:false,page:KEY,updatedAt:Date.now()},ctx)]));
+  });
+}
+function reconcileDoubtAutoSync(){
+  try{
+    if(!arenaBooted)return;
+    initDoubtSyncTracking();
+    const p=doubtPending();
+    if(!p.length)return;
+    doubtRefreshLocal();
+    p.forEach(entry=>{
+      const id=String(entry.id);
+      if(entry.page&&entry.page!==KEY)return;
+      const d=DOUBTS.find(x=>String(x.id)===id);
+      if(!d||!String(d.doubt||'').trim()){doubtRemovePending([id]);return}
+      if(doubtIsSynced(d)){doubtRemovePending([id]);return}
+      if(entry.deferred){
+        const active=doubtKnownMatches().some(m=>!m.done&&Array.isArray(m.ids)&&m.ids.some(x=>String(x)===String(d.qid)));
+        if(active)return;
+        // The set was abandoned or left unfinished; deliver the doubt on its own.
+        doubtWritePending(doubtPending().map(x=>String(x.id)===id?Object.assign({},x,{deferred:false}):x));
+      }
+      if(!DOUBT_AUTO_TIMERS.has(id))armDoubtAutoSync(id);
+    });
+  }catch(e){}
+}
+function persistPendingDoubtSync(){
+  try{
+    if(!arenaBooted)return;
+    doubtPending().forEach(p=>{
+      if(!p.deferred&&(!p.page||p.page===KEY))commitDoubtAutoSync(p.id);
+    });
+  }catch(e){}
+}
+window.addEventListener('pagehide',persistPendingDoubtSync);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden')persistPendingDoubtSync();
+  else if(arenaBooted)reconcileDoubtAutoSync();
+});
+window.addEventListener('online',()=>{if(arenaBooted)reconcileDoubtAutoSync()});
+setInterval(()=>{if(arenaBooted)reconcileDoubtAutoSync()},5000);
+// ---------- end automatic individual doubt sync ----------
+
 // ---------- end automatic background sync ----------
 
 // ---------- bottom bar + send / copy / download ----------
@@ -5372,7 +5846,17 @@ function buildDoubts(){
   });
   return{n,text:n?('DOUBTS ('+n+'):'+out.join('\n')):'DOUBTS: none typed'};
 }
-function bundleText(mode){
+function doubtEntries(m){
+    const out=[];
+    if(!m||!Array.isArray(m.ids))return out;
+    m.ids.forEach((id,k)=>{const dv=noteOf(id);if(!dv)return;const q=QM[id],a=m.ans[k];
+      out.push({id:String(id),value:dv,text:['','— Doubt on Q'+(k+1)+' ['+q.s+(q.t?' / '+q.t:'')+']',
+        '  Chose: '+optLine(q,a?a.c:null)+' | Correct: '+optLine(q,q.a),
+        '  My doubt: '+dv].join(String.fromCharCode(10))});
+    });
+    return out;
+  }
+  function bundleText(mode){
   const R=buildResults(),D=buildDoubts();
   const head=[mode==='doubts'?'NEET PG quiz doubts to answer':'NEET PG quiz results to analyse','','Quiz: '+quizName()];
   if(mode==='doubts')return head.concat(['Answered: '+((R.r||0)+(R.w||0))+'/'+curMatch().ids.length,'',D.text]).join('\n');
@@ -5421,6 +5905,7 @@ function sendBundle(mode){
   save();
   if(!window.fetch){fallbackAutoCopy(text,'Offline browser');return}
   const manualId=payload.sync_id;
+  const manualDoubts=matchDoubtSnapshot(curMatch(),payload).included;
   autoSyncManual.add(manualId);
   sending=true;setBusy(true);setStatus('Sending compact results…','wait');
   const ac=typeof AbortController!=='undefined'?new AbortController():null;let finished=false;
@@ -5433,6 +5918,14 @@ function sendBundle(mode){
       const good=res.j&&(res.j.success===true||String(res.j.success).toLowerCase()==='true');
       autoSyncManual.delete(manualId);
       if(res.ok&&good){
+        try{
+          initDoubtSyncTracking();
+          const fps=new Set(manualDoubts.map(doubtSyncId));
+          const queued=autoSyncQueue();
+          const remaining=queued.filter(x=>!x||!(fps.has(x.syncId)&&x.payload&&x.payload.submission_type==='doubt_auto_sync'&&!(x.attempts>0)&&autoSyncActive!==x.syncId));
+          if(remaining.length!==queued.length)autoSyncWrite(AUTO_SYNC_QUEUE,remaining);
+          markDoubtsSynced(manualDoubts);
+        }catch(e){}
         if(mode!=='doubts'){
           const sentMatch=findSyncMatch(manualId);
           if(sentMatch&&sentMatch.done){autoSyncMarkSent(manualId);sentMatch._autoSynced=true;save()}
@@ -5476,7 +5969,7 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
-window.__arenaSend={bundleText,buildDoubts,buildResults,updateBar,quizName};
+window.__arenaSend={bundleText,buildDoubts,buildResults,updateBar,quizName,doubtEntries};
 })();
 
 // ---------- bootstrap (sync for extra sets, async bank.json for main Arena Lobby) ----------
@@ -5507,6 +6000,7 @@ async function boot(){
   DOUBTS=normalizeDoubts(ArenaStorage.lsRead(DOUBTS_KEY,[]));
   seedSeen();initMastery();prepEnsureLedger();coachDaily();
   migrateNotesToDoubts();
+  try{initDoubtSyncTracking()}catch(e){}
   loadDoubtFeed();
   if(S.current&&S.current.done&&(!Array.isArray(S.current.ids)||!S.current.ids.every(id=>!!QM[id])||!S.current.result)){
     S.current=null;S.tab='lobby';
@@ -5518,11 +6012,12 @@ async function boot(){
   render();
   if(restored)toast('♻️ Progress auto-restored from IndexedDB backup');
   applyUrlParams();
+  reconcileDoubtAutoSync();
   if(navigator.onLine)flushSyncQueue(true);
   refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261227syncfix').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261227doubtsync').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
