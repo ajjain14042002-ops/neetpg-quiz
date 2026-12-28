@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>NEET PG Daily 5 – 28 Dec 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2233;--muted:#667085;--border:#e3e7ef;--accent:#4f46e5;--accent2:#eef0ff;
+--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--chip:#f0f2f7;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--live-h:calc(44px + var(--sab));--hd-h:calc(88px + var(--sat));--qnav-h:62px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171d2b;--text:#e7eaf2;--muted:#98a2b3;--border:#2a3245;--accent:#818cf8;--accent2:#232a45;
+--ok:#22c55e;--okbg:#10291b;--bad:#f87171;--badbg:#341618;--chip:#202838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;scroll-padding-top:var(--hd-h);scroll-padding-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+html,body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+body{margin:0}
+form{max-width:720px;margin:0 auto;padding:0 max(14px,var(--sal)) calc(var(--live-h) + var(--qnav-h) + 12px) max(14px,var(--sar))}
+/* Visually hide radios/toggles WITHOUT position:fixed at the top of the screen.
+   Fixed 1px radios at top:0 made iOS Safari focus-scroll, leaving the header
+   visible but untappable, and Prev/Next jumped out of the visual viewport. */
+input.pg,input.ans,input.tg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + var(--sat)) 0 8px;border-bottom:1px solid var(--border)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-weight:700;font-size:15px}
+.score{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-align:center;user-select:none;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:13px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.dis{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.hy{background:var(--chip);color:var(--muted);font-weight:600}
+.qno{font-size:13px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;font-weight:600;margin:12px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:relative}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:13px 12px;font-size:16px;cursor:pointer;min-height:56px;touch-action:manipulation}
+.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt .t{flex:1;padding-top:3px}
+.opt .m{font-weight:800;padding-top:3px}
+.opt:active{transform:scale(.99)}
+/* answer feedback (works with scripts OFF) */
+input.c:checked+.opt,.opts:has(input.ans:checked) input.c+.opt{border-color:var(--ok);background:var(--okbg)}
+input.c:checked+.opt .l,.opts:has(input.ans:checked) input.c+.opt .l{background:var(--ok);border-color:var(--ok);color:#fff}
+input.c:checked+.opt .m::after,.opts:has(input.ans:checked) input.c+.opt .m::after{content:"✓"}
+input.w:checked+.opt{border-color:var(--bad);background:var(--badbg)}
+input.w:checked+.opt .l{background:var(--bad);border-color:var(--bad);color:#fff}
+input.w:checked+.opt .m::after{content:"✗"}
+.opts:has(input.ans:checked) .opt{pointer-events:none;cursor:default}
+input.ans:checked~.opt{pointer-events:none}
+.res{display:none;scroll-margin-top:calc(var(--hd-h) + 8px);scroll-margin-bottom:calc(var(--live-h) + var(--qnav-h) + 8px)}
+input.ans:checked~.res{display:block}
+.verdict{margin-top:14px;font-weight:800;font-size:16px;display:none}
+.okv{color:var(--ok)}.badv{color:var(--bad)}
+input.c:checked~.res .okv,input.w:checked~.res .badv{display:block}
+.expl{margin-top:8px;border-top:1px dashed var(--border);padding-top:10px}
+.expl h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.expl p{margin:0 0 10px}
+.one{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}
+/* Sticky Prev/Next stay above the fixed score bar and never slide under it
+   when an explanation expands or iOS resizes the visual viewport. */
+.qnav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:var(--live-h);z-index:4;background:var(--bg);padding:8px 0;border-top:1px solid var(--border)}
+.qnav>*{flex:1}
+.doubt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.doubt-title{font-weight:700;font-size:14px;margin:0 0 8px}
+.doubt-ta{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;min-height:84px;resize:vertical;margin:0 0 8px}
+.doubt-ta:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.doubt .doubt-copy{width:100%}
+.doubt-fb{display:none;font-weight:700;font-size:13px;margin-top:8px}
+.doubt-fb.ok{color:var(--ok);display:block}
+.doubt-fb.err{color:var(--bad);display:block}
+/* paging: keep inactive pages in the DOM for CSS counters, but do NOT park
+   them far off-screen (iOS Safari expands the scrollable overflow). */
+main{position:relative}
+main>section{position:absolute;visibility:hidden;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);left:0;top:0;margin:0;pointer-events:none}
+/* palette */
+.palwrap{display:none}
+#tp:checked~.ph .palwrap{display:block}
+#tp:checked~.ph .palbtn-open{display:none}
+#tp:not(:checked)~.ph .palbtn-close{display:none}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.pal label{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;min-height:38px;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--border)}
+/* live score via CSS counters (no JS needed) — fixed at the bottom, above the home indicator */
+.live{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 14px calc(8px + var(--sab));font-size:14px;text-align:center;z-index:5}
+.live b.r::after{content:counter(r)}
+.live b.w::after{content:counter(w)}
+.sum-r::after{content:counter(r)}.sum-w::after{content:counter(w)}
+.big{font-size:36px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* review-wrong mode: show every wrongly answered question as a list */
+.rvbar{display:none;position:sticky;top:0;z-index:6;background:var(--card);padding:12px 16px;margin-top:10px;padding-top:calc(12px + var(--sat))}
+#rv:checked~.rvbar{display:block}
+#rv:checked~main>section{position:absolute!important;visibility:hidden!important;height:0!important;width:0!important;overflow:hidden!important;left:0!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#rv:checked~main>section.q:has(input.w:checked){position:static!important;visibility:visible!important;height:auto!important;width:auto!important;overflow:visible!important;left:auto!important;clip:auto!important;clip-path:none!important;pointer-events:auto!important}
+#rv:checked~main .qnav{display:none}
+#rv:checked~.ph{display:none}
+/* in-page reset confirm */
+.rcbox{display:none}
+#rc:checked~main .rcbox{display:block}
+#rc:checked~main .rcopen{display:none}
+.qimg{margin:10px 0 2px}.qimg img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--border);background:#000}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.send{margin-top:14px}.send .btn{width:100%}
+.sent-ok{display:none;color:var(--ok);font-weight:700;margin-top:8px}
+.sent-err{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.copy-res-wrap{margin-top:10px}
+.copy-res-wrap.is-fallback #copyResBtn{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+
+/* ===== UI fix 2026-12-20: readable auto-growing doubt box + bottom send bar ===== */
+:root{--dta-bg:#ffffff;--dta-fg:#111827;--dta-bd:#6366f1;--dta-ph:#6b7280}
+@media (prefers-color-scheme:dark){:root{--dta-bg:#0b1020;--dta-fg:#f8fafc;--dta-bd:#818cf8;--dta-ph:#9ca3af}}
+.doubt-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.doubt-saved{font-size:12px;font-weight:700;color:var(--ok);opacity:0;transition:opacity .2s}
+.doubt-saved.on{opacity:1}
+textarea.doubt-ta{background:var(--dta-bg)!important;color:var(--dta-fg)!important;-webkit-text-fill-color:var(--dta-fg)!important;caret-color:var(--dta-bd);border:2px solid var(--dta-bd);font-size:17px!important;line-height:1.45;min-height:110px;padding:12px;resize:none;overflow-y:auto;opacity:1;-webkit-appearance:none;appearance:none;color-scheme:light dark}
+textarea.doubt-ta::placeholder{color:var(--dta-ph);-webkit-text-fill-color:var(--dta-ph);opacity:1}
+textarea.doubt-ta:focus{outline:3px solid var(--accent2);border-color:var(--accent)}
+.doubt .doubt-copy{display:none!important}
+.live.gbar{padding:6px 10px calc(6px + var(--sab));text-align:left;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.gbar .gbar-in{max-width:720px;margin:0 auto}
+.gbar-counts{font-size:12.5px;color:var(--muted);font-weight:600;text-align:center;margin-bottom:5px}
+.gbar-counts b{color:var(--text)}
+.gbar-btns{display:flex;gap:6px}
+.gbar .btn{flex:1 1 0;min-height:42px;padding:8px 6px;font-size:13.5px;border-radius:10px;white-space:normal}
+.gbar .btn.primary{flex:1.5 1 0}
+.gbar .btn[disabled]{opacity:.6}
+.gstat{font-size:12.5px;font-weight:600;margin-top:5px;text-align:center;color:var(--muted)}
+.gstat.ok{color:var(--ok)}.gstat.bad{color:var(--bad)}.gstat.wait{color:var(--text)}
+.gcopybox{margin-top:6px}
+.gcopybox textarea{display:block;width:100%;height:120px;font-size:16px;background:var(--dta-bg);color:var(--dta-fg);-webkit-text-fill-color:var(--dta-fg);border:1.5px solid var(--border);border-radius:8px;padding:8px}
+.live.gbar .btn.small{min-height:36px}
+form{counter-reset:r 0 w 0 s0r 0 s0w 0 s1r 0 s1w 0 s2r 0 s2w 0 s3r 0 s3w 0}
+.s0.c:checked{counter-increment:r s0r}
+.s0.w:checked{counter-increment:w s0w}
+.s1.c:checked{counter-increment:r s1r}
+.s1.w:checked{counter-increment:w s1w}
+.s2.c:checked{counter-increment:r s2r}
+.s2.w:checked{counter-increment:w s2w}
+.s3.c:checked{counter-increment:r s3r}
+.s3.w:checked{counter-increment:w s3w}
+#p1:checked~main #q1,#p2:checked~main #q2,#p3:checked~main #q3,#p4:checked~main #q4,#p5:checked~main #q5,#p6:checked~main #q6{position:static;visibility:visible;height:auto;overflow:visible;width:auto;left:auto;clip:auto;clip-path:none;pointer-events:auto}
+form:has(input[name="D1228-01"].c:checked) .pal label[for="p1"],form:has(input[name="D1228-02"].c:checked) .pal label[for="p2"],form:has(input[name="D1228-03"].c:checked) .pal label[for="p3"],form:has(input[name="D1228-04"].c:checked) .pal label[for="p4"],form:has(input[name="D1228-05"].c:checked) .pal label[for="p5"]{background:var(--ok);border-color:var(--ok);color:#fff}
+form:has(input[name="D1228-01"].w:checked) .pal label[for="p1"],form:has(input[name="D1228-02"].w:checked) .pal label[for="p2"],form:has(input[name="D1228-03"].w:checked) .pal label[for="p3"],form:has(input[name="D1228-04"].w:checked) .pal label[for="p4"],form:has(input[name="D1228-05"].w:checked) .pal label[for="p5"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#p1:checked~.ph .pal label[for="p1"],#p2:checked~.ph .pal label[for="p2"],#p3:checked~.ph .pal label[for="p3"],#p4:checked~.ph .pal label[for="p4"],#p5:checked~.ph .pal label[for="p5"]{outline:3px solid var(--accent);outline-offset:1px}
+.c-s0r::after{content:counter(s0r)}.c-s0w::after{content:counter(s0w)}
+.c-s1r::after{content:counter(s1r)}.c-s1w::after{content:counter(s1w)}
+.c-s2r::after{content:counter(s2r)}.c-s2w::after{content:counter(s2w)}
+.c-s3r::after{content:counter(s3r)}.c-s3w::after{content:counter(s3w)}
+.stem{white-space:pre-line}.expl ul{margin:6px 0 12px;padding-left:22px}.expl li{margin:0 0 8px}</style>
+</head>
+<body>
+<form id="quiz" autocomplete="off" action="https://formsubmit.co/ad00935d28258f1287be438f3a666fd7" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="NEET PG Daily – 2026-12-28 – results">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://ajjain14042002-ops.github.io/neetpg-quiz/daily/2026-12-28.html?sent=1">
+<input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
+<input type="hidden" name="quiz" value="Daily 5 – 2026-12-28">
+<input type="hidden" name="submitted_at" id="f_ts" value="(no-JS submit – see email timestamp)">
+<input type="hidden" name="score" id="f_score" value="see answers below">
+<input type="hidden" name="not_attempted" id="f_na" value="">
+<input type="hidden" name="wrong_concepts" id="f_wc" value="">
+<input type="hidden" name="doubts" id="f_doubts" value="">
+<input type="hidden" name="submission_type" id="f_type" value="results_and_doubts">
+<input type="hidden" name="results_text" id="f_rtext" value="">
+<input type="hidden" name="doubts_text" id="f_dtext" value="">
+<iframe name="fs_hidden_iframe" id="fsHiddenIframe" title="send target" style="display:none" aria-hidden="true"></iframe>
+<input type="radio" name="pg" class="pg" id="p1" value="last viewed page 1" checked><input type="radio" name="pg" class="pg" id="p2" value="last viewed page 2"><input type="radio" name="pg" class="pg" id="p3" value="last viewed page 3"><input type="radio" name="pg" class="pg" id="p4" value="last viewed page 4"><input type="radio" name="pg" class="pg" id="p5" value="last viewed page 5"><input type="radio" name="pg" class="pg" id="p6" value="last viewed page 6">
+<input type="checkbox" class="tg" id="tp"><input type="checkbox" class="tg" id="rv"><input type="checkbox" class="tg" id="rc">
+<div class="hd ph">
+ <div class="top"><div class="title"><a href="./" style="color:inherit;text-decoration:none">‹ Menu</a> · NEET PG Daily 5 – 28 Dec 2026</div><div class="score">Not timed · 5 questions</div></div>
+ <div class="row">
+  <label class="btn small palbtn-open" for="tp">▦ Question palette</label>
+  <label class="btn small palbtn-close" for="tp">✕ Close palette</label>
+  <label class="btn small" for="p6">📊 Summary</label>
+ </div>
+ <div class="palwrap card">
+  <b>Jump to question</b>
+  <div class="pal"><label for="p1">1</label><label for="p2">2</label><label for="p3">3</label><label for="p4">4</label><label for="p5">5</label></div>
+  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Wrong</span><span><i></i>Not attempted</span></div>
+ </div>
+</div>
+<div class="rvbar card"><b>Reviewing your wrong answers</b> (scroll down)<div class="row"><label class="btn primary" for="rv">✕ Exit review</label></div></div>
+<main>
+<section class="q card" id="q1" data-s="Microbiology">
+<div class="meta"><span class="qno">Question 1 of 5</span><span><span class="tag">Microbiology</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 26-year-old woman at 26 weeks of gestation presents with four days of fever, rigors and sweating. The episodes occur on alternate days. She has lived in Delhi throughout this pregnancy. Seven months ago, she spent several weeks in a forested area of Odisha, where she had a similar illness that settled after treatment with chloroquine alone. She is alert, and her blood pressure is 112/72 mmHg. Her thin peripheral blood smear is shown below; review of the remaining smear shows no other parasite species. Which of the following statements about this patient is NOT correct?</div><div class="qimg"><a href="../img/2026-12-28/blood_smear_1228.jpg" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-28/blood_smear_1228.jpg" alt="Image for question 1" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans w s2" name="D1228-01" id="a1_0" value="D1228-01 | Microbiology | Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem) | chose A: Chloroquine is appropriate now for the uncomplicated blood-stage infection, although it will not eradicate dormant liver parasites | correct D: Primaquine should be added now, during this pregnancy, to eradicate dormant liver parasites and achieve radical cure | WRONG" data-tag="D1228-01 Microbiology: Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem)"><label class="opt" for="a1_0"><span class="l">A</span><span class="t">Chloroquine is appropriate now for the uncomplicated blood-stage infection, although it will not eradicate dormant liver parasites</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1228-01" id="a1_1" value="D1228-01 | Microbiology | Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem) | chose B: The current episode can arise from dormant parasites that persisted in hepatocytes after the earlier infection | correct D: Primaquine should be added now, during this pregnancy, to eradicate dormant liver parasites and achieve radical cure | WRONG" data-tag="D1228-01 Microbiology: Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem)"><label class="opt" for="a1_1"><span class="l">B</span><span class="t">The current episode can arise from dormant parasites that persisted in hepatocytes after the earlier infection</span><span class="m"></span></label>
+<input type="radio" class="ans w s2" name="D1228-01" id="a1_2" value="D1228-01 | Microbiology | Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem) | chose C: If the earlier infection had been solely due to Plasmodium falciparum, a recurrence would not be caused by dormant hepatic hypnozoites | correct D: Primaquine should be added now, during this pregnancy, to eradicate dormant liver parasites and achieve radical cure | WRONG" data-tag="D1228-01 Microbiology: Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem)"><label class="opt" for="a1_2"><span class="l">C</span><span class="t">If the earlier infection had been solely due to Plasmodium falciparum, a recurrence would not be caused by dormant hepatic hypnozoites</span><span class="m"></span></label>
+<input type="radio" class="ans c s2" name="D1228-01" id="a1_3" value="D1228-01 | Microbiology | Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem) | chose D: Primaquine should be added now, during this pregnancy, to eradicate dormant liver parasites and achieve radical cure | correct D: Primaquine should be added now, during this pregnancy, to eradicate dormant liver parasites and achieve radical cure | RIGHT" data-tag="D1228-01 Microbiology: Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem)"><label class="opt" for="a1_3"><span class="l">D</span><span class="t">Primaquine should be added now, during this pregnancy, to eradicate dormant liver parasites and achieve radical cure</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: D. Primaquine should be added now, during this pregnancy, to eradicate dormant liver parasites and achieve radical cure</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>The smear shows irregular, amoeboid trophozoites and a ring form within red cells that are larger than the surrounding uninfected red cells. The infected cells contain fine stippling, consistent with Schüffner dots. These features indicate <b>Plasmodium vivax</b>. <i>P. ovale</i> can produce a similar picture and also forms hypnozoites, but its infected red cells are often oval with fimbriated edges; the same treatment precautions apply to both.</p>
+<p><b>Why the primaquine statement is NOT correct:</b> Primaquine eradicates dormant hepatic hypnozoites, but it is contraindicated throughout pregnancy. It crosses the placenta and can cause haemolysis in a G6PD-deficient fetus, whose G6PD status is unknown. Tafenoquine is likewise contraindicated in pregnancy. The current episode should be treated with a blood schizonticide, and radical cure should be deferred until after delivery, taking breastfeeding and the infant's G6PD status into account.</p>
+<p><b>Why the other statements are correct:</b></p>
+<ul>
+<li><b>Dormant hepatic parasites:</b> <i>P. vivax</i> forms hypnozoites in the liver. Their reactivation explains relapse months after the patient left an endemic area, without a new mosquito bite.</li>
+<li><b>Chloroquine now:</b> Chloroquine is appropriate for uncomplicated chloroquine-sensitive <i>P. vivax</i> malaria in pregnancy. It clears asexual blood-stage parasites but has no activity against hypnozoites.</li>
+<li><b>Plasmodium falciparum:</b> <i>P. falciparum</i> does not form hypnozoites. Recurrence after a falciparum infection is due to recrudescence of surviving blood-stage parasites or to a new infection.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) <i>P. vivax</i> preferentially invades reticulocytes using Duffy antigens; infected red cells are enlarged and may show Schüffner dots, and all erythrocytic stages can appear in peripheral blood. (2) <i>P. falciparum</i> invades red cells of all ages, which remain normal in size; peripheral smears usually show delicate rings, often multiple or at the cell margin, and crescent-shaped gametocytes. Mature forms are sequestered in deep capillaries. (3) <i>P. malariae</i> also lacks hypnozoites and can persist in the blood for many years. (4) Primaquine can cause haemolysis in G6PD deficiency, so G6PD status should be checked before radical cure.</p>
+<p>Image: File:Immature and mature trophozoites of the Plasmodium vivax parasite PHIL 2720 lores.jpg – CDC/Dr. Mae Melvin, Wikimedia Commons, public domain.</p></div><div class="one"><b>One-liner to remember: Vivax relapse comes from liver hypnozoites; treat the blood stage in pregnancy with chloroquine and defer primaquine until after delivery.</b></div><div class="credit">Concept: Relapsing vivax malaria in pregnancy – hypnozoites and primaquine contraindication (NOT stem)</div><div class="credit">Image: Peripheral blood smear – Wikimedia Commons (File:Immature and mature trophozoites of the Plasmodium vivax parasite PHIL 2720 lores.jpg), CDC/Dr. Mae Melvin, public domain (<a href="https://commons.wikimedia.org/wiki/File:Immature_and_mature_trophozoites_of_the_Plasmodium_vivax_parasite_PHIL_2720_lores.jpg" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q1" aria-label="Doubt about question 1"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><span class="btn dis">‹ Prev</span><label class="btn primary" for="p2">Next ›</label></div>
+</section>
+<section class="q card" id="q2" data-s="Community Medicine (PSM)">
+<div class="meta"><span class="qno">Question 2 of 5</span><span><span class="tag">Community Medicine (PSM)</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A hospital laboratory measures a serum biomarker in 20,000 adults. The values are normally distributed, with a mean of 100 mg/L and a standard deviation (SD) of 10 mg/L. Every adult with a value below 90 mg/L or above 120 mg/L is referred to a specialist clinic. At that clinic, adults whose values are below 70 mg/L or above 130 mg/L are transferred to a separate emergency pathway; the remaining referred adults enter routine follow-up. The graph shows the four referred groups. Use ±1 SD = 68.3%, ±2 SD = 95.4% and ±3 SD = 99.7%; the area of each single tail beyond 1, 2 and 3 SD is 15.9%, 2.3% and 0.15%, respectively. Approximately how many adults enter routine follow-up?</div><div class="qimg"><a href="../img/2026-12-28/normal_1228.png" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-28/normal_1228.png" alt="Image for question 2" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans c s0" name="D1228-02" id="a2_0" value="D1228-02 | Community Medicine (PSM) | Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD | chose A: 3,580 | correct A: 3,580 | RIGHT" data-tag="D1228-02 Community Medicine (PSM): Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD"><label class="opt" for="a2_0"><span class="l">A</span><span class="t">3,580</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1228-02" id="a2_1" value="D1228-02 | Community Medicine (PSM) | Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD | chose B: 6,300 | correct A: 3,580 | WRONG" data-tag="D1228-02 Community Medicine (PSM): Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD"><label class="opt" for="a2_1"><span class="l">B</span><span class="t">6,300</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1228-02" id="a2_2" value="D1228-02 | Community Medicine (PSM) | Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD | chose C: 3,640 | correct A: 3,580 | WRONG" data-tag="D1228-02 Community Medicine (PSM): Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD"><label class="opt" for="a2_2"><span class="l">C</span><span class="t">3,640</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1228-02" id="a2_3" value="D1228-02 | Community Medicine (PSM) | Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD | chose D: 3,700 | correct A: 3,580 | WRONG" data-tag="D1228-02 Community Medicine (PSM): Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD"><label class="opt" for="a2_3"><span class="l">D</span><span class="t">3,700</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. 3,580</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>Convert each cut-off into a z-score using z = (value − mean) ÷ SD. Thus 70, 90, 120 and 130 mg/L correspond to −3, −1, +2 and +3 SD. The adults entering routine follow-up are those in regions P and Q; regions R and S go to the emergency pathway.</p>
+<p><b>Why 3,580 is correct:</b></p>
+<ul>
+<li>Lower referred tail, below −1 SD (P + R) = 15.9%. Removing the extreme lower tail R leaves P = 15.9% − 0.15% = 15.75%.</li>
+<li>Upper referred tail, above +2 SD (Q + S) = 2.3%. Removing the extreme upper tail S leaves Q = 2.3% − 0.15% = 2.15%.</li>
+<li>Routine follow-up = 15.75% + 2.15% = 17.90%. Of 20,000 adults, 0.179 × 20,000 = <b>3,580</b>.</li>
+</ul>
+<p>The same result follows by counting all referrals first: 15.9% + 2.3% = 18.2%, or 3,640 adults. Each extreme tail contains 0.15% × 20,000 = 30 adults, so 3,640 − 60 = 3,580.</p>
+<p><b>Why the other options are wrong:</b></p>
+<ul>
+<li><b>3,640:</b> This is the total number initially referred, 18.2% of 20,000. It still includes the 60 adults in the two extreme tails who were transferred to the emergency pathway.</li>
+<li><b>3,700:</b> This adds the 60 adults in the extreme tails to the initial referrals instead of subtracting them. Those adults were already counted within the initial referred tails, and they leave routine follow-up.</li>
+<li><b>6,300:</b> This results from treating the upper referral cut-off as +1 SD (110 mg/L) rather than +2 SD (120 mg/L): 15.9% + 15.9% − 0.30% = 31.5%, and 31.5% of 20,000 = 6,300. The two referral thresholds are asymmetric, so the two tails are different.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) A single tail is half of the total area outside a symmetric central interval: (100 − 68.3) ÷ 2 ≈ 15.9%, (100 − 95.4) ÷ 2 = 2.3%, and (100 − 99.7) ÷ 2 = 0.15%. (2) The area between two points on the same side of the mean is the difference between the corresponding tail areas. (3) Always check whether the question asks for everyone referred, only those retained, or the unreferred majority. (4) If the tails are given as rounded values, use those same values throughout to avoid small rounding discrepancies.</p>
+<p>Image: normal_1228.png – original graph drawn with matplotlib.</p></div><div class="one"><b>One-liner to remember: Subtract the extreme tails from the referred tails: (15.9 − 0.15) + (2.3 − 0.15) = 17.9%, or 3,580 of 20,000.</b></div><div class="credit">Concept: Normal distribution – referral by two asymmetric tails followed by exclusion of extreme values beyond 3 SD</div><div class="credit">Image: Normal distribution with labelled regions – matplotlib diagram (normal_1228.png) (<a href="../img/2026-12-28/normal_1228.png" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q2" aria-label="Doubt about question 2"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p1">‹ Prev</label><label class="btn primary" for="p3">Next ›</label></div>
+</section>
+<section class="q card" id="q3" data-s="Medicine">
+<div class="meta"><span class="qno">Question 3 of 5</span><span><span class="tag">Medicine</span> <span class="tag hy">Image-based</span></span></div>
+<div class="stem">A 36-year-old man presents with two years of abdominal bloating, bulky pale stools and fatigue. He has had repeated episodes of sinusitis and pneumonia since adolescence. He eats wheat every day. Haemoglobin is 10.1 g/dL, mean corpuscular volume is 71 fL and serum ferritin is 6 ng/mL. IgA anti-tissue transglutaminase and IgA anti-endomysial antibodies are negative, and total serum IgA is markedly reduced. A duodenal biopsy, taken while he was still eating his usual diet, is shown below. Which of the following is the most appropriate additional serological test?</div><div class="qimg"><a href="../img/2026-12-28/duodenal_biopsy_1228.jpg" target="_blank" rel="noopener" title="Tap to open full size"><img src="../img/2026-12-28/duodenal_biopsy_1228.jpg" alt="Image for question 3" loading="lazy"></a><div class="credit">Tap the image to open it full size.</div></div>
+<div class="opts"><input type="radio" class="ans c s1" name="D1228-03" id="a3_0" value="D1228-03 | Medicine | Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing | chose A: IgG antibodies to deamidated gliadin peptides | correct A: IgG antibodies to deamidated gliadin peptides | RIGHT" data-tag="D1228-03 Medicine: Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing"><label class="opt" for="a3_0"><span class="l">A</span><span class="t">IgG antibodies to deamidated gliadin peptides</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1228-03" id="a3_1" value="D1228-03 | Medicine | Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing | chose B: Repeat IgA anti-tissue transglutaminase after six weeks without gluten | correct A: IgG antibodies to deamidated gliadin peptides | WRONG" data-tag="D1228-03 Medicine: Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing"><label class="opt" for="a3_1"><span class="l">B</span><span class="t">Repeat IgA anti-tissue transglutaminase after six weeks without gluten</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1228-03" id="a3_2" value="D1228-03 | Medicine | Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing | chose C: Antimitochondrial antibodies | correct A: IgG antibodies to deamidated gliadin peptides | WRONG" data-tag="D1228-03 Medicine: Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing"><label class="opt" for="a3_2"><span class="l">C</span><span class="t">Antimitochondrial antibodies</span><span class="m"></span></label>
+<input type="radio" class="ans w s1" name="D1228-03" id="a3_3" value="D1228-03 | Medicine | Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing | chose D: IgA antibodies against Saccharomyces cerevisiae | correct A: IgG antibodies to deamidated gliadin peptides | WRONG" data-tag="D1228-03 Medicine: Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing"><label class="opt" for="a3_3"><span class="l">D</span><span class="t">IgA antibodies against Saccharomyces cerevisiae</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. IgG antibodies to deamidated gliadin peptides</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>The duodenal biopsy shows a flat mucosal surface with loss of villi, elongated crypts and increased inflammatory cells in the lamina propria and surface epithelium. Together with chronic malabsorption and iron-deficiency anaemia, this strongly suggests <b>coeliac disease</b>.</p>
+<p><b>Why IgG antibodies to deamidated gliadin peptides are correct:</b> Selective IgA deficiency is more common in people with coeliac disease than in the general population and also predisposes to recurrent sinopulmonary infections. When total IgA is very low, IgA-based coeliac tests can be falsely negative even though the patient has coeliac disease and is eating gluten. The appropriate alternative is an IgG-based test, either IgG anti-tissue transglutaminase or IgG anti-deamidated gliadin peptide, performed while the patient continues to consume gluten. This is why total serum IgA should be measured along with the initial IgA anti-tissue transglutaminase test.</p>
+<p><b>Why the other options are wrong:</b></p>
+<ul>
+<li><b>Repeat IgA anti-tissue transglutaminase after six weeks without gluten:</b> Repeating the same IgA test does not overcome IgA deficiency. In addition, withdrawing gluten lowers coeliac antibody levels and allows mucosal recovery, making subsequent diagnosis harder.</li>
+<li><b>IgA antibodies against Saccharomyces cerevisiae:</b> These antibodies are associated with Crohn disease and are not a reliable test for coeliac disease. An IgA-based assay would also be affected by this patient's IgA deficiency.</li>
+<li><b>Antimitochondrial antibodies:</b> These are characteristic of primary biliary cholangitis, a cholestatic liver disease. They do not evaluate suspected coeliac disease.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) Coeliac disease is an immune reaction to gluten in wheat, barley and rye, associated with HLA-DQ2 or HLA-DQ8. Absence of both alleles makes coeliac disease very unlikely, but their presence does not confirm it. (2) Villous atrophy is not entirely specific; tropical sprue, giardiasis, common variable immunodeficiency and autoimmune enteropathy can look similar. (3) Dermatitis herpetiformis is the cutaneous manifestation, with granular IgA deposits in dermal papillae. (4) Long-standing coeliac disease increases the risk of enteropathy-associated T-cell lymphoma. (5) Patients with selective IgA deficiency can rarely have anaphylactic reactions to blood products containing IgA.</p>
+<p>Image: File:Histologic examination of celiac disease.png – I Dina, C Iacobescu, C Vrabie, S Omer, Wikimedia Commons, CC BY 4.0 (converted to JPEG).</p></div><div class="one"><b>One-liner to remember: Negative IgA coeliac serology with low total IgA is unreliable; use IgG anti-tTG or IgG deamidated gliadin peptide while the patient still eats gluten.</b></div><div class="credit">Concept: Coeliac disease with selective IgA deficiency – false-negative IgA serology and IgG-based testing</div><div class="credit">Image: Duodenal biopsy – Wikimedia Commons (File:Histologic examination of celiac disease.png), I Dina, C Iacobescu, C Vrabie, S Omer, CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Histologic_examination_of_celiac_disease.png" target="_blank" rel="noopener">source</a>)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q3" aria-label="Doubt about question 3"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p2">‹ Prev</label><label class="btn primary" for="p4">Next ›</label></div>
+</section>
+<section class="q card" id="q4" data-s="Community Medicine (PSM)">
+<div class="meta"><span class="qno">Question 4 of 5</span><span><span class="tag">Community Medicine (PSM)</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A medical officer investigates a cluster of fever, altered sensorium and seizures among children in a rural district at the end of the monsoon. Most affected families live beside flooded rice fields and keep pigs close to their houses. Several sows in the village have recently aborted. Cerebrospinal fluid samples from the children contain IgM antibodies against a flavivirus. The district administration proposes isolating all affected children as the main measure to stop transmission in the village.
+Consider the following statements:
+1. Pigs act as amplifying hosts in the transmission cycle of this infection.
+2. Isolating infected children will interrupt the main transmission cycle, because infected humans develop high-level viraemia that readily infects mosquitoes.
+3. The principal mosquito vector breeds in irrigated rice fields and bites mainly at night.
+4. Water birds help maintain the virus in nature.
+Which of the statements given above are correct?</div>
+<div class="opts"><input type="radio" class="ans w s0" name="D1228-04" id="a4_0" value="D1228-04 | Community Medicine (PSM) | Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030) | chose A: 1 and 2 only | correct C: 1, 3 and 4 only | WRONG" data-tag="D1228-04 Community Medicine (PSM): Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030)"><label class="opt" for="a4_0"><span class="l">A</span><span class="t">1 and 2 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1228-04" id="a4_1" value="D1228-04 | Community Medicine (PSM) | Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030) | chose B: 2, 3 and 4 only | correct C: 1, 3 and 4 only | WRONG" data-tag="D1228-04 Community Medicine (PSM): Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030)"><label class="opt" for="a4_1"><span class="l">B</span><span class="t">2, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans c s0" name="D1228-04" id="a4_2" value="D1228-04 | Community Medicine (PSM) | Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030) | chose C: 1, 3 and 4 only | correct C: 1, 3 and 4 only | RIGHT" data-tag="D1228-04 Community Medicine (PSM): Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030)"><label class="opt" for="a4_2"><span class="l">C</span><span class="t">1, 3 and 4 only</span><span class="m"></span></label>
+<input type="radio" class="ans w s0" name="D1228-04" id="a4_3" value="D1228-04 | Community Medicine (PSM) | Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030) | chose D: 1, 2, 3 and 4 | correct C: 1, 3 and 4 only | WRONG" data-tag="D1228-04 Community Medicine (PSM): Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030)"><label class="opt" for="a4_3"><span class="l">D</span><span class="t">1, 2, 3 and 4</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: C. 1, 3 and 4 only</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>The setting, the encephalitis cases after the monsoon, the rice fields, nearby pigs with abortions and flavivirus-specific CSF IgM indicate <b>Japanese encephalitis</b>. Japanese encephalitis virus can cause abortion and stillbirth in pigs.</p>
+<ul>
+<li><b>Statement 1 – correct:</b> Pigs develop high and relatively prolonged viraemia, usually without obvious illness in adult pigs, and therefore infect many mosquitoes. They are the main amplifying hosts bringing the virus close to humans.</li>
+<li><b>Statement 3 – correct:</b> <i>Culex tritaeniorhynchus</i> is the principal vector in India. It breeds in flooded rice fields and other collections of ground water and feeds mainly from dusk through the night.</li>
+<li><b>Statement 4 – correct:</b> Ardeid water birds, such as herons and egrets, are maintenance hosts in the natural bird–mosquito cycle.</li>
+</ul>
+<p><b>Statement 2 – incorrect:</b> Humans and horses are dead-end hosts. Their viraemia is low and short-lived, so mosquitoes generally do not acquire the virus from them. Japanese encephalitis does not spread directly from person to person. Patients still need supportive hospital care, but isolation does not interrupt the main transmission cycle.</p>
+<p><b>Why the other options are wrong:</b></p>
+<ul>
+<li><b>1 and 2 only:</b> This includes the incorrect statement 2 and omits the correct statements about the vector and water birds.</li>
+<li><b>2, 3 and 4 only:</b> This includes the incorrect statement 2 and omits statement 1, although pigs are the classic amplifying hosts.</li>
+<li><b>1, 2, 3 and 4:</b> This incorrectly accepts statement 2. The presence of human cases does not mean that humans sustain transmission.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) Prevention relies on vaccination, personal protection with insecticide-treated bed nets, vector control and keeping pigsties away from dwellings. (2) Most Japanese encephalitis infections are asymptomatic; only a small proportion develop encephalitis. (3) Dengue and chikungunya are transmitted by day-biting <i>Aedes aegypti</i>, and humans are important sources of infection for mosquitoes. (4) Kyasanur Forest disease is a tick-borne flavivirus infection of Karnataka, transmitted by <i>Haemaphysalis spinigera</i>, with monkeys as sentinel hosts.</p></div><div class="one"><b>One-liner to remember: Japanese encephalitis cycles between water birds, pigs and Culex mosquitoes; humans are dead-end hosts, so isolating patients does not stop transmission.</b></div><div class="credit">Concept: Japanese encephalitis transmission cycle – amplifying hosts, dead-end human hosts and vector control (UPSC CMS-style, T030)</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q4" aria-label="Doubt about question 4"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p3">‹ Prev</label><label class="btn primary" for="p5">Next ›</label></div>
+</section>
+<section class="q card" id="q5" data-s="Pediatrics">
+<div class="meta"><span class="qno">Question 5 of 5</span><span><span class="tag">Pediatrics</span> <span class="tag hy">High-yield concept</span></span></div>
+<div class="stem">A 6-year-old boy with sickle cell disease is brought to hospital because of increasing pallor and lethargy over three days. His usual haemoglobin is 8.6 g/dL; today it is 4.9 g/dL. Ten days ago, his younger sister had bright red cheeks followed by a lacy rash on her limbs. He has no abdominal pain, and his spleen is not palpable. His reticulocyte count is 0.1%, compared with his usual value of about 8%. His white cell and platelet counts are close to baseline, and his unconjugated bilirubin is lower than usual. Which of the following best explains the acute fall in haemoglobin?</div>
+<div class="opts"><input type="radio" class="ans c s3" name="D1228-05" id="a5_0" value="D1228-05 | Pediatrics | Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration | chose A: Viral infection of erythroid precursors through the P antigen, temporarily halting red cell production | correct A: Viral infection of erythroid precursors through the P antigen, temporarily halting red cell production | RIGHT" data-tag="D1228-05 Pediatrics: Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration"><label class="opt" for="a5_0"><span class="l">A</span><span class="t">Viral infection of erythroid precursors through the P antigen, temporarily halting red cell production</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1228-05" id="a5_1" value="D1228-05 | Pediatrics | Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration | chose B: Accelerated destruction of mature red cells by autoantibodies, with increased bilirubin production | correct A: Viral infection of erythroid precursors through the P antigen, temporarily halting red cell production | WRONG" data-tag="D1228-05 Pediatrics: Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration"><label class="opt" for="a5_1"><span class="l">B</span><span class="t">Accelerated destruction of mature red cells by autoantibodies, with increased bilirubin production</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1228-05" id="a5_2" value="D1228-05 | Pediatrics | Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration | chose C: Progressive infarction of the spleen, causing loss of splenic clearance of encapsulated bacteria | correct A: Viral infection of erythroid precursors through the P antigen, temporarily halting red cell production | WRONG" data-tag="D1228-05 Pediatrics: Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration"><label class="opt" for="a5_2"><span class="l">C</span><span class="t">Progressive infarction of the spleen, causing loss of splenic clearance of encapsulated bacteria</span><span class="m"></span></label>
+<input type="radio" class="ans w s3" name="D1228-05" id="a5_3" value="D1228-05 | Pediatrics | Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration | chose D: Acute pooling of red cells in the spleen, accompanied by increased reticulocyte production | correct A: Viral infection of erythroid precursors through the P antigen, temporarily halting red cell production | WRONG" data-tag="D1228-05 Pediatrics: Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration"><label class="opt" for="a5_3"><span class="l">D</span><span class="t">Acute pooling of red cells in the spleen, accompanied by increased reticulocyte production</span><span class="m"></span></label>
+<div class="res"><div class="verdict okv">✓ Correct!</div><div class="verdict badv">✗ Incorrect. Correct answer: A. Viral infection of erythroid precursors through the P antigen, temporarily halting red cell production</div>
+<div class="expl"><h4>Explanation</h4><div class="expl-body"><p>The child has a <b>transient aplastic crisis</b> caused by <b>parvovirus B19</b>. His sister's slapped-cheek rash followed by a lacy rash is erythema infectiosum. The very low reticulocyte count and the fall in unconjugated bilirubin show that red cell production has stopped, rather than that red cell destruction has increased.</p>
+<p><b>Why cessation of red cell production is correct:</b> Parvovirus B19 is a single-stranded DNA virus that infects erythroid precursors by binding to globoside, also called the P antigen. It destroys these precursors and causes a temporary arrest of erythropoiesis. In a person with normal red cell survival, this brief pause usually causes little or no anaemia. In sickle cell disease, red cells survive for a much shorter time, so haemoglobin falls rapidly when production stops. Bone marrow examination, if performed, shows reduced erythroid precursors and giant pronormoblasts with intranuclear inclusions. Treatment is supportive, with red cell transfusion when the anaemia is severe. Recovery is usually accompanied by reticulocytosis within one to two weeks.</p>
+<p><b>Why the other options are wrong:</b></p>
+<ul>
+<li><b>Acute pooling of red cells in the spleen:</b> Acute splenic sequestration also causes a sudden fall in haemoglobin, mainly in young children with sickle cell disease. It produces a rapidly enlarging spleen, often thrombocytopenia, and a raised reticulocyte count because the marrow continues to respond. This child has no palpable spleen and has reticulocytopenia.</li>
+<li><b>Accelerated destruction of mature red cells by autoantibodies:</b> Increased haemolysis raises unconjugated bilirubin and, if the marrow is functioning, raises reticulocytes. Here both reticulocytes and bilirubin are reduced.</li>
+<li><b>Progressive infarction of the spleen:</b> Repeated splenic infarction leads to functional asplenia and susceptibility to encapsulated organisms such as <i>Streptococcus pneumoniae</i>. It is a chronic process and does not explain an abrupt fall in haemoglobin with reticulocytopenia after exposure to erythema infectiosum.</li>
+</ul>
+<p><b>NBEMS Twist Map:</b> (1) Aplastic crisis: falling haemoglobin, very low reticulocytes, reduced signs of haemolysis. (2) Splenic sequestration: falling haemoglobin, enlarging spleen, raised reticulocytes. (3) Vaso-occlusive crisis: pain, with haemoglobin usually near baseline. (4) Parvovirus B19 can cause persistent pure red cell aplasia in immunocompromised patients, which may be treated with intravenous immunoglobulin; infection during pregnancy can cause fetal anaemia and hydrops fetalis. (5) Children are most infectious before the rash appears; the rash of erythema infectiosum is immune-mediated.</p></div><div class="one"><b>One-liner to remember: Sickle cell disease with a sudden fall in haemoglobin and very low reticulocytes indicates parvovirus B19 aplastic crisis; sequestration enlarges the spleen and raises reticulocytes.</b></div><div class="credit">Concept: Sickle cell disease with parvovirus B19 aplastic crisis – reticulocytopenia versus acute splenic sequestration</div></div>
+<div class="doubt">
+  <div class="doubt-title">Have a doubt about this question?</div>
+  <textarea class="doubt-ta" rows="3" placeholder="Type your doubt about this question or explanation..." data-qid="q5" aria-label="Doubt about question 5"></textarea>
+  <div class="doubt-hint" style="font-size:12.5px;color:var(--muted);margin-top:4px">Saved automatically as you type. Use “Send doubts only” or “Send results &amp; doubts” in the bar at the bottom.</div>
+  <div class="doubt-fb" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="qnav"><label class="btn" for="p4">‹ Prev</label><label class="btn primary" for="p6">Finish › Summary</label></div>
+</section>
+<section class="card" id="q6">
+ <div class="qno">Your result</div>
+ <div class="big"><span class="sum-r"></span> / 5 correct</div>
+ <div style="color:var(--muted)">Wrong: <b class="sum-w"></b> · Questions you haven't answered are not counted.</div>
+ <div class="row">
+  <label class="btn primary" for="rv">Review wrong answers</label>
+  <label class="btn" for="p1">Back to Q1</label>
+  <label class="btn rcopen" for="rc">Reset quiz</label>
+ </div>
+ <div class="rcbox card"><b>Reset all answers and start again?</b>
+  <div class="row"><button type="reset" class="btn danger" id="resetYes">Yes, reset</button><label class="btn" for="rc">Cancel</label></div></div>
+ <div class="send card"><b>Send results &amp; doubts to Grok Bot</b><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">The bar at the bottom of every page sends your results and all the doubts you typed, in one tap, straight to Grok Bot. You can send any time, even mid-quiz.</div>
+  <div class="row"><button type="button" class="btn primary" data-gact="send-all">📤 Send results &amp; doubts</button><button type="button" class="btn" data-gact="send-doubts">💬 Send doubts only</button><button type="button" class="btn" data-gact="copy-all">📋 Copy all</button></div>
+  <div class="gstat" data-gstat aria-live="polite"></div></div>
+ <table><thead><tr><th>Subject</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Total</th></tr></thead><tbody><tr><td>Community Medicine (PSM)</td><td class="n ok"><span class="c-s0r"></span></td><td class="n bad"><span class="c-s0w"></span></td><td class="n">2</td></tr><tr><td>Medicine</td><td class="n ok"><span class="c-s1r"></span></td><td class="n bad"><span class="c-s1w"></span></td><td class="n">1</td></tr><tr><td>Microbiology</td><td class="n ok"><span class="c-s2r"></span></td><td class="n bad"><span class="c-s2w"></span></td><td class="n">1</td></tr><tr><td>Pediatrics</td><td class="n ok"><span class="c-s3r"></span></td><td class="n bad"><span class="c-s3w"></span></td><td class="n">1</td></tr></tbody></table>
+ <p class="note">If "Review wrong answers" shows nothing, you have no wrong answers yet. Questions are on high-yield, frequently tested NEET PG topics (2020–2026 trends), not verbatim previous-year questions. Facts follow standard textbooks (Harrison, Robbins, KDT, Park, Bailey &amp; Love, Williams/DC Dutta, Nelson/Ghai, Khurana, Dhingra).</p><p class="note">Image credits: Q1: Peripheral blood smear – Wikimedia Commons (File:Immature and mature trophozoites of the Plasmodium vivax parasite PHIL 2720 lores.jpg), CDC/Dr. Mae Melvin, public domain; Q2: Normal distribution with labelled regions – matplotlib diagram (normal_1228.png); Q3: Duodenal biopsy – Wikimedia Commons (File:Histologic examination of celiac disease.png), I Dina, C Iacobescu, C Vrabie, S Omer, CC BY 4.0. Images are used under their stated licences.</p>
+</section>
+</main>
+<div class="live gbar" id="gbar">
+ <div class="gbar-in">
+  <div class="gbar-counts" id="gcounts"><span class="gcount-a"></span> · Score <b class="r"></b> correct · <b class="w"></b> wrong · <span class="gcount-d"></span></div>
+  <div class="gbar-btns"><button type="button" class="btn primary" data-gact="send-all">📤 Send results &amp; doubts</button><button type="button" class="btn" data-gact="send-doubts">💬 Send doubts only</button><button type="button" class="btn" data-gact="copy-all">📋 Copy all</button></div>
+  <div class="gstat" data-gstat aria-live="polite"></div>
+  <div class="gcopybox" id="gcopybox" hidden><textarea id="gcopytext" readonly aria-label="All results and doubts"></textarea><div class="row"><button type="button" class="btn small" data-gact="download">⬇ Download .txt</button><button type="button" class="btn small" data-gact="hide-copy">Close</button></div></div>
+ </div>
+</div>
+</form>
+<script>
+/* Optional enhancement. The quiz works without this script (pure HTML/CSS).
+   Saves answers + current question + review/palette state on every action and restores them on load.
+   Doubts are stored in a sibling localStorage key (resume key is never wiped). */
+(function(){try{
+ var f=document.getElementById("quiz"),K="neetpg_daily_20261228_v1",DK=K+"_doubts",S=null;
+ try{S=window.localStorage;S.setItem(K+"_t","1");S.removeItem(K+"_t")}catch(e){S=null}
+ var ORIG_QUIZ=(function(){var el=f.querySelector('input[name="quiz"]');return el&&el.value?el.value:document.title})();
+ function quizName(){return ORIG_QUIZ}
+ function measureChrome(){
+  var live=document.querySelector(".live"),hd=document.querySelector(".hd");
+  if(live) document.documentElement.style.setProperty("--live-h",live.offsetHeight+"px");
+  if(hd) document.documentElement.style.setProperty("--hd-h",hd.offsetHeight+"px");
+ }
+ measureChrome();
+ window.addEventListener("resize",measureChrome);
+ window.addEventListener("resize",function(){var t=document.activeElement;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},80)}});
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",measureChrome);window.visualViewport.addEventListener("scroll",measureChrome)}
+ /* iOS Safari scrolls a focused hidden radio into view and desyncs the visual
+    viewport, so the header/nav can be seen but not tapped. Blur those controls. */
+ document.addEventListener("focusin",function(e){
+  var t=e.target;
+  if(t&&(t.classList.contains("pg")||t.classList.contains("tg")||t.classList.contains("ans"))){try{t.blur()}catch(x){}}
+ },true);
+ function state(){var a={};f.querySelectorAll("input.ans:checked").forEach(function(i){var s=i.id.split("_");a[s[0]]=s[1]});
+  var p=f.querySelector("input.pg:checked");return {a:a,p:p?p.id:"p1",rv:document.getElementById("rv").checked,y:window.scrollY||0,ts:Date.now()}}
+ function save(){if(!S)return;try{S.setItem(K,JSON.stringify(state()))}catch(e){}}
+ function loadDoubts(){if(!S)return {};try{return JSON.parse(S.getItem(DK)||"{}")||{}}catch(e){return {}}}
+ function saveDoubts(d){if(!S)return;try{S.setItem(DK,JSON.stringify(d))}catch(e){}}
+ function collectDoubts(){var d=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(!id)return;var v=(ta.value||"").trim();if(v)d[id]=v;else delete d[id]});return d}
+ function persistDoubts(){saveDoubts(collectDoubts())}
+ var d=null;if(S){try{d=JSON.parse(S.getItem(K)||"null")}catch(e){d=null}}
+ if(d&&d.a){for(var n in d.a){var el=document.getElementById(n+"_"+d.a[n]);if(el)el.checked=true}
+  var pg=document.getElementById(d.p);if(pg)pg.checked=true;
+  var rvEl=document.getElementById("rv");if(rvEl)rvEl.checked=!!d.rv;
+  var y=d.y||0;requestAnimationFrame(function(){window.scrollTo(0,y);measureChrome()})}
+ window.__resume={key:K,storage:!!S,restored:!!(d&&d.a)};
+ (function(){var db=loadDoubts();f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){var id=ta.getAttribute("data-qid");if(id&&db[id])ta.value=db[id]})})();
+ function scrollTopSafe(){
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(x){}
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);measureChrome()});
+ }
+ function scrollResIntoView(r){
+  if(!r)return;
+  var hd=document.querySelector(".hd");
+  var topPad=(hd?hd.getBoundingClientRect().bottom:0)+8;
+  var sec=r.closest("section");
+  var qnav=sec?sec.querySelector(".qnav"):null;
+  var live=document.querySelector(".live");
+  var botPad=(live?live.getBoundingClientRect().height:50)+(qnav?qnav.getBoundingClientRect().height:60)+8;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var rect=r.getBoundingClientRect();
+  if(rect.top<topPad||rect.bottom>vh-botPad){
+   var y=window.scrollY+rect.top-topPad;
+   try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}
+  }
+ }
+ f.addEventListener("change",function(e){var t=e.target;
+  if(t.classList.contains("pg")){var tp=document.getElementById("tp");if(tp)tp.checked=false;scrollTopSafe()}
+  if(t.id==="tp"){requestAnimationFrame(function(){measureChrome();if(t.checked){var hd=document.querySelector(".hd");if(hd)hd.scrollIntoView({block:"start"})}})}
+  save();
+  if(t.classList.contains("ans")){var r=t.parentNode.querySelector(".res");setTimeout(function(){scrollResIntoView(r)},60)}});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){ta.value=""});if(S)try{S.removeItem(DK)}catch(e){}scrollTopSafe();save()},0)});
+ var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(save,300)},{passive:true});
+ var dtm=null;f.addEventListener("input",function(e){if(e.target&&e.target.classList.contains("doubt-ta")){clearTimeout(dtm);dtm=setTimeout(persistDoubts,200)}});
+ function textOf(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+ function qMeta(sec){
+  var chosen=sec.querySelector("input.ans:checked"),correct=sec.querySelector("input.ans.c");
+  function optLine(inp){if(!inp)return "(not answered)";var lab=inp.nextElementSibling;return (textOf(lab&&lab.querySelector(".l"))+". "+textOf(lab&&lab.querySelector(".t"))).replace(/^\. /,"")}
+  var cred=sec.querySelector(".expl .credit");
+  var concept=cred?textOf(cred).replace(/^Concept:\s*/,""):"";
+  return {id:sec.id,qno:textOf(sec.querySelector(".qno"))||sec.id,subject:sec.getAttribute("data-s")||textOf(sec.querySelector(".tag")),concept:concept,stem:textOf(sec.querySelector(".stem")),chose:optLine(chosen),correct:optLine(correct),right:!!(chosen&&chosen.classList.contains("c")),answered:!!chosen};
+ }
+ function doubtPrompt(sec,doubtText){
+  var m=qMeta(sec);
+  return ["I have a doubt from my NEET PG quiz. Please explain it clearly.","","Quiz: "+quizName(),"Question: "+m.qno,"Subject / concept: "+m.subject+(m.concept?" — "+m.concept:""),"","Question:",m.stem,"","I chose: "+m.chose,"Correct answer: "+m.correct,"","My doubt:",(doubtText||"").trim()||"(no text typed)","","Please answer this doubt in the context of this question."].join("\n");
+ }
+ function resultsText(){
+  var r=0,w=0,na=0,body=[];
+  f.querySelectorAll("section.q").forEach(function(sec){
+   var m=qMeta(sec),dv=((sec.querySelector(".doubt-ta")||{}).value||"").trim();
+   if(!m.answered){na++;body.push("","— "+m.qno+" ["+m.subject+"] NOT ATTEMPTED")}
+   else{if(m.right)r++;else w++;body.push("","— "+m.qno+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(m.right?"RIGHT":"WRONG"));body.push("  Stem: "+m.stem);body.push("  I chose: "+m.chose);body.push("  Correct: "+m.correct)}
+   if(dv)body.push("  Doubt: "+dv);
+  });
+  return ["NEET PG quiz results to analyse","","Quiz: "+quizName(),"Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n");
+ }
+ function copyText(text){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+ }
+ function flash(el,msg,ok){if(!el)return;el.textContent=msg;el.className="doubt-fb "+(ok?"ok":"err");el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none"},2500)}
+ function fill(){
+  var all=f.querySelectorAll("section.q"),r=0,w=0,na=[],wc=[];
+  persistDoubts();
+  all.forEach(function(s){var c=s.querySelector("input.ans:checked");if(!c){na.push(s.id.replace("q","Q"));return}if(c.classList.contains("c"))r++;else{w++;wc.push(c.getAttribute("data-tag"))}});
+  var dt=new Date(),ist="";try{ist=dt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST | "}catch(x){}
+  var ts=document.getElementById("f_ts"),sc=document.getElementById("f_score"),fn=document.getElementById("f_na"),fw=document.getElementById("f_wc");
+  if(ts)ts.value=ist+dt.toISOString();
+  if(sc)sc.value=r+" correct, "+w+" wrong, "+na.length+" not attempted (of "+all.length+")";
+  if(fn)fn.value=na.join(", ")||"none";
+  if(fw)fw.value=wc.join(" || ")||"none";
+ }
+ /* ===== UI fix 2026-12-20: doubts auto-save badge, auto-grow, keep visible above keyboard; one-tap send ===== */
+ function allSecs(){return Array.prototype.slice.call(f.querySelectorAll("section.q"))}
+ function doubtOf(sec){var ta=sec.querySelector(".doubt-ta");return ta?(ta.value||"").trim():""}
+ function answeredCount(){return f.querySelectorAll("section.q input.ans:checked").length}
+ function doubtCount(){var n=0;allSecs().forEach(function(s){if(doubtOf(s))n++});return n}
+ function updateCounts(){
+  var N=allSecs().length,a=answeredCount(),d=doubtCount();
+  var ea=document.querySelector(".gcount-a"),ed=document.querySelector(".gcount-d");
+  if(ea)ea.innerHTML="<b>"+a+"/"+N+"</b> answered";
+  if(ed)ed.innerHTML="<b>"+d+"</b> doubt"+(d===1?"":"s")+" saved";
+ }
+ function growTa(ta){if(!ta)return;ta.style.height="auto";
+  var vv=window.visualViewport,vTop=vv?vv.offsetTop:0,vH=vv?vv.height:window.innerHeight;
+  var max=Math.max(110,Math.round(vH*0.42));
+  if(document.activeElement===ta){
+   var hd=document.querySelector(".hd"),top=(hd?Math.max(vTop,hd.getBoundingClientRect().bottom):vTop)+8;
+   var gb=document.getElementById("gbar"),bot=vTop+vH;
+   if(gb){var gr=gb.getBoundingClientRect();if(gr.top<bot)bot=gr.top}
+   var sec=ta.closest("section"),nav=sec?sec.querySelector(".qnav"):null;
+   if(nav&&getComputedStyle(nav).display!=="none")bot-=nav.getBoundingClientRect().height;
+   var avail=Math.floor(bot-top-18);
+   if(avail>60)max=Math.min(max,Math.max(avail,72));
+  }
+  ta.style.height=Math.min(Math.max(ta.scrollHeight+2,Math.min(110,max)),max)+"px";ta.style.overflowY=(ta.scrollHeight+2>max)?"auto":"hidden";if(document.activeElement===ta&&ta.selectionEnd===ta.value.length)ta.scrollTop=ta.scrollHeight}
+ function keepVisible(ta){
+  if(!ta)return;
+  var vv=window.visualViewport;
+  var vTop=vv?vv.offsetTop:0, vH=vv?vv.height:window.innerHeight;
+  var hd=document.querySelector(".hd");
+  var topLimit=Math.max(vTop, hd?hd.getBoundingClientRect().bottom:0)+8;
+  var bars=0;[document.getElementById("gbar")].forEach(function(b){if(b){var r=b.getBoundingClientRect();if(r.top<vTop+vH)bars=Math.max(bars,(vTop+vH)-r.top)}});
+  var sec=ta.closest("section"),nav=sec?sec.querySelector(".qnav"):null;
+  if(nav&&getComputedStyle(nav).display!=="none")bars+=nav.getBoundingClientRect().height;
+  var botLimit=vTop+vH-bars-10;
+  var r=ta.getBoundingClientRect();
+  var dy=0;
+  if(r.bottom>botLimit)dy=r.bottom-botLimit;
+  if(r.top-dy<topLimit)dy=r.top-topLimit;
+  if(Math.abs(dy)>2){try{window.scrollBy(0,dy)}catch(x){window.scrollTo(0,(window.scrollY||0)+dy)}}
+ }
+ function badge(ta,on){var box=ta.closest(".doubt");var b=box&&box.querySelector(".doubt-saved");if(!b)return;if(on){b.textContent="Saved ✓";b.classList.add("on")}else{b.classList.remove("on")}}
+ f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){
+  var head=ta.parentNode.querySelector(".doubt-title");
+  if(head&&!ta.parentNode.querySelector(".doubt-saved")){var w=document.createElement("div");w.className="doubt-head";head.parentNode.insertBefore(w,head);w.appendChild(head);var s=document.createElement("span");s.className="doubt-saved";s.setAttribute("aria-live","polite");w.appendChild(s)}
+  if((ta.value||"").trim())badge(ta,true);
+  growTa(ta);
+ });
+ var growT=null;
+ f.addEventListener("input",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("doubt-ta")){persistDoubts();badge(t,true);growTa(t);updateCounts();setTimeout(function(){keepVisible(t)},30)}});
+ f.addEventListener("focusin",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},350);setTimeout(function(){keepVisible(t)},800)}});
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",function(){var t=document.activeElement;if(t&&t.classList&&t.classList.contains("doubt-ta")){growTa(t);setTimeout(function(){keepVisible(t)},60)}})}
+ f.addEventListener("change",function(e){if(e.target.classList.contains("ans"))setTimeout(function(){var sec=e.target.closest("section");if(sec)growTa(sec.querySelector(".doubt-ta"));updateCounts()},80)});
+ f.addEventListener("reset",function(){setTimeout(function(){f.querySelectorAll("textarea.doubt-ta").forEach(function(ta){badge(ta,false);growTa(ta)});updateCounts()},10)});
+
+ function letterOf(line){var m=/^([A-D])\./.exec(line||"");return m?m[1]:""}
+ function buildResults(){
+  var r=0,w=0,na=0,body=[];
+  allSecs().forEach(function(sec,k){
+   var m=qMeta(sec);
+   body.push("", "— Question "+(k+1)+" ["+m.subject+(m.concept?" / "+m.concept:"")+"] "+(!m.answered?"NOT ATTEMPTED":(m.right?"RIGHT":"WRONG")));
+   body.push("  Stem: "+m.stem);
+   if(m.answered){if(m.right)r++;else w++;body.push("  I chose: "+m.chose)}else{na++}
+   body.push("  Correct: "+m.correct);
+  });
+  return {r:r,w:w,na:na,text:["Score: "+r+" correct, "+w+" wrong, "+na+" not attempted (of "+(r+w+na)+")"].concat(body).join("\n")};
+ }
+ function buildDoubts(){
+  var out=[],n=0;
+  allSecs().forEach(function(sec,k){
+   var dv=doubtOf(sec);if(!dv)return;n++;
+   var m=qMeta(sec);
+   out.push("", "— Doubt on Question "+(k+1)+" ["+m.subject+(m.concept?" / "+m.concept:"")+"]");
+   out.push("  Question: "+m.stem);
+   out.push("  I chose: "+m.chose);
+   out.push("  Correct answer: "+m.correct);
+   out.push("  My doubt:", dv.split(/\n/).map(function(l){return "    "+l}).join("\n"));
+  });
+  return {n:n,text:n?("DOUBTS ("+n+") — please answer each one in the context of its question:"+out.join("\n")):"DOUBTS: none typed"};
+ }
+ function bundleText(mode){
+  var R=buildResults(),D=buildDoubts();
+  var head=[mode==="doubts"?"NEET PG quiz doubts to answer":"NEET PG quiz results to analyse","","Quiz: "+quizName()];
+  if(mode==="doubts")return head.concat(["Answered so far: "+(R.r+R.w)+" of "+(R.r+R.w+R.na),"",D.text]).join("\n");
+  return head.concat([R.text,"","==============================","",D.text]).join("\n");
+ }
+ function setStatus(msg,cls){document.querySelectorAll("[data-gstat]").forEach(function(el){el.textContent=msg;el.className="gstat "+(cls||"")});try{measureChrome()}catch(x){}}
+ function setBusy(on){document.querySelectorAll('[data-gact="send-all"],[data-gact="send-doubts"]').forEach(function(b){b.disabled=on})}
+ function showCopyBox(text){var box=document.getElementById("gcopybox"),t=document.getElementById("gcopytext");if(!box||!t)return;t.value=text;box.hidden=false;try{measureChrome()}catch(x){}}
+ var sending=false;
+ function sendBundle(mode){
+  if(sending)return;
+  var D=buildDoubts();
+  if(mode==="doubts"&&!D.n){setStatus("No doubts typed yet. Type a doubt under any question first.","bad");return}
+  try{fill()}catch(x){}
+  var text=bundleText(mode);
+  var R=buildResults();
+  var qn=quizName();
+  var typeF=document.getElementById("f_type"),rt=document.getElementById("f_rtext"),dt=document.getElementById("f_dtext"),fdv=document.getElementById("f_doubts"),subj=f.querySelector('input[name="quiz"]'),sj=f.querySelector('input[name="_subject"]');
+  if(typeF)typeF.value=mode==="doubts"?"doubts_only":"results_and_doubts";
+  if(rt)rt.value=mode==="doubts"?("(doubts only) answered so far: "+(R.r+R.w)+" of "+(R.r+R.w+R.na)):R.text;
+  if(dt)dt.value=D.text;
+  if(fdv)fdv.value=D.text;
+  var sendName=mode==="doubts"?(qn+" – doubts only"):qn;
+  if(subj)subj.value=sendName;
+  if(sj)sj.value="NEET PG "+sendName+(mode==="doubts"?"":" – results");
+  if(!window.fetch||!window.FormData){iframeSubmit(text);return}
+  sending=true;setBusy(true);
+  setStatus("Sending… the server can be slow (up to 2 min). You can keep using the quiz.","wait");
+  var ac=typeof AbortController!=="undefined"?new AbortController():null;
+  var finished=false;
+  var slow=setTimeout(function(){if(!finished)setStatus("Still sending… the server is slow. Keep this page open, or tap Copy all and paste it in Grok Bot.","wait")},8000);
+  var to=setTimeout(function(){if(finished)return;finished=true;try{if(ac)ac.abort()}catch(x){};sending=false;setBusy(false);setStatus("Not confirmed after 2 minutes. It may still have arrived. To be safe, tap Copy all and paste it in Grok Bot.","bad");showCopyBox(text)},120000);
+  var fd=new FormData(f),o={};fd.forEach(function(v,k){if(k!=="pg"&&k!=="_next"&&k!=="_honey")o[k]=v});
+  if(mode==="doubts"){Object.keys(o).forEach(function(k){if(/-\d\d$/.test(k))delete o[k]});delete o.score;delete o.wrong_concepts;delete o.not_attempted}
+  var url=f.action.replace("formsubmit.co/","formsubmit.co/ajax/");
+  var opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)};
+  if(ac)opts.signal=ac.signal;
+  fetch(url,opts).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}return {ok:r.ok,j:j}})}).then(function(res){
+   if(finished)return;
+   var good=res.j&&(res.j.success===true||String(res.j.success).toLowerCase()==="true");
+   finished=true;clearTimeout(to);clearTimeout(slow);sending=false;setBusy(false);
+   if(good){setStatus(mode==="doubts"?"✓ Doubts sent to Grok Bot.":"✓ Results and doubts sent to Grok Bot.","ok")}
+   else{setStatus("The server did not confirm. Trying once more another way…","wait");iframeSubmit(text)}
+  }).catch(function(){
+   if(finished)return;
+   finished=true;clearTimeout(to);clearTimeout(slow);sending=false;setBusy(false);
+   iframeSubmit(text);
+  });
+ }
+ function iframeSubmit(text){
+  try{
+   var ifr=document.getElementById("fsHiddenIframe");
+   f.setAttribute("target","fs_hidden_iframe");
+   HTMLFormElement.prototype.submit.call(f);
+   setTimeout(function(){f.removeAttribute("target")},1500);
+   setStatus("Sent by the backup method. If Grok Bot does not see it, tap Copy all and paste it in Grok Bot.","wait");
+  }catch(x){setStatus("Couldn't send. Tap Copy all and paste it in Grok Bot.","bad");showCopyBox(text)}
+ }
+ function copyAll(){
+  var text=bundleText("all");
+  copyText(text).then(function(ok){
+   if(ok!==false){setStatus("✓ Copied results + all doubts. Paste it in Grok Bot chat.","ok")}
+   else{showCopyBox(text);setStatus("Couldn't copy automatically. Long-press the text below, Select All, then Copy.","bad")}
+  });
+ }
+ function downloadAll(){
+  try{var text=bundleText("all");var blob=new Blob([text],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(quizName().replace(/[^A-Za-z0-9]+/g,"_")+"_results_doubts.txt");document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}catch(x){}
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-gact]"):null;if(!b)return;e.preventDefault();
+  var act=b.getAttribute("data-gact");
+  if(act==="send-all")sendBundle("all");
+  else if(act==="send-doubts")sendBundle("doubts");
+  else if(act==="copy-all")copyAll();
+  else if(act==="download")downloadAll();
+  else if(act==="hide-copy"){var box=document.getElementById("gcopybox");if(box)box.hidden=true;measureChrome()}
+ });
+ f.addEventListener("submit",function(e){e.preventDefault();sendBundle("all")});
+ updateCounts();f.querySelectorAll("textarea.doubt-ta").forEach(growTa);
+ window.addEventListener("pagehide",function(){save();persistDoubts()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){save();persistDoubts()}});
+}catch(e){}})();
+</script>
+</body>
+</html>
