@@ -1,0 +1,422 @@
+[
+ {
+  "id": "D1230-01",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Normal distribution – counting the complement after removing a half-range, an upper tail and a lower extreme tail",
+  "stem": "A trial screens 20,000 adults by measuring a serum biomarker. The values are normally distributed, with a mean of 100 U/L and a standard deviation (SD) of 15 U/L, as shown in the graph. Adults in shaded region A (85–100 U/L) or shaded region B (above 130 U/L) receive the intervention. Among the adults who do not receive the intervention, those below 70 U/L are moved to a separate safety registry. All remaining adults enter ordinary observation. Use ±1 SD = 68.3%, ±2 SD = 95.4% and ±3 SD = 99.7%; each single tail beyond 1, 2 and 3 SD contains approximately 15.9%, 2.3% and 0.15%, respectively. Calculate a half-range by dividing the corresponding central range by two. Approximately how many adults enter ordinary observation?",
+  "options": {
+   "A": "5,440",
+   "B": "12,250",
+   "C": "12,710",
+   "D": "9,530"
+  },
+  "correct": "B",
+  "image": "normal_1230"
+ },
+ {
+  "id": "D1230-02",
+  "subject": "Orthopedics",
+  "concept": "Inferring posterolateral supracondylar displacement from isolated anterior interosseous nerve palsy",
+  "stem": "A 7-year-old boy falls from a tree onto his outstretched hand and sustains a displaced extension-type supracondylar fracture of the humerus. When asked to make an “OK” sign, he cannot flex the interphalangeal joint of his thumb or the distal interphalangeal joint of his index finger. Sensation is normal throughout the hand. Wrist and thumb extension are normal, as is abduction of the little finger. Which direction of displacement of the distal fragment is most characteristically associated with this injury, and which additional structure is particularly at risk with the same displacement?",
+  "options": {
+   "A": "Anterior displacement in a flexion-type fracture; ulnar nerve",
+   "B": "Posteromedial displacement; ulnar nerve",
+   "C": "Posterolateral displacement; brachial artery",
+   "D": "Posteromedial displacement; brachial artery"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1230-03",
+  "subject": "Anaesthesia",
+  "concept": "Sugammadex reversal – selective encapsulation of aminosteroidal versus benzylisoquinolinium relaxants",
+  "stem": "Two adults undergo general anaesthesia in adjacent operating theatres and require rapid reversal of neuromuscular blockade at the end of surgery. Patient 1 received rocuronium for intubation. Patient 2 has combined hepatic and renal failure and received cisatracurium. The anaesthetist considers intravenous sugammadex for both. Which statement best predicts its effect?",
+  "options": {
+   "A": "It will not reverse blockade in either patient unless muscle activity has already recovered spontaneously",
+   "B": "It will reverse blockade in patient 1 by encapsulating rocuronium, but will not directly reverse blockade in patient 2",
+   "C": "It will reverse blockade only in patient 2, because cisatracurium undergoes Hofmann elimination",
+   "D": "It will reverse blockade in both patients by inhibiting acetylcholinesterase at the neuromuscular junction"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1230-04",
+  "subject": "Physiology",
+  "concept": "Pulmonary gas exchange – diffusion-limited carbon monoxide versus perfusion-limited nitrous oxide",
+  "stem": "A respiratory physiologist measures the transfer of several gases across the alveolar–capillary membrane of a healthy resting adult. Gas X binds avidly to haemoglobin, so its partial pressure in capillary blood remains very low along the capillary. Gas Y does not bind to haemoglobin; its partial pressure in blood becomes equal to its alveolar partial pressure during the first part of the capillary transit. Which pair identifies the gases and describes a consequence for gas Y?",
+  "options": {
+   "A": "X is carbon monoxide and Y is nitrous oxide; increasing blood flow can increase total transfer of Y",
+   "B": "X is carbon monoxide and Y is nitrous oxide; transfer of Y is limited mainly by the thickness of the alveolar membrane",
+   "C": "X is nitrous oxide and Y is carbon monoxide; increasing blood flow can increase total transfer of Y",
+   "D": "X is oxygen and Y is carbon monoxide; transfer of Y stops when blood reaches alveolar equilibrium"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-05",
+  "subject": "Microbiology",
+  "concept": "Falciparum malaria recurrence – erythrocytic recrudescence versus terminal gametocytes and liver relapse",
+  "stem": "A 32-year-old man develops fever and chills eight days after returning to Delhi from a three-week visit to Odisha. His stained thin blood smear is shown below; examination of the entire smear identifies only one parasite species. He stops treatment early and his fever settles. Five weeks later, without having left Delhi, the fever returns and the same species is found in his blood. Which process best explains the recurrence?",
+  "options": {
+   "A": "Reactivation of dormant hepatic hypnozoites formed after the initial infection",
+   "B": "Conversion of circulating gametocytes back into asexual ring forms",
+   "C": "Renewed multiplication of erythrocytic parasites that survived the first treatment",
+   "D": "Release of amastigotes that persisted in splenic macrophages"
+  },
+  "correct": "C",
+  "image": "blood_1230"
+ },
+ {
+  "id": "D1230-06",
+  "subject": "Surgery",
+  "concept": "Refeeding after prolonged surgical starvation – phosphate depletion and prevention (UPSC CMS-style, T116)",
+  "stem": "A 58-year-old man has eaten very little for three weeks because of malignant oesophageal obstruction. His body mass index is 15.8 kg/m². After insertion of a feeding jejunostomy, he receives full caloric feeding. On the second day he develops weakness, oedema and a cardiac arrhythmia. Which laboratory change is most characteristic of this complication?",
+  "options": {
+   "A": "A marked rise in serum phosphate",
+   "B": "A marked rise in serum magnesium",
+   "C": "A marked rise in serum potassium",
+   "D": "A marked fall in serum phosphate"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1230-07",
+  "subject": "Ophthalmology",
+  "concept": "Anisometropic amblyopia – refractive correction and treatment of the better-seeing fellow eye",
+  "stem": "A 5-year-old girl is found during preschool screening to have reduced vision in her left eye. With optimal glasses, visual acuity is 6/6 in the right eye and 6/18 in the left eye. The left eye has marked hyperopia compared with the right. Both pupils react normally, and examination of the media, optic discs and ocular alignment is otherwise normal. She has worn her full refractive correction for several months, but the asymmetry persists. Which is the most appropriate additional treatment?",
+  "options": {
+   "A": "Patch the right eye for prescribed periods while continuing glasses",
+   "B": "Patch the left eye for prescribed periods while continuing glasses",
+   "C": "Reassure the parents that unequal refraction cannot cause permanent visual loss and stop treatment",
+   "D": "Perform refractive laser surgery on the left eye immediately to eliminate the hyperopia"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-08",
+  "subject": "Biochemistry",
+  "concept": "Vitamin B12 deficiency masked by folate – methionine synthase and methylmalonyl-CoA pathways",
+  "stem": "A 63-year-old man with autoimmune gastritis takes high-dose folic acid supplements for several months without taking any other vitamin. His haemoglobin, which had been low with macrocytosis, returns to near normal. He then develops unsteady gait, loss of vibration and position sense, and brisk knee reflexes with extensor plantar responses. Serum homocysteine and methylmalonic acid are both raised. Which explanation best accounts for these findings?",
+  "options": {
+   "A": "Folate restored DNA synthesis, but vitamin B12-dependent conversion of methionine to cysteine and of succinyl-CoA to methylmalonyl-CoA remained impaired",
+   "B": "Folate corrected both vitamin B12-dependent reactions, and the neurological findings result from impaired conversion of glutamate to GABA",
+   "C": "Folate inhibited methionine synthase, while the raised homocysteine reflects reduced conversion of phenylalanine to tyrosine",
+   "D": "Folate restored DNA synthesis, but vitamin B12-dependent conversion of homocysteine to methionine and of methylmalonyl-CoA to succinyl-CoA remained impaired"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1230-09",
+  "subject": "Medicine",
+  "concept": "Primary biliary cholangitis evolving into autoimmune hepatitis overlap – immunosuppression for new interface hepatitis",
+  "stem": "A 52-year-old woman was diagnosed four years ago with a cholestatic liver disease. At that time she had pruritus, a markedly raised alkaline phosphatase, high serum IgM, positive antimitochondrial antibodies and inflammatory destruction of small interlobular bile ducts. She has been stable on ursodeoxycholic acid. Over the past six weeks she develops jaundice. AST is 480 U/L, ALT is 520 U/L and alkaline phosphatase is 165 U/L. Serum IgG is markedly raised. Antimitochondrial antibodies remain positive, and anti-smooth-muscle antibodies are now positive. A new biopsy shows moderate interface hepatitis rich in plasma cells. Viral hepatitis, biliary obstruction and drug-induced liver injury have been excluded. Which is the most appropriate treatment change?",
+  "options": {
+   "A": "Continue ursodeoxycholic acid alone and add cholestyramine for symptoms",
+   "B": "Start prednisolone and add azathioprine as maintenance therapy",
+   "C": "Start long-term copper chelation with penicillamine",
+   "D": "Perform therapeutic endoscopic dilatation and stenting of the bile ducts"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1230-10",
+  "subject": "Pharmacology",
+  "concept": "Amiodarone adverse effects – distinguishing type 2 amiodarone-induced thyrotoxicosis (UPSC CMS-style, T097)",
+  "stem": "A 65-year-old man has taken amiodarone for three years for ventricular arrhythmias. He develops weight loss, tremor and palpitations. His thyroid gland is small and nontender. TSH is suppressed and free T4 is high. Colour Doppler ultrasound shows no increased thyroid vascularity, and thyroid autoantibodies are absent. Radioactive iodine uptake is very low. He has no previous goitre or thyroid disease. Which mechanism and treatment are most appropriate?",
+  "options": {
+   "A": "Autoimmune stimulation of TSH receptors; treat with radioactive iodine ablation",
+   "B": "Inhibition of peripheral conversion of T4 to T3 causing hypothyroidism; increase the amiodarone dose",
+   "C": "Destructive thyroiditis releasing preformed hormone; treat with prednisolone",
+   "D": "Increased iodine organification in autonomous thyroid nodules; treat with radioactive iodine"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1230-11",
+  "subject": "Orthopedics",
+  "concept": "Ponseti correction sequence – residual equinus after correction of cavus, adduction and varus",
+  "stem": "A 3-week-old boy with idiopathic congenital talipes equinovarus has undergone several weekly Ponseti casts. The forefoot was initially supinated to correct the high medial arch. Subsequent abduction around the head of the talus corrected the forefoot adduction and hindfoot varus. The foot now abducts to about 70 degrees, but dorsiflexion stops at neutral because of a tight tendo Achilles. Which is the next appropriate step?",
+  "options": {
+   "A": "Perform percutaneous Achilles tenotomy and apply a final cast in abduction and dorsiflexion",
+   "B": "Restart casting by correcting the equinus as the first component of a reversed Ponseti sequence",
+   "C": "Apply forcible dorsiflexion through the midfoot while leaving the Achilles tendon untreated",
+   "D": "Perform a comprehensive posteromedial soft-tissue release as the routine next treatment"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-12",
+  "subject": "Microbiology",
+  "concept": "Serial hepatitis B serology – predicting recovery, chronicity and vaccine-induced immunity",
+  "stem": "A 34-year-old man had jaundice six weeks ago. His current tests show: HBsAg negative, anti-HBs negative, IgM anti-HBc positive and total anti-HBc positive. His wife completed a three-dose course of recombinant hepatitis B vaccine and was never infected; her tests show HBsAg negative, anti-HBs positive and total anti-HBc negative. Which of the following statements is NOT correct?",
+  "options": {
+   "A": "If the man's infection becomes chronic, his anti-HBc antibodies will disappear when HBsAg becomes detectable again",
+   "B": "The man's current negative HBsAg and anti-HBs results do not by themselves exclude infectivity",
+   "C": "If the man recovers completely, anti-HBs is expected to appear while total anti-HBc remains positive",
+   "D": "His wife's serological pattern results from a vaccine that contains only hepatitis B surface antigen"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-13",
+  "subject": "OBG",
+  "concept": "Uterine support levels – cardinal and uterosacral ligaments in apical prolapse (UPSC CMS-style, T156)",
+  "stem": "A 56-year-old woman reports a dragging sensation and a bulge at the vaginal opening. On examination, the cervix descends to the level of the hymen when she strains, indicating loss of apical support of the uterus. She asks which structures normally provide this support. Which pair is the most important direct passive support of the cervix and upper vagina?",
+  "options": {
+   "A": "Cardinal ligaments and uterosacral ligaments",
+   "B": "Pubovesical ligaments and median umbilical ligament",
+   "C": "Suspensory ligaments of the ovary and ovarian ligaments",
+   "D": "Round ligaments and broad ligaments"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-14",
+  "subject": "Medicine",
+  "concept": "Fever-unmasked Brugada syndrome – avoiding sodium-channel blockade and planning defibrillator therapy",
+  "stem": "A 36-year-old man is admitted after fainting while resting at home, without warning symptoms. His older brother died suddenly during sleep at the age of 32. The patient has influenza and a temperature of 39.1°C. Serum potassium, calcium and magnesium are normal. Representative right precordial ECG leads are shown below. Echocardiography is normal. Which is the most appropriate management plan?",
+  "options": {
+   "A": "Start flecainide to suppress ventricular ectopy and discharge without a device",
+   "B": "Control fever, avoid sodium-channel-blocking drugs, and implant a cardioverter-defibrillator",
+   "C": "Treat the fever with paracetamol alone, because normalisation after fever excludes arrhythmic risk",
+   "D": "Perform catheter ablation of an accessory atrioventricular pathway"
+  },
+  "correct": "B",
+  "image": "ecg_1230"
+ },
+ {
+  "id": "D1230-15",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Indirect standardisation – interpreting the standardised mortality ratio across different populations",
+  "stem": "An occupational health officer studies mortality among 20,000 workers in a chemical factory. Age-specific death rates for the general population are applied to the age distribution of the factory workers, giving an expected 80 deaths in one year. The factory actually records 120 deaths that year. The officer wants to compare the workers with the general population after accounting for differences in age. Which result and interpretation are correct?",
+  "options": {
+   "A": "Standardised mortality ratio of 40; mortality was 60% lower than expected",
+   "B": "Standardised mortality ratio of 150; the result proves that chemical exposure caused all 40 excess deaths",
+   "C": "Standardised mortality ratio of 67; mortality was 33% lower than expected",
+   "D": "Standardised mortality ratio of 150; mortality was 50% higher than expected"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1230-16",
+  "subject": "Anatomy",
+  "concept": "Aberrant right subclavian artery and nonrecurrent right laryngeal nerve – fourth arch embryology",
+  "stem": "A surgeon planning a thyroidectomy reviews a CT scan showing an aberrant right subclavian artery. The artery arises as the last branch of the aortic arch, distal to the left subclavian artery, and passes behind the oesophagus. The surgeon anticipates that the right nerve supplying the intrinsic laryngeal muscles may pass directly from the vagus nerve to the larynx. Which developmental relationship explains the normal course that is absent in this patient?",
+  "options": {
+   "A": "The normal right laryngeal nerve loops under the right subclavian artery, whose proximal part develops from the right fourth arch artery",
+   "B": "The normal right laryngeal nerve loops under the common carotid artery, which develops from the right third arch artery",
+   "C": "The normal right laryngeal nerve loops under the right aortic arch, which persists as the adult descending aorta",
+   "D": "The normal right laryngeal nerve loops under the ligamentum arteriosum, which develops from the right sixth arch artery"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-17",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Epidemic dropsy versus lathyrism – identifying the responsible food contaminant (UPSC CMS-style, T038)",
+  "stem": "Several families in a town develop sudden bilateral leg swelling, diarrhoea and breathlessness over two weeks. Some have raised intraocular pressure and signs of high-output cardiac failure. Investigation shows that the affected families bought mustard oil from the same supplier. Which contaminant is the most likely cause?",
+  "options": {
+   "A": "Tri-ortho-cresyl phosphate contaminating edible oil",
+   "B": "Aflatoxin produced by Aspergillus flavus on stored groundnuts",
+   "C": "Sanguinarine from seeds of Argemone mexicana",
+   "D": "Beta-oxalylaminoalanine from seeds of Lathyrus sativus"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1230-18",
+  "subject": "Anatomy",
+  "concept": "Right superior gluteal palsy – compensated trunk lean and contralateral cane placement",
+  "stem": "A 61-year-old woman develops an abnormal gait after surgery near the right greater sciatic foramen. During walking, when her body weight rests entirely on her right leg, the left side of her pelvis drops. Right hip abduction is weak, but right hip extension is strong, and she rises from a low chair easily. Which nerve is injured, and how should a single walking cane be used to reduce the required abductor force at the affected hip?",
+  "options": {
+   "A": "Right inferior gluteal nerve; cane held in the left hand",
+   "B": "Right superior gluteal nerve; cane held in the right hand",
+   "C": "Left superior gluteal nerve; cane held in the right hand",
+   "D": "Right superior gluteal nerve; cane held in the left hand"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1230-19",
+  "subject": "Pathology",
+  "concept": "Systemic amyloid types – dialysis-related beta-2 microglobulin versus inflammatory and light-chain amyloid",
+  "stem": "A 59-year-old man has received haemodialysis for 16 years. He develops bilateral carpal tunnel syndrome and persistent shoulder pain. Biopsy of periarticular tissue shows amorphous extracellular deposits with apple-green birefringence under polarised light after Congo red staining. Mass spectrometry identifies the deposited protein as beta-2 microglobulin. Which mechanism explains the accumulation of this protein?",
+  "options": {
+   "A": "Misfolding of a hepatic transport protein that carries thyroxine and retinol-binding protein",
+   "B": "Reduced renal clearance of a normal component of major histocompatibility complex class I molecules",
+   "C": "Overproduction of immunoglobulin light chains by a clonal plasma cell population",
+   "D": "Chronic hepatic overproduction of an acute-phase reactant during prolonged inflammation"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1230-20",
+  "subject": "ENT",
+  "concept": "Antrochoanal polyp versus allergic ethmoidal polyposis (UPSC CMS-style, T153)",
+  "stem": "A 15-year-old boy has had progressively worsening blockage of the right side of his nose for five months. He also snores and has mouth breathing. Endoscopy shows a single smooth, pale mass arising through the right middle meatus and extending backwards through the choana into the nasopharynx. The left nasal cavity is normal, and CT shows the mass continuing into the right maxillary sinus. Which is the most likely diagnosis?",
+  "options": {
+   "A": "Antrochoanal polyp",
+   "B": "Nasal septal abscess",
+   "C": "Ethmoidal nasal polyposis",
+   "D": "Juvenile nasopharyngeal angiofibroma"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-21",
+  "subject": "Pediatrics",
+  "concept": "Subacute sclerosing panencephalitis after early childhood measles (UPSC CMS-style, T107)",
+  "stem": "A 9-year-old boy has experienced declining school performance and personality changes over four months. He now has recurrent brief falls caused by sudden loss of muscle tone, and his mother notices repetitive jerking movements. He had measles at the age of 10 months and was not subsequently vaccinated. EEG shows periodic high-amplitude discharges. Which additional finding would most strongly support the suspected diagnosis?",
+  "options": {
+   "A": "Detection of Campylobacter jejuni infection preceding an ascending flaccid paralysis",
+   "B": "Oligoclonal IgG bands with antibodies against aquaporin-4 in serum",
+   "C": "Markedly elevated measles-specific antibody titres in cerebrospinal fluid",
+   "D": "Low cerebrospinal fluid glucose with acid-fast bacilli on cerebrospinal fluid smear"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1230-22",
+  "subject": "OBG",
+  "concept": "Vasa praevia – fetal haemorrhage immediately after rupture of membranes",
+  "stem": "A 29-year-old woman at 36 weeks of gestation has a sudden spontaneous rupture of membranes. Immediately afterwards, she has painless vaginal bleeding. Her blood pressure and pulse remain normal, and the uterus is soft and nontender between contractions. The fetal heart rate falls from 140 to 75 beats/min and remains low. An earlier ultrasound showed a placenta in the upper uterus and a velamentous insertion of the umbilical cord. Which is the most likely cause of the bleeding?",
+  "options": {
+   "A": "Rupture of the uterus through a previous caesarean scar",
+   "B": "Rupture of fetal vessels running through the membranes across the cervical os",
+   "C": "Bleeding from a placenta covering the internal cervical os",
+   "D": "Premature separation of a normally implanted placenta"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1230-23",
+  "subject": "Anatomy",
+  "concept": "Common peroneal lesion at the fibular neck distinguished by preserved inversion and lost eversion",
+  "stem": "A 44-year-old woman develops difficulty lifting her right forefoot after several days of sitting with her legs crossed. She also mentions occasional low back pain. Right ankle dorsiflexion is 2/5, foot eversion is 1/5, and foot inversion, hip abduction and ankle plantar flexion are all 5/5. Sensation is reduced over the lateral aspect of the right leg and most of the dorsum of the right foot, including the first dorsal web space. Which is the most likely site of the single lesion?",
+  "options": {
+   "A": "Right deep peroneal nerve in the anterior compartment of the leg",
+   "B": "Right L5 nerve root",
+   "C": "Right superficial peroneal nerve in the lateral compartment of the leg",
+   "D": "Right common peroneal nerve at the neck of the fibula"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1230-24",
+  "subject": "Microbiology",
+  "concept": "Respiratory diphtheria – immediate neutralisation of toxin that inactivates elongation factor 2",
+  "stem": "A 7-year-old incompletely immunised child has fever, sore throat and neck swelling. A grey membrane covers both tonsils and bleeds when scraped. The physician strongly suspects an infection caused by a bacteriophage-encoded toxin that ADP-ribosylates elongation factor 2. Throat swabs have been sent for culture. Which treatment principle is most important at this stage?",
+  "options": {
+   "A": "Give the diphtheria toxoid vaccine as the immediate treatment to neutralise circulating toxin",
+   "B": "Give antibiotics only after the membrane disappears, because early antibiotics increase toxin release",
+   "C": "Wait for culture confirmation before giving antitoxin, because antibiotics alone neutralise toxin already bound to tissues",
+   "D": "Give diphtheria antitoxin immediately without waiting for culture, together with antibiotics"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1230-25",
+  "subject": "Forensic Medicine & Toxicology (FMT)",
+  "concept": "BNS 2023 – separating the definition and punishment provisions for marital cruelty from dowry death",
+  "stem": "In December 2026, a 26-year-old woman who has been married for three years attends a hospital with bruises. She reports repeated physical violence by her husband, who demands additional money from her parents. She is medically stable and survives. The investigating officer is considering charges specific to cruelty by a husband, under the Bharatiya Nyaya Sanhita, 2023. Which pair correctly identifies the section that DEFINES this cruelty and the section that provides its punishment?",
+  "options": {
+   "A": "Definition: Section 63; punishment: Section 64",
+   "B": "Definition: Section 80; punishment: Section 108",
+   "C": "Definition: Section 85; punishment: Section 86",
+   "D": "Definition: Section 86; punishment: Section 85"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D1230-26",
+  "subject": "Anatomy",
+  "concept": "Facial nerve localisation – lesion at the stylomastoid foramen with preserved taste and lacrimation",
+  "stem": "A 47-year-old man develops weakness of the entire right half of his face after an operation near the parotid region. He cannot raise his right eyebrow, close his right eye fully or move the right corner of his mouth. Tearing from both eyes is symmetric, measured taste on the anterior two-thirds of the tongue is normal, and he has no hyperacusis. Sensation on the face is normal. Where is the facial nerve most likely injured?",
+  "options": {
+   "A": "At or distal to the stylomastoid foramen",
+   "B": "In the left cerebral cortex or corticobulbar pathway",
+   "C": "Within the temporal bone proximal to the nerve to stapedius and distal to the geniculate ganglion",
+   "D": "At the geniculate ganglion"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-27",
+  "subject": "Dermatology",
+  "concept": "Intertriginous erythrasma versus tinea – coral-red fluorescence and antibacterial treatment",
+  "stem": "A 55-year-old man with type 2 diabetes has had mildly pruritic, well-demarcated brownish-red patches in both groins for four months. The patches have fine scales but no raised active edge. A potassium hydroxide preparation from the scale shows no fungal elements. Wood's lamp examination shows coral-red fluorescence. Which treatment is most appropriate?",
+  "options": {
+   "A": "Topical clobetasol propionate alone",
+   "B": "Topical erythromycin or clindamycin",
+   "C": "Topical terbinafine alone",
+   "D": "Oral griseofulvin"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1230-28",
+  "subject": "Biochemistry",
+  "concept": "Inherited DNA repair defects – nucleotide excision versus mismatch and cross-link repair",
+  "stem": "A 6-year-old boy develops severe sunburn after minimal sun exposure. He has numerous freckles on his face and neck, and a biopsy of a lip lesion shows squamous cell carcinoma. His cultured fibroblasts cannot remove ultraviolet-induced thymine dimers. His two older siblings have no similar problems; his parents are unaffected and are first cousins. Which DNA repair process is most likely defective?",
+  "options": {
+   "A": "Nucleotide excision repair",
+   "B": "Mismatch repair",
+   "C": "Non-homologous end joining",
+   "D": "Interstrand cross-link repair"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D1230-29",
+  "subject": "Physiology",
+  "concept": "Renal tubular handling curves – SGLT2 inhibition versus carbonic anhydrase inhibition",
+  "stem": "The graph shows the approximate percentage of the filtered load of four substances remaining along the nephron in a healthy adult with normal plasma glucose. A 58-year-old woman with type 2 diabetes starts dapagliflozin. Which statement correctly matches a curve to its substance and describes the expected direct effect of this drug?",
+  "options": {
+   "A": "Curve P represents inulin; dapagliflozin causes its extensive reabsorption in the proximal tubule",
+   "B": "Curve Q represents sodium; dapagliflozin directly blocks its reabsorption in the thick ascending limb",
+   "C": "Curve R represents bicarbonate; dapagliflozin directly blocks its proximal tubular reabsorption",
+   "D": "Curve S represents glucose; more of it remains after the early proximal tubule"
+  },
+  "correct": "D",
+  "image": "renal_1230"
+ },
+ {
+  "id": "D1230-30",
+  "subject": "Radiology",
+  "concept": "Extradural haematoma on CT – predicting oculomotor nerve compression during uncal herniation",
+  "stem": "A 23-year-old man is struck on the side of the head. He briefly loses consciousness, wakes and speaks normally, and one hour later becomes progressively drowsy. His axial noncontrast CT scan is shown below in standard radiological orientation. If the mass continues to expand and causes uncal herniation, which cranial nerve finding is expected first?",
+  "options": {
+   "A": "Dilatation of the left pupil due to compression of the left oculomotor nerve",
+   "B": "Isolated inability to abduct the left eye with a normal left pupil",
+   "C": "Loss of adduction of both eyes with preserved pupillary responses",
+   "D": "Dilatation of the right pupil due to compression of the right oculomotor nerve"
+  },
+  "correct": "A",
+  "image": "edh_1230"
+ }
+]
