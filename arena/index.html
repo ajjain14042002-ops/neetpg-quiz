@@ -1578,7 +1578,7 @@ function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
  const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C'],['bank_amc.json','AMC','A'],['bank_pres.json','PRES','P']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261231pres').then(r=>{
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20261231mix').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -3180,10 +3180,58 @@ function essentialCorePlan(n){
   for(let i=picked.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picked[i],picked[j]]=[picked[j],picked[i]]}
   return {ids:picked.map(x=>x.q.id),counts,why:'Essential for Prep · '+counts[0]+' misses & due reviews · '+counts[1]+' evergreen 3-exam repeats · '+counts[2]+' weak high-weightage PYQs & guidelines'};
 }
+// Exam mix for the Essential daily target: about 65% NEET PG + Beyond-PYQ, 15% INI-CET, 15% UPSC CMS, 5% AMC/PRES.
+function essentialExamQuotas(n){
+  if(n===20)return {core:13,ini:3,cms:3,intl:1};
+  if(n===30)return {core:20,ini:4,cms:5,intl:1};
+  return {core:7,ini:1,cms:1,intl:1};
+}
+function essentialExamMix(pl,n){
+  n=[10,20,30].includes(+n)?+n:10;
+  const quota=essentialExamQuotas(n);
+  const grp=q=>!q?'core':(q.k==='I'?'ini':q.k==='C'?'cms':(q.k==='A'||q.k==='P')?'intl':'core');
+  const valid=q=>q&&q.id!=null&&Array.isArray(q.o)&&q.o.length>1;
+  const ids=(pl.ids||[]).slice();
+  const pools={core:DATA.Q.concat(DATA.BYQ||[]),ini:DATA.INI||[],cms:DATA.C||[],intl:(DATA.AMC||[]).concat(DATA.PRES||[])};
+  const count=()=>{const c={core:0,ini:0,cms:0,intl:0};ids.forEach(id=>{c[grp(QM[id])]++});return c};
+  const recent=new Set(S.recent||[]);
+  const pickFrom=(g,taken)=>{
+    const pool=(pools[g]||[]).filter(q=>valid(q)&&!taken.has(q.id));
+    if(!pool.length)return null;
+    const fresh=pool.filter(q=>unseen(q)&&!recent.has(q.id));
+    const notRecent=pool.filter(q=>!recent.has(q.id));
+    const src=fresh.length?fresh:(notRecent.length?notRecent:pool);
+    const overlap=src.filter(q=>q.overlap||q.triple);
+    const use=(g!=='core'&&overlap.length)?overlap:src;
+    return use[Math.floor(Math.random()*use.length)];
+  };
+  ['ini','cms','intl','core'].forEach(g=>{
+    let c=count();
+    while(c[g]<quota[g]){
+      // Replace from the group that exceeds its quota most (prefer core surplus, never drop below another group's quota).
+      const donors=['core','ini','cms','intl'].filter(d=>d!==g&&c[d]>quota[d]).sort((a,b)=>(c[b]-quota[b])-(c[a]-quota[a]));
+      if(!donors.length)break;
+      const donor=donors[0];
+      let idx=-1;
+      for(let i=ids.length-1;i>=0;i--){if(grp(QM[ids[i]])===donor){idx=i;break}}
+      if(idx<0)break;
+      const taken=new Set(ids);
+      const q=pickFrom(g,taken);
+      if(!q)break;
+      ids[idx]=q.id;
+      c=count();
+    }
+  });
+  const c=count();
+  pl.ids=ids;
+  pl.mix=c;
+  pl.why=(pl.why||'Essential for Prep')+' · mix: '+c.core+' NEET PG/Beyond-PYQ · '+c.ini+' INI-CET · '+c.cms+' UPSC CMS · '+c.intl+' AMC/Ireland PRES';
+  return pl;
+}
 function startEssential(n){
   n=[10,20,30].includes(+n)?+n:10;
   if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new Essential for Prep set?'))return}
-  const pl=essentialCorePlan(n);
+  const pl=essentialExamMix(essentialCorePlan(n),n);
   if(!pl.ids.length){toast('No questions available');return}
   S.current={mode:'essential',subject:null,why:pl.why,ids:pl.ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   pl.ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
@@ -3887,7 +3935,7 @@ function essentialCard(prep){
     '</div>'+
     '<div class="coach-quicklabel">Essential Core quick start</div>'+
     '<div class="ess-btns">'+[10,20,30].map(n=>'<button type="button" class="'+(n===chunk?'ess-recommended':'')+'" data-essential="'+n+'" aria-label="Start Essential for Prep, '+n+' questions'+(n===chunk?', recommended':'')+'"><b>'+n+' Qs</b><span>'+(SESSION_MODE==='review'?'~'+Math.round(n*63/60)+' min':paceLabel(n))+(n===chunk?' · ✓':'')+'</span></button>').join('')+'</div>'+
-    '<div class="ess-mode" id="essentialMode">'+SMODE_INFO[SESSION_MODE].ic+' Quick start in <b>'+SMODE_INFO[SESSION_MODE].n+'</b> mode · 35% misses &amp; due reviews · 35% 3-exam repeats · 30% weak subjects &amp; guidelines</div>'+
+    '<div class="ess-mode" id="essentialMode">'+SMODE_INFO[SESSION_MODE].ic+' Quick start in <b>'+SMODE_INFO[SESSION_MODE].n+'</b> mode · exam mix about 65% NEET PG + Beyond-PYQ · 15% INI-CET · 15% UPSC CMS · 5% AMC/Ireland PRES · within that: misses &amp; due reviews, 3-exam repeats, weak subjects &amp; guidelines</div>'+
   '</section>';
 }
 function refreshEssentialDay(){
@@ -6027,11 +6075,11 @@ async function boot(){
   refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261231pres').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20261231mix').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20261231pres';
+  const CB='v=20261231mix';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
