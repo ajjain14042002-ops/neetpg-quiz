@@ -1,0 +1,373 @@
+{
+ "AMC": [
+  {
+   "id": "AMC-001",
+   "s": "General Medicine",
+   "t": "Anaphylaxis · intramuscular adrenaline",
+   "q": "A 34-year-old woman develops generalised urticaria, lip swelling, wheeze and light-headedness 5 minutes after a bee sting. Her blood pressure is 82/50 mmHg and pulse 124/min. She is conscious. What is the most appropriate immediate drug treatment?",
+   "o": [
+    "Intramuscular adrenaline 0.5 mg (1:1000) into the anterolateral thigh",
+    "Intravenous hydrocortisone 200 mg",
+    "Oral cetirizine 10 mg and observation",
+    "Subcutaneous adrenaline 0.5 mg into the upper arm"
+   ],
+   "a": 0,
+   "e": "Anaphylaxis is treated first with intramuscular adrenaline 1:1000, 0.5 mg in adults (0.01 mg/kg up to 0.5 mg in children), into the mid-anterolateral thigh, repeated every 5 minutes if needed (ASCIA).",
+   "l": "Anaphylaxis: IM adrenaline 1:1000 into the mid-anterolateral thigh is first-line; antihistamines and steroids are adjuncts only.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Intramuscular adrenaline 0.5 mg (1:1000) into the anterolateral thigh\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">This patient has anaphylaxis: sudden skin and mucosal involvement plus respiratory compromise (wheeze) and hypotension after a likely trigger. ASCIA guidelines make intramuscular adrenaline the first-line drug. The adult dose is 0.5 mg of 1:1000 adrenaline (0.5 mL), given into the mid-anterolateral thigh, where absorption is fastest. Lay the patient flat with legs raised, give high-flow oxygen, start intravenous fluid for hypotension, and repeat adrenaline every 5 minutes if there is no improvement. Remove the sting by flicking or scraping it away.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Intramuscular adrenaline into the anterolateral thigh (correct).</b> It reverses vasodilation, bronchospasm and mucosal oedema within minutes and is the only drug that reduces mortality in anaphylaxis.</li><li style=\"margin:3px 0\"><b>B. Intravenous hydrocortisone.</b> Corticosteroids act slowly and have no proven benefit in the acute phase; they never come before adrenaline.</li><li style=\"margin:3px 0\"><b>C. Oral cetirizine and observation.</b> Antihistamines relieve itch and urticaria only. They do not treat airway obstruction or shock, and observation alone is dangerous with hypotension.</li><li style=\"margin:3px 0\"><b>D. Subcutaneous adrenaline into the upper arm.</b> The subcutaneous route and the arm give slower, less reliable absorption than intramuscular injection into the thigh.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Adrenaline first, always intramuscular in the thigh. After recovery, observe for a biphasic reaction, prescribe an adrenaline autoinjector, give an ASCIA action plan, and refer for allergen testing.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG and INI-CET ask the same first-line drug and route; UPSC CMS asks the dose and site. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Route and concentration of adrenaline in anaphylaxis (1:1000 IM).",
+    "ini": "Dose in children: 0.01 mg/kg of 1:1000 IM, maximum 0.5 mg.",
+    "cms": "Drug of choice and site of injection in anaphylactic shock."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-002",
+   "s": "General Medicine",
+   "t": "Acute coronary syndrome · immediate aspirin",
+   "q": "A 58-year-old man has had crushing central chest pain radiating to the left arm for 40 minutes, with sweating and nausea. He has no aspirin allergy. While an ECG is being arranged, what is the most appropriate immediate drug?",
+   "o": [
+    "Sublingual glyceryl trinitrate only, and review in 1 hour",
+    "Oral aspirin 300 mg, chewed or dissolved",
+    "Oral clopidogrel 75 mg alone",
+    "Intravenous morphine before any antiplatelet drug"
+   ],
+   "a": 1,
+   "e": "In suspected acute coronary syndrome, give aspirin 300 mg immediately (chewed or dissolved) unless contraindicated, alongside a 12-lead ECG within 10 minutes.",
+   "l": "Suspected ACS: aspirin 300 mg chewed or dissolved as soon as possible, plus ECG within 10 minutes.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Oral aspirin 300 mg, chewed or dissolved\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">The history is typical of an acute coronary syndrome. Australian acute coronary syndrome guidelines recommend a 12-lead ECG within 10 minutes and aspirin 300 mg orally as soon as possible unless there is a true contraindication such as aspirin allergy or active bleeding. Chewing or dissolving the tablet speeds absorption. Aspirin reduces mortality by inhibiting platelet cyclo-oxygenase and the formation of thromboxane A2.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Glyceryl trinitrate only and review later.</b> GTN may ease pain but does not change outcome, and delaying antiplatelet therapy and the ECG is unsafe.</li><li style=\"margin:3px 0\"><b>B. Aspirin 300 mg chewed or dissolved (correct).</b> It is the immediate disease-modifying drug for suspected ACS.</li><li style=\"margin:3px 0\"><b>C. Clopidogrel 75 mg alone.</b> A P2Y12 inhibitor is added to aspirin, not used instead of it, and 75 mg is a maintenance dose, not a loading dose.</li><li style=\"margin:3px 0\"><b>D. Morphine before any antiplatelet drug.</b> Opioids relieve pain but do not treat the thrombus; analgesia must not delay aspirin.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Aspirin 300 mg loading, then 100 to 150 mg daily. The ECG within 10 minutes decides reperfusion: STEMI needs urgent PCI or fibrinolysis.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the loading dose of aspirin and ECG timing in ACS; UPSC CMS asks emergency management of chest pain. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Loading dose of aspirin in ACS and door-to-ECG time.",
+    "ini": "Mechanism: irreversible COX-1 inhibition reducing thromboxane A2.",
+    "cms": "Immediate management steps in a patient with acute chest pain."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-003",
+   "s": "General Medicine",
+   "t": "Acute asthma · life-threatening features",
+   "q": "A 22-year-old woman with asthma arrives drowsy after 2 days of worsening wheeze. She can speak only single words, has a silent chest, SpO2 88% on air, pulse 130/min and a peak expiratory flow of 30% predicted. What is the most appropriate immediate management?",
+   "o": [
+    "Oral prednisolone and discharge with a written action plan",
+    "Metered-dose salbutamol via spacer, 4 puffs, and review in 30 minutes",
+    "High-flow oxygen, continuous nebulised salbutamol with ipratropium, systemic corticosteroid, and urgent senior or ICU review",
+    "Intravenous antibiotics and a chest X-ray before any bronchodilator"
+   ],
+   "a": 2,
+   "e": "Drowsiness, silent chest, hypoxia and very low peak flow indicate life-threatening asthma: give oxygen, continuous nebulised salbutamol plus ipratropium, systemic corticosteroid, and call for senior or ICU help.",
+   "l": "Life-threatening asthma: drowsy or confused, silent chest, SpO2 below 90%, poor respiratory effort; treat with oxygen, continuous nebulised beta-agonist plus ipratropium, systemic steroid and senior help.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: C. High-flow oxygen, continuous nebulised salbutamol with ipratropium, systemic corticosteroid, and urgent senior or ICU review\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">This is life-threatening acute asthma. Life-threatening features are altered consciousness, exhaustion, silent chest, cyanosis, poor respiratory effort, SpO2 below 90%, hypotension, bradycardia or arrhythmia. Severe features include inability to complete sentences, respiratory rate of 25 or more, pulse of 110 or more, and peak flow 33 to 50% predicted. Management follows the Australian Asthma Handbook: oxygen to keep SpO2 at 92% or more, continuous nebulised salbutamol, added ipratropium, systemic corticosteroid (oral prednisolone or intravenous hydrocortisone), and early senior or ICU involvement. Intravenous magnesium sulfate may be added if the response is poor.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral prednisolone and discharge.</b> Discharge is unsafe in life-threatening asthma; this patient needs continuous treatment and monitoring.</li><li style=\"margin:3px 0\"><b>B. Spacer salbutamol and review in 30 minutes.</b> Spacer therapy suits mild or moderate attacks; severe and life-threatening attacks need oxygen and continuous nebulised bronchodilators.</li><li style=\"margin:3px 0\"><b>C. Oxygen, continuous nebulised salbutamol with ipratropium, systemic corticosteroid, senior or ICU review (correct).</b> This covers every immediate priority.</li><li style=\"margin:3px 0\"><b>D. Antibiotics and chest X-ray first.</b> Most exacerbations are viral, and imaging must never delay bronchodilators and oxygen.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">A normal or high PaCO2 in acute asthma is a sign of exhaustion and life-threatening disease, not a reassuring finding.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG and INI-CET ask life-threatening asthma markers and stepwise treatment; UPSC CMS asks emergency drug choice. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Life-threatening asthma criteria and role of IV magnesium sulfate.",
+    "ini": "Arterial blood gas interpretation in acute severe asthma.",
+    "cms": "Emergency management of status asthmaticus."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-004",
+   "s": "Paediatrics",
+   "t": "Meningococcal disease · immediate parenteral antibiotics",
+   "q": "A 3-year-old child has fever, drowsiness and a non-blanching purpuric rash that has spread over 1 hour. The nearest hospital is 45 minutes away. What is the most appropriate action for the attending doctor before or during transfer?",
+   "o": [
+    "Wait for blood cultures and lumbar puncture at hospital before any antibiotic",
+    "Give oral amoxicillin and review the next day",
+    "Apply topical antiseptic to the rash and observe",
+    "Give parenteral ceftriaxone immediately and arrange urgent transfer"
+   ],
+   "a": 3,
+   "e": "Suspected meningococcal septicaemia is an emergency: give immediate parenteral ceftriaxone (or benzylpenicillin) and transfer urgently; do not delay antibiotics for investigations.",
+   "l": "Fever + non-blanching purpura + sick child = meningococcal sepsis until proved otherwise: immediate parenteral ceftriaxone or benzylpenicillin.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: D. Give parenteral ceftriaxone immediately and arrange urgent transfer\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Fever with a rapidly spreading purpuric rash and drowsiness suggests meningococcal septicaemia. Australian guidelines advise giving parenteral antibiotics immediately when meningococcal disease is suspected and hospital care is not immediately available, then transferring urgently. Ceftriaxone or benzylpenicillin is appropriate. Antibiotics must not be delayed for cultures or lumbar puncture.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Wait for cultures and lumbar puncture.</b> Delay increases mortality; cultures can be taken after antibiotics if this does not slow treatment, and lumbar puncture is deferred in a shocked or unstable child.</li><li style=\"margin:3px 0\"><b>B. Oral amoxicillin and review tomorrow.</b> Oral therapy is inadequate and waiting is dangerous in evolving septic shock.</li><li style=\"margin:3px 0\"><b>C. Topical antiseptic and observation.</b> The rash reflects bloodstream infection and vasculitis; local treatment has no role.</li><li style=\"margin:3px 0\"><b>D. Immediate parenteral ceftriaxone and urgent transfer (correct).</b> Early antibiotics and supportive care save lives.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Non-blanching purpura in a febrile child is meningococcal disease until proved otherwise. Notify public health and give clearance antibiotics to close contacts.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the drug of choice and contact prophylaxis (ciprofloxacin, rifampicin or ceftriaxone); UPSC CMS asks outbreak control. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Pre-hospital benzylpenicillin or ceftriaxone in suspected meningococcal disease.",
+    "ini": "Waterhouse-Friderichsen syndrome: adrenal haemorrhage in meningococcaemia.",
+    "cms": "Chemoprophylaxis of close contacts in meningococcal outbreaks."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-005",
+   "s": "General Medicine",
+   "t": "Iron deficiency in an adult man · investigate for blood loss",
+   "q": "A 62-year-old man is found to have haemoglobin 98 g/L, MCV 72 fL and ferritin 8 micrograms/L. He has no gastrointestinal symptoms and takes no antiplatelet drugs. What is the most appropriate next step?",
+   "o": [
+    "Investigate for a gastrointestinal source of blood loss, including colonoscopy",
+    "Reassure and repeat the full blood count in 12 months",
+    "Start lifelong intramuscular iron without further tests",
+    "Arrange haemoglobin electrophoresis as the first investigation"
+   ],
+   "a": 0,
+   "e": "Iron deficiency anaemia in an adult man or postmenopausal woman needs investigation for gastrointestinal blood loss, usually with colonoscopy and gastroscopy, even without symptoms.",
+   "l": "Unexplained iron deficiency in men and postmenopausal women: investigate the GI tract (coeliac serology, colonoscopy with or without gastroscopy).",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Investigate for a gastrointestinal source of blood loss, including colonoscopy\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Microcytic anaemia with low ferritin confirms iron deficiency. In adult men and postmenopausal women, iron deficiency is assumed to be caused by chronic blood loss until proved otherwise, most often from the gastrointestinal tract, including colorectal cancer. Guidance recommends coeliac serology and bidirectional endoscopy (colonoscopy and gastroscopy), even when there are no bowel symptoms. Oral iron is started to correct the anaemia, but it does not replace investigation.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Investigate for gastrointestinal blood loss, including colonoscopy (correct).</b> This looks for the cause, including malignancy.</li><li style=\"margin:3px 0\"><b>B. Reassure and repeat in 12 months.</b> Delaying investigation can miss colorectal cancer.</li><li style=\"margin:3px 0\"><b>C. Lifelong intramuscular iron without tests.</b> Iron treats the deficiency but leaves a possible cancer undiagnosed.</li><li style=\"margin:3px 0\"><b>D. Haemoglobin electrophoresis first.</b> This is used for thalassaemia trait, which usually has a normal or high ferritin and a disproportionately low MCV; here ferritin is low, confirming iron deficiency.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Iron deficiency: low ferritin, low serum iron, high TIBC. Thalassaemia trait: normal ferritin, normal RDW and a high red cell count.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks iron study patterns and causes of microcytic anaemia; INI-CET asks the work-up of iron deficiency in older adults. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Iron studies differentiating iron deficiency from anaemia of chronic disease and thalassaemia trait.",
+    "ini": "Indications for bidirectional endoscopy in iron deficiency.",
+    "cms": "Causes and evaluation of anaemia in adults."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-006",
+   "s": "General Medicine",
+   "t": "Type 2 diabetes · first-line metformin",
+   "q": "A 52-year-old man is newly diagnosed with type 2 diabetes. HbA1c is 7.8%. He has followed structured diet and exercise advice for 3 months. eGFR is 82 mL/min/1.73 m² and there is no cardiovascular disease. What is the most appropriate first-line glucose-lowering drug?",
+   "o": [
+    "Gliclazide",
+    "Metformin",
+    "Insulin glargine",
+    "Acarbose"
+   ],
+   "a": 1,
+   "e": "Metformin is the first-line glucose-lowering drug for type 2 diabetes when lifestyle measures are insufficient and there is no contraindication.",
+   "l": "Type 2 diabetes: lifestyle plus metformin first-line; add an SGLT2 inhibitor or GLP-1 agonist early if cardiovascular or kidney disease is present.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Metformin\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Australian type 2 diabetes guidelines recommend lifestyle measures plus metformin as initial drug therapy when glucose targets are not met and there are no contraindications. Metformin reduces hepatic glucose production, does not cause hypoglycaemia on its own, is weight neutral or modestly reduces weight, and is inexpensive. This man has a normal eGFR, so metformin is safe.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Gliclazide.</b> Sulfonylureas are alternatives when metformin is contraindicated or not tolerated; they cause hypoglycaemia and weight gain.</li><li style=\"margin:3px 0\"><b>B. Metformin (correct).</b> First-line drug therapy for type 2 diabetes.</li><li style=\"margin:3px 0\"><b>C. Insulin glargine.</b> Insulin is used later, or at diagnosis only when there is marked hyperglycaemia with symptoms or ketosis.</li><li style=\"margin:3px 0\"><b>D. Acarbose.</b> Alpha-glucosidase inhibitors have a modest effect and gastrointestinal side effects; they are not first-line.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Review metformin if eGFR falls below 30. Hold it during acute illness with a risk of dehydration. Long-term use can lower vitamin B12.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the mechanism and adverse effects of metformin (lactic acidosis, B12 deficiency); UPSC CMS asks first-line therapy. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Metformin mechanism and contraindications.",
+    "ini": "AMPK activation and eGFR thresholds for metformin.",
+    "cms": "Initial management of newly diagnosed type 2 diabetes."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-007",
+   "s": "General Medicine",
+   "t": "Uncomplicated cystitis in a woman · trimethoprim",
+   "q": "A 29-year-old non-pregnant woman has 2 days of dysuria and frequency, without fever, loin pain or vaginal discharge. She has no drug allergies. What is the most appropriate empiric antibiotic choice?",
+   "o": [
+    "Oral ciprofloxacin for 7 days",
+    "Intravenous gentamicin as a single dose",
+    "Oral amoxicillin–clavulanate for 14 days",
+    "Oral trimethoprim 300 mg daily for 3 days"
+   ],
+   "a": 3,
+   "e": "For acute uncomplicated cystitis in a non-pregnant woman, Australian therapeutic guidelines recommend trimethoprim 300 mg daily for 3 days as a first-line option.",
+   "l": "Uncomplicated cystitis in women: trimethoprim 300 mg daily for 3 days (alternatives: nitrofurantoin, cefalexin).",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: D. Oral trimethoprim 300 mg daily for 3 days\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Dysuria and frequency without fever, loin pain or vaginal discharge in a non-pregnant woman indicate acute uncomplicated cystitis. Therapeutic Guidelines (Australia) list trimethoprim 300 mg orally daily for 3 days as first-line empiric therapy, with nitrofurantoin or cefalexin as alternatives. A short course of a narrow-spectrum drug is preferred.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Ciprofloxacin for 7 days.</b> Fluoroquinolones are reserved for complicated infection or resistant organisms because of resistance and adverse effects.</li><li style=\"margin:3px 0\"><b>B. Intravenous gentamicin.</b> Intravenous therapy is for pyelonephritis or sepsis, not uncomplicated cystitis.</li><li style=\"margin:3px 0\"><b>C. Amoxicillin–clavulanate for 14 days.</b> It is broader than needed and the course is unnecessarily long.</li><li style=\"margin:3px 0\"><b>D. Trimethoprim 300 mg daily for 3 days (correct).</b> First-line, short and narrow-spectrum.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Pregnancy changes the choice: avoid trimethoprim in the first trimester; nitrofurantoin or cefalexin are preferred, and asymptomatic bacteriuria is treated in pregnancy.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks drugs for UTI in pregnancy; UPSC CMS asks treatment of uncomplicated UTI. Overlap: NEET PG, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Safe antibiotics for UTI in pregnancy.",
+    "ini": "Nitrofurantoin contraindicated near term and in G6PD deficiency.",
+    "cms": "Management of lower urinary tract infection in women."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-008",
+   "s": "General Medicine",
+   "t": "Community-acquired pneumonia · mild severity, amoxicillin",
+   "q": "A 45-year-old previously well man has 3 days of fever, cough with purulent sputum and right-sided pleuritic pain. Temperature is 38.2 °C, respiratory rate 20/min, pulse 96/min, blood pressure 126/78 mmHg, SpO2 97%, and he is alert. Chest X-ray shows right lower lobe consolidation. What is the most appropriate antibiotic?",
+   "o": [
+    "Oral amoxicillin",
+    "Intravenous meropenem",
+    "Oral ciprofloxacin",
+    "No antibiotic, as the illness is viral"
+   ],
+   "a": 0,
+   "e": "Mild community-acquired pneumonia in an adult is treated with oral amoxicillin, which covers Streptococcus pneumoniae.",
+   "l": "Mild community-acquired pneumonia in adults: oral amoxicillin; add doxycycline if atypical infection is suspected.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Oral amoxicillin\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">This man has community-acquired pneumonia of low severity: he is middle-aged, alert, haemodynamically stable, only mildly tachypnoeic and has normal oxygen saturation. Streptococcus pneumoniae is the most common bacterial cause, and Therapeutic Guidelines (Australia) recommend oral amoxicillin for mild community-acquired pneumonia in adults. Doxycycline is added when atypical infection is suspected.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral amoxicillin (correct).</b> First-line for mild community-acquired pneumonia in adults.</li><li style=\"margin:3px 0\"><b>B. Intravenous meropenem.</b> A carbapenem is far too broad and is reserved for severe resistant infections.</li><li style=\"margin:3px 0\"><b>C. Oral ciprofloxacin.</b> Ciprofloxacin has poor pneumococcal cover and is not used for community-acquired pneumonia.</li><li style=\"margin:3px 0\"><b>D. No antibiotic.</b> Focal consolidation with fever and purulent sputum indicates bacterial pneumonia that needs antibiotics.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Severity scores such as SMART-COP guide the need for intensive respiratory or vasopressor support. For penicillin hypersensitivity, doxycycline is an alternative.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the most common cause of CAP and CURB-65; INI-CET asks antibiotic choice by severity. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "CURB-65 scoring and most common organism in CAP.",
+    "ini": "Atypical pneumonia organisms and doxycycline or macrolide cover.",
+    "cms": "Management of pneumonia in adults."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-009",
+   "s": "General Medicine",
+   "t": "Atrial fibrillation · stroke prevention with anticoagulation",
+   "q": "A 74-year-old woman has non-valvular atrial fibrillation. She has hypertension and type 2 diabetes. She has no history of bleeding. What is the most appropriate therapy to reduce her risk of stroke?",
+   "o": [
+    "Aspirin alone",
+    "No antithrombotic therapy because she is asymptomatic",
+    "Clopidogrel plus aspirin",
+    "An oral anticoagulant such as apixaban"
+   ],
+   "a": 3,
+   "e": "A patient with atrial fibrillation and a raised stroke-risk score (age, hypertension, diabetes) should receive oral anticoagulation, preferably a direct oral anticoagulant, unless contraindicated.",
+   "l": "AF stroke prevention: anticoagulate when stroke risk is high; aspirin is not adequate stroke prevention in AF.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: D. An oral anticoagulant such as apixaban\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Stroke risk in non-valvular atrial fibrillation is estimated with the CHA2DS2-VA score: heart failure, hypertension, age 75 or more (2 points), diabetes, prior stroke or TIA (2 points), vascular disease, and age 65 to 74. This woman scores at least 3 (hypertension, diabetes, age 65 to 74), so oral anticoagulation is recommended. Direct oral anticoagulants such as apixaban are preferred over warfarin in non-valvular AF. Absence of symptoms does not lower stroke risk.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Aspirin alone.</b> Aspirin is much less effective than anticoagulation for preventing stroke in AF and is not recommended for this purpose.</li><li style=\"margin:3px 0\"><b>B. No antithrombotic therapy.</b> Stroke risk depends on risk factors, not on symptoms.</li><li style=\"margin:3px 0\"><b>C. Clopidogrel plus aspirin.</b> Dual antiplatelet therapy is inferior to anticoagulation and causes more bleeding.</li><li style=\"margin:3px 0\"><b>D. Oral anticoagulant such as apixaban (correct).</b> It substantially reduces stroke risk in high-risk AF.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Valvular AF (a mechanical valve or moderate-to-severe mitral stenosis) needs warfarin, not a direct oral anticoagulant.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks CHA2DS2-VASc components and anticoagulation choice; INI-CET asks contraindications and reversal. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "CHA2DS2-VASc scoring and warfarin indication in valvular AF.",
+    "ini": "Reversal agents: idarucizumab for dabigatran, andexanet alfa for factor Xa inhibitors.",
+    "cms": "Prevention of stroke in atrial fibrillation."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-010",
+   "s": "General Medicine",
+   "t": "Suspected giant cell arteritis · start corticosteroids promptly",
+   "q": "A 72-year-old woman has 3 weeks of new temporal headache, scalp tenderness when combing her hair and jaw pain on chewing. ESR is 88 mm/h. This morning she had a 10-minute episode of vision loss in the right eye. What is the most appropriate next step?",
+   "o": [
+    "Start high-dose corticosteroids promptly and arrange urgent specialist review and temporal artery biopsy",
+    "Prescribe simple analgesics and review in 2 weeks",
+    "Start low-dose aspirin only and wait for biopsy results",
+    "Order MRI of the brain as an outpatient before any treatment"
+   ],
+   "a": 0,
+   "e": "Suspected giant cell arteritis with visual symptoms is an emergency: start high-dose corticosteroids immediately to protect vision, and arrange urgent biopsy, which can still be done after steroids are started.",
+   "l": "GCA with visual symptoms: immediate high-dose steroids (intravenous methylprednisolone if vision is threatened); do not wait for biopsy.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Start high-dose corticosteroids promptly and arrange urgent specialist review and temporal artery biopsy\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">New headache, scalp tenderness, jaw claudication and a very high ESR in a person over 50 suggest giant cell arteritis. Transient monocular vision loss warns of impending irreversible blindness from arteritic anterior ischaemic optic neuropathy. High-dose corticosteroids must start immediately. Steroids can be given before temporal artery biopsy, which remains interpretable for about 1 to 2 weeks after treatment starts.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. High-dose corticosteroids now, urgent specialist review and biopsy (correct).</b> This protects the other eye and confirms the diagnosis.</li><li style=\"margin:3px 0\"><b>B. Analgesics and review in 2 weeks.</b> Delay risks permanent blindness.</li><li style=\"margin:3px 0\"><b>C. Aspirin only and wait for biopsy.</b> Low-dose aspirin may be added but does not replace corticosteroids, and waiting for histology delays sight-saving treatment.</li><li style=\"margin:3px 0\"><b>D. Outpatient MRI first.</b> Imaging is not needed before treatment and delays steroids.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Giant cell arteritis is associated with polymyalgia rheumatica. Tocilizumab is a steroid-sparing option under specialist care.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the artery biopsied, the association with polymyalgia rheumatica and steroid treatment; INI-CET asks the histology (granulomatous arteritis). Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Giant cell arteritis: temporal artery biopsy and steroid therapy.",
+    "ini": "Granulomatous inflammation with giant cells and internal elastic lamina fragmentation.",
+    "cms": "Headache with visual symptoms in the elderly."
+   },
+   "exam": "amc",
+   "original": true
+  }
+ ]
+}

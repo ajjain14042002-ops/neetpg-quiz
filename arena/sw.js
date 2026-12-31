@@ -1,8 +1,8 @@
 // AIR 5000 Arena Offline Service Worker
 // App shell: network-first, with offline fallback.
 // Versioned question banks and images: cache-first; a new version URL fetches fresh data.
-const CACHE_NAME = 'air5000-v20261227smearfix';
-const VERSION = 'v=20261227smearfix';
+const CACHE_NAME = 'air5000-v20261231amc';
+const VERSION = 'v=20261231amc';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -18,6 +18,7 @@ const CORE_ASSETS = [
   './bank_beyond_pyq.json?' + VERSION,
   './bank_inicet.json?' + VERSION,
   './bank_upsccms.json?' + VERSION,
+  './bank_amc.json?' + VERSION,
 ];
 
 self.addEventListener('install', (event) => {
