@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D1231-01",
+  "subject": "Anatomy",
+  "concept": "Localising L5 radiculopathy from weakness across tibial, peroneal and gluteal nerves to a paracentral lumbar disc",
+  "stem": "A 47-year-old man developed low-back pain after lifting a heavy box. Over the next two weeks, the pain began to radiate down his right leg. The photograph was taken from his own viewpoint while he tried to raise the front of both feet. On the right side, inversion of the foot and abduction of the hip are also weak. Right plantar flexion and knee extension are normal, as are the knee and ankle reflexes on both sides. MRI shows a single right-sided paracentral (posterolateral) lumbar disc herniation. Which combination correctly identifies the disc level and the compressed nerve root?",
+  "options": {
+   "A": "L4–L5 disc herniation compressing the L4 nerve root",
+   "B": "L3–L4 disc herniation compressing the L4 nerve root",
+   "C": "L5–S1 disc herniation compressing the S1 nerve root",
+   "D": "L4–L5 disc herniation compressing the L5 nerve root"
+  },
+  "correct": "D",
+  "image": "foot_1231"
+ },
+ {
+  "id": "D1231-02",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Normal distribution – joining a lower half-range to an upper band bounded between 2 and 3 SD",
+  "stem": "A cardiology outpatient department screens 20,000 adults using a serum biomarker. The biomarker is normally distributed, with a mean of 80 mg/L and a standard deviation (SD) of 12 mg/L. The department starts monitoring an adult if the value is below the mean but above 68 mg/L, or if the value is above 104 mg/L. However, adults whose value is above 116 mg/L are sent directly to hospital and do not enter monitoring. Use ±1 SD = 68.3%, ±2 SD = 95.4% and ±3 SD = 99.7%; each single tail beyond 1, 2 and 3 SD contains 15.9%, 2.3% and 0.15%, respectively. Approximately how many adults enter monitoring?",
+  "options": {
+   "A": "7,290",
+   "B": "7,260",
+   "C": "3,610",
+   "D": "14,090"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D1231-03",
+  "subject": "Pharmacology",
+  "concept": "Irinotecan – delayed SN-38 toxicity with reduced UGT1A1 activity versus early cholinergic diarrhoea",
+  "stem": "A 58-year-old man with metastatic colorectal cancer receives his first cycle of irinotecan. Thirty minutes into the infusion he develops sweating, salivation, abdominal cramps and diarrhoea; these settle after atropine. On the fourth day after the infusion he returns with profuse watery diarrhoea, and his blood count shows neutropenia. He is subsequently found to be homozygous for UGT1A1*28. Which explanation and treatment best fit the diarrhoea on the fourth day?",
+  "options": {
+   "A": "Persistent inhibition of acetylcholinesterase caused the later episode; repeat atropine as the definitive treatment",
+   "B": "Reduced activity of dihydropyrimidine dehydrogenase impaired clearance of irinotecan; give uridine triacetate",
+   "C": "Reduced glucuronidation of SN-38 increased drug exposure and mucosal injury; start loperamide promptly and replace fluids",
+   "D": "Reduced conversion of irinotecan to SN-38 caused accumulation of the inactive parent drug; give leucovorin"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1231-04",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Bancroftian filariasis – transmitted larval stage, night-biting Culex vector and treatment limits (NOT stem, UPSC CMS-style, T025)",
+  "stem": "A 36-year-old man living beside open drains of stagnant, polluted water in an urban area has had recurrent episodes of fever with painful swelling of the right leg. Examination shows a right hydrocele. A thick blood film collected at midnight shows sheathed microfilariae whose nuclei do not extend to the tip of the tail. An earlier daytime blood film had shown no microfilariae. Which of the following statements about this infection is NOT correct?",
+  "options": {
+   "A": "A normal daytime blood film does not exclude infection because the microfilariae show nocturnal periodicity",
+   "B": "Diethylcarbamazine clears circulating microfilariae but does not reliably resolve an established hydrocele",
+   "C": "He acquired the infection when a mosquito injected microfilariae into his skin during a blood meal",
+   "D": "The principal vector in this setting is Culex quinquefasciatus, which feeds mainly at night"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D1231-05",
+  "subject": "Psychiatry",
+  "concept": "Switching from fluoxetine to an irreversible MAOI – prolonged washout due to norfluoxetine",
+  "stem": "A 39-year-old man has severe major depression with atypical features that has persisted despite adequate trials of several treatments. His psychiatrist stopped fluoxetine 40 mg daily three weeks ago and now proposes to start phenelzine. A resident notes that, in a previous patient who had been taking sertraline, the same department considered a 14-day washout sufficient before starting phenelzine. Which of the following approaches is most appropriate for the current patient?",
+  "options": {
+   "A": "Start phenelzine now at half dose, because the two drugs increase serotonin through different mechanisms",
+   "B": "Start phenelzine now, because all SSRIs require the same 14-day washout before an MAOI",
+   "C": "Wait until at least five weeks have passed since stopping fluoxetine, because norfluoxetine persists",
+   "D": "Start phenelzine now, because stopping fluoxetine three weeks ago allows monoamine oxidase to regenerate completely"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
