@@ -369,6 +369,375 @@
    },
    "exam": "pres",
    "original": true
+  },
+  {
+   "id": "PRES-011",
+   "s": "General Medicine",
+   "t": "Suspected bacterial meningitis · antibiotics and urgent hospital care",
+   "q": "A 19-year-old student has a severe headache, fever, neck stiffness and a non-blanching rash. He is drowsy. What is the most appropriate immediate action in the community?",
+   "o": [
+    "Give oral amoxicillin and review tomorrow",
+    "Arrange routine outpatient neurology review",
+    "Give parenteral benzylpenicillin or ceftriaxone immediately and transfer urgently to hospital",
+    "Perform lumbar puncture in the community before any treatment"
+   ],
+   "a": 2,
+   "e": "Suspected meningococcal meningitis or septicaemia needs immediate parenteral benzylpenicillin or ceftriaxone and urgent transfer to hospital.",
+   "l": "Suspected bacterial meningitis/meningococcal disease in community: immediate parenteral benzylpenicillin or ceftriaxone, urgent transfer.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: C. Give parenteral benzylpenicillin or ceftriaxone immediately and transfer urgently to hospital\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Headache, fever, neck stiffness, drowsiness and a non-blanching rash suggest bacterial meningitis with meningococcal sepsis. NICE and HSE guidance advises giving parenteral antibiotics immediately in the community if meningococcal disease is suspected, unless this delays transfer, and transferring urgently to hospital.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral amoxicillin and review tomorrow.</b> Oral antibiotics are inadequate and delay is dangerous.</li><li style=\"margin:3px 0\"><b>B. Routine outpatient review.</b> This is an emergency.</li><li style=\"margin:3px 0\"><b>C. Immediate parenteral benzylpenicillin or ceftriaxone and urgent transfer (correct).</b> Early antibiotics reduce mortality.</li><li style=\"margin:3px 0\"><b>D. Lumbar puncture in the community.</b> Lumbar puncture is done in hospital when safe, and must not delay antibiotics.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Do not delay antibiotics for CT or lumbar puncture in suspected meningococcal disease. Give antibiotic prophylaxis to close contacts.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks CSF findings in bacterial meningitis and empirical antibiotics; UPSC CMS asks meningococcal prophylaxis. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "CSF profile in bacterial meningitis: low glucose, high protein, neutrophils.",
+    "ini": "Empirical ceftriaxone plus vancomycin, and dexamethasone.",
+    "cms": "Chemoprophylaxis for meningococcal contacts."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-012",
+   "s": "General Medicine",
+   "t": "Acute hypoglycaemia in a conscious patient · quick-acting carbohydrate",
+   "q": "A 45-year-old man with type 1 diabetes is sweaty, shaky and confused. He is conscious and able to swallow. Capillary glucose is 2.8 mmol/L. What is the most appropriate immediate treatment?",
+   "o": [
+    "15 to 20 g of quick-acting carbohydrate orally, then recheck glucose after 10 to 15 minutes",
+    "Intravenous 50% glucose as the first step in every case",
+    "Subcutaneous insulin to stabilise glucose",
+    "Withhold all carbohydrate until a laboratory glucose result is available"
+   ],
+   "a": 0,
+   "e": "A conscious patient with hypoglycaemia who can swallow is treated with 15 to 20 g of quick-acting oral carbohydrate, repeated if needed, then longer-acting carbohydrate.",
+   "l": "Conscious hypoglycaemia: 15–20 g oral fast carbohydrate, recheck in 10–15 min. Unconscious: IM glucagon or IV glucose.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. 15 to 20 g of quick-acting carbohydrate orally, then recheck glucose after 10 to 15 minutes\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Glucose below 4 mmol/L with adrenergic symptoms is hypoglycaemia. If the patient is conscious and able to swallow, give 15 to 20 g of fast-acting carbohydrate, such as glucose tablets or a sugary drink, recheck after 10 to 15 minutes, and repeat up to three times if still low. Then give longer-acting carbohydrate.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral quick-acting carbohydrate and recheck (correct).</b> First-line in a conscious patient who can swallow.</li><li style=\"margin:3px 0\"><b>B. Intravenous 50% glucose first.</b> Intravenous glucose is for severe hypoglycaemia when the patient cannot take oral carbohydrate; 50% glucose is avoided because of hypertonicity, and 10 to 20% is preferred.</li><li style=\"margin:3px 0\"><b>C. Insulin.</b> Insulin would worsen hypoglycaemia.</li><li style=\"margin:3px 0\"><b>D. Wait for laboratory glucose.</b> Treatment is based on capillary glucose and must not be delayed.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">If unconscious or unable to swallow: intramuscular glucagon 1 mg, or intravenous glucose in hospital. Follow with long-acting carbohydrate once recovered.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks management of hypoglycaemia and Whipple triad; UPSC CMS asks emergency treatment. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Whipple triad and treatment of hypoglycaemia.",
+    "ini": "Glucagon mechanism and limitations in alcohol-related hypoglycaemia.",
+    "cms": "Emergency management of hypoglycaemia."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-013",
+   "s": "General Medicine",
+   "t": "Upper gastrointestinal bleeding · Glasgow-Blatchford score",
+   "q": "A 66-year-old man presents with melaena. He is haemodynamically stable. Which assessment is most appropriate to decide whether he can be managed as an outpatient?",
+   "o": [
+    "Glasgow-Blatchford score, with a score of 0 suggesting outpatient management may be suitable",
+    "Child-Pugh score only",
+    "Wells score",
+    "ABCD2 score"
+   ],
+   "a": 0,
+   "e": "The Glasgow-Blatchford score is used at first assessment in upper gastrointestinal bleeding; a score of 0 identifies very low-risk patients who may not need admission.",
+   "l": "UGIB: Glasgow-Blatchford at presentation (0 = very low risk); Rockall after endoscopy. Resuscitate and endoscopy within 24 h if admitted.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Glasgow-Blatchford score, with a score of 0 suggesting outpatient management may be suitable\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">NICE guidance on acute upper gastrointestinal bleeding recommends the Glasgow-Blatchford score at first assessment. It uses urea, haemoglobin, systolic blood pressure, pulse and other clinical markers. A score of 0 suggests the patient is at very low risk and may be considered for outpatient management. The Rockall score is used after endoscopy.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Glasgow-Blatchford score (correct).</b> Pre-endoscopy risk score for upper GI bleeding.</li><li style=\"margin:3px 0\"><b>B. Child-Pugh score only.</b> Child-Pugh grades chronic liver disease severity, not bleeding risk at presentation.</li><li style=\"margin:3px 0\"><b>C. Wells score.</b> Wells scores assess probability of DVT or PE.</li><li style=\"margin:3px 0\"><b>D. ABCD2 score.</b> ABCD2 estimates stroke risk after TIA.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Do not offer platelet transfusion to patients who are not bleeding and have a platelet count above 50 × 10⁹/L. Offer endoscopy within 24 hours to unstable patients with severe acute upper GI bleeding.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks causes and management of upper GI bleeding; INI-CET asks scoring systems. Overlap: NEET PG, INI-CET.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini"
+   ],
+   "twists": {
+    "neet": "Causes of upper GI bleeding and endoscopic management.",
+    "ini": "Glasgow-Blatchford versus Rockall score components.",
+    "cms": "Emergency management of haematemesis."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-014",
+   "s": "General Medicine",
+   "t": "Suspected acute heart failure · urgent assessment and diuretic",
+   "q": "A 78-year-old woman with known heart failure wakes at night severely breathless. She is sitting upright, respiratory rate 32/min, SpO2 88% on air, with widespread crackles and a raised jugular venous pressure. What is the most appropriate initial drug treatment?",
+   "o": [
+    "Intravenous loop diuretic such as furosemide, with oxygen if hypoxic and sitting upright",
+    "Intravenous beta-blocker",
+    "Oral fluid loading",
+    "Intravenous verapamil"
+   ],
+   "a": 0,
+   "e": "Acute pulmonary oedema is treated by sitting the patient up, giving oxygen if hypoxic, and giving an intravenous loop diuretic.",
+   "l": "Acute heart failure/pulmonary oedema: sit up, oxygen if hypoxic, IV loop diuretic; nitrates if BP allows; CPAP if needed.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Intravenous loop diuretic such as furosemide, with oxygen if hypoxic and sitting upright\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Orthopnoea, severe breathlessness, hypoxia, crackles and raised JVP indicate acute decompensated heart failure with pulmonary oedema. Initial management includes sitting the patient upright, oxygen if hypoxic, and an intravenous loop diuretic such as furosemide. Nitrates may be used if blood pressure allows, and non-invasive ventilation if respiratory distress persists.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Intravenous loop diuretic with oxygen and upright posture (correct).</b> Standard initial treatment.</li><li style=\"margin:3px 0\"><b>B. Intravenous beta-blocker.</b> Beta-blockers can worsen acute decompensated heart failure.</li><li style=\"margin:3px 0\"><b>C. Oral fluid loading.</b> Fluid worsens pulmonary oedema.</li><li style=\"margin:3px 0\"><b>D. Intravenous verapamil.</b> Non-dihydropyridine calcium-channel blockers are negatively inotropic and harmful in heart failure with reduced ejection fraction.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Measure BNP or NT-proBNP when heart failure is suspected but not obvious, and arrange echocardiography.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks treatment of acute pulmonary oedema; INI-CET asks BNP thresholds. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Management of acute left ventricular failure.",
+    "ini": "BNP and NT-proBNP in diagnosis of heart failure.",
+    "cms": "Emergency treatment of acute pulmonary oedema."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-015",
+   "s": "Paediatrics",
+   "t": "Suspected testicular torsion · immediate surgical exploration",
+   "q": "A 14-year-old boy has sudden severe left testicular pain for 3 hours, with nausea. The left testis is high-riding and tender, and the cremasteric reflex is absent. What is the most appropriate next step?",
+   "o": [
+    "Oral antibiotics for epididymo-orchitis and review in 1 week",
+    "Urgent surgical exploration, without delaying for imaging",
+    "Outpatient ultrasound in 2 weeks",
+    "Reassure that the pain will settle"
+   ],
+   "a": 1,
+   "e": "Suspected testicular torsion is a surgical emergency: urgent scrotal exploration should not be delayed for imaging.",
+   "l": "Sudden testicular pain + high-riding testis + absent cremasteric reflex = torsion: urgent surgical exploration within 6 hours.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Urgent surgical exploration, without delaying for imaging\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Sudden severe testicular pain, nausea, a high-riding testis and absent cremasteric reflex strongly suggest testicular torsion. Salvage is highest if surgery occurs within about 6 hours of onset. If torsion is clinically suspected, immediate surgical exploration is required and imaging should not delay it.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Antibiotics and review in 1 week.</b> Treating as epididymo-orchitis risks testicular loss.</li><li style=\"margin:3px 0\"><b>B. Urgent surgical exploration (correct).</b> Time-critical to save the testis.</li><li style=\"margin:3px 0\"><b>C. Outpatient ultrasound in 2 weeks.</b> Delay causes infarction.</li><li style=\"margin:3px 0\"><b>D. Reassurance.</b> This presentation is an emergency.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Doppler ultrasound is only for equivocal cases and must not delay surgery when suspicion is high. Fix the other testis as well (bilateral orchidopexy).</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks time window and absent cremasteric reflex in torsion; INI-CET asks bell-clapper deformity. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Testicular torsion: absent cremasteric reflex and urgent exploration.",
+    "ini": "Bell-clapper deformity and bilateral orchidopexy.",
+    "cms": "Acute scrotum differential diagnosis."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-016",
+   "s": "General Medicine",
+   "t": "Status epilepticus · benzodiazepine first-line",
+   "q": "A 25-year-old man has a convulsive seizure that has lasted 7 minutes. He is not known to have epilepsy. What is the most appropriate first-line drug treatment?",
+   "o": [
+    "Intravenous phenytoin before any benzodiazepine",
+    "A benzodiazepine such as intravenous lorazepam, or buccal midazolam if intravenous access is not available",
+    "Oral sodium valproate",
+    "Intramuscular haloperidol"
+   ],
+   "a": 1,
+   "e": "Convulsive status epilepticus is treated first with a benzodiazepine: intravenous lorazepam, or buccal midazolam if intravenous access is unavailable.",
+   "l": "Status epilepticus (>5 min): benzodiazepine first (IV lorazepam or buccal midazolam), repeat once; then second-line IV levetiracetam, phenytoin or valproate.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. A benzodiazepine such as intravenous lorazepam, or buccal midazolam if intravenous access is not available\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">A convulsive seizure lasting 5 minutes or more is status epilepticus. First-line treatment is a benzodiazepine. Intravenous lorazepam is preferred in hospital; buccal midazolam is used when intravenous access is not available. Check glucose, support airway and breathing, and give oxygen. If seizures continue, give a second-line intravenous antiseizure drug.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Phenytoin before benzodiazepine.</b> Phenytoin is second-line.</li><li style=\"margin:3px 0\"><b>B. Benzodiazepine (correct).</b> First-line for status epilepticus.</li><li style=\"margin:3px 0\"><b>C. Oral sodium valproate.</b> Oral treatment is unsuitable during an ongoing convulsion.</li><li style=\"margin:3px 0\"><b>D. Haloperidol.</b> Antipsychotics do not stop status epilepticus.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Always check capillary glucose. If seizures continue despite second-line therapy, involve intensive care for anaesthetic agents.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks drug of choice in status epilepticus; INI-CET asks doses and sequence. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Lorazepam as first-line in status epilepticus.",
+    "ini": "Second-line agents and refractory status epilepticus.",
+    "cms": "Emergency management of seizures."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-017",
+   "s": "General Medicine",
+   "t": "Suspected spinal cord compression from cancer · urgent MRI",
+   "q": "A 68-year-old man with known prostate cancer develops progressive back pain, bilateral leg weakness and difficulty passing urine. What is the most appropriate next step?",
+   "o": [
+    "Routine physiotherapy referral",
+    "Urgent MRI of the whole spine and urgent oncology or spinal team discussion, with corticosteroids if compression is confirmed and there is neurological deficit",
+    "Oral antibiotics",
+    "Reassure and review in 1 month"
+   ],
+   "a": 1,
+   "e": "Suspected metastatic spinal cord compression needs urgent whole-spine MRI and specialist discussion; corticosteroids are given if compression with neurological symptoms is confirmed, unless contraindicated.",
+   "l": "Cancer + back pain + leg weakness/sphincter change = metastatic spinal cord compression: urgent MRI whole spine.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Urgent MRI of the whole spine and urgent oncology or spinal team discussion, with corticosteroids if compression is confirmed and there is neurological deficit\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Known cancer with progressive back pain, leg weakness and bladder dysfunction suggests metastatic spinal cord compression. NICE guidance recommends urgent MRI of the whole spine and urgent discussion with the coordinator or specialist team. Dexamethasone is offered to patients with neurological symptoms or signs while waiting, unless contraindicated.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Routine physiotherapy.</b> Delay risks permanent paralysis.</li><li style=\"margin:3px 0\"><b>B. Urgent whole-spine MRI and specialist discussion (correct).</b> Confirms compression and guides decompression or radiotherapy.</li><li style=\"margin:3px 0\"><b>C. Oral antibiotics.</b> Infection is not the likely cause here.</li><li style=\"margin:3px 0\"><b>D. Review in 1 month.</b> This is an oncological emergency.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">MRI should be done in time to allow definitive treatment to be planned within a week of suspected diagnosis, and sooner if neurological deficit is progressing.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks causes and emergency management of cord compression; UPSC CMS asks red flags. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Metastatic spinal cord compression: MRI and steroids.",
+    "ini": "Common primary tumours causing spinal metastases.",
+    "cms": "Red flags in back pain with cancer history."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-018",
+   "s": "OBG",
+   "t": "Antenatal anti-D prophylaxis · RhD-negative woman",
+   "q": "A 29-year-old RhD-negative pregnant woman with no anti-D antibodies attends at 28 weeks. What is the most appropriate prophylaxis?",
+   "o": [
+    "Routine antenatal anti-D immunoglobulin prophylaxis",
+    "Anti-D only if the baby is known to be RhD-negative",
+    "No anti-D at any stage of pregnancy",
+    "RhoGAM only after menopause"
+   ],
+   "a": 0,
+   "e": "RhD-negative pregnant women without immune anti-D are offered routine antenatal anti-D immunoglobulin prophylaxis, commonly at 28 weeks or as a two-dose regimen.",
+   "l": "RhD-negative mother, no anti-D antibodies: routine antenatal anti-D prophylaxis (e.g., 28 weeks), plus after sensitising events and after birth if baby RhD-positive.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Routine antenatal anti-D immunoglobulin prophylaxis\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Routine antenatal anti-D prophylaxis reduces sensitisation in RhD-negative women. It is offered to RhD-negative women who do not have immune anti-D antibodies, typically as a single dose around 28 weeks or two doses earlier in the third trimester, and again after birth if the baby is RhD-positive, and after potentially sensitising events.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Routine antenatal anti-D prophylaxis (correct).</b> Prevents haemolytic disease of the fetus and newborn in later pregnancies.</li><li style=\"margin:3px 0\"><b>B. Only if baby known RhD-negative.</b> Fetal RhD status is not always known, and prophylaxis is given to the mother when indicated; if non-invasive fetal RhD typing shows an RhD-negative fetus, prophylaxis may be omitted.</li><li style=\"margin:3px 0\"><b>C. No anti-D at any stage.</b> This leaves the woman at risk of sensitisation.</li><li style=\"margin:3px 0\"><b>D. Only after menopause.</b> Prophylaxis is relevant during pregnancy and after sensitising events.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Also give anti-D after sensitising events such as miscarriage, ectopic pregnancy, antepartum haemorrhage, abdominal trauma and invasive prenatal testing.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks timing and indications of anti-D; INI-CET asks dose and Kleihauer test. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Anti-D prophylaxis indications and timing.",
+    "ini": "Kleihauer-Betke test to quantify fetomaternal haemorrhage.",
+    "cms": "Prevention of Rh isoimmunisation."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-019",
+   "s": "General Medicine",
+   "t": "Acute angle-closure glaucoma · urgent ophthalmology referral",
+   "q": "A 64-year-old woman has sudden severe pain in the right eye, blurred vision, haloes around lights, headache and vomiting. The eye is red, the cornea is hazy and the pupil is mid-dilated and fixed. What is the most appropriate action?",
+   "o": [
+    "Prescribe antibiotic eye drops and review in 1 week",
+    "Urgent same-day ophthalmology assessment for acute angle-closure glaucoma",
+    "Reassure that this is conjunctivitis",
+    "Give topical corticosteroid drops only"
+   ],
+   "a": 1,
+   "e": "Acute angle-closure glaucoma presents with a painful red eye, haloes, a hazy cornea and a fixed mid-dilated pupil, and needs urgent ophthalmology assessment.",
+   "l": "Painful red eye + haloes + hazy cornea + fixed mid-dilated pupil = acute angle closure: urgent ophthalmology.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Urgent same-day ophthalmology assessment for acute angle-closure glaucoma\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Sudden painful red eye, haloes, headache, vomiting, corneal oedema and a fixed mid-dilated pupil are classic for acute angle-closure glaucoma. It is an ophthalmic emergency because raised intraocular pressure can rapidly damage the optic nerve. Urgent same-day ophthalmology assessment is required. Initial measures may include acetazolamide and topical pressure-lowering drops, followed by laser peripheral iridotomy.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Antibiotic drops and review in 1 week.</b> This delays sight-saving treatment.</li><li style=\"margin:3px 0\"><b>B. Urgent ophthalmology assessment (correct).</b> Acute angle closure threatens vision.</li><li style=\"margin:3px 0\"><b>C. Reassure as conjunctivitis.</b> Conjunctivitis does not cause severe pain, haloes or a fixed pupil.</li><li style=\"margin:3px 0\"><b>D. Steroid drops only.</b> Steroids do not treat angle closure and can raise intraocular pressure.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Avoid dilating drops. Definitive treatment is laser peripheral iridotomy, often to both eyes.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks features and treatment of acute angle-closure glaucoma; INI-CET asks drugs that precipitate it. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Acute angle-closure glaucoma: clinical features and iridotomy.",
+    "ini": "Drugs precipitating angle closure, e.g., atropine and topiramate.",
+    "cms": "Differential diagnosis of painful red eye."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-020",
+   "s": "General Medicine",
+   "t": "Suspected neutropenic sepsis · immediate antibiotics",
+   "q": "A 58-year-old man receiving chemotherapy 10 days ago has fever of 38.6 °C and feels unwell. Neutrophil count is 0.3 × 10⁹/L. What is the most appropriate immediate management?",
+   "o": [
+    "Oral antibiotics and review in 48 hours",
+    "Immediate hospital assessment and intravenous broad-spectrum antibiotics within 1 hour, without waiting for culture results",
+    "Paracetamol only",
+    "Stop all treatment and observe at home"
+   ],
+   "a": 1,
+   "e": "Suspected neutropenic sepsis is an emergency: give intravenous broad-spectrum antibiotics within 1 hour of presentation.",
+   "l": "Fever after chemotherapy + neutrophils <0.5 = neutropenic sepsis: IV piperacillin-tazobactam within 1 hour.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Immediate hospital assessment and intravenous broad-spectrum antibiotics within 1 hour, without waiting for culture results\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Fever in a patient who has recently had chemotherapy, with neutrophils below 0.5 × 10⁹/L, is neutropenic sepsis until proved otherwise. NICE guidance recommends immediate hospital assessment and empiric intravenous piperacillin-tazobactam within 1 hour, after blood cultures if this does not delay antibiotics.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral antibiotics and review in 48 hours.</b> Delay increases mortality.</li><li style=\"margin:3px 0\"><b>B. Immediate hospital assessment and IV antibiotics within 1 hour (correct).</b> Standard emergency management.</li><li style=\"margin:3px 0\"><b>C. Paracetamol only.</b> Antipyretics do not treat infection.</li><li style=\"margin:3px 0\"><b>D. Observe at home.</b> Unsafe in neutropenic sepsis.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Do not delay antibiotics for culture results. Review antibiotics at 48 hours.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks febrile neutropenia definition and empirical antibiotics; UPSC CMS asks emergency care. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Febrile neutropenia: definition and empirical piperacillin-tazobactam.",
+    "ini": "Risk scores such as MASCC in febrile neutropenia.",
+    "cms": "Emergency management of fever in a chemotherapy patient."
+   },
+   "exam": "pres",
+   "original": true
   }
  ]
 }
