@@ -368,6 +368,373 @@
    },
    "exam": "amc",
    "original": true
+  },
+  {
+   "id": "AMC-011",
+   "s": "General Medicine",
+   "t": "Acute gout · NSAID, and do not start allopurinol during the attack",
+   "q": "A 55-year-old man has sudden severe pain, redness and swelling of the first metatarsophalangeal joint that began overnight. Joint aspiration shows negatively birefringent needle-shaped crystals. He has normal renal function and no peptic ulcer disease. He is not currently taking urate-lowering therapy. What is the most appropriate initial treatment?",
+   "o": [
+    "Start allopurinol immediately as the only treatment",
+    "An oral NSAID such as naproxen, with a proton pump inhibitor if needed",
+    "Oral antibiotics for presumed septic arthritis",
+    "Stop all fluids and apply heat to the joint"
+   ],
+   "a": 1,
+   "e": "Acute gout is treated with an NSAID, colchicine or a corticosteroid. Allopurinol is not started for the first time during an acute attack as the sole treatment.",
+   "l": "Acute gout: NSAID, low-dose colchicine or corticosteroid. Do not start allopurinol during an acute attack; if already taking it, continue it.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. An oral NSAID such as naproxen, with a proton pump inhibitor if needed\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Negatively birefringent needle-shaped crystals confirm monosodium urate gout. For an acute attack, Australian therapeutic guidelines recommend an NSAID, low-dose colchicine, or a corticosteroid (oral, or intra-articular if one joint is affected). Urate-lowering therapy such as allopurinol is considered for prevention after the attack settles, not started as the only treatment during the acute attack.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Start allopurinol immediately as the only treatment.</b> Starting allopurinol during an acute attack can prolong or worsen it, and it does not relieve acute pain.</li><li style=\"margin:3px 0\"><b>B. Oral NSAID such as naproxen (correct).</b> NSAIDs are first-line for acute gout when there is no contraindication.</li><li style=\"margin:3px 0\"><b>C. Oral antibiotics for septic arthritis.</b> Crystal analysis confirms gout; septic arthritis must be considered, but confirmed gout is treated with anti-inflammatory drugs.</li><li style=\"margin:3px 0\"><b>D. Stop fluids and apply heat.</b> Dehydration worsens gout, and ice, not heat, helps the inflamed joint.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Colchicine dose is low: 1 mg then 0.5 mg one hour later. High doses cause diarrhoea without extra benefit. Gout crystals are needle-shaped and negatively birefringent; pseudogout (calcium pyrophosphate) crystals are rhomboid and positively birefringent.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks crystal birefringence and drugs for acute gout versus prevention; INI-CET asks colchicine mechanism. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Negatively birefringent needle-shaped crystals in gout.",
+    "ini": "Colchicine inhibits microtubule polymerisation and neutrophil migration.",
+    "cms": "Management of acute gouty arthritis."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-012",
+   "s": "General Medicine",
+   "t": "Genital chlamydia · doxycycline for 7 days",
+   "q": "A 23-year-old non-pregnant woman has a positive nucleic acid amplification test for Chlamydia trachomatis on a self-collected vaginal swab. She has no pelvic pain or fever. What is the most appropriate treatment?",
+   "o": [
+    "Oral azithromycin 1 g as a single dose, which is always preferred",
+    "Oral doxycycline 100 mg twice daily for 7 days",
+    "Oral metronidazole 2 g as a single dose",
+    "No treatment because she is asymptomatic"
+   ],
+   "a": 1,
+   "e": "Uncomplicated genital chlamydia is treated with doxycycline 100 mg twice daily for 7 days; azithromycin is an alternative, for example in pregnancy.",
+   "l": "Uncomplicated chlamydia: doxycycline 100 mg BD for 7 days; azithromycin 1 g stat in pregnancy. Treat partners and advise no sex for 7 days.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Oral doxycycline 100 mg twice daily for 7 days\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Australian STI management guidelines recommend doxycycline 100 mg orally twice daily for 7 days for uncomplicated genital chlamydia, because it has higher cure rates than single-dose azithromycin, especially for rectal infection. Azithromycin 1 g as a single dose is preferred in pregnancy. Advise no sexual contact for 7 days after starting treatment and until partners are treated, and arrange contact tracing.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Azithromycin always preferred.</b> Azithromycin is an alternative, mainly in pregnancy or when adherence to a 7-day course is unlikely.</li><li style=\"margin:3px 0\"><b>B. Doxycycline 100 mg twice daily for 7 days (correct).</b> First-line for uncomplicated genital chlamydia.</li><li style=\"margin:3px 0\"><b>C. Metronidazole.</b> Metronidazole treats bacterial vaginosis and trichomoniasis, not chlamydia.</li><li style=\"margin:3px 0\"><b>D. No treatment.</b> Untreated chlamydia can cause pelvic inflammatory disease, tubal infertility and ectopic pregnancy.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Test for other STIs including gonorrhoea, HIV and syphilis. Doxycycline is contraindicated in pregnancy.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks chlamydia treatment and complications; UPSC CMS asks syndromic STI management (NACO colour-coded kits). Overlap: NEET PG, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Drug of choice for chlamydia and lymphogranuloma venereum.",
+    "ini": "Chlamydia trachomatis serovars and inclusion bodies.",
+    "cms": "NACO syndromic management: kit for urethral/cervical discharge covers gonorrhoea and chlamydia."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-013",
+   "s": "OBG",
+   "t": "Severe pre-eclampsia · magnesium sulfate for seizure prophylaxis",
+   "q": "A 31-year-old woman at 35 weeks' gestation has blood pressure 168/112 mmHg, headache, visual disturbance and proteinuria. Reflexes are brisk. What is the most appropriate drug to prevent eclamptic seizures?",
+   "o": [
+    "Intravenous magnesium sulfate",
+    "Oral phenytoin",
+    "Intravenous diazepam as routine prophylaxis",
+    "Oral magnesium tablets"
+   ],
+   "a": 0,
+   "e": "Magnesium sulfate is the drug of choice to prevent and treat eclamptic seizures in severe pre-eclampsia.",
+   "l": "Severe pre-eclampsia with neurological symptoms: magnesium sulfate for seizure prophylaxis, control BP, plan delivery.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Intravenous magnesium sulfate\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Severe hypertension with headache, visual symptoms and hyperreflexia indicates severe pre-eclampsia with a high risk of eclampsia. Magnesium sulfate is the evidence-based drug for preventing and treating eclamptic seizures. Blood pressure is controlled with agents such as labetalol, nifedipine or hydralazine, and delivery is planned. Monitor reflexes, respiratory rate and urine output for magnesium toxicity.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Intravenous magnesium sulfate (correct).</b> It is superior to phenytoin and diazepam for preventing and treating eclampsia.</li><li style=\"margin:3px 0\"><b>B. Oral phenytoin.</b> Phenytoin is less effective than magnesium sulfate for eclampsia.</li><li style=\"margin:3px 0\"><b>C. Intravenous diazepam as routine prophylaxis.</b> Benzodiazepines are not first-line prophylaxis.</li><li style=\"margin:3px 0\"><b>D. Oral magnesium tablets.</b> Oral magnesium does not achieve the levels needed for seizure prophylaxis.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Magnesium toxicity: loss of patellar reflexes first, then respiratory depression. Antidote: intravenous calcium gluconate.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the drug of choice in eclampsia and the antidote for magnesium toxicity; INI-CET asks Pritchard and Zuspan regimens. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Magnesium sulfate in eclampsia and calcium gluconate antidote.",
+    "ini": "Pritchard regimen doses and monitoring parameters.",
+    "cms": "Management of severe pre-eclampsia."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-014",
+   "s": "General Medicine",
+   "t": "Hypothyroidism · levothyroxine starting dose in older adults",
+   "q": "A 78-year-old woman with ischaemic heart disease has tiredness, weight gain and constipation. TSH is 28 mIU/L and free T4 is low. What is the most appropriate way to start thyroid hormone replacement?",
+   "o": [
+    "Levothyroxine at a full replacement dose of about 1.6 micrograms/kg/day from day 1",
+    "Liothyronine (T3) alone",
+    "Levothyroxine at a low dose, such as 25 to 50 micrograms daily, increased gradually",
+    "No treatment until symptoms become severe"
+   ],
+   "a": 2,
+   "e": "In older adults and people with ischaemic heart disease, levothyroxine is started at a low dose and increased gradually to avoid precipitating angina or arrhythmia.",
+   "l": "Hypothyroidism: levothyroxine; start low (25 to 50 micrograms) in elderly or IHD, full dose in young healthy adults. Recheck TSH after 6 to 8 weeks.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: C. Levothyroxine at a low dose, such as 25 to 50 micrograms daily, increased gradually\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">High TSH with low free T4 confirms primary hypothyroidism. Levothyroxine is the treatment of choice. In older people and those with ischaemic heart disease, start with a low dose, often 25 to 50 micrograms daily, and increase slowly every few weeks, because a sudden rise in metabolic demand can precipitate angina, arrhythmia or heart failure.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Full replacement dose from day 1.</b> A full starting dose is suitable for young, otherwise healthy adults, but is risky in an older patient with ischaemic heart disease.</li><li style=\"margin:3px 0\"><b>B. Liothyronine alone.</b> T3 is not routine replacement; levothyroxine is preferred because of its stable levels and long half-life.</li><li style=\"margin:3px 0\"><b>C. Low-dose levothyroxine increased gradually (correct).</b> Safe initiation in older adults with heart disease.</li><li style=\"margin:3px 0\"><b>D. No treatment.</b> Overt hypothyroidism causes symptoms and adverse lipid and cardiac effects, and should be treated.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Take levothyroxine on an empty stomach, separated from calcium, iron and coffee. Recheck TSH 6 to 8 weeks after a dose change.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the treatment of choice and dose adjustment in pregnancy; INI-CET asks TSH monitoring interval. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Levothyroxine replacement and monitoring with TSH.",
+    "ini": "Increased levothyroxine requirement in pregnancy.",
+    "cms": "Diagnosis and treatment of hypothyroidism."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-015",
+   "s": "General Medicine",
+   "t": "Non-purulent cellulitis · flucloxacillin",
+   "q": "A 50-year-old man has a 2-day history of spreading redness, warmth, swelling and tenderness over the right shin, with fever of 38.1 °C. There is no wound, abscess, pus or fluctuation. He has no penicillin allergy. What is the most appropriate antibiotic?",
+   "o": [
+    "Oral flucloxacillin",
+    "Oral metronidazole alone",
+    "Topical antifungal cream",
+    "Oral ciprofloxacin"
+   ],
+   "a": 0,
+   "e": "Non-purulent cellulitis is usually caused by streptococci and is treated with flucloxacillin (or cefalexin) in Australian practice; phenoxymethylpenicillin is an alternative directed at streptococci.",
+   "l": "Non-purulent cellulitis: flucloxacillin (covers streptococci and MSSA). Purulent infection or abscess: consider MRSA cover and drainage.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Oral flucloxacillin\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Spreading erythema, warmth and tenderness without pus is non-purulent cellulitis, most often caused by Streptococcus pyogenes. Therapeutic Guidelines (Australia) recommend flucloxacillin, which covers streptococci and methicillin-susceptible Staphylococcus aureus. Mark the edge of the erythema, elevate the limb, and review response.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral flucloxacillin (correct).</b> First-line oral therapy for non-purulent cellulitis in a patient without penicillin allergy.</li><li style=\"margin:3px 0\"><b>B. Metronidazole alone.</b> Metronidazole covers anaerobes and is not adequate for cellulitis.</li><li style=\"margin:3px 0\"><b>C. Topical antifungal.</b> This is for fungal skin infection, not bacterial cellulitis.</li><li style=\"margin:3px 0\"><b>D. Ciprofloxacin.</b> Ciprofloxacin has poor streptococcal cover and is not used for cellulitis.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">An abscess needs incision and drainage. Suspect necrotising fasciitis if pain is out of proportion, with rapid progression, systemic toxicity or skin necrosis: urgent surgical review.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks causative organisms of cellulitis and erysipelas; UPSC CMS asks management of skin and soft tissue infection. Overlap: NEET PG, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Streptococcus pyogenes as the main cause of cellulitis and erysipelas.",
+    "ini": "Necrotising fasciitis: surgical emergency.",
+    "cms": "Treatment of cellulitis."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-016",
+   "s": "General Medicine",
+   "t": "Acute migraine · oral triptan when simple analgesia fails",
+   "q": "A 30-year-old woman has recurrent unilateral throbbing headaches with nausea and photophobia lasting 12 hours. Paracetamol and ibuprofen taken early have not helped this attack. She has no cardiovascular disease. What is the most appropriate next acute treatment?",
+   "o": [
+    "Oral sumatriptan",
+    "Daily propranolol taken only during the attack",
+    "Oral codeine as first choice",
+    "Ergotamine combined with a triptan"
+   ],
+   "a": 0,
+   "e": "For a moderate to severe migraine attack not controlled by simple analgesics and an antiemetic, an oral triptan such as sumatriptan is appropriate.",
+   "l": "Acute migraine: simple analgesic ± antiemetic first; triptan if inadequate. Avoid opioids. Propranolol is preventive, not acute.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Oral sumatriptan\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">This is migraine without aura. Australian therapeutic guidelines recommend a simple analgesic such as aspirin, ibuprofen or paracetamol, often with an antiemetic such as metoclopramide, as initial acute treatment. If this is not effective, an oral triptan such as sumatriptan is the next step. Triptans are contraindicated in ischaemic heart disease, stroke and uncontrolled hypertension.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral sumatriptan (correct).</b> Triptans are effective acute treatment when simple analgesia fails.</li><li style=\"margin:3px 0\"><b>B. Daily propranolol during the attack.</b> Propranolol is a preventive drug taken regularly, not an acute treatment.</li><li style=\"margin:3px 0\"><b>C. Codeine as first choice.</b> Opioids are avoided in migraine because of poor efficacy, sedation and medication-overuse headache.</li><li style=\"margin:3px 0\"><b>D. Ergotamine combined with a triptan.</b> Ergotamine is rarely used, and combining it with a triptan risks vasoconstriction.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Consider preventive therapy if attacks are frequent or disabling: propranolol, amitriptyline, topiramate or candesartan.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks triptan mechanism (5-HT1B/1D agonist) and contraindications; INI-CET asks preventive drugs. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Sumatriptan mechanism and contraindications.",
+    "ini": "Migraine prophylaxis options.",
+    "cms": "Management of acute migraine."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-017",
+   "s": "Paediatrics",
+   "t": "Febrile infant under 3 months · urgent assessment",
+   "q": "A 6-week-old infant has a rectal temperature of 38.4 °C. He is feeding slightly less than usual but is otherwise alert. What is the most appropriate management?",
+   "o": [
+    "Give paracetamol and review in the clinic next week",
+    "Advise home care and review only if a rash appears",
+    "Urgent hospital assessment with a full septic work-up, because infants under 3 months with fever need investigation for serious bacterial infection",
+    "Start oral antibiotics and review in 3 days"
+   ],
+   "a": 2,
+   "e": "A fever of 38 °C or more in an infant younger than 3 months requires urgent hospital assessment and investigation for serious bacterial infection.",
+   "l": "Fever ≥38 °C in infant <3 months = urgent assessment and septic work-up (blood, urine, often CSF), with empirical IV antibiotics.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: C. Urgent hospital assessment with a full septic work-up, because infants under 3 months with fever need investigation for serious bacterial infection\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Young infants can have serious bacterial infection, such as urinary tract infection, bacteraemia or meningitis, with few specific signs. Australian and international paediatric guidance treats fever of 38 °C or higher in infants under 3 months as a red flag requiring urgent hospital assessment, usually with blood culture, urine testing, and often lumbar puncture, and empirical intravenous antibiotics.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Paracetamol and review next week.</b> Antipyretics do not exclude serious infection, and delay is unsafe.</li><li style=\"margin:3px 0\"><b>B. Home care unless rash appears.</b> Serious infection may occur without a rash.</li><li style=\"margin:3px 0\"><b>C. Urgent hospital assessment and septic work-up (correct).</b> Age under 3 months with fever is a red flag.</li><li style=\"margin:3px 0\"><b>D. Oral antibiotics and review in 3 days.</b> Empirical oral antibiotics without investigation can mask meningitis or urinary infection.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">NICE traffic-light system: fever in a child under 3 months is an amber or red feature depending on height of fever and age under 1 month.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks work-up of neonatal sepsis; UPSC CMS asks danger signs in young infants (IMNCI). Overlap: NEET PG, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Septic screen in a febrile neonate.",
+    "ini": "Common organisms in neonatal meningitis: GBS and E. coli.",
+    "cms": "IMNCI referral criteria in young infants."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-018",
+   "s": "General Medicine",
+   "t": "Suspected deep vein thrombosis · Wells score and ultrasound",
+   "q": "A 60-year-old man has a swollen, painful left calf 1 week after knee replacement. The left calf is 4 cm larger than the right, with pitting oedema and tenderness along the deep veins. What is the most appropriate investigation?",
+   "o": [
+    "D-dimer alone, and exclude DVT if negative",
+    "Compression ultrasound of the proximal leg veins",
+    "Plain X-ray of the leg",
+    "CT pulmonary angiography as the first test"
+   ],
+   "a": 1,
+   "e": "With a high Wells score for DVT, arrange proximal leg vein ultrasound; D-dimer alone should not be used to exclude DVT when the probability is high.",
+   "l": "Suspected DVT: Wells score. Likely DVT: ultrasound. Unlikely DVT: D-dimer, ultrasound if positive.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Compression ultrasound of the proximal leg veins\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Unilateral leg swelling and pain after recent surgery gives a high Wells score for deep vein thrombosis. When DVT is likely, compression ultrasound of the proximal veins is the diagnostic test. D-dimer is useful to exclude DVT only when clinical probability is low.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. D-dimer alone.</b> D-dimer is often raised after surgery and is not specific; a negative result is unreliable when probability is high.</li><li style=\"margin:3px 0\"><b>B. Compression ultrasound (correct).</b> First-line imaging when DVT is likely.</li><li style=\"margin:3px 0\"><b>C. Plain X-ray.</b> X-ray does not diagnose venous thrombosis.</li><li style=\"margin:3px 0\"><b>D. CT pulmonary angiography first.</b> CTPA is for suspected pulmonary embolism, not isolated leg DVT.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">If ultrasound is negative but suspicion remains high, repeat ultrasound in about a week or use D-dimer according to local pathway.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks Wells criteria and Doppler ultrasound for DVT; INI-CET asks causes of acquired hypercoagulability. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Investigation of choice for suspected DVT.",
+    "ini": "Virchow triad and postoperative thrombosis risk.",
+    "cms": "Diagnosis of deep vein thrombosis."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-019",
+   "s": "General Medicine",
+   "t": "Depression · SSRI first-line and early review",
+   "q": "A 28-year-old man has 6 weeks of low mood, loss of interest, poor sleep, poor appetite and feelings of worthlessness. He has moderate major depression and prefers medication. What is the most appropriate first-line drug, and what follow-up is needed?",
+   "o": [
+    "An SSRI such as sertraline, with review within 1 to 2 weeks to assess response, adverse effects and suicide risk",
+    "A monoamine oxidase inhibitor as first-line",
+    "Diazepam daily as long-term treatment",
+    "An SSRI with no follow-up for 3 months"
+   ],
+   "a": 0,
+   "e": "SSRIs are first-line medication for moderate to severe depression; review early, within 1 to 2 weeks, because suicide risk can rise early in treatment, especially in young adults.",
+   "l": "Depression: SSRI first-line; review within 1–2 weeks; continue at least 6–12 months after remission.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. An SSRI such as sertraline, with review within 1 to 2 weeks to assess response, adverse effects and suicide risk\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Low mood, anhedonia and associated symptoms for more than 2 weeks indicate major depression. RACGP and Australian guidelines recommend an SSRI as first-line antidepressant medication when drug treatment is chosen. Early review, within about 1 to 2 weeks, checks adverse effects, adherence and suicide risk, which may increase early in treatment, particularly in people under 25.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. SSRI with early review (correct).</b> First-line drug and safe follow-up.</li><li style=\"margin:3px 0\"><b>B. MAOI first-line.</b> MAOIs are reserved for specialist use because of interactions and dietary restrictions.</li><li style=\"margin:3px 0\"><b>C. Diazepam long-term.</b> Benzodiazepines do not treat depression and risk dependence.</li><li style=\"margin:3px 0\"><b>D. SSRI with no follow-up for 3 months.</b> Early review is needed for safety and response.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Psychological therapy is also first-line for mild to moderate depression. Allow 2 to 4 weeks for antidepressant effect; continue treatment for at least 6 to 12 months after remission.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks SSRI adverse effects and serotonin syndrome; INI-CET asks mechanism. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "SSRI adverse effects and first-line role in depression.",
+    "ini": "Serotonin syndrome features and treatment.",
+    "cms": "Management of depressive disorder."
+   },
+   "exam": "amc",
+   "original": true
+  },
+  {
+   "id": "AMC-020",
+   "s": "General Medicine",
+   "t": "Community-acquired pneumonia · moderate severity in older adult",
+   "q": "A 72-year-old man has fever, cough and confusion. Respiratory rate is 28/min, blood pressure 96/60 mmHg and urea 9 mmol/L. Chest X-ray shows lobar consolidation. He needs hospital admission. What is the most appropriate initial antibiotic approach?",
+   "o": [
+    "Oral amoxicillin alone at home",
+    "Intravenous benzylpenicillin plus doxycycline, or ceftriaxone plus doxycycline, according to severity",
+    "Oral ciprofloxacin alone",
+    "No antibiotic until sputum culture results are available"
+   ],
+   "a": 1,
+   "e": "Moderate to severe community-acquired pneumonia needing hospital care is treated with combination therapy such as benzylpenicillin plus doxycycline, or ceftriaxone plus doxycycline, to cover pneumococcus and atypical organisms.",
+   "l": "Hospital CAP: benzylpenicillin or ceftriaxone + doxycycline (covers atypicals). Mild CAP: oral amoxicillin.",
+   "img": null,
+   "src": "AMC MCQ · Original practice vignette (CAT style, eTG/RACGP-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Intravenous benzylpenicillin plus doxycycline, or ceftriaxone plus doxycycline, according to severity\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Confusion, respiratory rate of 30 or more or near it, low blood pressure and raised urea indicate moderate to severe pneumonia, and this man needs hospital treatment. Therapeutic Guidelines (Australia) recommend intravenous benzylpenicillin plus doxycycline for moderate community-acquired pneumonia, and ceftriaxone plus doxycycline for severe pneumonia, with local variations. Doxycycline covers atypical organisms such as Legionella, Mycoplasma and Chlamydophila.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral amoxicillin at home.</b> Suitable for mild pneumonia, not for this severity.</li><li style=\"margin:3px 0\"><b>B. Benzylpenicillin or ceftriaxone plus doxycycline (correct).</b> Appropriate hospital therapy covering typical and atypical organisms.</li><li style=\"margin:3px 0\"><b>C. Oral ciprofloxacin alone.</b> Poor pneumococcal cover.</li><li style=\"margin:3px 0\"><b>D. Wait for sputum culture.</b> Antibiotics should be started promptly in pneumonia requiring admission, after cultures if this does not delay treatment.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">SMART-COP score predicts the need for intensive respiratory or vasopressor support.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks empirical antibiotics for CAP by severity; UPSC CMS asks CURB-65. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Empirical antibiotics for community-acquired pneumonia.",
+    "ini": "Legionella pneumonia: hyponatraemia and urinary antigen.",
+    "cms": "CURB-65 assessment of pneumonia severity."
+   },
+   "exam": "amc",
+   "original": true
   }
  ]
 }
