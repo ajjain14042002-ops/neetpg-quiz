@@ -1,1 +1,374 @@
-{"PRES":[]}
+{
+ "PRES": [
+  {
+   "id": "PRES-001",
+   "s": "General Medicine",
+   "t": "Sepsis · Sepsis Six within the first hour",
+   "q": "A 76-year-old woman is admitted from a nursing home with fever, confusion and dysuria. Temperature is 38.9 °C, respiratory rate 26/min, pulse 118/min, blood pressure 86/50 mmHg, and she is drowsy. What is the most appropriate immediate management?",
+   "o": [
+    "Oral antibiotics and review the following morning",
+    "Take blood cultures, measure lactate, give intravenous antibiotics, intravenous fluid and oxygen, and monitor urine output, all within 1 hour",
+    "Wait for urine culture results before starting antibiotics",
+    "Give intravenous furosemide for presumed fluid overload"
+   ],
+   "a": 1,
+   "e": "This is septic shock from a urinary source. Start the Sepsis Six within 1 hour: oxygen, blood cultures, intravenous antibiotics, intravenous fluid, lactate and haemoglobin, and urine output monitoring.",
+   "l": "Sepsis Six: oxygen, blood cultures, IV antibiotics, IV fluids, serum lactate, urine output. Deliver within 1 hour in suspected sepsis with red flags.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Take blood cultures, measure lactate, give intravenous antibiotics, intravenous fluid and oxygen, and monitor urine output, all within 1 hour\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">New confusion, fever, tachypnoea, tachycardia and hypotension in an older patient with urinary symptoms indicate sepsis with septic shock. The HSE and NICE sepsis guidance prioritises the Sepsis Six bundle within the first hour: give oxygen if needed, take blood cultures, give intravenous antibiotics, give intravenous fluid resuscitation, measure serum lactate (and haemoglobin), and monitor urine output. Blood cultures should be taken before antibiotics if this causes no delay.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Oral antibiotics and review tomorrow.</b> Septic shock needs immediate intravenous treatment and monitoring.</li><li style=\"margin:3px 0\"><b>B. Sepsis Six within 1 hour (correct).</b> Early cultures, antibiotics, fluids and lactate measurement reduce mortality.</li><li style=\"margin:3px 0\"><b>C. Wait for urine culture.</b> Delaying antibiotics in septic shock increases mortality; cultures are taken first only if there is no delay.</li><li style=\"margin:3px 0\"><b>D. Intravenous furosemide.</b> The patient is under-filled from sepsis; diuresis would worsen hypotension.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">A serum lactate of 2 mmol/L or more indicates higher risk, and 4 mmol/L or more indicates high risk and the need for urgent senior review.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG and INI-CET ask sepsis bundle components and the surviving sepsis priorities; UPSC CMS asks emergency management of shock. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Surviving Sepsis bundle: lactate, cultures, antibiotics, fluids, vasopressors.",
+    "ini": "qSOFA criteria: respiratory rate 22 or more, altered mentation, systolic BP 100 or less.",
+    "cms": "Initial management of septic shock."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-002",
+   "s": "General Medicine",
+   "t": "Suspected cauda equina syndrome · emergency MRI",
+   "q": "A 41-year-old man with low back pain for 1 week develops bilateral sciatica, numbness around the anus and inner thighs, and difficulty passing urine. Bladder scan shows a residual volume of 600 mL. What is the most appropriate next step?",
+   "o": [
+    "Prescribe analgesia and physiotherapy, and review in 6 weeks",
+    "Arrange an outpatient lumbar spine X-ray",
+    "Reassure that urinary symptoms are due to pain",
+    "Arrange emergency MRI of the lumbar spine and urgent spinal surgical referral"
+   ],
+   "a": 3,
+   "e": "Bilateral sciatica, saddle anaesthesia and urinary retention are red flags for cauda equina syndrome, which needs emergency MRI and urgent surgical decompression.",
+   "l": "Cauda equina red flags: bilateral sciatica, saddle anaesthesia, bladder or bowel dysfunction, reduced anal tone. Emergency MRI and urgent decompression.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: D. Arrange emergency MRI of the lumbar spine and urgent spinal surgical referral\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Cauda equina syndrome is compression of the lumbosacral nerve roots, usually by a large central disc prolapse. The key features are bilateral radicular pain, saddle (perineal) sensory loss, urinary retention with overflow, faecal incontinence, and reduced anal tone. It is a surgical emergency: NICE and HSE pathways require emergency MRI and urgent decompression, ideally before irreversible bladder damage occurs.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Analgesia, physiotherapy and review in 6 weeks.</b> This is appropriate for simple mechanical back pain without red flags, not for cauda equina syndrome.</li><li style=\"margin:3px 0\"><b>B. Outpatient lumbar spine X-ray.</b> Plain radiographs do not show disc or nerve root compression and delay diagnosis.</li><li style=\"margin:3px 0\"><b>C. Reassure.</b> Painless urinary retention with saddle anaesthesia is neurological, not a benign pain response.</li><li style=\"margin:3px 0\"><b>D. Emergency MRI and urgent spinal surgical referral (correct).</b> This confirms compression and allows timely decompression.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Other back pain red flags: age under 20 or over 50 with new pain, thoracic pain, fever, weight loss, history of cancer, intravenous drug use, trauma, and steroid use.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG and INI-CET ask cauda equina features and the investigation of choice (MRI); UPSC CMS asks red flags in back pain. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Cauda equina syndrome: clinical features and MRI.",
+    "ini": "Nerve roots involved and bladder dysfunction type in cauda equina syndrome.",
+    "cms": "Red flag signs in low back pain."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-003",
+   "s": "General Medicine",
+   "t": "Paracetamol overdose · intravenous acetylcysteine",
+   "q": "A 24-year-old woman presents 10 hours after deliberately taking 16 g of paracetamol. She is alert, and liver function tests are currently normal. Her weight is 60 kg. What is the most appropriate management?",
+   "o": [
+    "Discharge because liver function tests are normal",
+    "Give oral activated charcoal only and discharge",
+    "Start intravenous acetylcysteine now, without waiting for the paracetamol level",
+    "Observe for 24 hours and treat only if jaundice develops"
+   ],
+   "a": 2,
+   "e": "A large paracetamol overdose presenting more than 8 hours after ingestion: start intravenous acetylcysteine immediately without waiting for the paracetamol level.",
+   "l": "Paracetamol overdose presenting after 8 hours, staggered, or of uncertain timing: start acetylcysteine immediately; otherwise use the level taken at 4 hours or later.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: C. Start intravenous acetylcysteine now, without waiting for the paracetamol level\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">A 16 g ingestion is well above the toxic threshold (75 mg/kg, and more than 150 mg/kg is clearly toxic). Normal liver tests at 10 hours do not exclude later liver injury, because liver damage peaks at 48 to 72 hours. UK and Irish guidance (MHRA and NPIS) advises starting acetylcysteine if the timed plasma level is on or above the treatment line, and starting it immediately without waiting for the level when the patient presents more than 8 hours after ingestion, when the ingestion was staggered, or when the timing is uncertain. Among the options given, only starting acetylcysteine treats the overdose; discharge and observation are unsafe.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Discharge because liver function tests are normal.</b> Liver tests are often normal early and do not exclude toxicity.</li><li style=\"margin:3px 0\"><b>B. Activated charcoal only and discharge.</b> Activated charcoal may be considered within 1 hour of ingestion, but it does not replace acetylcysteine.</li><li style=\"margin:3px 0\"><b>C. Start intravenous acetylcysteine (correct).</b> Acetylcysteine replenishes glutathione and prevents liver injury, and is most effective within 8 hours.</li><li style=\"margin:3px 0\"><b>D. Observe and treat only if jaundice develops.</b> Waiting for clinical liver failure loses the window in which antidote works.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Acetylcysteine is most effective when started within 8 hours of ingestion, but still gives benefit when started later. Check INR, creatinine, liver enzymes and acid-base status.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the antidote for paracetamol poisoning and its mechanism; INI-CET asks NAPQI and glutathione. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Antidote of choice in paracetamol poisoning: N-acetylcysteine.",
+    "ini": "NAPQI toxicity and glutathione depletion.",
+    "cms": "Management of paracetamol overdose."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-004",
+   "s": "Paediatrics",
+   "t": "Croup · oral dexamethasone",
+   "q": "A 2-year-old child has a barking cough, hoarse voice and mild stridor only when crying. He is drinking well, is not distressed at rest, and oxygen saturation is 98% on air. What is the most appropriate treatment?",
+   "o": [
+    "A single dose of oral dexamethasone",
+    "Nebulised salbutamol",
+    "Oral amoxicillin",
+    "Steam inhalation and discharge without medication"
+   ],
+   "a": 0,
+   "e": "Mild croup is treated with a single dose of oral dexamethasone, which reduces airway oedema.",
+   "l": "Croup (barking cough, stridor): single-dose oral dexamethasone for all severities; add nebulised adrenaline if severe.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. A single dose of oral dexamethasone\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">A barking cough, hoarseness and stridor suggest viral croup (laryngotracheobronchitis), usually caused by parainfluenza virus. NICE and HSE guidance recommends a single dose of corticosteroid, usually oral dexamethasone, for children with croup of any severity, because it reduces symptoms and the need for admission. This child has mild croup, so dexamethasone alone is appropriate.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Single dose of oral dexamethasone (correct).</b> Standard treatment for croup of any severity.</li><li style=\"margin:3px 0\"><b>B. Nebulised salbutamol.</b> Salbutamol treats lower airway bronchospasm, not upper airway oedema.</li><li style=\"margin:3px 0\"><b>C. Oral amoxicillin.</b> Croup is viral, so antibiotics are not indicated.</li><li style=\"margin:3px 0\"><b>D. Steam inhalation and discharge without medication.</b> Steam has no proven benefit, and corticosteroids improve outcomes.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Severe croup with stridor at rest and respiratory distress needs oxygen, nebulised adrenaline and urgent senior help. Keep the child calm; do not examine the throat.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the steeple sign and treatment of croup; INI-CET asks the causative virus. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Steeple sign and dexamethasone in croup.",
+    "ini": "Parainfluenza virus as the commonest cause of croup.",
+    "cms": "Differentiating croup from epiglottitis."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-005",
+   "s": "OBG",
+   "t": "Suspected ectopic pregnancy · urgent assessment",
+   "q": "A 27-year-old woman has 6 weeks of amenorrhoea, sudden left iliac fossa pain and light vaginal bleeding. She is pale, pulse is 120/min and blood pressure is 84/52 mmHg. A urine pregnancy test is positive. What is the most appropriate immediate action?",
+   "o": [
+    "Arrange an outpatient pelvic ultrasound in 1 week",
+    "Prescribe oral analgesia and review in 48 hours",
+    "Reassure that light bleeding is common in early pregnancy",
+    "Resuscitate and arrange immediate gynaecology review for suspected ruptured ectopic pregnancy"
+   ],
+   "a": 3,
+   "e": "A positive pregnancy test with abdominal pain, bleeding and shock suggests ruptured ectopic pregnancy, which needs resuscitation and immediate gynaecological assessment.",
+   "l": "Positive pregnancy test + pain + bleeding + shock = ruptured ectopic pregnancy until proved otherwise.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: D. Resuscitate and arrange immediate gynaecology review for suspected ruptured ectopic pregnancy\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Amenorrhoea, unilateral pelvic pain and vaginal bleeding with a positive pregnancy test suggest ectopic pregnancy. Pallor, tachycardia and hypotension indicate intraperitoneal bleeding from rupture. This is an emergency: give oxygen, gain intravenous access, take blood for full blood count and crossmatch, start fluid resuscitation, and involve the gynaecology team immediately for surgical management.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Outpatient ultrasound in 1 week.</b> Delay is dangerous in a shocked patient.</li><li style=\"margin:3px 0\"><b>B. Analgesia and review in 48 hours.</b> Haemodynamic instability requires immediate action.</li><li style=\"margin:3px 0\"><b>C. Reassure.</b> Light bleeding can occur in normal pregnancy, but shock with pain is not normal.</li><li style=\"margin:3px 0\"><b>D. Resuscitate and immediate gynaecology review (correct).</b> Ruptured ectopic pregnancy needs urgent surgery.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">In a stable patient with suspected ectopic pregnancy, transvaginal ultrasound and serial serum beta-hCG are used. Remember anti-D for RhD-negative women with ectopic pregnancy managed surgically.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the most common site of ectopic pregnancy (ampulla) and management; INI-CET asks beta-hCG discriminatory zone. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Most common site and risk factors for ectopic pregnancy.",
+    "ini": "Discriminatory zone of beta-hCG and transvaginal ultrasound.",
+    "cms": "Acute abdomen in early pregnancy."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-006",
+   "s": "General Medicine",
+   "t": "Acute ischaemic stroke · thrombolysis window",
+   "q": "A 68-year-old man develops sudden right-sided weakness and aphasia. He arrives 2 hours after symptom onset. Blood glucose is 6.5 mmol/L and blood pressure is 168/92 mmHg. Non-contrast CT head shows no haemorrhage. He has no contraindications. What is the most appropriate specific treatment?",
+   "o": [
+    "Intravenous alteplase, with assessment for mechanical thrombectomy",
+    "Aspirin 300 mg only, started after 48 hours",
+    "Intravenous heparin infusion",
+    "Lower the blood pressure immediately to below 120/70 mmHg before any treatment"
+   ],
+   "a": 0,
+   "e": "Acute ischaemic stroke presenting within 4.5 hours with no haemorrhage or contraindication is treated with intravenous thrombolysis (alteplase), and thrombectomy is considered for large vessel occlusion.",
+   "l": "Ischaemic stroke within 4.5 h, CT excludes bleed: IV alteplase; consider thrombectomy for large vessel occlusion. Aspirin 300 mg after haemorrhage excluded if not thrombolysed.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. Intravenous alteplase, with assessment for mechanical thrombectomy\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Sudden focal neurological deficit is stroke until proved otherwise. Non-contrast CT excludes haemorrhage. NICE and HSE stroke guidance recommends intravenous thrombolysis with alteplase within 4.5 hours of onset in eligible patients, and mechanical thrombectomy for proximal large vessel occlusion, which can be offered up to 24 hours in selected patients. This man presents at 2 hours and has no contraindications.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Intravenous alteplase with thrombectomy assessment (correct).</b> Reperfusion treatment within the time window improves outcomes.</li><li style=\"margin:3px 0\"><b>B. Aspirin after 48 hours.</b> Aspirin 300 mg is given as soon as possible once haemorrhage is excluded if thrombolysis is not given, and 24 hours after thrombolysis; delaying it for 48 hours is wrong.</li><li style=\"margin:3px 0\"><b>C. Intravenous heparin.</b> Routine anticoagulation is not used in acute ischaemic stroke.</li><li style=\"margin:3px 0\"><b>D. Lower blood pressure to below 120/70 mmHg.</b> Blood pressure is usually not lowered acutely in ischaemic stroke unless it is very high (above 185/110 mmHg when thrombolysis is planned) or there is another indication.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Check glucose in every stroke patient, because hypoglycaemia can mimic stroke. Record the exact time of onset or when last seen well.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks the thrombolysis window and CT findings; INI-CET asks thrombectomy time windows. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "IV thrombolysis window of 4.5 hours in ischaemic stroke.",
+    "ini": "Thrombectomy windows and ASPECTS score.",
+    "cms": "Emergency management of acute stroke."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-007",
+   "s": "General Medicine",
+   "t": "Diabetic ketoacidosis · fluid resuscitation first",
+   "q": "A 19-year-old woman with type 1 diabetes has vomiting, abdominal pain and deep sighing respiration. Capillary glucose is 27 mmol/L, blood ketones 5.8 mmol/L, venous pH 7.12 and bicarbonate 10 mmol/L. What is the most appropriate initial treatment?",
+   "o": [
+    "Intravenous insulin infusion before any fluid",
+    "Intravenous 0.9% sodium chloride, followed by a fixed-rate intravenous insulin infusion",
+    "Subcutaneous long-acting insulin only",
+    "Intravenous sodium bicarbonate as the first treatment"
+   ],
+   "a": 1,
+   "e": "In diabetic ketoacidosis, initial treatment is fluid resuscitation with 0.9% sodium chloride, followed by a fixed-rate intravenous insulin infusion, with potassium replacement guided by potassium levels.",
+   "l": "DKA: fluids first (0.9% saline), then fixed-rate IV insulin 0.1 units/kg/h; replace potassium; continue long-acting basal insulin.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Intravenous 0.9% sodium chloride, followed by a fixed-rate intravenous insulin infusion\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Glucose above 11 mmol/L, ketones of 3 mmol/L or more (or significant ketonuria), and pH below 7.3 or bicarbonate below 15 mmol/L confirm diabetic ketoacidosis. Joint British Diabetes Societies guidance, used in Ireland and the UK, starts with intravenous 0.9% sodium chloride to restore circulating volume, then a fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. Potassium is replaced according to serum levels, and the patient's usual long-acting basal insulin is continued.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Insulin before any fluid.</b> Insulin without fluid resuscitation can worsen shock and cause a rapid potassium shift.</li><li style=\"margin:3px 0\"><b>B. 0.9% sodium chloride then fixed-rate intravenous insulin (correct).</b> This is the standard initial sequence.</li><li style=\"margin:3px 0\"><b>C. Subcutaneous long-acting insulin only.</b> This does not correct ketoacidosis quickly enough.</li><li style=\"margin:3px 0\"><b>D. Sodium bicarbonate first.</b> Bicarbonate is not routinely used and is reserved for selected severe cases under specialist advice.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">If potassium is below 3.5 mmol/L, replace potassium before starting insulin. Add 10% glucose when blood glucose falls below 14 mmol/L while ketones are still present.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks DKA diagnostic criteria and potassium management; INI-CET asks fluid and insulin rates. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "DKA management sequence and potassium replacement.",
+    "ini": "Fixed-rate insulin infusion 0.1 units/kg/h and resolution criteria.",
+    "cms": "Emergency management of diabetic ketoacidosis."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-008",
+   "s": "General Medicine",
+   "t": "COPD exacerbation · controlled oxygen target",
+   "q": "A 70-year-old man with COPD arrives with increased breathlessness and purulent sputum. SpO2 is 84% on air. He has had hypercapnic respiratory failure before. What is the most appropriate initial oxygen target?",
+   "o": [
+    "SpO2 94 to 98% using a non-rebreathe mask at 15 L/min",
+    "No oxygen at all, regardless of saturation",
+    "SpO2 88 to 92% using controlled oxygen, with arterial blood gas monitoring",
+    "SpO2 100% using high-flow oxygen"
+   ],
+   "a": 2,
+   "e": "In patients at risk of hypercapnic respiratory failure, such as COPD, the initial oxygen target saturation is 88 to 92%, using controlled oxygen and checking arterial blood gases.",
+   "l": "Risk of hypercapnic respiratory failure (COPD): target SpO2 88 to 92%; most other acutely ill patients: 94 to 98%.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: C. SpO2 88 to 92% using controlled oxygen, with arterial blood gas monitoring\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">British Thoracic Society oxygen guidelines, followed in Ireland and the UK, recommend a target saturation of 88 to 92% for patients at risk of hypercapnic respiratory failure, including COPD, until blood gases are known. Controlled oxygen is given by Venturi mask, and arterial blood gases are checked to detect rising carbon dioxide or acidosis, which may need non-invasive ventilation.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. 94 to 98% with a non-rebreathe mask.</b> This target is for most acutely ill patients without risk of hypercapnia; uncontrolled high-flow oxygen can worsen hypercapnia in COPD.</li><li style=\"margin:3px 0\"><b>B. No oxygen at all.</b> A saturation of 84% needs oxygen; the issue is the target, not withholding oxygen.</li><li style=\"margin:3px 0\"><b>C. 88 to 92% with controlled oxygen and blood gas monitoring (correct).</b> This treats hypoxia while limiting the risk of carbon dioxide retention.</li><li style=\"margin:3px 0\"><b>D. 100% with high-flow oxygen.</b> Excessive oxygen increases the risk of hypercapnic respiratory failure.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Also treat the exacerbation with nebulised bronchodilators, prednisolone for 5 days, and antibiotics if sputum is purulent.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks oxygen targets in COPD and indications for NIV; INI-CET asks mechanisms of carbon dioxide retention. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Target saturation in COPD exacerbation and NIV indications.",
+    "ini": "Venturi mask principle for controlled oxygen.",
+    "cms": "Management of acute exacerbation of COPD."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-009",
+   "s": "General Medicine",
+   "t": "Hypertension · NICE first-line choice by age and ethnicity",
+   "q": "A 46-year-old white man has clinic blood pressure 158/96 mmHg, confirmed on ambulatory monitoring as daytime average 152/94 mmHg. He has type 2 diabetes. What is the most appropriate first-line antihypertensive drug?",
+   "o": [
+    "An ACE inhibitor such as ramipril",
+    "A beta-blocker such as atenolol",
+    "A loop diuretic such as furosemide",
+    "Methyldopa"
+   ],
+   "a": 0,
+   "e": "Under NICE guidance, an adult under 55 with hypertension who is not of Black African or African-Caribbean family origin, and any person with type 2 diabetes, is offered an ACE inhibitor (or an ARB if not tolerated) first-line.",
+   "l": "NICE hypertension step 1: ACE inhibitor/ARB if under 55 and not Black African or Caribbean origin, or if type 2 diabetes; calcium-channel blocker if 55 or older, or Black African or Caribbean origin without diabetes.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: A. An ACE inhibitor such as ramipril\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Ambulatory daytime average of 150/95 mmHg or more confirms stage 1 hypertension or higher; with type 2 diabetes, drug treatment is offered for stage 1 hypertension. NICE guideline NG136 recommends an ACE inhibitor, or an ARB if an ACE inhibitor is not tolerated, as step 1 for adults with type 2 diabetes of any age or family origin, and for adults under 55 who are not of Black African or African-Caribbean family origin.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. ACE inhibitor such as ramipril (correct).</b> First-line for this patient because of age under 55 and type 2 diabetes.</li><li style=\"margin:3px 0\"><b>B. Atenolol.</b> Beta-blockers are not first-line for uncomplicated hypertension.</li><li style=\"margin:3px 0\"><b>C. Furosemide.</b> Loop diuretics are not used to treat uncomplicated hypertension.</li><li style=\"margin:3px 0\"><b>D. Methyldopa.</b> Methyldopa is used mainly for hypertension in pregnancy.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Check renal function and electrolytes before and after starting an ACE inhibitor. ACE inhibitors and ARBs are contraindicated in pregnancy.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks antihypertensive choice in diabetes (ACE inhibitor for renal protection); UPSC CMS asks first-line drugs. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "ACE inhibitor as preferred antihypertensive in diabetes with proteinuria.",
+    "ini": "Contraindications to ACE inhibitors: pregnancy, bilateral renal artery stenosis, hyperkalaemia.",
+    "cms": "Initial drug therapy for hypertension."
+   },
+   "exam": "pres",
+   "original": true
+  },
+  {
+   "id": "PRES-010",
+   "s": "General Medicine",
+   "t": "Acute pulmonary embolism · anticoagulation and CTPA",
+   "q": "A 55-year-old woman develops sudden pleuritic chest pain and breathlessness 10 days after hip replacement. Pulse is 112/min, respiratory rate 24/min, SpO2 93% and blood pressure 124/76 mmHg. Chest X-ray is normal. Pulmonary embolism is suspected and the Wells score is high. What is the most appropriate next step?",
+   "o": [
+    "Reassure and discharge with analgesia",
+    "Start a direct oral anticoagulant if there is no contraindication, and arrange CT pulmonary angiography",
+    "Wait for a D-dimer result before any imaging or treatment, even though the probability is high",
+    "Give long-term aspirin only"
+   ],
+   "a": 1,
+   "e": "When pulmonary embolism is suspected and clinical probability is high, offer interim therapeutic anticoagulation and arrange immediate CT pulmonary angiography.",
+   "l": "Suspected PE, high probability: interim anticoagulation + immediate CTPA. D-dimer is used only when PE is unlikely.",
+   "img": null,
+   "src": "Ireland PRES · Original practice vignette (PRES Level 2 style, HSE/NICE-aligned)",
+   "d": "2026-12-31",
+   "fa": "u",
+   "rev": 0,
+   "revAge": "",
+   "wk": [],
+   "h": 1,
+   "eh": "<div style=\"white-space:normal\">Answer: B. Start a direct oral anticoagulant if there is no contraindication, and arrange CT pulmonary angiography\n\n<p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Why this is the answer</p><p style=\"margin:6px 0\">Pleuritic pain, breathlessness, tachycardia and hypoxia soon after major orthopaedic surgery strongly suggest pulmonary embolism. NICE guideline NG158 advises that if pulmonary embolism is suspected and clinical probability is high, interim therapeutic anticoagulation should be started and CT pulmonary angiography arranged immediately. A D-dimer test is not needed when PE is likely.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Option-by-option elimination</p><ul style=\"margin:4px 0 8px 18px;padding:0\"><li style=\"margin:3px 0\"><b>A. Reassure and discharge.</b> Untreated PE can be fatal.</li><li style=\"margin:3px 0\"><b>B. Interim anticoagulation and CT pulmonary angiography (correct).</b> This treats and confirms the diagnosis promptly.</li><li style=\"margin:3px 0\"><b>C. Wait for D-dimer despite high probability.</b> D-dimer is useful only when PE is unlikely, because it has low specificity.</li><li style=\"margin:3px 0\"><b>D. Long-term aspirin only.</b> Aspirin does not treat acute PE.</li></ul><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Exam pearl</p><p style=\"margin:6px 0\">Haemodynamically unstable PE (massive PE) may need thrombolysis. Recent surgery increases bleeding risk, so assess contraindications before anticoagulation.</p><p style=\"margin:10px 0 2px;font-weight:700;color:#cfe0ff\">Overlap with your target exams</p><p style=\"margin:6px 0\">NEET PG asks Wells criteria and CTPA as the investigation of choice; INI-CET asks ECG findings such as S1Q3T3. Overlap: NEET PG, INI-CET, UPSC CMS.</p></div>",
+   "yr": 2026,
+   "overlap": [
+    "neet",
+    "ini",
+    "cms"
+   ],
+   "twists": {
+    "neet": "Wells score and CT pulmonary angiography in suspected PE.",
+    "ini": "S1Q3T3 pattern and right heart strain in PE.",
+    "cms": "Diagnosis and initial management of pulmonary embolism."
+   },
+   "exam": "pres",
+   "original": true
+  }
+ ]
+}
