@@ -1578,7 +1578,7 @@ function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
  const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C'],['bank_amc.json','AMC','A'],['bank_pres.json','PRES','P']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270101audit5').then(r=>{
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270101audit6').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -1682,16 +1682,18 @@ function doubtImagesHTML(q,f){
 // Always starts in Review on every fresh open (never persisted), so the user is never locked into Timed/Test.
 let SESSION_MODE='review';
 const PACE_SEC=63; // NEET PG pace: 210 min / 200 Qs
+const AMC_PACE_SEC=84; // AMC CAT pace: 210 min / 150 Qs
 const SMODE_INFO={
   review:{ic:'📖',n:'Review',d:'Default · untimed · right/wrong + full explanation right after each question'},
   timed:{ic:'⏱',n:'Timed',d:'NEET PG pace 63 s/question (10 Qs = 10:30) · instant right/wrong and auto-advance · full solutions at the end'},
-  test:{ic:'📝',n:'Test',d:'Timed 63 s/question · answers & explanations hidden until you submit or time runs out'}
+  test:{ic:'📝',n:'Test',d:'Timed 63 s/question · answers & explanations hidden until you submit or time runs out'},
+  amc:{ic:'🦘',n:'AMC CAT',d:'AMC pace 84 s/question · forward-only (no going back) · answers & explanations hidden until submit'}
 };
 function paceLabel(n){return fmtClock(n*PACE_SEC*1000)}
 function modeSelector(where){
   const sm=SESSION_MODE;
   return '<div class="card modesel'+(where==='custom'?' compact':'')+'" data-modesel="'+where+'"><h3 style="margin:0">🎛️ Question Mode</h3><div class="mut small">Applies to every set, subject &amp; length · NBEMS Sealed / Grand Mock keep official timing</div>'+
-    '<div class="seg modeseg" role="radiogroup" aria-label="Question mode">'+['review','timed','test'].map(k=>'<button type="button" role="radio" aria-checked="'+(sm===k?'true':'false')+'" class="segbtn'+(sm===k?' on':'')+'" data-smode="'+k+'">'+SMODE_INFO[k].ic+' '+SMODE_INFO[k].n+(k==='review'?'<span class="smdef">default</span>':'')+'</button>').join('')+'</div>'+
+    '<div class="seg modeseg" role="radiogroup" aria-label="Question mode">'+['review','timed','test','amc'].map(k=>'<button type="button" role="radio" aria-checked="'+(sm===k?'true':'false')+'" class="segbtn'+(sm===k?' on':'')+'" data-smode="'+k+'">'+SMODE_INFO[k].ic+' '+SMODE_INFO[k].n+(k==='review'?'<span class="smdef">default</span>':'')+'</button>').join('')+'</div>'+
     '<p class="mut small smdesc" style="margin:4px 0 0">'+SMODE_INFO[sm].ic+' <b>'+SMODE_INFO[sm].n+' mode:</b> '+SMODE_INFO[sm].d+'</p></div>';
 }
 function setSessionMode(k){if(!SMODE_INFO[k])return;SESSION_MODE=k;render()}
@@ -1702,10 +1704,10 @@ function applySessionMode(m){
   m.smode=SESSION_MODE;
   if(SESSION_MODE==='timed'){
     m.timed=true;m.limitSec=n*PACE_SEC;m.endsAt=now+m.limitSec*1000;m.timerFrom=now;
-  }else if(SESSION_MODE==='test'){
-    m.timed=true;m.sealed=true;m.testMode=true;m.unsealed=false;m.reviewing=false;m.grandMock=false;
+  }else if(SESSION_MODE==='test'||SESSION_MODE==='amc'){
+    m.timed=true;m.sealed=true;m.testMode=true;m.forwardOnly=(SESSION_MODE==='amc');m.unsealed=false;m.reviewing=false;m.grandMock=false;
     m.picks=m.ids.map(()=>null);m.marked={};m.visited={0:1};
-    m.limitSec=n*PACE_SEC;m.endsAt=now+m.limitSec*1000;m.autoSubmitted=false;
+    m.limitSec=n*(SESSION_MODE==='amc'?AMC_PACE_SEC:PACE_SEC);m.endsAt=now+m.limitSec*1000;m.autoSubmitted=false;
   }
   return m;
 }
@@ -1723,7 +1725,7 @@ function timerPill(m){
 function answeredAny(m){return (m.ans||[]).some(a=>a!=null)||(m.picks||[]).some(p=>p!=null)}
 function inSetToggle(m){
   if(!m||m.done||isOfficialSealed(m))return'';
-  if(m.testMode)return '<div class="insetmode"><span class="mpill on">📝 Test Mode · answers at the end</span><span class="mpill on">⏱ '+paceLabel(m.ids.length)+' · 63 s/Q</span></div>';
+  if(m.testMode)return '<div class="insetmode"><span class="mpill on">'+(m.forwardOnly?'🦘 AMC CAT · forward-only (no going back)':'📝 Test Mode · answers at the end')+'</span><span class="mpill on">⏱ '+fmtClock((m.limitSec||m.ids.length*PACE_SEC)*1000)+' · '+(m.forwardOnly?'84':'63')+' s/Q</span></div>';
   let h='<div class="insetmode"><button type="button" class="mpill'+(m.timed?' on':'')+'" id="toggleTimer" aria-pressed="'+(m.timed?'true':'false')+'">⏱ Timer: '+(m.timed?'On':'Off')+'</button>';
   if(!answeredAny(m))h+='<button type="button" class="mpill" id="switchTest">📝 Switch to Test Mode</button>';
   h+='</div>';
@@ -2004,7 +2006,7 @@ function answer(i){
   save();render();
 }
 function nextQ(){const m=S.current;if(!m)return;cancelTimedAdvance();if(m.sealed&&!m.unsealed){sealedGo(m.idx+1);return}if(m.idx<m.ids.length-1){m.idx++;save();render();window.scrollTo(0,0)}else if(m.done&&m.reviewing){m.reviewing=false;save();render();window.scrollTo(0,0)}else{const unatt=m.ids.filter((_,i)=>!m.ans[i]).length;if(unatt>0&&!m.sealed&&!confirm(unatt+' question'+(unatt===1?' is':'s are')+' still unattempted. Finish match anyway?'))return;finish()}}
-function prevQ(){const m=S.current;if(!m)return;cancelTimedAdvance();const lo=(m.sealed&&!m.unsealed&&m.grandMock)?(m.secIdx||0)*(m.secSize||40):0;if(m.idx<=lo)return;m.idx--;if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[m.idx]=1}save();render();window.scrollTo(0,0)}
+function prevQ(){const m=S.current;if(!m)return;if(m.forwardOnly&&!m.done){toast('AMC CAT mode is forward-only — you cannot go back.');return}cancelTimedAdvance();const lo=(m.sealed&&!m.unsealed&&m.grandMock)?(m.secIdx||0)*(m.secSize||40):0;if(m.idx<=lo)return;m.idx--;if(m.sealed&&!m.unsealed){if(!m.visited)m.visited={};m.visited[m.idx]=1}save();render();window.scrollTo(0,0)}
 function jumpQ(i){const m=S.current;if(!m||i<0||i>=m.ids.length)return;cancelTimedAdvance();if(m.sealed&&!m.unsealed){sealedGo(i);return}m.idx=i;save();render();window.scrollTo(0,0)}
 function toggleBookmark(id){if(!id)return;if(S.bookmarks[id])delete S.bookmarks[id];else S.bookmarks[id]=1;save();render()}
 
@@ -2372,6 +2374,7 @@ function toggleMark(){
 function clearSealedPick(){const m=S.current;if(!m||!m.sealed||m.unsealed||!m.picks)return;m.picks[m.idx]=null;save();render()}
 function sealedGo(i){
   const m=S.current;if(!m)return;
+  if(m.forwardOnly&&!m.done&&i<m.idx){toast('AMC CAT mode is forward-only — previous questions are locked.');return}
   const b=sealedBounds(m);
   if(i<b.start||i>=b.end)return;
   m.idx=i;
@@ -2481,7 +2484,7 @@ function sealedStrip(m){
     let cls='qnum sq ';
     if(a&&k)cls+='am';else if(k)cls+='mk';else if(a)cls+='an';else if(m.visited&&m.visited[i])cls+='uv';else cls+='nv';
     if(i===m.idx)cls+=' c';
-    btns.push('<button type="button" class="'+cls+'" data-sjump="'+i+'">'+(i+1)+'</button>');
+    const lockedBack=!!(m.forwardOnly&&i<m.idx);btns.push('<button type="button" class="'+cls+'" data-sjump="'+i+'"'+(lockedBack?' disabled style="opacity:.45;cursor:not-allowed"':'')+'>'+(i+1)+'</button>');
   }
   return'<div class="sealedstrip">'+secBar+'<div class="row sp"><b>'+title+'</b><span class="mut small">'+c.attempted+'/'+c.total+' answered · '+(m.testMode?'answers hidden until submit':'locked until unsealed')+'</span></div>'+
     '<div class="qstrip" aria-label="Question navigator">'+btns.join('')+'</div>'+
@@ -2511,7 +2514,7 @@ function sealedMatch(m){
   order.forEach((oi,di)=>{h+='<button class="opt'+(pick===oi?' sel':'')+'" data-spick="'+oi+'"><b>'+'ABCD'[di]+'</b><span>'+esc(o2(q,oi))+'</span></button>'});
   h+=confBar(m,m.idx);
   h+='<div class="sealacts"><button type="button" class="btn alt mkbtn'+(m.marked&&m.marked[m.idx]?' on':'')+'" id="markReview">'+(m.marked&&m.marked[m.idx]?'🔖 Marked for Review ✓':'🔖 Mark for Review')+'</button>'+(pick!=null?'<button type="button" class="btn alt" id="clearPick">Clear response</button>':'')+'</div>';
-  h+='<div class="qnav">'+(m.idx>b.start?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<b.end-1?'<button type="button" class="btn alt" id="sealedNext">Save &amp; Next ▶</button>':'')+'</div>';
+  h+='<div class="qnav">'+(!m.forwardOnly&&m.idx>b.start?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<b.end-1?'<button type="button" class="btn alt" id="sealedNext">Save &amp; Next ▶</button>':'')+'</div>';
   const isLastSec=!m.grandMock||(m.secIdx||0)>=(m.secCount||5)-1;
   const subLabel=m.testMode?'📨 Submit &amp; Reveal Results':isLastSec?(m.grandMock?'🔓 Submit Section E &amp; Unseal 200-Q Grand Mock':'📨 Submit &amp; Unseal Section'):('🔒 Lock Section '+SEC_NAMES[m.secIdx||0]+' → Start Section '+SEC_NAMES[(m.secIdx||0)+1]);
   h+='<button type="button" class="btn red" id="unsealBtn" style="text-align:center">'+subLabel+'</button>';
@@ -6075,11 +6078,11 @@ async function boot(){
   refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270101audit5').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270101audit6').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20270101audit5';
+  const CB='v=20270101audit6';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
