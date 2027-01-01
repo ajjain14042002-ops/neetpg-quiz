@@ -589,7 +589,7 @@ window.__EXTRA=EXTRA;
 const IS_EXTRA=!!(EXTRA&&EXTRA.questions&&EXTRA.questions.length);
 const LOBBY_URL=IS_EXTRA?'../index.html':'./index.html';
 let DATA=JSON.parse(document.getElementById('data').textContent);
-if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
+if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.PLAB)DATA.PLAB=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
 if(IS_EXTRA){EXTRA.questions.forEach(q=>{q.src=q.src||EXTRA.name;q.d=q.d||'';if(q.fa==null)q.fa='u';if(q.cms==null)q.cms=0;q.wk=q.wk||[];q.h=1;DATA.Q.push(q)})}
 const IMGS=JSON.parse(document.getElementById('imgs').textContent);
 const QM={};
@@ -600,6 +600,7 @@ function indexBank(){
   (DATA.C||[]).forEach(q=>{q.k='C';QM[q.id]=q});
   (DATA.AMC||[]).forEach(q=>{q.k='A';QM[q.id]=q});
   (DATA.PRES||[]).forEach(q=>{q.k='P';QM[q.id]=q});
+  (DATA.PLAB||[]).forEach(q=>{q.k='L';QM[q.id]=q});
 }
 indexBank();
 
@@ -1039,7 +1040,8 @@ const MODES={
   similar:{n:'Fresh-Angle Drill',ic:'🎯',d:'Different questions on the same topic'},
   essential:{n:'Essential for Prep',ic:'⭐',d:'Must-do high-ROI daily core · 10 / 20 / 30 Qs'},
   amc:{n:'AMC MCQ',ic:'🦘',d:'10 original AMC CAT-style vignettes · Australian (eTG/RACGP) practice'},
-  pres:{n:'Ireland PRES',ic:'☘️',d:'10 original Ireland PRES Level 2-style vignettes · HSE/NICE-aligned practice'},
+  pres:{n:'Ireland PRES',ic:'☘️',d:'10 Ireland PRES Level 2 official samples & HSE/NICE-aligned vignettes'},
+  plab:{n:'PLAB 1 (UK)',ic:'🇬🇧',d:'10 GMC PLAB 1 official samples & UK NICE/BNF/GMC vignettes'},
   spotter:{n:'Image / Visual Spotter Blitz',ic:'🖼️',d:'10 Qs with real clinical, radiology, pathology & forensic images'}
 };
 
@@ -1075,6 +1077,8 @@ function buildMatch(mode,subject,customLen){
     ids=wpick(DATA.AMC||[],baseW,10).map(q=>q.id);
   }else if(mode==='pres'){
     ids=wpick(DATA.PRES||[],baseW,10).map(q=>q.id);
+  }else if(mode==='plab'){
+    ids=wpick(DATA.PLAB||[],baseW,10).map(q=>q.id);
   }else if(mode==='drill'){
     const pool=U.filter(q=>q.s===subject);
     ids=wpick(pool,baseW,10).map(q=>q.id);
@@ -1210,7 +1214,7 @@ function simFormat(q){
  return s.length>220?'vignette':'direct';
 }
 function simBank(){
- const shards=[[DATA.Q,'U'],[DATA.BYQ,'B'],[DATA.INI,'I'],[DATA.C,'C'],[DATA.CMS,'C'],[DATA.AMC,'A'],[DATA.PRES,'P']];
+ const shards=[[DATA.Q,'U'],[DATA.BYQ,'B'],[DATA.INI,'I'],[DATA.C,'C'],[DATA.CMS,'C'],[DATA.AMC,'A'],[DATA.PRES,'P'],[DATA.PLAB,'L']];
  const out=[],seen=new Set();
  shards.forEach(([arr,k])=>{(Array.isArray(arr)?arr:[]).forEach(q=>{
   if(q&&q.id!=null&&!seen.has(q.id)){seen.add(q.id);out.push({q,k:q.k||k})}
@@ -1218,7 +1222,7 @@ function simBank(){
  return out;
 }
 function simIndex(){
- const arrays=[DATA.Q,DATA.BYQ,DATA.INI,DATA.C,DATA.CMS,DATA.AMC,DATA.PRES];
+ const arrays=[DATA.Q,DATA.BYQ,DATA.INI,DATA.C,DATA.CMS,DATA.AMC,DATA.PRES,DATA.PLAB];
  const sig=arrays.map(a=>Array.isArray(a)?a.length:0).join(',');
  if(SIM_INDEX&&SIM_INDEX.data===DATA&&SIM_INDEX.sig===sig)return SIM_INDEX;
  const subjects=new Map(),entries=new Map();
@@ -1577,8 +1581,8 @@ function extraNeedsFullBank(){
 function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
- const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C'],['bank_amc.json','AMC','A'],['bank_pres.json','PRES','P']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270101audit194').then(r=>{
+ const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C'],['bank_amc.json','AMC','A'],['bank_pres.json','PRES','P'],['bank_plab.json','PLAB','L']];
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270102overseas1').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -2119,7 +2123,7 @@ function missCount(id){
   if(mm&&mm.attempts)return Math.max(0,(mm.attempts||0)-(mm.correctCount||0));
   return 0;
 }
-function allBank(){return (DATA.Q||[]).concat(DATA.BYQ||[],DATA.INI||[],DATA.C||[],DATA.AMC||[],DATA.PRES||[])}
+function allBank(){return (DATA.Q||[]).concat(DATA.BYQ||[],DATA.INI||[],DATA.C||[],DATA.AMC||[],DATA.PRES||[],DATA.PLAB||[])}
 function qText(q){return ((q.q||'')+' '+(q.o||[]).join(' ')+' '+(q.t||'')+' '+(q.l||'')+' '+(q.e||'')).toLowerCase()}
 
 // ---------- +4 / −1 scoring ----------
@@ -2170,7 +2174,7 @@ function takeawayOf(q){
   if(t.length>320)t=t.slice(0,317).replace(/\s+\S*$/,'')+'\u2026';
   return t||'Review the full explanation for the distinguishing clue.';
 }
-function dispLetter(m,q,oi){const d=permFor(m,q).indexOf(oi);return 'ABCD'[d<0?Math.max(0,oi):d]}
+function dispLetter(m,q,oi){const d=permFor(m,q).indexOf(oi);return 'ABCDE'[d<0?Math.max(0,oi):d]}
 function rollingBaseline(){
   const h=(S.history||[]).slice(1).filter(x=>x&&x.n>0).slice(0,10);
   if(!h.length)return null;
@@ -2504,14 +2508,14 @@ function sealedMatch(m){
   if(m.testMode)h+=inSetToggle(m);
   if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">'+(m.testMode?'📝 Test Mode · ':'🔒 ')+esc(m.why)+'</div>';
   h+='<div class="card"><div class="row sp wrap"><div><span class="pill">'+esc(q.s)+'</span>'+
-    (q.k==='A'?'<span class="pill g">AMC MCQ · '+esc(q.src)+'</span>':q.k==='P'?'<span class="pill g">Ireland PRES · '+esc(q.src)+'</span>':q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':q.k==='B'?'<span class="pill g">Beyond-PYQ</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
+    (q.k==='A'?'<span class="pill g">AMC MCQ · '+esc(q.src||'eTG/RACGP')+'</span>':q.k==='P'?'<span class="pill g">Ireland PRES · '+esc(q.src||'HSE/NICE')+'</span>':q.k==='L'?'<span class="pill g">PLAB 1 · '+esc(q.src||'UK MLA')+'</span>':q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':q.k==='B'?'<span class="pill g">Beyond-PYQ</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
     '</div>'+toolRow(q,bmOn)+'</div>';
   h+='<div class="stem" style="margin-top:8px">'+esc(q.q)+'</div>';
   const isrc=imgSrc(q.img);
   if(isrc)h+='<div class="qimg"><img src="'+esc(isrc)+'" alt="question image" data-zoom="1"><div class="mut small">Tap image to enlarge</div></div>';
   else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
   const order=permFor(m,q);
-  order.forEach((oi,di)=>{h+='<button class="opt'+(pick===oi?' sel':'')+'" data-spick="'+oi+'"><b>'+'ABCD'[di]+'</b><span>'+esc(o2(q,oi))+'</span></button>'});
+  order.forEach((oi,di)=>{h+='<button class="opt'+(pick===oi?' sel':'')+'" data-spick="'+oi+'"><b>'+'ABCDE'[di]+'</b><span>'+esc(o2(q,oi))+'</span></button>'});
   h+=confBar(m,m.idx);
   h+='<div class="sealacts"><button type="button" class="btn alt mkbtn'+(m.marked&&m.marked[m.idx]?' on':'')+'" id="markReview">'+(m.marked&&m.marked[m.idx]?'🔖 Marked for Review ✓':'🔖 Mark for Review')+'</button>'+(pick!=null?'<button type="button" class="btn alt" id="clearPick">Clear response</button>':'')+'</div>';
   h+='<div class="qnav">'+(!m.forwardOnly&&m.idx>b.start?'<button type="button" class="btn alt" id="prevBtn">◀ Previous</button>':'')+(m.idx<b.end-1?'<button type="button" class="btn alt" id="sealedNext">Save &amp; Next ▶</button>':'')+'</div>';
@@ -2527,8 +2531,8 @@ function explanationHTML(m,q){
   if(!q.eh)return esc(q.e||'No explanation recorded.');
   const order=permFor(m,q);
   if(order.every((v,i)=>v===i))return q.eh;
-  return q.eh.replace(/(<div[^>]*>\s*)Answer:\s*([A-D])\.\s/, (whole,prefix,letter)=>{
-    if('ABCD'.indexOf(letter)!==q.a)return whole;
+  return q.eh.replace(/(<div[^>]*>\s*)Answer:\s*([A-E])\.\s/, (whole,prefix,letter)=>{
+    if('ABCDE'.indexOf(letter)!==q.a)return whole;
     return prefix+'Answer: '+dispLetter(m,q,q.a)+'. ';
   });
 }
@@ -2539,7 +2543,7 @@ function reviewMatch(m){
   let h='<div class="row sp"><button class="btn alt" style="width:auto;min-height:42px;padding:8px 12px;margin:0" id="backResults">◀ Results</button>'+followupReturnBar(m)+'<span class="mut small">🔓 '+(m.sealed?'Unsealed review':'Match review')+' · Q'+(m.idx+1)+'/'+m.ids.length+'</span>'+toolRow(q,bmOn)+'</div>';
   h+='<div class="qstrip" aria-label="Question navigator">'+m.ids.map((id,i)=>{const x=m.ans[i];return'<button type="button" class="qnum'+(x?(x.ok?' r':' w'):' na')+(i===m.idx?' c':'')+(isBookmarked(id)?' bm':'')+'" data-jump="'+i+'">'+(i+1)+'</button>'}).join('')+'</div>';
   h+='<div class="card"><div><span class="pill">'+esc(q.s)+'</span>'+
-    (q.k==='A'?'<span class="pill g">AMC MCQ · '+esc(q.src)+'</span>':q.k==='P'?'<span class="pill g">Ireland PRES · '+esc(q.src)+'</span>':q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
+    (q.k==='A'?'<span class="pill g">AMC MCQ · '+esc(q.src||'eTG/RACGP')+'</span>':q.k==='P'?'<span class="pill g">Ireland PRES · '+esc(q.src||'HSE/NICE')+'</span>':q.k==='L'?'<span class="pill g">PLAB 1 · '+esc(q.src||'UK MLA')+'</span>':q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
     (m.pairBadge&&m.pairBadge[q.id]?'<span class="pill cp">'+esc(m.pairBadge[q.id])+'</span>':'')+
     (m.conf&&m.conf[m.idx]?'<span class="pill b">Confidence: '+CONF_LABEL[m.conf[m.idx]]+'</span>':'')+'</div>';
   h+='<div class="stem" style="margin-top:8px">'+esc(q.q)+'</div>';
@@ -2547,9 +2551,9 @@ function reviewMatch(m){
   if(isrc)h+='<div class="qimg"><img src="'+esc(isrc)+'" alt="question image" data-zoom="1"><div class="mut small">Tap image to enlarge</div></div>';
   else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
   const order=permFor(m,q);
-  order.forEach((oi,di)=>{let cls='';if(oi===q.a)cls='ok';else if(a&&oi===a.c)cls='bad';h+='<button class="opt '+cls+'" disabled><b>'+'ABCD'[di]+'</b><span>'+esc(q.o[oi])+'</span></button>'});
+  order.forEach((oi,di)=>{let cls='';if(oi===q.a)cls='ok';else if(a&&oi===a.c)cls='bad';h+='<button class="opt '+cls+'" disabled><b>'+'ABCDE'[di]+'</b><span>'+esc(q.o[oi])+'</span></button>'});
   h+='</div>';
-  h+='<div class="card"><div class="verdict '+(a?(a.ok?'ok':'bad'):'')+'">'+(a?(a.ok?'✔ Correct':'✖ Wrong'):'— Not attempted')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,order.indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
+  h+='<div class="card"><div class="verdict '+(a?(a.ok?'ok':'bad'):'')+'">'+(a?(a.ok?'✔ Correct':'✖ Wrong'):'— Not attempted')+'</div><div>Correct answer: <b>'+'ABCDE'[Math.max(0,order.indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
   if(a&&!a.ok)h+=errChips(q);
   h+='<div class="qnav qnav-top">'+(m.idx<m.ids.length-1?'<button type="button" class="btn" id="nextTop" data-next-q="1">Next question ▶</button>':'<button type="button" class="btn" id="backResultsTop" data-back-results="1">Back to results 🏁</button>')+'</div>';
   h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
@@ -3193,10 +3197,10 @@ function essentialExamQuotas(n){
 function essentialExamMix(pl,n){
   n=[10,20,30].includes(+n)?+n:10;
   const quota=essentialExamQuotas(n);
-  const grp=q=>!q?'core':(q.k==='I'?'ini':q.k==='C'?'cms':(q.k==='A'||q.k==='P')?'intl':'core');
+  const grp=q=>!q?'core':(q.k==='I'?'ini':q.k==='C'?'cms':(q.k==='A'||q.k==='P'||q.k==='L')?'intl':'core');
   const valid=q=>q&&q.id!=null&&Array.isArray(q.o)&&q.o.length>1;
   const ids=(pl.ids||[]).slice();
-  const pools={core:DATA.Q.concat(DATA.BYQ||[]),ini:DATA.INI||[],cms:DATA.C||[],intl:(DATA.AMC||[]).concat(DATA.PRES||[])};
+  const pools={core:DATA.Q.concat(DATA.BYQ||[]),ini:DATA.INI||[],cms:DATA.C||[],intl:(DATA.AMC||[]).concat(DATA.PRES||[],DATA.PLAB||[])};
   const count=()=>{const c={core:0,ini:0,cms:0,intl:0};ids.forEach(id=>{c[grp(QM[id])]++});return c};
   const recent=new Set(S.recent||[]);
   const pickFrom=(g,taken)=>{
@@ -3229,7 +3233,7 @@ function essentialExamMix(pl,n){
   const c=count();
   pl.ids=ids;
   pl.mix=c;
-  pl.why=(pl.why||'Essential for Prep')+' · mix: '+c.core+' NEET PG/Beyond-PYQ · '+c.ini+' INI-CET · '+c.cms+' UPSC CMS · '+c.intl+' AMC/Ireland PRES';
+  pl.why=(pl.why||'Essential for Prep')+' · mix: '+c.core+' NEET PG/Beyond-PYQ · '+c.ini+' INI-CET · '+c.cms+' UPSC CMS · '+c.intl+' AMC/PRES/PLAB';
   return pl;
 }
 function startEssential(n){
@@ -4011,7 +4015,8 @@ function lobby(){
     '<button class="btn alt" data-mode="ini">🏥 INI-CET (2021–2026) · '+DATA.INI.length+' Qs<span class="sub">2021–2026 INI-CET recalls &amp; high-yield 2026 twists across all 19 subjects</span></button>'+
     '<button class="btn alt" data-mode="cms">🏛️ UPSC CMS (2020–2026) · '+DATA.C.length+' Qs<span class="sub">2020–2026 UPSC CMS Paper I &amp; II PYQs + high-yield CMS-pattern items</span></button>'+
     '<button class="btn alt" data-mode="amc">🦘 AMC MCQ · '+(DATA.AMC||[]).length+' Qs<span class="sub">Original AMC CAT-style clinical vignettes aligned to Australian guidelines (eTG, RACGP) · overlap topics with NEET PG</span></button>'+
-    '<button class="btn alt" data-mode="pres">☘️ Ireland PRES · '+(DATA.PRES||[]).length+' Qs<span class="sub">Original Ireland PRES Level 2-style vignettes aligned to HSE/NICE practice · overlap topics with NEET PG</span></button></div>';
+    '<button class="btn alt" data-mode="pres">☘️ Ireland PRES · '+(DATA.PRES||[]).length+' Qs<span class="sub">Ireland PRES Level 2 official samples &amp; HSE/NICE vignettes · overlap topics with NEET PG</span></button>'+
+    '<button class="btn alt" data-mode="plab">🇬🇧 PLAB 1 (UK) · '+(DATA.PLAB||[]).length+' Qs<span class="sub">GMC PLAB 1 official samples &amp; UK NICE/BNF/GMC vignettes · overlap topics with NEET PG</span></button></div>';
 
   // Subject Picker (19 canonical subjects in priority order)
   const pSubs=prioritySubjects();
@@ -4104,7 +4109,7 @@ function match(){
 
   if(m.why)h+='<div class="mut small" style="margin:4px 0 2px;text-align:center">🧠 '+esc(m.why)+'</div>';
   h+='<div class="card"><div><span class="pill">'+esc(q.s)+'</span>'+
-    (q.k==='A'?'<span class="pill g">AMC MCQ · '+esc(q.src)+'</span>':q.k==='P'?'<span class="pill g">Ireland PRES · '+esc(q.src)+'</span>':q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
+    (q.k==='A'?'<span class="pill g">AMC MCQ · '+esc(q.src||'eTG/RACGP')+'</span>':q.k==='P'?'<span class="pill g">Ireland PRES · '+esc(q.src||'HSE/NICE')+'</span>':q.k==='L'?'<span class="pill g">PLAB 1 · '+esc(q.src||'UK MLA')+'</span>':q.k==='C'?'<span class="pill y">UPSC CMS · '+esc(q.src)+'</span>':q.k==='I'?'<span class="pill b">INI-CET · '+esc(q.src)+'</span>':'<span class="pill">'+esc(q.src||'NEET PG')+'</span>')+
     ((q.wk&&q.wk.length)?'<span class="pill w">Weak topic</span>':'')+
     (isWrongNow(q)&&!a?'<span class="pill w">Revenge target</span>':'')+
     (m.pairBadge&&m.pairBadge[q.id]?'<span class="pill cp">'+esc(m.pairBadge[q.id])+'</span>':'')+'</div>';
@@ -4115,7 +4120,7 @@ function match(){
   else if(q.svg)h+='<div class="qimg">'+q.svg+'</div>';
 
   const order=permFor(m,q);
-  order.forEach((oi,di)=>{const o=q.o[oi];let cls='';if(a){if(oi===q.a)cls='ok';else if(oi===a.c)cls='bad'}h+='<button class="opt '+cls+'" data-opt="'+oi+'" '+(a?'disabled':'')+'><b>'+'ABCD'[di]+'</b><span>'+esc(o)+'</span></button>'});
+  order.forEach((oi,di)=>{const o=q.o[oi];let cls='';if(a){if(oi===q.a)cls='ok';else if(oi===a.c)cls='bad'}h+='<button class="opt '+cls+'" data-opt="'+oi+'" '+(a?'disabled':'')+'><b>'+'ABCDE'[di]+'</b><span>'+esc(o)+'</span></button>'});
   const timedRun=isTimedFeedback(m);
   if(!timedRun||!a)h+=confBar(m,m.idx);
   if(timedRun&&a){
@@ -4132,7 +4137,7 @@ function match(){
   }
   if(!a&&m.idx>0)h+='<div class="qnav solo"><button type="button" class="btn alt" id="prevBtn">◀ Previous</button></div>';
   if(a){
-    h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,permFor(m,q).indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
+    h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCDE'[Math.max(0,permFor(m,q).indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
     if(!a.ok)h+=errChips(q);
     h+='<div class="qnav qnav-top"><button type="button" class="btn" id="nextTop" data-next-q="1">'+(m.idx<m.ids.length-1?'Next question ▶':'Finish match 🏁')+'</button></div>';
     h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
@@ -5885,7 +5890,7 @@ document.addEventListener('input',e=>{
   }
 });
 
-const L4='ABCD';
+const L4='ABCDE';
 function quizName(){const m=curMatch();if(m&&m.mode==='extra'&&IS_EXTRA)return EXTRA.name;return 'AIR 5000 Arena'+(m?' – '+(MODES[m.mode]?MODES[m.mode].n:m.mode)+(m.subject?' · '+m.subject:''):'')}
 function optLine(q,i){if(i==null)return '(not answered)';let li=i;const m=S.current;if(m&&m.perm&&m.perm[q.id]){const d=m.perm[q.id].indexOf(i);if(d>=0)li=d}return L4[li]+'. '+q.o[i]}
 function clean(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
@@ -6080,17 +6085,17 @@ async function boot(){
   refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270101audit194').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270102overseas1').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20270101audit194';
+  const CB='v=20270102overseas1';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
-    DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
+    DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.PLAB)DATA.PLAB=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
       const extraShards=await Promise.all(DATA.shards.map(u=>fetch(u+(u.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{window.SHARD_ERRORS.push(u.replace(/^[.]\//,'')+' ('+(e&&e.message||'network error')+')');return null})));
       if(window.SHARD_ERRORS.length)throw new Error('Could not load all question banks: '+window.SHARD_ERRORS.join(', ')+'. Your saved progress has been kept.');
-      extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C);if(sh.AMC)DATA.AMC=(DATA.AMC||[]).concat(sh.AMC);if(sh.PRES)DATA.PRES=(DATA.PRES||[]).concat(sh.PRES)});
+      extraShards.forEach(sh=>{if(!sh)return;if(sh.Q)DATA.Q=DATA.Q.concat(sh.Q);if(sh.BYQ)DATA.BYQ=(DATA.BYQ||[]).concat(sh.BYQ);if(sh.INI)DATA.INI=DATA.INI.concat(sh.INI);if(sh.C)DATA.C=DATA.C.concat(sh.C);if(sh.AMC)DATA.AMC=(DATA.AMC||[]).concat(sh.AMC);if(sh.PRES)DATA.PRES=(DATA.PRES||[]).concat(sh.PRES);if(sh.PLAB)DATA.PLAB=(DATA.PLAB||[]).concat(sh.PLAB)});
       if(DATA.Q.length+DATA.BYQ.length+DATA.INI.length+DATA.C.length===0)throw new Error('All QBank shards failed to load');
     }
     indexBank();await boot();

@@ -1,8 +1,8 @@
 // AIR 5000 Arena Offline Service Worker
 // App shell: network-first, with offline fallback.
 // Versioned question banks and images: cache-first; a new version URL fetches fresh data.
-const CACHE_NAME = 'air5000-v20270101audit194';
-const VERSION = 'v=20270101audit194';
+const CACHE_NAME = 'air5000-v20270102overseas1';
+const VERSION = 'v=20270102overseas1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const CORE_ASSETS = [
   './bank_upsccms.json?' + VERSION,
   './bank_amc.json?' + VERSION,
   './bank_pres.json?' + VERSION,
+  './bank_plab.json?' + VERSION,
 ];
 
 self.addEventListener('install', (event) => {
@@ -78,67 +79,3 @@ async function networkFirst(req, cache) {
   if (cached) return cached;
   const u = new URL(req.url);
   const scope = new URL(self.registration.scope);
-  if (u.pathname === scope.pathname || u.pathname === scope.pathname + 'index.html') {
-    const shell = await cache.match('./index.html') || await cache.match('./');
-    if (shell) return shell;
-  }
-  return new Response('Offline — app not yet cached', { status: 503, statusText: 'Offline' });
-}
-
-async function doubtFeedFetch(cache) {
-  const url = new URL('./doubts_resolved.json', self.registration.scope).href;
-  try {
-    const res = await fetch(new Request(url + '?t=' + Date.now(), { cache: 'no-store' }));
-    if (res && res.ok) {
-      await cache.put(url, res.clone()).catch(() => {});
-      return res;
-    }
-    const cached = await cache.match(url, { ignoreSearch: true });
-    if (cached) return cached;
-    return res;
-  } catch (e) {
-    const cached = await cache.match(url, { ignoreSearch: true });
-    return cached || new Response('Offline — answers not yet cached', { status: 503, statusText: 'Offline' });
-  }
-}
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  const isShell = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
-  if (isShell) {
-    event.respondWith(caches.open(CACHE_NAME).then((cache) => networkFirst(req, cache)));
-    return;
-  }
-
-  // Answers can be published independently of app releases.
-  if (url.pathname.endsWith('/doubts_resolved.json')) {
-    event.respondWith(caches.open(CACHE_NAME).then((cache) => doubtFeedFetch(cache)));
-    return;
-  }
-
-  const isJson = url.pathname.endsWith('.json');
-  const isImage = url.pathname.includes('/img/') || /\.(?:png|jpe?g|webp|gif|svg)$/i.test(url.pathname);
-  if (!isJson && !isImage) return;
-
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(req, { ignoreSearch: false });
-    if (cached) return cached;
-    try {
-      const res = await fetch(req);
-      if (res && res.ok) {
-        await cache.put(req, res.clone()).catch(() => {});
-        return res;
-      }
-      const fallback = await cache.match(req, { ignoreSearch: true });
-      return fallback || res;
-    } catch (e) {
-      const fallback = await cache.match(req, { ignoreSearch: true });
-      return fallback || new Response('Offline — asset not yet cached', { status: 503, statusText: 'Offline' });
-    }
-  })());
-});
