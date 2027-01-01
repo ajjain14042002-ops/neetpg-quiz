@@ -1,0 +1,562 @@
+[
+ {
+  "id": "D0101-01",
+  "subject": "Medicine",
+  "concept": "Hyperkalaemia in an oliguric dialysis patient – separating membrane stabilisation, intracellular shift and potassium removal",
+  "stem": "A 61-year-old man with end-stage kidney disease has missed two haemodialysis sessions. He presents with generalised weakness and is oliguric. His current ECG is shown. The treating team gives intravenous calcium gluconate, followed by intravenous insulin with dextrose. Twenty minutes later the ECG has improved, but his serum potassium is still 6.3 mmol/L. Which of the following now most effectively removes potassium from his body?",
+  "options": {
+   "A": "A further dose of intravenous calcium gluconate",
+   "B": "Haemodialysis",
+   "C": "Intravenous furosemide",
+   "D": "Nebulised salbutamol"
+  },
+  "correct": "B",
+  "image": "hk_0101"
+ },
+ {
+  "id": "D0101-02",
+  "subject": "Anatomy",
+  "concept": "External ear innervation – cough during instrumentation versus otalgia explained by different cranial nerves",
+  "stem": "A 34-year-old woman coughs repeatedly whenever a doctor removes wax from the external auditory canal. She also has normal ear examination, but for two weeks she has felt persistent pain in the same ear. She recently had a painful lower molar extracted on the same side, and the extraction socket remains inflamed. During examination, light touch over the anterior wall of the external auditory canal and the tragus is reduced, whereas sensation over the lobule is preserved. Which pair correctly identifies the two nerves most directly responsible for the sensory disturbance in the anterior canal and the lobular sensation, respectively?",
+  "options": {
+   "A": "Auriculotemporal nerve; great auricular nerve",
+   "B": "Tympanic branch of the glossopharyngeal nerve; great auricular nerve",
+   "C": "Arnold nerve; lesser occipital nerve",
+   "D": "Auriculotemporal nerve; auricular branch of the facial nerve"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-03",
+  "subject": "Microbiology",
+  "concept": "Acute hepatitis B presenting during the serological window – distinguishing persistent infectivity from recovery",
+  "stem": "A 29-year-old nurse develops fatigue and jaundice two months after an unprotected needlestick injury. Her records show that she never completed hepatitis B vaccination. Tests show: HBsAg negative, anti-HBs negative, IgM anti-HBc positive and HBeAg negative. A colleague suggests that she must have recovered and developed immunity because HBsAg is absent. Which interpretation is most appropriate?",
+  "options": {
+   "A": "She has recovered completely from a past hepatitis B infection",
+   "B": "She has previously acquired immunity from hepatitis B vaccination",
+   "C": "She has immune-tolerant chronic hepatitis B infection",
+   "D": "She is in the window period of acute hepatitis B and can still be infectious"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-04",
+  "subject": "Pediatrics",
+  "concept": "Congenital adrenal hyperplasia – hypertensive undervirilisation in a 46,XY adolescent due to 17α-hydroxylase deficiency",
+  "stem": "A 15-year-old adolescent raised as a girl is evaluated for primary amenorrhoea. Blood pressure is 158/100 mmHg. She has no breast development and very little axillary or pubic hair. Karyotype is 46,XY. Serum potassium is 2.8 mmol/L, plasma renin is suppressed, and cortisol is low. Serum corticosterone is increased, whereas cortisol precursors requiring 17-hydroxylation and adrenal androgens are low. Which enzyme is most likely deficient?",
+  "options": {
+   "A": "17α-hydroxylase",
+   "B": "Aromatase",
+   "C": "21-hydroxylase",
+   "D": "11β-hydroxylase"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-05",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Biomedical waste segregation after a transfusion reaction – blood bags versus recyclable intravenous tubing (UPSC CMS-style, T039)",
+  "stem": "A nurse in a district hospital stops a blood transfusion because the patient develops fever and rigors. She collects the partially filled blood bag, the used intravenous infusion set with its tubing, and a used disposable needle attached to a syringe. She cuts the needle into a needle-destroying device and places the metal needle in the appropriate container. Which segregation of the remaining blood bag and the intravenous infusion set follows the Biomedical Waste Management Rules, 2016?",
+  "options": {
+   "A": "Blood bag in yellow; intravenous infusion set in yellow",
+   "B": "Blood bag in yellow; intravenous infusion set in red",
+   "C": "Blood bag in red; intravenous infusion set in red",
+   "D": "Blood bag in blue; intravenous infusion set in white translucent"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0101-06",
+  "subject": "Forensic Medicine & Toxicology (FMT)",
+  "concept": "Organophosphate poisoning – continuing atropine despite dilated pupils and tachycardia when bronchial secretions persist",
+  "stem": "A 42-year-old farmer is brought in after deliberately ingesting an insecticide. He is sweating, salivating and hypoxic. After repeated intravenous boluses of atropine, his pupils are 6 mm and his heart rate is 124 beats/min. His blood pressure is 112/76 mmHg, but bilateral coarse crepitations persist, frothy secretions collect in his mouth, and oxygen saturation is 87%. Which action is most appropriate at this moment?",
+  "options": {
+   "A": "Stop atropine because dilated pupils and tachycardia indicate full atropinisation",
+   "B": "Stop atropine and rely on pralidoxime alone to dry the bronchial secretions",
+   "C": "Give further atropine while supporting oxygenation and clearing the airway",
+   "D": "Give intravenous neostigmine to reverse the tachycardia caused by atropine"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-07",
+  "subject": "ENT",
+  "concept": "Nasopharyngeal carcinoma presenting as unilateral adult otitis media with effusion – examining the fossa of Rosenmüller",
+  "stem": "A 52-year-old man reports逐渐 progressive hearing loss in his left ear for two months. He has had no fever or ear pain. Otoscopy shows a dull left tympanic membrane with an air–fluid level behind it; the right ear is normal. Audiometry confirms left conductive hearing loss. He also mentions occasional blood-stained nasal discharge. Which next step is most important?",
+  "options": {
+   "A": "High-resolution CT of the temporal bones as the sole initial investigation",
+   "B": "A further course of oral antibiotics followed by review in six months",
+   "C": "Insertion of a ventilation tube without further investigation",
+   "D": "Endoscopic examination of the nasopharynx"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-08",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Perinatal mortality calculation – using total births rather than live births as the denominator (UPSC CMS-style, T005)",
+  "stem": "During one year, a district records 4,800 live births and 200 stillbirths at or after 28 weeks of gestation. Among the live-born infants, 60 die within the first seven days of life, 30 die from 7 to 27 days, and 20 die from 28 days to before one year. What is the perinatal mortality rate in this district?",
+  "options": {
+   "A": "54.2 per 1,000 live births",
+   "B": "22.9 per 1,000 live births",
+   "C": "58 per 1,000 total births",
+   "D": "52 per 1,000 total births"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-09",
+  "subject": "Forensic Medicine & Toxicology (FMT)",
+  "concept": "Paraquat ingestion – avoiding unnecessary supplemental oxygen during progressive pulmonary injury",
+  "stem": "A 35-year-old agricultural worker drinks a blue-green liquid from an unlabelled bottle that had contained a herbicide. He develops painful oral ulceration and vomiting. On the following day he is alert, with respiratory rate 18 breaths/min and oxygen saturation 97% on room air. A resident proposes routine high-flow oxygen to prevent lung damage. Which statement best guides oxygen therapy in this patient?",
+  "options": {
+   "A": "Give high-concentration oxygen because paraquat produces methaemoglobinaemia that prevents oxygen transport",
+   "B": "Avoid supplemental oxygen while saturation remains adequate, because oxygen enhances paraquat-induced lung injury",
+   "C": "Give high-concentration oxygen continuously, because paraquat blocks cytochrome oxidase like cyanide",
+   "D": "Start hyperbaric oxygen, which is the specific antidote for paraquat poisoning"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0101-10",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Normal distribution – combining a lower tail with an upper interval bounded by one and three standard deviations",
+  "stem": "A district hospital evaluates a continuous enzyme assay in 30,000 adults. Results are normally distributed, with a mean of 60 U/L and a standard deviation of 8 U/L. The hospital recalls every adult whose result is below 44 U/L. It also recalls adults with results above 68 U/L, except that adults with results above 84 U/L are enrolled in a separate emergency pathway and are not counted among routine recalls. Use ±1 SD = 68.3%, ±2 SD = 95.4% and ±3 SD = 99.7%; each single tail beyond 1, 2 and 3 SD contains 15.9%, 2.3% and 0.15%, respectively. Approximately how many adults receive a routine recall?",
+  "options": {
+   "A": "5,400",
+   "B": "4,710",
+   "C": "24,600",
+   "D": "9,465"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-11",
+  "subject": "Surgery",
+  "concept": "Preoperative preparation for phaeochromocytoma – alpha blockade before beta blockade",
+  "stem": "A 40-year-old woman has episodic headaches, palpitations and sweating. During these episodes her blood pressure reaches 210/120 mmHg. Plasma free metanephrines are markedly elevated, and CT shows a 4-cm right adrenal mass. She is scheduled for adrenalectomy in two weeks. Her resting heart rate is 108 beats/min. Which preoperative drug sequence is safest?",
+  "options": {
+   "A": "Start an alpha-adrenergic blocker, then add a beta-blocker if tachycardia persists",
+   "B": "Start a loop diuretic to reduce plasma volume before inducing anaesthesia",
+   "C": "Start propranolol immediately and add an alpha-blocker only if systolic pressure exceeds 220 mmHg",
+   "D": "Start high-dose intravenous labetalol as the only drug on the morning of surgery"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-12",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Breakpoint chlorination – interpreting the disappearance of combined chlorine before free residual chlorine appears (UPSC CMS-style, T040)",
+  "stem": "An engineer adds progressively larger amounts of chlorine to a town's water supply, which contains ammonia and organic matter. The measured chlorine residual initially rises and then falls almost to zero. With further addition of chlorine, the residual rises again in proportion to the amount added. A sample taken after this second rise shows free residual chlorine. Which explanation best accounts for the pattern?",
+  "options": {
+   "A": "The fall in residual chlorine indicates that the water has permanently lost the ability to retain any disinfectant",
+   "B": "The initial residual is free chlorine, and the later residual consists entirely of chloramines formed after the breakpoint",
+   "C": "Chlorine first forms combined chlorine compounds, which are then destroyed; beyond this breakpoint, free chlorine remains",
+   "D": "Chlorine first eliminates all ammonia without reacting, and the later rise represents only dissolved chlorine gas that cannot disinfect"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-13",
+  "subject": "Pharmacology",
+  "concept": "Azathioprine myelosuppression after adding febuxostat – interaction through xanthine oxidase versus inherited TPMT deficiency",
+  "stem": "A 56-year-old man has taken azathioprine 100 mg daily for two years after a kidney transplant, with stable blood counts. For chronic gout, his physician starts febuxostat and does not change the azathioprine dose. Three weeks later he develops fever, oral ulcers and pancytopenia. Which mechanism best explains this new toxicity?",
+  "options": {
+   "A": "Induction of CYP3A4, increasing conversion of azathioprine to azathioprine sulphoxide",
+   "B": "Previously unrecognised complete TPMT deficiency that became manifest only after two years",
+   "C": "Reduced oxidative breakdown of mercaptopurine, increasing formation of cytotoxic thioguanine nucleotides",
+   "D": "Increased renal reabsorption of azathioprine caused by febuxostat-mediated inhibition of URAT1"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-14",
+  "subject": "Medicine",
+  "concept": "Hereditary spherocytosis – distinguishing osmotic fragility from autoimmune haemolysis before splenectomy",
+  "stem": "A 19-year-old man has lifelong mild jaundice. His father underwent splenectomy for a similar illness. The spleen is palpable 3 cm below the costal margin. Haemoglobin is 10.8 g/dL, mean corpuscular haemoglobin concentration is raised, and reticulocytes are 7%. The blood film shows numerous spherocytes, and the direct antiglobulin test is negative. Which additional finding or test result best supports the underlying diagnosis?",
+  "options": {
+   "A": "Reduced binding of eosin-5-maleimide to erythrocyte membrane proteins",
+   "B": "Absence of CD55 and CD59 on erythrocytes and granulocytes",
+   "C": "A positive cold agglutinin titre with agglutination at low temperature",
+   "D": "Reduced glucose-6-phosphate dehydrogenase activity with bite cells during acute episodes"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-15",
+  "subject": "Biochemistry",
+  "concept": "Recreational nitrous oxide exposure – methionine synthase inhibition and accumulation of methyl-tetrahydrofolate",
+  "stem": "A 23-year-old man has used nitrous oxide recreationally several times a week for four months. He now has numbness and unsteady gait, with loss of vibration and proprioception in both legs. His serum vitamin B12 concentration is within the reference range. The drug has oxidised and inactivated his intracellular cobalamin. Which additional laboratory pattern is expected, and which folate form accumulates because it cannot be used?",
+  "options": {
+   "A": "Raised cysteine and reduced homocysteine; accumulation of dihydrofolate",
+   "B": "Normal homocysteine and raised methylmalonic acid; depletion of all intracellular folate as tetrahydrofolate",
+   "C": "Raised homocysteine and methylmalonic acid; accumulation of 5-methyl-tetrahydrofolate",
+   "D": "Raised homocysteine with normal methylmalonic acid; accumulation of 5,10-methylene-tetrahydrofolate"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-16",
+  "subject": "Pediatrics",
+  "concept": "Prolonged neonatal jaundice – conjugated hyperbilirubinaemia and acholic stools indicating biliary atresia",
+  "stem": "A 5-week-old boy born at term has persistent jaundice. He is breastfed, gaining weight slowly, and has dark urine and persistently pale stools. The liver edge is firm. Total bilirubin is 11.2 mg/dL, of which direct bilirubin is 8.4 mg/dL. His mother says her neighbour's breastfed baby remained mildly jaundiced until ten weeks but had normal stools and thrived. Which approach is most appropriate for this infant?",
+  "options": {
+   "A": "Start intensive phototherapy as definitive treatment of the jaundice",
+   "B": "Continue breastfeeding and review at three months, because breast-milk jaundice commonly lasts this long",
+   "C": "Urgent evaluation for biliary atresia, with the aim of performing Kasai portoenterostomy as early as possible",
+   "D": "Reassure the parents that physiological jaundice can persist until conjugated bilirubin becomes predominant"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-17",
+  "subject": "Forensic Medicine & Toxicology (FMT)",
+  "concept": "Gastric decontamination – kerosene ingestion and risk of chemical pneumonitis (CONTRAINDICATED stem, UPSC CMS-style, T085)",
+  "stem": "A medical officer in a district hospital reviews four alert patients who ingested toxic substances within the previous 30 minutes. In all four, the substance and approximate amount are known. The officer recalls that gastrointestinal decontamination is rarely required, but considers it because of the potentially serious exposures. In which patient would inducing vomiting or performing gastric lavage be <b>CONTRAINDICATED</b> because the physical properties of the substance itself create a high risk of severe lung injury?",
+  "options": {
+   "A": "An adult who swallowed a potentially lethal amount of a water-soluble organophosphate",
+   "B": "An adult who swallowed several slow-release paracetamol tablets",
+   "C": "A 2-year-old child who swallowed kerosene stored in a soft-drink bottle",
+   "D": "An adult who swallowed a large number of propranolol tablets"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-18",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Screening evaluation – distinguishing length-time bias from lead-time bias and improved prognosis",
+  "stem": "A district introduces annual screening for a cancer. After five years, detected cancers in the screened group appear less aggressive, and survival from the time of diagnosis is longer than in historical patients diagnosed after symptoms began. However, age-specific mortality from this cancer in the whole district is unchanged. Investigators note that screening preferentially detects slow-growing tumours, which remain asymptomatic for a longer period. Which bias does this particular observation describe?",
+  "options": {
+   "A": "Lead-time bias",
+   "B": "Length-time bias",
+   "C": "Recall bias",
+   "D": "Berkson bias"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0101-19",
+  "subject": "Radiology",
+  "concept": "Intussusception with peritonitis – choosing surgery instead of enema reduction",
+  "stem": "A 10-month-old boy has had intermittent episodes of crying and drawing up his legs since the previous day, followed by passage of blood-stained mucus per rectum. He received intravenous fluids after the abdominal ultrasound shown here. He is now febrile, his abdomen is rigid with generalised guarding, and an erect radiograph shows free gas under the diaphragm. What is the most appropriate definitive management?",
+  "options": {
+   "A": "Upper gastrointestinal contrast study to look for malrotation",
+   "B": "Resuscitation followed by operative exploration",
+   "C": "Observation with oral rehydration, because most cases reduce spontaneously",
+   "D": "Air enema reduction under fluoroscopic guidance after an additional fluid bolus"
+  },
+  "correct": "B",
+  "image": "intus_0101"
+ },
+ {
+  "id": "D0101-20",
+  "subject": "Anaesthesia",
+  "concept": "Inadvertent high spinal anaesthesia – differentiating intravascular local anaesthetic toxicity from extensive neuraxial block",
+  "stem": "A 30-year-old woman receives spinal anaesthesia with hyperbaric bupivacaine for caesarean delivery. Within five minutes she develops nausea, difficulty speaking and breathing, and weakness of both arms. Her blood pressure falls from 122/76 to 72/40 mmHg and her heart rate from 88 to 46 beats/min. The sensory block extends to the clavicles. She has no tinnitus, metallic taste or seizures. Which mechanism best explains the cardiovascular findings?",
+  "options": {
+   "A": "Autonomic dysreflexia triggered by uterine stimulation",
+   "B": "Extensive sympathetic blockade causing vasodilation and loss of cardioaccelerator tone",
+   "C": "Intravascular injection of bupivacaine causing local anaesthetic systemic toxicity",
+   "D": "Amniotic fluid embolism causing acute pulmonary vasoconstriction"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0101-21",
+  "subject": "Psychiatry",
+  "concept": "Tardive dyskinesia after long-term haloperidol – avoiding anticholinergic treatment used for acute dystonia",
+  "stem": "A 58-year-old woman with schizophrenia has taken haloperidol for nine years. Over the past six months she has developed repetitive lip smacking, tongue protrusion and chewing movements. She is alert, afebrile and has no muscle rigidity. Her sister recalls that, years ago, an injection of promethazine immediately relieved a different episode in which the patient suddenly developed neck twisting one day after receiving haloperidol. Which treatment plan is most appropriate now?",
+  "options": {
+   "A": "Increase the dose of haloperidol as definitive long-term treatment",
+   "B": "Give intravenous dantrolene and bromocriptine for neuroleptic malignant syndrome",
+   "C": "Start trihexyphenidyl, because anticholinergic drugs are effective for all antipsychotic-induced movement disorders",
+   "D": "Reduce or change the antipsychotic and consider a VMAT2 inhibitor such as valbenazine"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-22",
+  "subject": "Pediatrics",
+  "concept": "Severe acute malnutrition with bilateral oedema – prioritising stabilisation and avoiding routine high-protein feeds (UPSC CMS-style, T036)",
+  "stem": "An 18-month-old girl is brought to a community health centre. Her mid-upper arm circumference is 11.2 cm, and she has oedema of both feet. She is lethargic, refuses to eat, and has watery diarrhoea. Her weight is 6.4 kg. Which plan is most appropriate for the initial management?",
+  "options": {
+   "A": "Admit to a nutritional rehabilitation centre and begin cautious stabilisation with F-75",
+   "B": "Admit and immediately begin F-100 to restore weight as rapidly as possible",
+   "C": "Manage at home with ready-to-use therapeutic food and review after one week",
+   "D": "Give rapid intravenous normal saline boluses and start high-dose oral iron on the first day"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-23",
+  "subject": "OBG",
+  "concept": "Magnesium sulphate toxicity in eclampsia treatment – loss of patellar reflexes as an early clinical warning",
+  "stem": "A 26-year-old primigravida at 35 weeks is receiving intravenous magnesium sulphate after an eclamptic seizure. She has chronic kidney disease. Four hours later her urine output has fallen to 15 mL/h. She is drowsy, and her knee jerks, previously brisk, cannot be elicited. Respiratory rate is 15 breaths/min and oxygen saturation is 98%. What is the most appropriate immediate action?",
+  "options": {
+   "A": "Continue magnesium at the same rate until the respiratory rate falls below 12 breaths/min",
+   "B": "Stop the magnesium infusion and have intravenous calcium gluconate available",
+   "C": "Stop magnesium and give intravenous protamine sulphate as the specific antagonist",
+   "D": "Give an additional loading dose because drowsiness indicates an impending recurrent seizure"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0101-24",
+  "subject": "Surgery",
+  "concept": "Acute subdural haematoma – venous source and spread constrained by dural reflections",
+  "stem": "A 72-year-old man falls at home and strikes his head. Three hours later he becomes confused and develops weakness of the right arm and leg. His non-contrast CT scan is shown. Which statement best describes the usual bleeding source and the anatomical limits of this type of collection?",
+  "options": {
+   "A": "Tearing of bridging veins; the collection can cross sutures but is limited by the falx and tentorium",
+   "B": "Rupture of lenticulostriate arteries; the blood lies within the basal ganglia",
+   "C": "Tearing of the middle meningeal artery; the collection stops at sutures but can cross the midline above the falx",
+   "D": "Rupture of a saccular aneurysm; the blood fills the basal cisterns and cortical sulci"
+  },
+  "correct": "A",
+  "image": "sdh_0101"
+ },
+ {
+  "id": "D0101-25",
+  "subject": "Ophthalmology",
+  "concept": "Open-angle glaucoma treatment in asthma – selecting a prostaglandin analogue and explaining uveoscleral outflow",
+  "stem": "A 62-year-old man has primary open-angle glaucoma with progressive visual-field loss. He also has severe asthma and a resting pulse of 52 beats/min. The ophthalmologist starts a once-nightly eye drop that lowers intraocular pressure by increasing drainage through the ciliary muscle into the uveoscleral pathway. Which adverse effect should the patient be warned about?",
+  "options": {
+   "A": "Fixed dilated pupil and precipitation of angle closure in every treated eye",
+   "B": "Corneal epithelial verticillata and optic neuropathy from systemic accumulation",
+   "C": "Transient slowing of the heart and wheeze due to blockade of aqueous secretion",
+   "D": "Gradual darkening of the iris and elongation of the eyelashes"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-26",
+  "subject": "Orthopedics",
+  "concept": "Slipped capital femoral epiphysis presenting as knee pain – obligatory external rotation and avoidance of weight bearing",
+  "stem": "A 13-year-old obese boy has limped for three weeks and complains mainly of left knee pain. The knee examination is normal. When the left hip is passively flexed, the thigh involuntarily rotates outward. He can walk only a few steps. Which diagnosis and immediate management are most appropriate?",
+  "options": {
+   "A": "Transient synovitis of the hip; discharge with oral analgesics and unrestricted walking",
+   "B": "Perthes disease; start immediate weight-bearing exercises to reshape the femoral head",
+   "C": "Osgood–Schlatter disease; allow sports as tolerated and provide a knee brace",
+   "D": "Slipped capital femoral epiphysis; make him non-weight-bearing and arrange urgent hip radiography and orthopaedic fixation"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-27",
+  "subject": "OBG",
+  "concept": "Medical termination of pregnancy after sexual assault – gestation-specific number of medical opinions (UPSC CMS-style, T165)",
+  "stem": "A 19-year-old woman who became pregnant as a result of sexual assault requests termination at a registered facility. Ultrasonography shows a gestation of 22 weeks and 2 days, with no detected fetal abnormality. Under the Medical Termination of Pregnancy Act as amended in 2021 and the 2021 Rules, what is required for a lawful termination on this ground?",
+  "options": {
+   "A": "The opinion of two registered medical practitioners, because the pregnancy exceeds 20 weeks and falls within an eligible category up to 24 weeks",
+   "B": "Approval of a state Medical Board, because every termination beyond 20 weeks requires Medical Board approval",
+   "C": "The opinion of one registered medical practitioner, because all pregnancies resulting from sexual assault may be terminated up to 24 weeks on a single opinion",
+   "D": "Written consent of her parents in addition to the opinion of two registered medical practitioners"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-28",
+  "subject": "Dermatology",
+  "concept": "Extensive facial molluscum in advanced HIV infection – cytoplasmic poxvirus replication and Henderson–Patterson bodies",
+  "stem": "A 31-year-old man has developed numerous painless facial papules over several months. A clinical photograph is shown. He has also lost weight and has oral candidiasis; a subsequent HIV test is positive with a CD4 count of 86 cells/µL. A biopsy of one lesion is expected to show which finding?",
+  "options": {
+   "A": "Koilocytes with perinuclear clearing and hyperkeratotic papillomatous fronds",
+   "B": "Encapsulated yeasts surrounded by granulomatous inflammation in the dermis",
+   "C": "Regular elongation of rete ridges with neutrophils in the parakeratotic stratum corneum",
+   "D": "Large intracytoplasmic eosinophilic inclusions within lobular epidermal hyperplasia"
+  },
+  "correct": "D",
+  "image": "mol_0101"
+ },
+ {
+  "id": "D0101-29",
+  "subject": "Biochemistry",
+  "concept": "Biotin deficiency from prolonged consumption of raw egg whites – impaired carboxylation reactions",
+  "stem": "A 28-year-old bodybuilder has consumed a dozen raw egg whites every day for several months. He develops hair loss, a scaly rash around his eyes and mouth, and lethargy. Laboratory tests show mild lactic acidosis. The food protein avidin binds a vitamin that acts as a covalently attached carrier of activated carbon dioxide. Which enzyme's activity is most directly reduced?",
+  "options": {
+   "A": "Pyruvate dehydrogenase",
+   "B": "Pyruvate carboxylase",
+   "C": "Alanine aminotransferase",
+   "D": "Methylmalonyl-CoA mutase"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0101-30",
+  "subject": "Medicine",
+  "concept": "Tension pneumothorax on chest radiography – immediate decompression before awaiting further imaging",
+  "stem": "A 24-year-old man is brought to the emergency department after blunt chest trauma. He has become severely breathless. His blood pressure is 78/46 mmHg, heart rate 138 beats/min and oxygen saturation 82%. This chest radiograph was obtained shortly before his deterioration. He now has absent breath sounds on the right and distended neck veins. Which treatment should be performed immediately?",
+  "options": {
+   "A": "Urgent contrast-enhanced CT of the chest to confirm mediastinal injury before any intervention",
+   "B": "Immediate decompression of the right pleural space, followed by chest-tube insertion",
+   "C": "Immediate pericardiocentesis for cardiac tamponade",
+   "D": "High-flow oxygen and observation with a repeat chest radiograph after four hours"
+  },
+  "correct": "B",
+  "image": "ptx_0101"
+ },
+ {
+  "id": "D0101-31",
+  "subject": "Dermatology",
+  "concept": "Type 1 reversal reaction in borderline leprosy – treating neuritis while continuing multidrug therapy",
+  "stem": "A 38-year-old man with borderline lepromatous leprosy has received multidrug therapy for four months. Over one week, his previous skin patches have become erythematous, raised and tender, without new tender nodules. The right ulnar nerve is thickened and painful, and he has new tingling in the little finger. He is afebrile. Which management is most appropriate?",
+  "options": {
+   "A": "Add a single dose of rifampicin and observe, because reactions resolve without risk to nerves",
+   "B": "Stop multidrug therapy permanently because the inflamed patches prove drug resistance",
+   "C": "Start oral corticosteroids and continue the existing multidrug therapy",
+   "D": "Start thalidomide and stop all corticosteroids because the reaction is caused by immune-complex deposition"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-32",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Leprosy classification for multidrug therapy – counting skin lesions and incorporating a positive slit-skin smear (UPSC CMS-style, T027)",
+  "stem": "A 45-year-old woman presents with three well-defined hypopigmented patches with reduced sensation. She has thickening of one peripheral nerve. A slit-skin smear from a patch is positive for acid-fast bacilli. Under the current WHO approach used in India's national leprosy programme, how should she be classified for treatment?",
+  "options": {
+   "A": "Paucibacillary leprosy, because involvement of only one peripheral nerve excludes multibacillary disease",
+   "B": "Multibacillary leprosy, because a positive skin smear makes the case multibacillary regardless of lesion count",
+   "C": "Paucibacillary leprosy, because five or fewer skin lesions always defines paucibacillary disease",
+   "D": "Indeterminate leprosy requiring no multidrug therapy until more than five lesions appear"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0101-33",
+  "subject": "Microbiology",
+  "concept": "Strongyloides hyperinfection after corticosteroids – larval autoinfection and treatment choice",
+  "stem": "A 64-year-old farmer from a rural area develops sudden breathlessness, diffuse abdominal pain and gram-negative bacteraemia ten days after starting high-dose prednisolone for presumed chronic obstructive pulmonary disease. Years earlier he had recurrent episodes of an itchy, rapidly migrating linear rash around his buttocks. Stool examination now shows numerous rhabditiform larvae, and bronchoalveolar lavage shows filariform larvae. Which explanation and treatment are most appropriate?",
+  "options": {
+   "A": "Accelerated Strongyloides autoinfection under immunosuppression; treat with ivermectin and reduce corticosteroids if possible",
+   "B": "Acute hookworm infection acquired during the current admission; treat with diethylcarbamazine",
+   "C": "Disseminated <i>Enterobius vermicularis</i> infection; treat with pyrantel pamoate and continue corticosteroids",
+   "D": "Heavy <i>Ascaris lumbricoides</i> infection; treat with praziquantel and continue high-dose corticosteroids"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-34",
+  "subject": "Physiology",
+  "concept": "Water deprivation followed by desmopressin – distinguishing central from nephrogenic diabetes insipidus",
+  "stem": "A 32-year-old woman passes 7 litres of dilute urine daily after surgery near the pituitary stalk. After supervised water deprivation, she loses some weight, plasma osmolality rises to 302 mOsm/kg, and urine osmolality remains 140 mOsm/kg. Desmopressin is then administered, and four hours later urine osmolality is 520 mOsm/kg. Which diagnosis best fits this response?",
+  "options": {
+   "A": "Syndrome of inappropriate antidiuretic hormone secretion",
+   "B": "Primary polydipsia due to excessive water intake",
+   "C": "Nephrogenic diabetes insipidus due to renal resistance to vasopressin",
+   "D": "Central diabetes insipidus due to deficient vasopressin secretion"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-35",
+  "subject": "Pathology",
+  "concept": "Chronic granulomatous disease – defective neutrophil oxidative burst with preserved leukocyte adhesion",
+  "stem": "A 4-year-old boy has had recurrent abscesses caused by <i>Staphylococcus aureus</i> and <i>Serratia marcescens</i>, as well as pneumonia caused by <i>Aspergillus</i>. His umbilical cord separated on the seventh day of life, and he has never had abnormally delayed wound healing. Examination shows cervical lymphadenopathy. Neutrophil counts are elevated during infections, and neutrophils migrate into sites of inflammation. Which laboratory finding is most likely?",
+  "options": {
+   "A": "Giant cytoplasmic granules in neutrophils and partial albinism",
+   "B": "Very low levels of all immunoglobulin classes with absent B cells",
+   "C": "Markedly reduced neutrophil oxidation of dihydrorhodamine after stimulation",
+   "D": "Absent CD18 on the surface of circulating neutrophils"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-36",
+  "subject": "Medicine",
+  "concept": "Normotensive hypokalaemic metabolic alkalosis – low urine chloride after surreptitious vomiting following remote diuretic use",
+  "stem": "A 24-year-old woman is investigated for muscle cramps. Blood pressure is 108/68 mmHg. She denies vomiting and says she stopped taking a slimming tablet three weeks ago. Serum sodium is 138 mmol/L, potassium 2.8 mmol/L, chloride 88 mmol/L and bicarbonate 36 mmol/L; arterial pH is 7.51. Serum magnesium is normal. Urine sodium is 38 mmol/L and urine chloride is 6 mmol/L. Dental examination shows erosion of enamel on the inner surfaces of the upper teeth. Which interpretation is most accurate?",
+  "options": {
+   "A": "Gitelman syndrome caused by defective sodium–chloride cotransport in the distal convoluted tubule",
+   "B": "Primary aldosteronism causing mineralocorticoid-mediated renal potassium loss",
+   "C": "Chloride-responsive metabolic alkalosis from gastric acid loss, expected to improve with intravenous saline and potassium",
+   "D": "Bartter syndrome caused by defective transport in the thick ascending limb"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0101-37",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Composite health indices – identifying an index that excludes income (UPSC CMS-style, T004)",
+  "stem": "A state health department compares two districts. District A has a much higher per-capita income than District B, but District B has lower infant mortality, longer life expectancy at age one, and higher basic literacy. The department wants a composite index scaled from 0 to 100 that reflects physical well-being through those three social measures without including income. Which index should it use?",
+  "options": {
+   "A": "Physical Quality of Life Index",
+   "B": "Human Development Index",
+   "C": "Disability-adjusted life year",
+   "D": "Sullivan index"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0101-38",
+  "subject": "Microbiology",
+  "concept": "Recurrent meningococcal meningitis – terminal complement deficiency and preserved opsonisation",
+  "stem": "A 17-year-old boy has recovered from his third episode of meningococcal meningitis. Between episodes he has remained well and has not had recurrent skin abscesses or sinopulmonary infections. His immunoglobulin levels and neutrophil oxidative burst are normal. Deficiency of which of the following best explains his susceptibility?",
+  "options": {
+   "A": "C1 inhibitor",
+   "B": "Bruton tyrosine kinase",
+   "C": "C3 complement protein",
+   "D": "C6 complement protein"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-39",
+  "subject": "Pathology",
+  "concept": "Bernard–Soulier syndrome – absent platelet adhesion to von Willebrand factor with large platelets",
+  "stem": "A 6-year-old girl has had recurrent nosebleeds and easy bruising since infancy. Her platelet count is 78,000/µL, and the blood film shows unusually large platelets. Prothrombin time and activated partial thromboplastin time are normal. Platelet aggregation is normal in response to ADP, collagen and epinephrine, but there is no aggregation with ristocetin. Adding normal plasma does not correct the ristocetin abnormality. Which defect is present?",
+  "options": {
+   "A": "Deficiency of thromboxane synthesis caused by irreversible cyclooxygenase inhibition",
+   "B": "Deficiency of circulating von Willebrand factor",
+   "C": "Deficiency of platelet glycoprotein IIb/IIIa",
+   "D": "Deficiency of platelet glycoprotein Ib"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0101-40",
+  "subject": "Anatomy",
+  "concept": "Obturator nerve injury during pelvic lymphadenectomy – distinguishing adductor weakness from femoral nerve palsy",
+  "stem": "A 58-year-old woman undergoes pelvic lymph-node dissection along the lateral pelvic wall. Afterwards she has difficulty bringing her right thigh towards the midline, and her gait feels unstable. Hip flexion and knee extension are normal. Sensation is reduced over a small area of the medial right thigh. Which nerve was most likely injured, and through which route does it leave the pelvis?",
+  "options": {
+   "A": "Femoral nerve, passing beneath the inguinal ligament lateral to the femoral artery",
+   "B": "Sciatic nerve, leaving through the greater sciatic foramen below piriformis",
+   "C": "Obturator nerve, leaving through the obturator canal",
+   "D": "Superior gluteal nerve, leaving through the greater sciatic foramen above piriformis"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
