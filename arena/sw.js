@@ -1,8 +1,8 @@
 // AIR 5000 Arena Offline Service Worker
 // App shell: network-first, with offline fallback.
 // Versioned question banks and images: cache-first; a new version URL fetches fresh data.
-const CACHE_NAME = 'air5000-v20270101cmsini';
-const VERSION = 'v=20270101cmsini';
+const CACHE_NAME = 'air5000-v20270101audit1';
+const VERSION = 'v=20270101audit1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -65,7 +65,7 @@ async function networkFirst(req, cache) {
       const u = new URL(req.url);
       const scope = new URL(self.registration.scope);
       if (u.pathname === scope.pathname + 'index.html' || u.pathname === scope.pathname) {
-        await cache.put('./index.html', res.clone()).catch(() => {});
+        await cache.put(new URL('./index.html', self.registration.scope).href, res.clone()).catch(() => {});
       }
       return res;
     }
