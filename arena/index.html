@@ -70,7 +70,7 @@ nav.tabs button.on{color:var(--gold)}nav.tabs button span{display:block;font-siz
 .verdict{font-weight:800;font-size:1.15rem}.verdict.ok{color:var(--green)}.verdict.bad{color:var(--red)}
 .expl{white-space:pre-line;font-size:.95rem}.expl svg{max-width:100%;height:auto}.expl img{max-width:100%;border-radius:8px;cursor:zoom-in}
 .oneliner{border-left:4px solid var(--gold);padding:6px 10px;background:#2a240c55;border-radius:6px;margin-top:8px}
-.qnav{display:flex;gap:10px;margin-top:10px}.qnav .btn{margin:0;text-align:center}.qnav #prevBtn{flex:0 0 38%}.qnav #next{flex:1 1 auto}.qnav.solo #prevBtn{flex:1 1 auto}
+.qnav{display:flex;gap:10px;margin-top:10px}.qnav .btn{margin:0;text-align:center}.qnav #prevBtn{flex:0 0 38%}.qnav #next{flex:1 1 auto}.qnav.solo #prevBtn{flex:1 1 auto}.qnav-top{margin:10px 0 4px}.qnav-top .btn{flex:1 1 auto}
 .lb{display:flex;align-items:center;gap:8px;padding:9px 8px;border-bottom:1px solid #222c52}.lb.me{background:#2a240c88;border-radius:10px;border:1px solid #8f7a2f}
 .lb .n{width:28px;text-align:center;font-weight:800;color:var(--mut)}.lb .nm{flex:1}
 .ach{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #222c52}.ach .ic{font-size:1.6rem;width:36px;text-align:center}.ach.lock{opacity:.45;filter:grayscale(1)}
@@ -1578,7 +1578,7 @@ function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
  const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C'],['bank_amc.json','AMC','A'],['bank_pres.json','PRES','P']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270101audit41').then(r=>{
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270101audit42').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -2551,6 +2551,7 @@ function reviewMatch(m){
   h+='</div>';
   h+='<div class="card"><div class="verdict '+(a?(a.ok?'ok':'bad'):'')+'">'+(a?(a.ok?'✔ Correct':'✖ Wrong'):'— Not attempted')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,order.indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
   if(a&&!a.ok)h+=errChips(q);
+  h+='<div class="qnav qnav-top">'+(m.idx<m.ids.length-1?'<button type="button" class="btn" id="nextTop" data-next-q="1">Next question ▶</button>':'<button type="button" class="btn" id="backResultsTop" data-back-results="1">Back to results 🏁</button>')+'</div>';
   h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
   if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
   h+=renderTwists(q);
@@ -4133,6 +4134,7 @@ function match(){
   if(a){
     h+='<div class="card"><div class="verdict '+(a.ok?'ok':'bad')+'">'+(a.ok?'✔ Correct – tower hit!':'✖ Wrong – enemy pushes')+'</div><div>Correct answer: <b>'+'ABCD'[Math.max(0,permFor(m,q).indexOf(q.a))]+'. '+esc(q.o[q.a])+'</b></div>';
     if(!a.ok)h+=errChips(q);
+    h+='<div class="qnav qnav-top"><button type="button" class="btn" id="nextTop" data-next-q="1">'+(m.idx<m.ids.length-1?'Next question ▶':'Finish match 🏁')+'</button></div>';
     h+='<h3 style="margin-top:10px">Explanation</h3>'+guidelinePill(q)+'<div class="expl">'+explanationHTML(m,q)+'</div>'+(q.l?'<div class="oneliner">⚡ '+esc(q.l)+'</div>':'');
     if(q.t)h+='<p class="mut small">Concept / Source: '+esc(q.t)+'</p>';
     h+=renderTwists(q);
@@ -5251,13 +5253,13 @@ document.addEventListener('click',e=>{
     case'toggleTimer':toggleTimerInSet();break;
     case'switchTest':switchToTestInSet();break;
     case'resume':case'resumeSealedBtn':S.tab='match';save();render();window.scrollTo(0,0);break;
-    case'next':nextQ();break;
+    case'next':case'nextTop':nextQ();break;
     case'sealedNext':{const m=S.current;if(m)sealedGo(m.idx+1);break}
     case'markReview':toggleMark();break;
     case'clearPick':clearSealedPick();break;
     case'unsealBtn':unsealSection(false);break;
     case'reviewSection':{const m=S.current;if(m){m.reviewing=true;m.idx=0;save();render();window.scrollTo(0,0)}break}
-    case'backResults':{const m=S.current;if(m){m.reviewing=false;save();render();window.scrollTo(0,0)}break}
+    case'backResults':case'backResultsTop':{const m=S.current;if(m){m.reviewing=false;save();render();window.scrollTo(0,0)}break}
     case'spotterToggle':CF.pool=(CF.pool==='image'?'all':'image');if(CF.pool==='image'){CF.subject='__all__';CF.exam='all'}saveCustom();render();break;
     case'openVault':S.tab='vault';save();render();window.scrollTo(0,0);break;
     case'prevBtn':prevQ();break;
@@ -6078,11 +6080,11 @@ async function boot(){
   refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270101audit41').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270101audit42').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20270101audit41';
+  const CB='v=20270101audit42';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
