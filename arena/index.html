@@ -1024,8 +1024,8 @@ const MODES={
   ranked:{n:'Ranked Battle',ic:'⚔️',d:'10 MCQs · weak topics + misses + unseen · 5 right = Tower Defeated!'},
   revenge:{n:'Revenge (Old + Recent)',ic:'🗡️',d:'10 MCQs · 50/50 mix of older + recent misses from your full history'},
   focus:{n:'Subject Focus (Auto)',ic:'🎯',d:'10 MCQs · auto-focused on your weakest priority subjects across the full bank'},
-  ini:{n:'INI-CET (2020–2026)',ic:'🏥',d:'10 MCQs · verified 2024–2025 INI-CET recall questions'},
-  cms:{n:'UPSC CMS (2020–2026)',ic:'🏛️',d:'10 MCQs · verified 2023–2025 official UPSC CMS Paper I & II PYQs'},
+  ini:{n:'INI-CET (2021–2026)',ic:'🏥',d:'10 MCQs · 2021–2026 INI-CET recalls + 2026 high-yield twists'},
+  cms:{n:'UPSC CMS (2020–2026)',ic:'🏛️',d:'10 MCQs · 2020–2026 UPSC CMS Paper I & II PYQs + CMS-pattern practice'},
   drill:{n:'Subject Drill',ic:'📚',d:'10 MCQs from your chosen subject across the full bank'},
   custom:{n:'Custom QBank Battle',ic:'🧪',d:'Filtered battle from your full QBank'},
   extra:{n:(EXTRA&&EXTRA.name)||'Extra Set',ic:'🎁',d:'Pre-built 10-question NEET PG PYQ set'},
@@ -1578,7 +1578,7 @@ function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
  const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C'],['bank_amc.json','AMC','A'],['bank_pres.json','PRES','P']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270101ini4').then(r=>{
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270101cmsini').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -3986,8 +3986,8 @@ function lobby(){
        '<a class="btn alt" href="../index.html?mode=ranked">⚔️ Ranked Battle (Full Bank)<span class="sub">10 MCQs from all 19 subjects</span></a>'+
        '<a class="btn alt" href="../index.html?mode=revenge">🗡️ Revenge Mode (Old + Recent Misses)<span class="sub">50/50 mix of older + recent misses</span></a>'+
        '<a class="btn alt" href="../index.html?mode=focus">🎯 Subject Focus (Weakest Subjects)<span class="sub">History-driven across your full bank</span></a>'+
-       '<a class="btn alt" href="../index.html?mode=ini">🏥 INI-CET (2020–2026)<span class="sub">Verified 2024–2025 INI-CET recalls</span></a>'+
-       '<a class="btn alt" href="../index.html?mode=cms">🏛️ UPSC CMS (2020–2026)<span class="sub">Verified 2023–2025 UPSC CMS PYQs</span></a></div>';
+       '<a class="btn alt" href="../index.html?mode=ini">🏥 INI-CET (2020–2026)<span class="sub">2021–2026 INI-CET recalls & 2026 twists</span></a>'+
+       '<a class="btn alt" href="../index.html?mode=cms">🏛️ UPSC CMS (2020–2026)<span class="sub">2020–2026 UPSC CMS PYQs & CMS-pattern practice</span></a></div>';
     return h;
   }
 
@@ -4004,8 +4004,8 @@ function lobby(){
     '<button class="btn alt" data-mode="revenge">🗡️ Revenge Mode ('+revCount+' misses)<span class="sub">50/50 mix of older + recent misses from your full history</span></button>'+
     '<button class="btn cy" data-mode="focus">🎯 Subject Focus — Auto-Focus Weakest<span class="sub">Targets your highest-priority subjects across all '+DATA.Q.length+' Qs</span></button>'+
     '<button class="btn alt" data-mode="byq">🚀 Beyond-PYQ NBEMS Pool · '+DATA.BYQ.length+' Qs<span class="sub">2024–2026 guidelines (NTEP/NACO/UIP/GINA/GOLD/KDIGO), PYT rotations &amp; traps</span></button>'+
-    '<button class="btn alt" data-mode="ini">🏥 INI-CET (2021–2026) · '+DATA.INI.length+' Qs<span class="sub">Verified 2021–2026 INI-CET recall questions across all 19 subjects</span></button>'+
-    '<button class="btn alt" data-mode="cms">🏛️ UPSC CMS (2020–2025) · '+DATA.C.length+' Qs<span class="sub">Verified 2020–2025 UPSC CMS Paper I &amp; II PYQs</span></button>'+
+    '<button class="btn alt" data-mode="ini">🏥 INI-CET (2021–2026) · '+DATA.INI.length+' Qs<span class="sub">2021–2026 INI-CET recalls &amp; high-yield 2026 twists across all 19 subjects</span></button>'+
+    '<button class="btn alt" data-mode="cms">🏛️ UPSC CMS (2020–2026) · '+DATA.C.length+' Qs<span class="sub">2020–2026 UPSC CMS Paper I &amp; II PYQs + high-yield CMS-pattern items</span></button>'+
     '<button class="btn alt" data-mode="amc">🦘 AMC MCQ · '+(DATA.AMC||[]).length+' Qs<span class="sub">Original AMC CAT-style clinical vignettes aligned to Australian guidelines (eTG, RACGP) · overlap topics with NEET PG</span></button>'+
     '<button class="btn alt" data-mode="pres">☘️ Ireland PRES · '+(DATA.PRES||[]).length+' Qs<span class="sub">Original Ireland PRES Level 2-style vignettes aligned to HSE/NICE practice · overlap topics with NEET PG</span></button></div>';
 
@@ -6075,11 +6075,11 @@ async function boot(){
   refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270101ini4').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270101cmsini').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20270101ini4';
+  const CB='v=20270101cmsini';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
