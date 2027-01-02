@@ -1,0 +1,562 @@
+[
+ {
+  "id": "D0102-01",
+  "subject": "Medicine",
+  "concept": "Unstable complete atrioventricular block on ECG – proceeding to pacing after ineffective atropine",
+  "stem": "A 74-year-old man collapses briefly while walking to his kitchen. In the emergency department his pulse is 36/min, blood pressure is 78/46 mm Hg and he is confused. His ECG is shown. His potassium is normal, and repeated doses of atropine do not improve his heart rate or blood pressure. Which immediate treatment is the most appropriate?",
+  "options": {
+   "A": "Transcutaneous pacing while preparing for temporary transvenous pacing",
+   "B": "Intravenous adenosine followed by reassessment of the atrial rhythm",
+   "C": "Intravenous amiodarone followed by continuous cardiac rhythm monitoring",
+   "D": "Oral beta-blocker therapy followed by outpatient ambulatory ECG monitoring"
+  },
+  "correct": "A",
+  "image": "block_0102"
+ },
+ {
+  "id": "D0102-02",
+  "subject": "Anatomy",
+  "concept": "Aortic arch artery development – persistent ductus arteriosus and the branch related to the left recurrent laryngeal nerve",
+  "stem": "A premature infant has a wide pulse pressure and a continuous murmur below the left clavicle. Echocardiography shows blood flowing from the descending aorta into the left pulmonary artery through a persistent communication near the left recurrent laryngeal nerve. At the same time, the aortic arch itself, formed mainly by a different paired arterial arch, is normal. From which embryonic aortic arch did the persistent communication and the definitive adult aortic arch arise, respectively?",
+  "options": {
+   "A": "Left third aortic arch and left sixth aortic arch",
+   "B": "Sixth aortic arch and left fourth aortic arch",
+   "C": "Left second aortic arch and right fourth aortic arch",
+   "D": "Left fourth aortic arch and sixth aortic arch"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-03",
+  "subject": "Psychiatry",
+  "concept": "Bipolar II disorder – distinguishing hypomanic episodes from mania in recurrent depressive illness",
+  "stem": "A 32-year-old woman has had three episodes of major depression. Her partner mentions that, between these episodes, she twice went through five consecutive days of needing only four hours of sleep, speaking rapidly, starting several projects and feeling unusually confident. She continued to work and attend family events, was never admitted to hospital and had no psychotic symptoms. She is not taking any medication or using substances. Which diagnosis best describes her longitudinal history?",
+  "options": {
+   "A": "Cyclothymic disorder, with subthreshold mood fluctuations",
+   "B": "Recurrent major depressive disorder without any manic features",
+   "C": "Bipolar I disorder, with manic and major depressive episodes",
+   "D": "Bipolar II disorder, with hypomanic and major depressive episodes"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-04",
+  "subject": "Radiology",
+  "concept": "Thalamic intracerebral haemorrhage on CT – obstruction of cerebrospinal fluid pathways by intraventricular blood",
+  "stem": "A 62-year-old man with poorly controlled hypertension suddenly becomes drowsy and develops a severe headache and vomiting. His non-contrast head CT is shown. Over the next day his level of consciousness worsens. The neurosurgical team is considering placement of an external ventricular drain. Which process explains the cerebrospinal fluid disorder that this procedure would treat?",
+  "options": {
+   "A": "Overproduction of cerebrospinal fluid by an irritated choroid plexus",
+   "B": "Impaired absorption caused by chronic cortical atrophy of old age",
+   "C": "Intraventricular blood obstructing flow and absorption of cerebrospinal fluid",
+   "D": "Arterial blood trapped between skull and dura compressing one hemisphere"
+  },
+  "correct": "C",
+  "image": "ich_0102"
+ },
+ {
+  "id": "D0102-05",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Pearl index in a family-planning clinic – calculating contraceptive failures per hundred woman-years (UPSC CMS-style, T054)",
+  "stem": "A district family-planning clinic follows 400 women using a newly introduced barrier method. Together they accumulate 3,600 months of use. Six women become pregnant while using the method. A resident calculates that the failure rate is 1.5% because six of the 400 women conceived. Using 12 cycles as equivalent to one year, what is the Pearl index of this method?",
+  "options": {
+   "A": "1.5 pregnancies per 100 woman-years",
+   "B": "0.17 pregnancies per 100 woman-years",
+   "C": "2.0 pregnancies per 100 woman-years",
+   "D": "24.0 pregnancies per 100 woman-years"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0102-06",
+  "subject": "Microbiology",
+  "concept": "Peripheral smear of febrile illness – enlarged erythrocytes containing multiple parasite stages and the Duffy receptor",
+  "stem": "A 26-year-old man develops fever every alternate day after returning from a rural area. A composite of Giemsa-stained thin blood films from his sample is shown. Researchers compare his infection with that of people whose erythrocytes lack a particular red-cell receptor and are relatively resistant to the same parasite. Which receptor is most relevant to the organism in this smear?",
+  "options": {
+   "A": "Complement receptor 2 on erythrocytes",
+   "B": "Transferrin receptor on erythrocyte precursors",
+   "C": "Duffy antigen receptor for chemokines",
+   "D": "Glycophorin A on mature erythrocytes"
+  },
+  "correct": "C",
+  "image": "vivax_0102"
+ },
+ {
+  "id": "D0102-07",
+  "subject": "Pharmacology",
+  "concept": "Haemorrhagic cystitis during oxazaphosphorine chemotherapy – preventing acrolein-mediated bladder injury",
+  "stem": "A 19-year-old man receiving ifosfamide for sarcoma develops painful urination and visible blood in his urine. Urine culture is negative, and his platelet count is normal. Cystoscopy shows diffuse inflammation of the bladder mucosa. The oncology team wants to prevent this complication during subsequent cycles while continuing ifosfamide. Which measure directly addresses the toxic metabolite responsible?",
+  "options": {
+   "A": "Giving amifostine to inhibit renal tubular platinum accumulation",
+   "B": "Giving mesna to bind acrolein within the urinary tract",
+   "C": "Giving dexrazoxane to reduce iron-mediated oxidative injury",
+   "D": "Giving folinic acid to rescue normal cells from folate depletion"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-08",
+  "subject": "Medicine",
+  "concept": "Cholestatic liver disease with antimitochondrial antibodies – selecting first-line disease treatment over immunosuppression",
+  "stem": "A 49-year-old woman reports six months of fatigue and generalised itching, worse at night. She also has dry eyes and dry mouth. Serum alkaline phosphatase is 420 U/L, γ-glutamyl transferase is 310 U/L, ALT is 48 U/L and bilirubin is normal. Serum IgM is raised. Abdominal ultrasonography shows no biliary dilatation. Antimitochondrial antibodies are strongly positive. Which treatment is the appropriate first-line therapy for her liver disease?",
+  "options": {
+   "A": "Oral prednisolone with azathioprine",
+   "B": "Oral ursodeoxycholic acid as long-term therapy",
+   "C": "Oral cholestyramine as sole maintenance therapy",
+   "D": "Endoscopic retrograde extraction of duct stones"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-09",
+  "subject": "ENT",
+  "concept": "Long-standing foul ear discharge with a retracted attic – acquired cholesteatoma and bone erosion",
+  "stem": "A 35-year-old man has had intermittent, scanty, foul-smelling discharge from his right ear for three years, despite repeated courses of antibiotic drops. Hearing on that side has gradually deteriorated. Examination shows a retraction pocket in the pars flaccida containing pearly white debris. CT of the temporal bone shows a soft-tissue mass in the attic with erosion of the lateral wall. Which process best explains the mass?",
+  "options": {
+   "A": "Accumulation of cholesterol crystals and fluid behind an intact drum",
+   "B": "Accumulation of sterile mucus within the tympanic cavity and mastoid",
+   "C": "Accumulation of vascular granulation tissue over the cochlear promontory",
+   "D": "Accumulation of keratinising squamous epithelium in the middle ear"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-10",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Post-flood jaundice outbreak with severe illness in late pregnancy – distinguishing hepatitis E from other hepatitis viruses (UPSC CMS-style, T029)",
+  "stem": "Three weeks after flooding contaminates a village's drinking water, many residents develop fever, nausea, dark urine and jaundice. Most recover completely. A woman in her third trimester develops acute liver failure and dies. The medical officer notes that none of the affected residents developed chronic hepatitis during follow-up. Which organism is the most likely cause of this outbreak?",
+  "options": {
+   "A": "Non-enveloped, single-stranded RNA virus transmitted by the faecal–oral route",
+   "B": "Enveloped, single-stranded RNA virus transmitted through contaminated needles",
+   "C": "Non-enveloped, double-stranded DNA virus transmitted through infected blood",
+   "D": "Defective circular RNA virus requiring hepatitis B surface antigen for infection"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0102-11",
+  "subject": "Biochemistry",
+  "concept": "Infantile fat malabsorption with very low plasma lipoproteins – failure to assemble apolipoprotein B-containing particles",
+  "stem": "A 14-month-old boy has had bulky, pale stools since early infancy and is not gaining weight. A blood film shows acanthocytes. Total cholesterol, triglycerides and LDL cholesterol are extremely low. After a fatty meal, chylomicrons are not detected in plasma, and intestinal biopsy shows lipid droplets within enterocytes. Both parents are healthy and have normal lipid levels. Which molecular defect best explains these findings?",
+  "options": {
+   "A": "Defective microsomal triglyceride transfer protein",
+   "B": "Defective LDL receptors on peripheral hepatocytes",
+   "C": "Defective lecithin–cholesterol acyltransferase",
+   "D": "Defective lipoprotein lipase on capillary endothelium"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0102-12",
+  "subject": "Forensic Medicine & Toxicology (FMT)",
+  "concept": "Bitter almond odour and profound lactic acidosis after industrial exposure – cyanide inhibition of cellular oxygen use",
+  "stem": "A 41-year-old worker in a metal-plating factory collapses shortly after a chemical spill. He is comatose and hypotensive. A faint bitter-almond odour is noticed near his clothing. Arterial pH is 7.05, lactate is 16 mmol/L, and arterial oxygen tension is normal. Venous blood drawn at the same time is unusually bright red, with a high venous oxygen saturation. Which mechanism best explains this pattern?",
+  "options": {
+   "A": "Damage to alveolar membranes, impairing diffusion of inhaled oxygen",
+   "B": "Oxidation of haemoglobin iron, reducing the oxygen carried in blood",
+   "C": "Inhibition of cytochrome c oxidase, preventing tissue oxygen use",
+   "D": "Competitive binding to haemoglobin, shifting the oxygen curve leftward"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0102-13",
+  "subject": "Physiology",
+  "concept": "Refractory hypoxaemia despite pure oxygen – distinguishing true shunt from ventilation–perfusion mismatch",
+  "stem": "A mechanically ventilated man with severe pneumonia has arterial oxygen tension of 52 mm Hg while breathing an oxygen concentration of 40%. His alveolar–arterial oxygen gradient is widened. After the inspired oxygen concentration is raised to 100%, his arterial oxygen tension rises only to 68 mm Hg. Another patient, whose initial abnormalities were similar, improves to an arterial oxygen tension above 400 mm Hg with the same change. What accounts for the poor response in the first patient?",
+  "options": {
+   "A": "Reduced overall alveolar ventilation with a normal lung exchange",
+   "B": "Blood passing through lung units that receive no ventilation",
+   "C": "Blood passing through lung units with moderately reduced ventilation",
+   "D": "Reduced oxygen diffusion across a thickened alveolar membrane"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-14",
+  "subject": "Surgery",
+  "concept": "Thyroid nodule with raised calcitonin in familial endocrine neoplasia – sequencing surgery after excluding a catecholamine-secreting tumour",
+  "stem": "A 28-year-old man has a firm thyroid nodule. His father died of thyroid cancer, and genetic testing identifies a germline RET mutation. Fine-needle aspiration suggests medullary thyroid carcinoma, and serum calcitonin is elevated. The surgeon plans a total thyroidectomy but first orders plasma fractionated metanephrines. What is the reason for this preoperative test?",
+  "options": {
+   "A": "To detect phaeochromocytoma, which must be treated before thyroid surgery",
+   "B": "To detect hyperparathyroidism, which must be treated after thyroid surgery",
+   "C": "To detect residual thyroid function, which predicts postoperative hypothyroidism",
+   "D": "To detect metastatic spread, which determines the extent of neck dissection"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0102-15",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Silicosis in a stone-cutting worker – increased susceptibility to tuberculosis despite leaving exposure (UPSC CMS-style, T042)",
+  "stem": "A 52-year-old man worked for 20 years cutting sandstone without respiratory protection and stopped this work eight years ago. A chest radiograph shows small rounded opacities in both upper lung zones and eggshell calcification of hilar lymph nodes. He now has fever, night sweats, weight loss and cough for one month. The medical officer explains that his occupational lung disease increases his risk of a specific infection. Which combination best explains this risk?",
+  "options": {
+   "A": "Silica-induced eosinophilic inflammation, increasing susceptibility to aspergillosis",
+   "B": "Silica-induced macrophage dysfunction, increasing susceptibility to tuberculosis",
+   "C": "Silica-induced destruction of alveolar septa, increasing susceptibility to pneumocystis",
+   "D": "Silica-induced pleural plaque formation, increasing susceptibility to legionellosis"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-16",
+  "subject": "Orthopedics",
+  "concept": "Midfoot twisting injury with plantar bruising – tarsometatarsal instability versus fifth metatarsal fracture",
+  "stem": "A 24-year-old footballer is tackled from behind while his right forefoot is fixed to the ground and the ankle is plantarflexed. He cannot bear weight. There is tenderness across the midfoot and bruising on the sole. Weight-bearing radiographs show widening between the bases of the first and second metatarsals, and the medial border of the second metatarsal no longer lines up with the medial border of the middle cuneiform. Which structure's disruption best explains this injury?",
+  "options": {
+   "A": "Ligament supporting the talar head from the calcaneus inferiorly",
+   "B": "Ligament joining the anterior talus to the lateral malleolus",
+   "C": "Tendon of fibularis brevis inserting on the fifth metatarsal tuberosity",
+   "D": "Ligament joining the medial cuneiform to the second metatarsal base"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-17",
+  "subject": "Medicine",
+  "concept": "Kidney stones and chronic diarrhoea after terminal ileal resection – enteric hyperoxaluria from fat malabsorption",
+  "stem": "A 39-year-old man with Crohn disease underwent resection of a long segment of terminal ileum two years ago. He now passes greasy stools and has developed recurrent calcium oxalate kidney stones. His colon remains intact. Urinary oxalate excretion is increased. Which mechanism best explains the increased urinary oxalate?",
+  "options": {
+   "A": "Increased colonic absorption of calcium causes calcium oxalate to precipitate in urine",
+   "B": "Loss of ileal absorption reduces urate excretion, causing oxalate to accumulate in blood",
+   "C": "Unabsorbed bile acids promote hepatic oxalate synthesis from amino acids",
+   "D": "Unabsorbed fatty acids bind calcium, leaving more oxalate free for absorption"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-18",
+  "subject": "OBG",
+  "concept": "Continuous urinary leakage after hysterectomy – interpreting an unstained wet vaginal pack during dye testing",
+  "stem": "A 38-year-old woman has continuous leakage of urine through the vagina, beginning five days after an abdominal hysterectomy. She also passes urine normally. The bladder is filled with methylene blue solution after three packs are placed in the upper, middle and lower vagina. The uppermost pack becomes wet but remains white; the other packs are dry. Which explanation best fits the result?",
+  "options": {
+   "A": "Vesicovaginal fistula carrying urine from the bladder base",
+   "B": "Ureterovaginal fistula carrying urine that bypassed the bladder",
+   "C": "Rectovaginal fistula carrying intestinal contents into the vagina",
+   "D": "Urethrovaginal fistula carrying urine from the proximal urethra"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-19",
+  "subject": "Pediatrics",
+  "concept": "Symptomatic hypoglycaemia in a large infant of a diabetic mother – persistent fetal hyperinsulinism after birth",
+  "stem": "A newborn weighs 4.3 kg after delivery at 38 weeks to a mother with poorly controlled diabetes. Two hours after birth he becomes jittery, and blood glucose is 28 mg/dL. During this episode, serum insulin is elevated and ketones are low. Which explanation accounts for this early metabolic abnormality?",
+  "options": {
+   "A": "Persistent transfer of maternal insulin across the placental circulation",
+   "B": "Persistent fetal insulin secretion after maternal glucose delivery ends",
+   "C": "Transient excess of glucagon secretion by fetal pancreatic alpha cells",
+   "D": "Transient failure of fetal pancreatic cells to secrete enough insulin"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-20",
+  "subject": "Surgery",
+  "concept": "Severe gallstone pancreatitis with persistent organ failure and peripancreatic collections – timing of gallbladder removal (UPSC CMS-style, T134)",
+  "stem": "A 44-year-old woman with gallstone pancreatitis remains in intensive care during the second week because of persistent organ failure. CT shows extensive pancreatic necrosis and peripancreatic fluid collections. She has no fever or gas within the collections, and there is no cholangitis. Her family asks whether the gallbladder should be removed immediately to prevent another attack. When should cholecystectomy generally be performed?",
+  "options": {
+   "A": "After inflammation settles and collections resolve or become walled off",
+   "B": "Never, because pancreatitis permanently removes the risk of recurrent gallstones",
+   "C": "Immediately, together with surgical removal of all pancreatic necrotic tissue",
+   "D": "During the current admission, as soon as the lipase level returns to normal"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0102-21",
+  "subject": "Dermatology",
+  "concept": "Rapid febrile eruption of sterile pustules after antibiotics – separating acute pustular drug eruption from epidermal necrolysis",
+  "stem": "A 45-year-old man takes amoxicillin for tonsillitis. On the second day he develops fever of 38.8°C and numerous tiny, non-follicular pustules on a background of diffuse erythema, most marked in the skin folds. The oral mucosa is normal, and gentle rubbing does not detach the epidermis. His white-cell count shows neutrophilia, and a pustule culture is sterile. He has never had psoriasis. Which diagnosis is the most likely?",
+  "options": {
+   "A": "Acute generalised exanthematous pustulosis",
+   "B": "Drug reaction with eosinophilia and systemic symptoms",
+   "C": "Staphylococcal scalded skin syndrome",
+   "D": "Stevens–Johnson syndrome with epidermal loss"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0102-22",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Incidence density in a cohort with unequal follow-up – using person-time rather than initial population",
+  "stem": "Investigators follow 1,000 factory workers who are free of a chronic disease at enrolment. During the study, 30 workers develop the disease. Some workers leave early and others remain for several years; together the cohort contributes 3,000 person-years of observation. What is the incidence density in this cohort?",
+  "options": {
+   "A": "3 new cases per 1,000 person-years",
+   "B": "100 new cases per 1,000 person-years",
+   "C": "30 new cases per 1,000 workers initially followed",
+   "D": "10 new cases per 1,000 person-years"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-23",
+  "subject": "Ophthalmology",
+  "concept": "Preserved central acuity with transient visual obscurations – choosing appropriate assessment and treatment in idiopathic intracranial hypertension (EXCEPT stem)",
+  "stem": "A 27-year-old woman with recent weight gain has daily headaches, pulsatile tinnitus and brief episodes of dimming of vision in both eyes lasting a few seconds. Visual acuity is 6/6 in each eye. Both optic discs are swollen, and perimetry shows enlarged blind spots. MRI of the brain and MR venography show no mass or venous thrombosis. All of the following are appropriate components of her management EXCEPT:",
+  "options": {
+   "A": "Reassurance and observation alone, because her central visual acuity is normal",
+   "B": "Acetazolamide therapy to reduce the production of cerebrospinal fluid",
+   "C": "A structured programme to achieve sustained reduction in body weight",
+   "D": "Lumbar puncture with measurement of cerebrospinal fluid opening pressure"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0102-24",
+  "subject": "Anaesthesia",
+  "concept": "Supraglottic airway during general anaesthesia – recognising limited protection against pulmonary aspiration",
+  "stem": "A 46-year-old woman undergoes an elective laparoscopic procedure under general anaesthesia. Ventilation is provided through a first-generation laryngeal mask airway. During the operation she regurgitates, and bile-stained fluid appears in the breathing tube of the device. For a future patient known to be at high risk of regurgitation, which airway device would provide the best protection against pulmonary aspiration?",
+  "options": {
+   "A": "An oropharyngeal airway combined with face-mask ventilation",
+   "B": "A larger laryngeal mask seated more firmly above the larynx",
+   "C": "A cuffed endotracheal tube placed through the vocal cords",
+   "D": "A nasopharyngeal airway during spontaneous mask ventilation"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0102-25",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Night blindness and Bitot spots in a young child – treating vitamin A deficiency rather than relying on routine supplementation (UPSC CMS-style, T035)",
+  "stem": "A 3-year-old child is brought to a primary health centre because his mother has noticed that he stumbles and fails to find toys after sunset. Examination shows foamy, whitish triangular patches on the temporal conjunctiva of both eyes. His weight is below the expected range, but there is no oedema, and the corneas are clear. Which treatment should be given now?",
+  "options": {
+   "A": "Oral vitamin A 200,000 IU on days 1, 2 and 14",
+   "B": "Oral vitamin A 100,000 IU on days 1, 2 and 14",
+   "C": "Oral vitamin A 200,000 IU once, repeated after six months",
+   "D": "Oral vitamin A 50,000 IU on days 1, 2 and 14"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0102-26",
+  "subject": "Medicine",
+  "concept": "Recurrent calcium phosphate stones with hyperchloraemic acidosis – impaired distal urinary acidification",
+  "stem": "A 34-year-old woman with Sjögren syndrome has recurrent kidney stones and nephrocalcinosis on imaging. Blood tests show sodium 139 mmol/L, potassium 3.0 mmol/L, chloride 113 mmol/L and bicarbonate 16 mmol/L; arterial pH is 7.30. Urine pH is 6.4 and remains 6.2 on repeated samples despite persistent acidosis. Urine glucose testing is negative, and a stone consists of calcium phosphate. Which mechanism best explains her disorder?",
+  "options": {
+   "A": "Impaired hydrogen ion secretion by α-intercalated cells",
+   "B": "Reduced bicarbonate reabsorption by proximal tubular cells",
+   "C": "Accumulation of unmeasured organic acids from renal failure",
+   "D": "Reduced aldosterone effect on principal cells of collecting ducts"
+  },
+  "correct": "A",
+  "image": null
+ },
+ {
+  "id": "D0102-27",
+  "subject": "OBG",
+  "concept": "Unequal amniotic fluid and bladder volumes in a twin pregnancy – placental vascular anastomoses in shared monochorionic circulation",
+  "stem": "A 29-year-old woman is 21 weeks pregnant with twins. First-trimester ultrasonography showed a single placenta and a thin dividing membrane with a T-sign. Now one fetus has excess amniotic fluid and a large bladder, while the other appears tightly surrounded by its membrane and has a barely visible bladder. Which mechanism best explains these findings?",
+  "options": {
+   "A": "Obstruction of urine outflow from one fetus by urethral valves",
+   "B": "Unequal distribution of nutrients between two separate placentas",
+   "C": "Transfer of maternal blood into one fetus through placental separation",
+   "D": "Unbalanced blood flow through connections in a shared placenta"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-28",
+  "subject": "Biochemistry",
+  "concept": "Neuroregression with hepatosplenomegaly and lipid-laden macrophages – distinguishing sphingolipid storage disorders",
+  "stem": "An 8-month-old infant has lost previously acquired motor skills and has difficulty feeding. Examination reveals marked enlargement of both the liver and the spleen, and both fundi show a cherry-red spot at the macula. Bone marrow contains foamy macrophages. Deficiency of which enzyme is the most likely cause, and which substrate accumulates as a result?",
+  "options": {
+   "A": "Hexosaminidase A deficiency, with accumulation of GM2 ganglioside",
+   "B": "Glucocerebrosidase deficiency, with accumulation of glucocerebroside",
+   "C": "Galactocerebrosidase deficiency, with accumulation of galactocerebroside",
+   "D": "Sphingomyelinase deficiency, with accumulation of sphingomyelin"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-29",
+  "subject": "Ophthalmology",
+  "concept": "Proliferative diabetic retinopathy – vascular endothelial growth factor and fragile new vessels causing vitreous haemorrhage",
+  "stem": "A 55-year-old man has had diabetes for 18 years. He reports sudden floaters and reduced vision in his left eye. Fundus examination shows new vessels on the optic disc and along the major arcades, with blood in the vitreous. Fluorescein angiography shows extensive areas of capillary non-perfusion. Which sequence best explains the development of the abnormal vessels?",
+  "options": {
+   "A": "Retinal venous congestion reduces release of vascular growth factors",
+   "B": "Retinal lipid deposition causes rupture of the central retinal artery",
+   "C": "Retinal pigment overgrowth produces vessels beneath the choroid",
+   "D": "Retinal ischaemia increases release of vascular endothelial growth factor"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-30",
+  "subject": "Medicine",
+  "concept": "Pulmonary haemorrhage with rapidly progressive glomerulonephritis – linear immunoglobulin deposition along basement membranes (UPSC CMS-style, T090)",
+  "stem": "A 26-year-old man presents with coughing up blood and dark urine. His serum creatinine has risen rapidly over one week. Urine contains dysmorphic red cells and red-cell casts. Kidney biopsy shows crescentic glomerulonephritis, and immunofluorescence demonstrates linear deposition of IgG along the glomerular basement membrane. Which immunological mechanism causes this disease?",
+  "options": {
+   "A": "Deposition of circulating antigen–antibody complexes in glomeruli",
+   "B": "Antibodies directed against intrinsic antigens in basement membranes",
+   "C": "T-cell-mediated inflammation without detectable antibody involvement",
+   "D": "IgE-mediated activation of mast cells after exposure to an allergen"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-31",
+  "subject": "Community Medicine (PSM)",
+  "concept": "Normal distribution – counting values outside an asymmetric interval from one standard deviation below to three above the mean",
+  "stem": "In a district screening programme, serum levels of a biomarker are normally distributed among 20,000 adults. The mean is 80 mg/L and the standard deviation is 10 mg/L. A study defines its reference interval as any value from 70 mg/L to 110 mg/L. Using the standard values of 68.3%, 95.4% and 99.7% for one, two and three standard deviations on either side of the mean, how many adults are expected to have results outside this reference interval?",
+  "options": {
+   "A": "Approximately 16,800 adults",
+   "B": "Approximately 3,200 adults",
+   "C": "Approximately 60 adults",
+   "D": "Approximately 6,340 adults"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-32",
+  "subject": "Orthopedics",
+  "concept": "Childhood hip disorder on radiography – interruption of blood supply to the capital femoral epiphysis",
+  "stem": "A 6-year-old boy has had a limp for two months, with occasional discomfort in the left hip after running. He is afebrile, and inflammatory markers are normal. Hip abduction and internal rotation are restricted. His pelvic radiograph is shown. Which pathological process is responsible for the changes seen?",
+  "options": {
+   "A": "Avascular necrosis of the capital femoral epiphysis",
+   "B": "Acute bacterial infection within the hip joint space",
+   "C": "Defective mineralisation of growing metaphyseal bone",
+   "D": "Posterior displacement of the proximal femoral epiphysis"
+  },
+  "correct": "A",
+  "image": "perthes_0102"
+ },
+ {
+  "id": "D0102-33",
+  "subject": "Pathology",
+  "concept": "Recurrent urinary infection with yellow bladder plaques – defective macrophage killing and Michaelis–Gutmann bodies",
+  "stem": "A 58-year-old woman receiving immunosuppressive treatment after kidney transplantation has recurrent Escherichia coli urinary infections. Cystoscopy shows several yellow-brown, soft plaques on the bladder trigone. Biopsy reveals sheets of large macrophages with granular eosinophilic cytoplasm. Some macrophages contain laminated, calcified cytoplasmic inclusions that stain with von Kossa stain. Which underlying cellular abnormality best explains this lesion?",
+  "options": {
+   "A": "Defective formation of granulomas by activated T lymphocytes",
+   "B": "Defective production of complement membrane attack complexes",
+   "C": "Defective phagolysosomal degradation within macrophages",
+   "D": "Defective oxidative burst within circulating neutrophils"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0102-34",
+  "subject": "Dermatology",
+  "concept": "Persistent itching after treatment of a mite infestation – distinguishing post-scabetic hypersensitivity from treatment failure",
+  "stem": "A 22-year-old woman and her brother develop intense itching at night, especially between the fingers and around the wrists. Microscopy of a skin scraping from one lesion is shown. Both correctly apply 5% permethrin cream and repeat the treatment seven days later. Household contacts are treated, and clothing and bedding are washed. Ten days after starting treatment, she still itches. No new burrows or signs of infection are present. What is the best next step for her?",
+  "options": {
+   "A": "Start oral antibacterial therapy for presumed secondary infection",
+   "B": "Repeat permethrin treatment every day until itching disappears",
+   "C": "Replace permethrin with oral ivermectin and retreat all contacts",
+   "D": "Use symptomatic treatment and reassess if new burrows appear"
+  },
+  "correct": "D",
+  "image": "scabies_0102"
+ },
+ {
+  "id": "D0102-35",
+  "subject": "Surgery",
+  "concept": "Choledochal cyst in a child – complete cyst excision and biliary reconstruction (UPSC CMS-style, T133)",
+  "stem": "A 9-year-old girl has recurrent episodes of right upper abdominal pain and intermittent jaundice. She has also had an episode of pancreatitis. Magnetic resonance cholangiopancreatography shows marked fusiform dilatation of the extrahepatic common bile duct, with an anomalous junction between the pancreatic duct and the bile duct. There are no gallstones. Which definitive treatment is preferred?",
+  "options": {
+   "A": "Repeated endoscopic removal of stones from the common bile duct",
+   "B": "Removal of the gallbladder without intervention on the bile duct",
+   "C": "Complete excision of the cyst with Roux-en-Y hepaticojejunostomy",
+   "D": "Drainage of the cyst by connecting it directly to the duodenum"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0102-36",
+  "subject": "Forensic Medicine & Toxicology (FMT)",
+  "concept": "Generalised spasms with preserved consciousness between attacks – strychnine versus tetanus and other convulsant poisons",
+  "stem": "A 30-year-old man suddenly develops painful generalised muscle spasms that arch his back. The spasms are triggered by a light touch or a noise. Between spasms his muscles relax completely, and he remains fully conscious and frightened throughout. There is no wound on his body. An hour earlier he had swallowed a powder sold as a rodenticide. Which mechanism is responsible for his condition?",
+  "options": {
+   "A": "Blockade of presynaptic acetylcholine release at motor terminals",
+   "B": "Stimulation of excitatory nicotinic receptors followed by depolarising block",
+   "C": "Antagonism of inhibitory glycine receptors in the spinal cord",
+   "D": "Irreversible inhibition of acetylcholinesterase at cholinergic synapses"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0102-37",
+  "subject": "Biochemistry",
+  "concept": "Pyridoxine-dependent epilepsy due to antiquitin deficiency – inactivation of pyridoxal phosphate and impaired inhibitory neurotransmission",
+  "stem": "A newborn develops recurrent seizures on the first day of life. They persist despite several conventional anticonvulsants but stop promptly after intravenous pyridoxine. Urinary α-aminoadipic semialdehyde and pipecolic acid are increased. The accumulated metabolites inactivate pyridoxal phosphate. Reduced activity of which enzyme most directly promotes the seizures?",
+  "options": {
+   "A": "Choline acetyltransferase, which produces the transmitter acetylcholine",
+   "B": "Glutamine synthetase, which converts glutamate into glutamine",
+   "C": "Glutamate decarboxylase, which produces γ-aminobutyric acid",
+   "D": "Tyrosine hydroxylase, which produces the precursor of dopamine"
+  },
+  "correct": "C",
+  "image": null
+ },
+ {
+  "id": "D0102-38",
+  "subject": "Pharmacology",
+  "concept": "Prevention of tumour lysis syndrome in a patient with inherited enzyme deficiency – recognising a contraindication to rasburicase (CONTRAINDICATED stem)",
+  "stem": "A haematology team plans preventive treatment for tumour lysis syndrome in four patients about to receive chemotherapy for high-grade haematological malignancy. Rasburicase converts uric acid into soluble allantoin, generating hydrogen peroxide in the process. In which of the following patients is rasburicase CONTRAINDICATED?",
+  "options": {
+   "A": "A patient with known type 2 diabetes mellitus treated by metformin",
+   "B": "A patient with known glucose-6-phosphate dehydrogenase deficiency",
+   "C": "A patient with known chronic hepatitis B surface antigen positivity",
+   "D": "A patient with known mild iron deficiency anaemia from heavy menses"
+  },
+  "correct": "B",
+  "image": null
+ },
+ {
+  "id": "D0102-39",
+  "subject": "Physiology",
+  "concept": "Galactorrhoea after disruption of pituitary stalk function – loss of tonic hypothalamic inhibition of prolactin",
+  "stem": "A 31-year-old woman undergoes surgery near the pituitary stalk to remove a craniopharyngioma. Several weeks later she notices bilateral milk discharge from her breasts and has missed her menstrual periods. Pregnancy and primary hypothyroidism have been excluded. Serum prolactin is moderately elevated, whereas several other anterior pituitary hormones are reduced. Which mechanism explains the rise in prolactin?",
+  "options": {
+   "A": "Excess release of oxytocin from damaged posterior pituitary nerve endings",
+   "B": "Loss of hypothalamic somatostatin that normally suppresses prolactin release",
+   "C": "Loss of hypothalamic gonadotrophin-releasing hormone reaching the pituitary",
+   "D": "Loss of hypothalamic dopamine that normally suppresses prolactin release"
+  },
+  "correct": "D",
+  "image": null
+ },
+ {
+  "id": "D0102-40",
+  "subject": "Pediatrics",
+  "concept": "Painful breastfeeding with poor weight gain – correcting attachment before recommending supplements (UPSC CMS-style, T105)",
+  "stem": "A mother brings her 10-day-old, exclusively breastfed term infant to a health centre because feeding is painful and her nipples are sore. The infant feeds very frequently and has gained little weight since birth. During observation, the infant's mouth is only slightly open, the lips point forward, and the chin is away from the breast. The mother asks whether she should switch to formula milk. All of the following are appropriate actions EXCEPT:",
+  "options": {
+   "A": "Encourage the infant to take in breast tissue below the nipple",
+   "B": "Position the infant with the whole body facing the mother's body",
+   "C": "Replace several breastfeeds each day with formula to rest the nipples",
+   "D": "Observe another breastfeed after correcting position and attachment"
+  },
+  "correct": "C",
+  "image": null
+ }
+]
