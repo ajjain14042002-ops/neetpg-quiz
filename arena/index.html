@@ -615,7 +615,7 @@ const DOUBTS_KEY='air5000_doubts_v1';
 const ArenaStorage=(function(){
   const DB_NAME='air5000_arena_db';
   const STORE='kv';
-  const MIRROR_KEYS=['air5000_synced_ids_v1','air5000_sync_queue_v1','air5000_doubt_sync_v1','air5000_doubt_pending_v1',KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY,DOUBTS_KEY];
+  const MIRROR_KEYS=['arena_set_ledger_v1','arena_amc_core_v1','air5000_synced_ids_v1','air5000_sync_queue_v1','air5000_doubt_sync_v1','air5000_doubt_pending_v1',KEY,CUSTOM_KEY,ERR_KEY,CONF_KEY,VAULT_KEY,DOUBTS_KEY];
   let dbPromise=null;
   let idbOk=false;
   function openDB(){
@@ -983,7 +983,7 @@ function loadCustom(){
 let CF=loadCustom();
 function saveCustom(){ArenaStorage.write(CUSTOM_KEY,CF)}
 let arenaBooted=false;
-function save(){if(!arenaBooted)return;if(S&&S.current&&!S.current.done)ensureSyncId(S.current);syncMatchStack();ArenaStorage.write(KEY,S);if(IS_EXTRA)coachPublishExtra()}
+function save(){if(!arenaBooted)return;if(S&&S.current&&!S.current.done)ensureSyncId(S.current);syncMatchStack();recordSetLedger();ArenaStorage.write(KEY,S);if(IS_EXTRA)coachPublishExtra()}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 // ---------- selection ----------
@@ -1582,7 +1582,7 @@ function loadExtraSimilarBank(){
  if(!IS_EXTRA)return Promise.resolve(true);
  if(EXTRA_SIM_LOADING)return EXTRA_SIM_LOADING;
  const shards=[['bank_neetpg.json','Q','U'],['bank_beyond_pyq.json','BYQ','B'],['bank_inicet.json','INI','I'],['bank_upsccms.json','C','C'],['bank_amc.json','AMC','A'],['bank_pres.json','PRES','P'],['bank_plab.json','PLAB','L']];
- EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270102overseas4').then(r=>{
+ EXTRA_SIM_LOADING=Promise.all(shards.map(([file,key,k])=>fetch('../'+file+'?v=20270102amccore1').then(r=>{
    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
  }).then(d=>({d,key,k})))).then(parts=>{
    parts.forEach(({d,key,k})=>{
@@ -2703,7 +2703,10 @@ function vaultSets(){
 }
 function vaultPool(){
   const v=vaultSets();const seen=new Set();const out=[];
-  v.auto.concat(v.pins,VAULT_UI.decay?v.decay:[]).forEach(q=>{if(!seen.has(q.id)){seen.add(q.id);out.push(q)}});
+  const pinOrder=q=>{const t=VAULT&&VAULT.pins?+VAULT.pins[q.id]:0;return isFinite(t)?t:0};
+  const pinsFirst=v.pins.slice().sort((a,b)=>pinOrder(b)-pinOrder(a));
+  pinsFirst.concat(v.auto,VAULT_UI.decay?v.decay:[]).forEach(q=>{if(!seen.has(q.id)){seen.add(q.id);out.push(q)}});
+  try{amcCoreState().ids.forEach(id=>{const q=QM[id];if(q&&!seen.has(id)){seen.add(id);out.push(q)}})}catch(e){}
   return{list:out,v};
 }
 function vaultFiltered(){
@@ -2717,6 +2720,7 @@ function vaultReason(q,v){
   if(missCount(q.id)>=2)r.push('Missed '+missCount(q.id)+'×');
   if(errTagOf(q.id)==='memory')r.push('Memory Slip');
   if(isVaultPinned(q.id))r.push('⚡ Pinned');
+  try{if(amcCoreIsMember(q.id))r.push('📌 AMC revision core')}catch(e){}
   if(v.decayCat[q.id])r.push(v.decayCat[q.id]);
   return r;
 }
@@ -2729,7 +2733,7 @@ function vaultView(){
     '<label class="decaytog"><input type="checkbox" id="vaultDecay"'+(VAULT_UI.decay?' checked':'')+'> Include High-Decay Volatile Topics (BNS 2023, cutoffs, drug of choice, splints/signs, stains, milestones, NTEP/NACO/UIP)</label>'+
     '<div class="fgrid"><div><label class="flabel" for="vaultSearch">Search</label><input type="search" id="vaultSearch" class="vinput" placeholder="Search vault…" value="'+esc(VAULT_UI.q)+'"></div>'+
     '<div><label class="flabel" for="vaultSubj">Subject</label><select id="vaultSubj"><option value="__all__">All subjects</option>'+subs.map(s=>'<option value="'+esc(s)+'"'+(VAULT_UI.subject===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div></div>'+
-    '<p class="mut small" style="margin-top:8px">'+list.length+' question'+(list.length===1?'':'s')+' in the current vault filter.</p>'+
+    amcCoreVaultNote()+'<p class="mut small" style="margin-top:8px">'+list.length+' question'+(list.length===1?'':'s')+' in the current vault filter.</p>'+
     '<div class="esrow"><button type="button" class="btn" style="text-align:center" data-vaultblitz="10"'+(list.length?'':' disabled')+'>⚡ Launch 10-Q Vault Blitz</button><button type="button" class="btn cy" style="text-align:center" data-vaultblitz="20"'+(list.length?'':' disabled')+'>⚡ Launch 20-Q Vault Blitz</button></div></div>';
   h+='<div class="card"><h3>Vault questions</h3>'+(list.length?list.slice(0,60).map(q=>'<div class="lb vrow"><span class="nm small"><b>'+esc(q.s)+'</b> — '+esc(String(q.t||q.q).slice(0,110))+'<span class="vtags">'+vaultReason(q,v).map(x=>'<span class="pill y">'+esc(x)+'</span>').join('')+'</span></span>'+vaultBtn(q.id)+'</div>').join(''):'<p class="mut small">No vault questions match this filter.</p>')+(list.length>60?'<p class="mut small">Showing first 60 of '+list.length+'. Narrow with search or subject.</p>':'')+'</div>';
   return h;
@@ -3048,6 +3052,12 @@ function featureSummaryText(m){
   if(m.sealed)lines.push('Sealed section: '+m.ids.length+' Qs'+(m.autoSubmitted?' (auto-submitted at 00:00)':''));
   return lines.join('\n');
 }
+function vaultTopButton(){
+  let vc=0,pc=0;try{vc=vaultPool().list.length}catch(e){}
+  try{pc=Object.keys((VAULT&&VAULT.pins)||{}).filter(id=>QM[id]).length}catch(e){}
+  let cc=0;try{cc=amcCoreState().ids.length}catch(e){}
+  return '<button type="button" class="btn alt vault-top-btn" id="openVaultTop" style="text-align:center;border-color:#ffd978;margin:8px 0" aria-label="Open Volatile Vault">⚡ Volatile Vault · '+vc+' Qs<span class="sub">'+pc+' pinned by you'+(cc?' · '+cc+' saved AMC revision-core Qs':'')+' · repeat misses · Memory Slips · high-decay topics · pinned questions shown first</span></button>';
+}
 function lobbyFeatureCards(){
   const vc=vaultPool().list.length;
   let pc=0;try{pc=confusionPairCount()}catch(e){}
@@ -3239,7 +3249,7 @@ function essentialExamMix(pl,n){
 function startEssential(n){
   n=[10,20,30].includes(+n)?+n:10;
   if(S.current&&!S.current.done){if(!confirm('You have an unfinished match. Abandon it and start a new Essential for Prep set?'))return}
-  const pl=essentialExamMix(essentialCorePlan(n),n);
+  const pl=injectAmcCoreEssential(essentialExamMix(essentialCorePlan(n),n),n);
   if(!pl.ids.length){toast('No questions available');return}
   S.current={mode:'essential',subject:null,why:pl.why,ids:pl.ids,idx:0,ans:[],done:false,started:Date.now(),perm:{},conf:{},confRec:{}};
   pl.ids.forEach(id=>{const q=QM[id];if(q)permFor(S.current,q)});
@@ -3967,7 +3977,7 @@ function lobby(){
   let h=extraTopbar();
   if(!IS_EXTRA)h+='<header class="lobby-brand"><b>⚔️ AIR 5000 ARENA</b><span>NEET PG · INI-CET · UPSC CMS</span></header>';
   h+=IS_EXTRA?modeSelector('top'):modeSelector('top').replace('class="card modesel','class="card modesel lobby-modes');
-  if(!IS_EXTRA)h+=essentialCard()+prepLevelCard();
+  if(!IS_EXTRA)h+=essentialCard()+vaultTopButton()+prepLevelCard();
   h+=doubtsLobbyCard();
   if(window.SHARD_ERRORS&&window.SHARD_ERRORS.length){
     h+='<div class="card" style="border-color:var(--bad);background:rgba(255,95,126,.12)"><h3 style="color:var(--bad)">⚠️ Some QBank Shards Failed to Load</h3><p class="small">Missing: <b>'+esc(window.SHARD_ERRORS.join(', '))+'</b>. Check connection and retry.</p><button type="button" class="btn alt" onclick="location.reload()">↻ Retry Loading Bank</button></div>';
@@ -5266,7 +5276,7 @@ document.addEventListener('click',e=>{
     case'reviewSection':{const m=S.current;if(m){m.reviewing=true;m.idx=0;save();render();window.scrollTo(0,0)}break}
     case'backResults':case'backResultsTop':{const m=S.current;if(m){m.reviewing=false;save();render();window.scrollTo(0,0)}break}
     case'spotterToggle':CF.pool=(CF.pool==='image'?'all':'image');if(CF.pool==='image'){CF.subject='__all__';CF.exam='all'}saveCustom();render();break;
-    case'openVault':S.tab='vault';save();render();window.scrollTo(0,0);break;
+    case'openVault':case'openVaultTop':S.tab='vault';save();render();window.scrollTo(0,0);break;
     case'prevBtn':prevQ();break;
     case'back':case'tolobby':goLobby();break;
     case'again':{const m=S.current;if(m.sealed&&!m.testMode)startSealed(m.grandMock?200:(m.ids.length===18?18:36));else startMatch(m.mode,m.subject);break}
@@ -6040,6 +6050,215 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.__arenaSend={bundleText,buildDoubts,buildResults,updateBar,quizName,doubtEntries};
 })();
 
+
+// ===================== Set ledger + AMC revision-core migration (2 Jan 2027 request) =====================
+// The Arena previously kept only the active set (S.current). From this version every set that is
+// started, answered or finished is recorded in a small ledger so earlier sets can be found later.
+const SET_LEDGER_KEY='arena_set_ledger_v1';
+const SET_LEDGER_MAX=80;
+const AMC_CORE_KEY='arena_amc_core_v1';
+const AMC_REQ_CUTOFF=Date.parse('2027-01-02T19:28:00+05:30'); // request time, 2 Jan 2027 7:28 PM IST
+const AMC_REQ_GRACE=20*60000;
+let AMC_CORE=null;
+function amcCoreState(){
+  if(AMC_CORE&&typeof AMC_CORE==='object')return AMC_CORE;
+  const v=lsGet(AMC_CORE_KEY,null);
+  AMC_CORE=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
+  if(!Array.isArray(AMC_CORE.ids))AMC_CORE.ids=[];
+  if(!AMC_CORE.sets||typeof AMC_CORE.sets!=='object')AMC_CORE.sets={previous:[],current:[]};
+  if(!AMC_CORE.shown||typeof AMC_CORE.shown!=='object')AMC_CORE.shown={};
+  if(!AMC_CORE.variantOf||typeof AMC_CORE.variantOf!=='object')AMC_CORE.variantOf={};
+  if(!AMC_CORE.originalOf||typeof AMC_CORE.originalOf!=='object')AMC_CORE.originalOf={};
+  return AMC_CORE;
+}
+function saveAmcCore(){try{lsSet(AMC_CORE_KEY,amcCoreState())}catch(e){}}
+function readSetLedger(){
+  const v=lsGet(SET_LEDGER_KEY,[]);
+  return Array.isArray(v)?v.filter(e=>e&&Array.isArray(e.ids)):[];
+}
+function ledgerKeyOf(m){
+  if(!m)return null;
+  if(!m.ledgerKey)m.ledgerKey='s_'+(m.started||Date.now())+'_'+Math.random().toString(36).slice(2,7);
+  return m.ledgerKey;
+}
+function ledgerSnapshot(m,parentKey){
+  if(!m||!Array.isArray(m.ids)||!m.ids.length)return null;
+  const ans=(m.ans||[]).map(a=>a==null?null:(a.ok?1:0));
+  return {key:ledgerKeyOf(m),started:+m.started||0,mode:String(m.mode||''),smode:m.forwardOnly?'amc':(m.testMode?'test':(m.timed?'timed':'review')),
+    ids:m.ids.slice(0,250),done:!!m.done,idx:+m.idx||0,answered:ans.filter(x=>x!=null).length,
+    correct:ans.filter(x=>x===1).length,finishedAt:m.done?(+m.submittedAt||+m.finishedAt||Date.now()):0,
+    parent:parentKey||null,updated:Date.now()};
+}
+function recordSetLedger(){
+  try{
+    if(!S||!S.current||!Array.isArray(S.current.ids)||!S.current.ids.length)return;
+    const led=readSetLedger();
+    const put=snap=>{
+      if(!snap)return;
+      const i=led.findIndex(e=>e.key===snap.key);
+      if(i>=0){snap.started=led[i].started||snap.started;if(led[i].finishedAt&&snap.done)snap.finishedAt=led[i].finishedAt;led[i]=snap}
+      else led.push(snap);
+    };
+    const stack=Array.isArray(S.matchStack)?S.matchStack:[];
+    let parentKey=null;
+    if(stack.length&&stack[0]&&stack[0].match){const ps=ledgerSnapshot(stack[0].match,null);if(ps){put(ps);parentKey=ps.key}}
+    put(ledgerSnapshot(S.current,parentKey));
+    led.sort((a,b)=>(a.started||0)-(b.started||0));
+    while(led.length>SET_LEDGER_MAX)led.shift();
+    lsSet(SET_LEDGER_KEY,led);
+  }catch(e){}
+}
+function isAmcQuestionId(id){const q=QM[id];return !!q&&(q.k==='A'||/^AMC-/.test(String(id)))}
+function setIsAmc(m){
+  if(!m||!Array.isArray(m.ids)||!m.ids.length)return false;
+  if(m.mode==='amc')return true;
+  const n=m.ids.filter(isAmcQuestionId).length;
+  return n>0&&n>=Math.ceil(m.ids.length*0.6);
+}
+function amcCoreIsMember(id){
+  const c=amcCoreState();
+  return c.ids.includes(id)||!!c.variantOf[id]||!!c.originalOf[id];
+}
+function amcCoreOriginalFor(id){const c=amcCoreState();return c.variantOf[id]||id}
+// One-time migration: recover the AMC set in progress at the request and the 10-question AMC set completed before it.
+function runAmcCoreMigration(){
+  const c=amcCoreState();
+  if(c.migration&&c.migration.v===1&&c.migration.final)return c.migration;
+  const limit=AMC_REQ_CUTOFF+AMC_REQ_GRACE;
+  const led=readSetLedger();
+  const cur=S&&S.current;
+  let currentSet=null,currentFrom=null;
+  // 1) The set in progress at the request: still S.current, started before the request.
+  if(cur&&setIsAmc(cur)&&(+cur.started||0)<=limit&&(+cur.started||0)>0){currentSet={ids:cur.ids.slice(),started:+cur.started,done:!!cur.done};currentFrom='active'}
+  // 2) Or a ledger entry (follow-up parent) that was active then.
+  if(!currentSet){
+    const stack=Array.isArray(S&&S.matchStack)?S.matchStack:[];
+    for(const en of stack){const pm=en&&en.match;if(pm&&setIsAmc(pm)&&(+pm.started||0)<=limit&&(+pm.started||0)>0){currentSet={ids:pm.ids.slice(),started:+pm.started,done:!!pm.done};currentFrom='return-stack';break}}
+  }
+  if(!currentSet){
+    const cand=led.filter(e=>setIsAmc(e)&&(e.started||0)<=limit&&(e.started||0)>0&&(!e.done||!e.finishedAt||e.finishedAt>=AMC_REQ_CUTOFF-6*3600000));
+    if(cand.length){const e=cand[cand.length-1];currentSet={ids:e.ids.slice(),started:e.started,done:!!e.done};currentFrom='ledger'}
+  }
+  // Completed sets that are still waiting in the on-device sync queue keep their full results text (with stems).
+  const queuedSets=[];
+  try{
+    const bankAll=allBank();
+    const norm=t=>String(t||'').replace(/\s+/g,' ').trim();
+    autoSyncQueue().forEach(item=>{
+      const pl=item&&item.payload;if(!pl||pl.submission_type==='doubt_auto_sync')return;
+      const txt=String(pl.summary||'');
+      const stems=[];const re=/Stem: ([^\n]+)/g;let mm;
+      while((mm=re.exec(txt)))stems.push(norm(mm[1]));
+      if(!stems.length)return;
+      const ids=stems.map(st=>{const key=st.replace(/…$/,'').slice(0,200);const hits=bankAll.filter(q=>norm(q.q).slice(0,key.length)===key);return hits.length===1?hits[0].id:null});
+      const at=Date.parse(pl.submitted_at||'')||(+item.queuedAt||0);
+      queuedSets.push({syncId:item.syncId,quiz:String(pl.quiz||''),at,ids,complete:ids.every(Boolean),amc:/AMC/.test(String(pl.quiz||''))||(ids.filter(Boolean).length>0&&ids.filter(id=>id&&isAmcQuestionId(id)).length>=Math.ceil(ids.length*0.6))});
+    });
+  }catch(e){}
+  const queuedSetsInfo=queuedSets.map(q=>({quiz:q.quiz,at:q.at,n:q.ids.length,complete:q.complete,amc:q.amc}));
+  // Previous completed 10-question AMC set: only from a stored set record (never guessed from timestamps).
+  let previousSet=null,previousFrom=null;
+  const prevCand=led.filter(e=>e.done&&setIsAmc(e)&&e.ids.length===10&&(e.started||0)<(currentSet?currentSet.started:limit)&&(!currentSet||e.ids.join('|')!==currentSet.ids.join('|')));
+  if(prevCand.length){
+    const e=prevCand.sort((a,b)=>(a.finishedAt||a.started||0)-(b.finishedAt||b.started||0))[prevCand.length-1];
+    previousSet={ids:e.ids.slice(),started:e.started};previousFrom='ledger';
+  }
+  if(!previousSet){
+    const before=currentSet?currentSet.started:limit;
+    const qc=queuedSets.filter(q=>q.amc&&q.complete&&q.ids.length===10&&(!q.at||q.at<=limit)&&(!currentSet||q.ids.join('|')!==currentSet.ids.join('|')));
+    if(qc.length){qc.sort((a,b)=>(a.at||0)-(b.at||0));const q=qc[qc.length-1];previousSet={ids:q.ids.slice(),started:q.at};previousFrom='sync-queue'}
+  }
+  // If the set in progress at the request is no longer stored, a queued completed copy of it can still identify it,
+  // but only when the user's own vault pins from that set (first questions) are inside it.
+  if(!currentSet){
+    const pinIds=Object.keys((VAULT&&VAULT.pins)||{}).filter(id=>isAmcQuestionId(id)&&+VAULT.pins[id]<=limit&&+VAULT.pins[id]>=AMC_REQ_CUTOFF-12*3600000);
+    const qq=queuedSets.filter(q=>q.amc&&q.complete&&pinIds.length&&pinIds.every(id=>q.ids.includes(id))&&(!previousSet||q.ids.join('|')!==previousSet.ids.join('|')));
+    if(qq.length===1){currentSet={ids:qq[0].ids.slice(),started:qq[0].at,done:true};currentFrom='sync-queue'}
+  }
+  if(currentSet&&previousSet&&currentSet.ids.join('|')===previousSet.ids.join('|')){previousSet=null;previousFrom=null}
+  // Supporting evidence only (not used to identify questions): completed AMC sets in history and vault pins.
+  const hist=(Array.isArray(S&&S.history)?S.history:[]).filter(h=>h&&h.mode==='amc').map(h=>({ts:h.ts||0,n:h.n,c:h.c}));
+  const pins=Object.keys((VAULT&&VAULT.pins)||{}).filter(isAmcQuestionId).map(id=>({id,at:VAULT.pins[id]}));
+  const mig={v:1,ranAt:Date.now(),currentFrom,previousFrom,currentFound:!!currentSet,previousFound:!!previousSet,
+    currentActiveAtRun:!!(cur&&!cur.done),historyAmc:hist.slice(0,12),amcPinsAtRun:pins,
+    attempts:((c.migration&&c.migration.attempts)||0)+1,queuedSets:queuedSetsInfo};
+  // Keep trying on later opens only while nothing has been replaced and the ledger may still fill in; stop after the set is gone.
+  mig.final=true; // earlier sets were never stored before this version, so retrying cannot recover more
+  const addIds=[];
+  if(previousSet){c.sets.previous=previousSet.ids.slice();previousSet.ids.forEach(id=>addIds.push(id))}
+  if(currentSet){c.sets.current=currentSet.ids.slice();currentSet.ids.forEach(id=>addIds.push(id))}
+  if(!VAULT.pins||typeof VAULT.pins!=='object')VAULT.pins={};
+  let pinned=0;
+  addIds.forEach(id=>{
+    if(!QM[id])return;
+    if(!c.ids.includes(id))c.ids.push(id);
+    if(!VAULT.pins[id]){VAULT.pins[id]=Date.now();pinned++}
+  });
+  mig.pinned=pinned;
+  c.migration=mig;
+  if(addIds.length)lsSet(VAULT_KEY,VAULT);
+  saveAmcCore();
+  return mig;
+}
+// Linked Indian-exam variants (NEET PG / INI-CET / UPSC CMS pattern) for the saved AMC questions.
+function registerAmcCoreVariants(){
+  try{
+    const c=amcCoreState();
+    const vars=(DATA&&Array.isArray(DATA.AMCX))?DATA.AMCX:[];
+    vars.forEach(q=>{
+      if(!q||!q.id)return;
+      q.k='X';QM[q.id]=q;
+      if(q.variantOf){c.variantOf[q.id]=q.variantOf;c.originalOf[q.variantOf]=q.id}
+    });
+  }catch(e){}
+}
+function amcCoreShownMap(){return amcCoreState().shown}
+function markAmcCoreShown(ids){
+  const c=amcCoreState();let ch=false;
+  (ids||[]).forEach(id=>{const o=amcCoreOriginalFor(id);if(c.ids.includes(o)){c.shown[o]=Date.now();ch=true}});
+  if(ch)saveAmcCore();
+}
+// Pick the saved core question (Indian-exam variant when available) that was shown least recently and is not in this set.
+function nextAmcCorePick(exclude){
+  const c=amcCoreState();
+  const pool=c.ids.filter(id=>QM[id]);
+  if(!pool.length)return null;
+  const ex=new Set(exclude||[]);
+  const opts=pool.map(o=>{const v=c.originalOf[o];return (v&&QM[v])?v:o}).filter(id=>!ex.has(id)&&!ex.has(amcCoreOriginalFor(id)));
+  if(!opts.length)return null;
+  opts.sort((a,b)=>(c.shown[amcCoreOriginalFor(a)]||0)-(c.shown[amcCoreOriginalFor(b)]||0));
+  const best=c.shown[amcCoreOriginalFor(opts[0])]||0;
+  const ties=opts.filter(id=>(c.shown[amcCoreOriginalFor(id)]||0)===best);
+  return ties[Math.floor(Math.random()*ties.length)];
+}
+// Essential core: at most one saved AMC-core question per 10-question block, rotating through all of them.
+function injectAmcCoreEssential(pl,n){
+  try{
+    const c=amcCoreState();
+    if(!pl||!Array.isArray(pl.ids)||!c.ids.length)return pl;
+    const slots=Math.max(1,Math.round((+n||pl.ids.length)/10));
+    const ids=pl.ids.slice();
+    let added=0;
+    for(let s=0;s<slots;s++){
+      const pick=nextAmcCorePick(ids);
+      if(!pick)break;
+      const lo=Math.floor(s*ids.length/slots),hi=Math.floor((s+1)*ids.length/slots);
+      let idx=-1;
+      for(let i=lo;i<hi;i++){const q=QM[ids[i]];if(q&&(q.k==='A'||q.k==='P'||q.k==='L')){idx=i;break}}
+      if(idx<0){for(let i=hi-1;i>=lo;i--){const o=amcCoreOriginalFor(ids[i]);if(!c.ids.includes(o)){idx=i;break}}}
+      if(idx<0)break;
+      ids[idx]=pick;added++;
+    }
+    if(added){pl.ids=ids;pl.amcCore=added;markAmcCoreShown(ids)}
+  }catch(e){}
+  return pl;
+}
+function amcCoreVaultNote(){
+  const c=amcCoreState();
+  if(!c.ids.length)return '';
+  return '<p class="mut small" id="amcCoreNote">📌 AMC revision core: '+c.ids.length+' saved AMC question'+(c.ids.length===1?'':'s')+' pinned permanently and kept in Essential rotation.</p>';
+}
+
 // ---------- bootstrap (sync for extra sets, async bank.json for main Arena Lobby) ----------
 function applyUrlParams(){
   if(IS_EXTRA)return;
@@ -6077,6 +6296,7 @@ async function boot(){
     const valid=S.current.ids&&S.current.ids.every(id=>!!QM[id]);
     if(valid){S.tab='match';if(S.current.sealed&&!S.current.unsealed&&sealedLeft(S.current)<=0)unsealSection(true);else if(S.current.timed&&!S.current.sealed&&!S.current.done&&timedLeft(S.current)<=0){S.current.timedOut=true;finish()}}else{S.current=null;S.tab='lobby'}
   }else if(S.tab==='match'&&!(S.current&&S.current.done))S.tab='lobby';
+  try{registerAmcCoreVariants();recordSetLedger();runAmcCoreMigration()}catch(e){console.warn('amc core migration',e)}
   render();
   if(restored)toast('♻️ Progress auto-restored from IndexedDB backup');
   applyUrlParams();
@@ -6085,11 +6305,11 @@ async function boot(){
   refreshAutoSyncUI();
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270102overseas4').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=20270102amccore1').catch(()=>{})});
 }
 window.SHARD_ERRORS=[];
 if(BANK_URL){
-  const CB='v=20270102overseas4';
+  const CB='v=20270102amccore1';
   fetch(BANK_URL+(BANK_URL.includes('?')?'&':'?')+CB).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(async b=>{
     DATA=b;if(!DATA.Q)DATA.Q=[];if(!DATA.BYQ)DATA.BYQ=[];if(!DATA.INI)DATA.INI=[];if(!DATA.C)DATA.C=[];if(!DATA.AMC)DATA.AMC=[];if(!DATA.PRES)DATA.PRES=[];if(!DATA.PLAB)DATA.PLAB=[];if(!DATA.SETS)DATA.SETS=[];if(!DATA.meta)DATA.meta={};
     if(Array.isArray(DATA.shards)&&DATA.shards.length){
